@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T06:15:28.291Z",
+  "generated": "2026-12-05T06:13:56.389Z",
   "period": "last_30_days",
   "dataFreshness": {
     "cloudflare": "live",
@@ -15,9 +15,9 @@
     "carbonNeutral": true
   },
   "usage": {
-    "cdnRequests": 138612,
-    "cdnBytesTransferred": 6332049958,
-    "cdnCacheHitRate": "3.9",
+    "cdnRequests": 139051,
+    "cdnBytesTransferred": 6334792018,
+    "cdnCacheHitRate": "4.0",
     "aiQueries": 0,
     "aiChatQueries": 0,
     "functionExecutions": 16,
@@ -27,7 +27,8 @@
       "Update Carbon Stats": 1,
       "Sync API Data (Alerts, Weather, Air Quality, Water Levels, Sports)": 48,
       "Sync Open Data Cache": 1,
-      "Sync Missing Persons": 50
+      "Sync Missing Persons": 49,
+      "Regenerate PMTiles": 1
     }
   },
   "emissionsBySource": {
