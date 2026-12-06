@@ -1,26 +1,33 @@
 {
-  "generated": "2026-12-05T06:10:59.928Z",
+  "generated": "2026-12-06T06:11:25.189Z",
   "sources": [
     {
       "name": "SF City Facilities",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 500,
-      "synced": "2026-12-05T06:11:01.663Z"
+      "synced": "2026-12-06T06:11:26.604Z"
+    },
+    {
+      "name": "SF Food Trucks",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "count": 3,
+      "synced": "2026-12-06T06:11:27.064Z"
     },
     {
       "name": "SF Parks",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 222,
-      "synced": "2026-12-05T06:11:04.099Z"
+      "synced": "2026-12-06T06:11:27.974Z"
     },
     {
       "name": "San Mateo County Parks",
       "city": "",
       "county": "San Mateo",
       "count": 200,
-      "synced": "2026-12-05T06:11:05.468Z"
+      "synced": "2026-12-06T06:11:29.374Z"
     }
   ],
   "facilities": [
@@ -7905,7 +7912,38 @@
   ],
   "libraries": [],
   "recreation": [],
-  "food_vendors": [],
+  "food_vendors": [
+    {
+      "name": "El Alambre",
+      "address": "1800 FOLSOM ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+      "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+      "schedule": ""
+    },
+    {
+      "name": "El Alambre",
+      "address": "1800 FOLSOM ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+      "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+      "schedule": ""
+    },
+    {
+      "name": "Antojitos la Patita",
+      "address": "2601 MASON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Guatemalan and Mexican Food",
+      "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+      "schedule": ""
+    }
+  ],
   "services": [],
   "other": [],
   "byCity": {
@@ -12409,6 +12447,36 @@
         "type": "facility",
         "department": "",
         "category": "other"
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+        "schedule": ""
+      },
+      {
+        "name": "Antojitos la Patita",
+        "address": "2601 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Guatemalan and Mexican Food",
+        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+        "schedule": ""
       },
       {
         "name": "Maritime Plaza",
@@ -20343,6 +20411,36 @@
         "category": "other"
       },
       {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+        "schedule": ""
+      },
+      {
+        "name": "Antojitos la Patita",
+        "address": "2601 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Guatemalan and Mexican Food",
+        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+        "schedule": ""
+      },
+      {
         "name": "Maritime Plaza",
         "address": "",
         "city": "San Francisco",
@@ -23727,10 +23825,10 @@
     "parks": 422,
     "libraries": 0,
     "recreation": 0,
-    "food_vendors": 0,
+    "food_vendors": 3,
     "services": 0,
     "other": 0,
-    "total": 922,
+    "total": 925,
     "cities": 27,
     "counties": 2
   }
