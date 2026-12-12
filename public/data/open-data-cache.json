@@ -1,33 +1,33 @@
 {
-  "generated": "2026-12-11T06:14:30.285Z",
+  "generated": "2026-12-12T06:12:56.591Z",
   "sources": [
     {
       "name": "SF City Facilities",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 500,
-      "synced": "2026-12-11T06:14:31.417Z"
+      "synced": "2026-12-12T06:12:57.640Z"
     },
     {
       "name": "SF Food Trucks",
       "city": "San Francisco",
       "county": "San Francisco",
-      "count": 3,
-      "synced": "2026-12-11T06:14:31.829Z"
+      "count": 4,
+      "synced": "2026-12-12T06:12:58.029Z"
     },
     {
       "name": "SF Parks",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 222,
-      "synced": "2026-12-11T06:14:32.730Z"
+      "synced": "2026-12-12T06:13:02.133Z"
     },
     {
       "name": "San Mateo County Parks",
       "city": "",
       "county": "San Mateo",
       "count": 200,
-      "synced": "2026-12-11T06:14:36.151Z"
+      "synced": "2026-12-12T06:13:06.128Z"
     }
   ],
   "facilities": [
@@ -7942,6 +7942,16 @@
       "foodItems": "Guatemalan and Mexican Food",
       "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
       "schedule": ""
+    },
+    {
+      "name": "ANDRE-BOUDIN BAKERIES,INC.",
+      "address": "399 10TH AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "",
+      "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
+      "schedule": ""
     }
   ],
   "services": [],
@@ -12476,6 +12486,16 @@
         "type": "food_vendor",
         "foodItems": "Guatemalan and Mexican Food",
         "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+        "schedule": ""
+      },
+      {
+        "name": "ANDRE-BOUDIN BAKERIES,INC.",
+        "address": "399 10TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "",
+        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
         "schedule": ""
       },
       {
@@ -20441,6 +20461,16 @@
         "schedule": ""
       },
       {
+        "name": "ANDRE-BOUDIN BAKERIES,INC.",
+        "address": "399 10TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "",
+        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
+        "schedule": ""
+      },
+      {
         "name": "Maritime Plaza",
         "address": "",
         "city": "San Francisco",
@@ -23825,10 +23855,10 @@
     "parks": 422,
     "libraries": 0,
     "recreation": 0,
-    "food_vendors": 3,
+    "food_vendors": 4,
     "services": 0,
     "other": 0,
-    "total": 925,
+    "total": 926,
     "cities": 27,
     "counties": 2
   }
