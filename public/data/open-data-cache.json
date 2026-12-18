@@ -1,111 +1,39 @@
 {
-  "generated": "2026-12-17T06:10:33.428Z",
+  "generated": "2026-12-18T06:10:53.658Z",
   "sources": [
     {
       "name": "SF City Facilities",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 500,
-      "synced": "2026-12-17T06:10:34.527Z"
+      "synced": "2026-12-18T06:10:54.793Z"
     },
     {
       "name": "SF Food Trucks",
       "city": "San Francisco",
       "county": "San Francisco",
-      "count": 4,
-      "synced": "2026-12-17T06:10:34.877Z"
+      "count": 5,
+      "synced": "2026-12-18T06:10:55.341Z"
     },
     {
       "name": "SF Parks",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 222,
-      "synced": "2026-12-17T06:10:35.531Z"
+      "synced": "2026-12-18T06:10:58.555Z"
     },
     {
       "name": "San Mateo County Parks",
       "city": "",
       "county": "San Mateo",
       "count": 200,
-      "synced": "2026-12-17T06:10:36.415Z"
+      "synced": "2026-12-18T06:10:59.617Z"
     }
   ],
   "facilities": [
     {
       "name": "Valve House",
       "address": "CALAVERAS  ALAMEDA",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Kelloch/Velasco Maintenance Shed",
-      "address": "100 VELASCO AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SHARP PARK GARDENERS SHED",
-      "address": "2600 FRANCISCO BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SHARP PARK CLUBHOUSE & REST.",
-      "address": "2600 FRANCISCO BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Mather Bath House C",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Corp Cabin",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Swimming Pool",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Mather Bath House B",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Lakeside Bathouse",
-      "address": "32560 MATHER RD",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -196,6 +124,15 @@
     {
       "name": "1660 Mission St Building",
       "address": "1660 MISSION ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Kelloch/Velasco Maintenance Shed",
+      "address": "100 VELASCO AVE",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -349,6 +286,15 @@
     {
       "name": "Old Fire Station 21",
       "address": "1152 OAK ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "SHARP PARK GARDENERS SHED",
+      "address": "2600 FRANCISCO BLVD",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -770,15 +716,6 @@
       "category": "other"
     },
     {
-      "name": "Pier 80 - Service Building",
-      "address": "PIER 80",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
       "name": "Moscone Maintenance Facility",
       "address": "1800 CHESTNUT ST",
       "city": "San Francisco",
@@ -896,6 +833,15 @@
       "category": "other"
     },
     {
+      "name": "SHARP PARK CLUBHOUSE & REST.",
+      "address": "2600 FRANCISCO BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
       "name": "Connolly CPA Maintenance Facility",
       "address": "KEZAR DR & MARTIN LUTHER KING JR DR",
       "city": "San Francisco",
@@ -988,6 +934,15 @@
     {
       "name": "MOSCONE CENTER Parking Garage",
       "address": "255 3RD ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 80 - Service Building",
+      "address": "PIER 80",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -1436,15 +1391,6 @@
       "category": "other"
     },
     {
-      "name": "Cabin #72 & #73",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
       "name": "Ocean Park Health Center",
       "address": "1351 24TH AVE",
       "city": "San Francisco",
@@ -1661,15 +1607,6 @@
       "category": "other"
     },
     {
-      "name": "LONG TERM PARKING GARAGE 2 - 794",
-      "address": "794 SOUTH AIRPORT BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
       "name": "KING SUBSTATION",
       "address": "2 BERRY ST",
       "city": "San Francisco",
@@ -1780,6 +1717,15 @@
     {
       "name": "Fire Division of Training - Folsom St",
       "address": "2310 FOLSOM ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Mather Bath House C",
+      "address": "32560 MATHER RD",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -2104,15 +2050,6 @@
     {
       "name": "Sustainable Streets Paint Shop/Truck Parking",
       "address": "1528 YOSEMITE AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Rincon Hill Dog Park",
-      "address": "BEALE ST & BRYANT ST",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -2561,6 +2498,15 @@
       "category": "other"
     },
     {
+      "name": "Rincon Hill Dog Park",
+      "address": "BEALE ST & BRYANT ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
       "name": "Pier 70 - Pier 68 - Boiler/Steam Power House - #103",
       "address": "590 20TH ST",
       "city": "San Francisco",
@@ -2894,6 +2840,15 @@
       "category": "other"
     },
     {
+      "name": "Corp Cabin",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
       "name": "Library Support Services",
       "address": "190 9TH ST",
       "city": "San Francisco",
@@ -3209,15 +3164,6 @@
       "category": "other"
     },
     {
-      "name": "Valve Station",
-      "address": "AT 17TH GREEN STNFORD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
       "name": "16th ST./FOLSOM SFMTA Operator Bathroom",
       "address": "16TH ST & FOLSOM ST",
       "city": "San Francisco",
@@ -3418,15 +3364,6 @@
     {
       "name": "Oceanside Water Pollution Control Plant",
       "address": "3500 GREAT HWY",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "West Marina Harbor",
-      "address": "5 YACHT RD",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -4235,6 +4172,15 @@
       "category": "other"
     },
     {
+      "name": "Swimming Pool",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
       "name": "Ortega Branch Library",
       "address": "3223 ORTEGA ST",
       "city": "San Francisco",
@@ -4289,6 +4235,15 @@
       "category": "other"
     },
     {
+      "name": "Mather Bath House B",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
       "name": "Equestrian Ctr Shed 1",
       "address": "1451 JOHN F KENNEDY DR",
       "city": "San Francisco",
@@ -4300,6 +4255,15 @@
     {
       "name": "Harding Park Maintenance Bldg",
       "address": "99 HARDING RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "West Marina Harbor",
+      "address": "5 YACHT RD",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -4525,6 +4489,42 @@
     {
       "name": "Pier 54 - Storage Shed",
       "address": "569 TERRY A FRANCOIS BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Dr George Washington Carver Elementary",
+      "address": "1360 OAKDALE AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "CARGO BUILDING - 944",
+      "address": "944 NORTH FIELD RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Anglers Lodge Parking Lot Trailer",
+      "address": "ANGLER'S LODGE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 40 1/2 (S Beach Harbor Wharf)",
+      "address": "89 KING ST",
       "city": "San Francisco",
       "county": "San Francisco",
       "type": "facility",
@@ -7914,6 +7914,16 @@
   "recreation": [],
   "food_vendors": [
     {
+      "name": "El Colocho Hot Dogs",
+      "address": "Assessors Block /Lot",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Hot Dogs and Tacos",
+      "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+      "schedule": ""
+    },
+    {
       "name": "El Alambre",
       "address": "1800 FOLSOM ST",
       "city": "San Francisco",
@@ -7961,78 +7971,6 @@
       {
         "name": "Valve House",
         "address": "CALAVERAS  ALAMEDA",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Kelloch/Velasco Maintenance Shed",
-        "address": "100 VELASCO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SHARP PARK GARDENERS SHED",
-        "address": "2600 FRANCISCO BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SHARP PARK CLUBHOUSE & REST.",
-        "address": "2600 FRANCISCO BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mather Bath House C",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Corp Cabin",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Swimming Pool",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mather Bath House B",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lakeside Bathouse",
-        "address": "32560 MATHER RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -8123,6 +8061,15 @@
       {
         "name": "1660 Mission St Building",
         "address": "1660 MISSION ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Kelloch/Velasco Maintenance Shed",
+        "address": "100 VELASCO AVE",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -8276,6 +8223,15 @@
       {
         "name": "Old Fire Station 21",
         "address": "1152 OAK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SHARP PARK GARDENERS SHED",
+        "address": "2600 FRANCISCO BLVD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -8697,15 +8653,6 @@
         "category": "other"
       },
       {
-        "name": "Pier 80 - Service Building",
-        "address": "PIER 80",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Moscone Maintenance Facility",
         "address": "1800 CHESTNUT ST",
         "city": "San Francisco",
@@ -8823,6 +8770,15 @@
         "category": "other"
       },
       {
+        "name": "SHARP PARK CLUBHOUSE & REST.",
+        "address": "2600 FRANCISCO BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Connolly CPA Maintenance Facility",
         "address": "KEZAR DR & MARTIN LUTHER KING JR DR",
         "city": "San Francisco",
@@ -8915,6 +8871,15 @@
       {
         "name": "MOSCONE CENTER Parking Garage",
         "address": "255 3RD ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 80 - Service Building",
+        "address": "PIER 80",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -9363,15 +9328,6 @@
         "category": "other"
       },
       {
-        "name": "Cabin #72 & #73",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Ocean Park Health Center",
         "address": "1351 24TH AVE",
         "city": "San Francisco",
@@ -9588,15 +9544,6 @@
         "category": "other"
       },
       {
-        "name": "LONG TERM PARKING GARAGE 2 - 794",
-        "address": "794 SOUTH AIRPORT BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "KING SUBSTATION",
         "address": "2 BERRY ST",
         "city": "San Francisco",
@@ -9707,6 +9654,15 @@
       {
         "name": "Fire Division of Training - Folsom St",
         "address": "2310 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Mather Bath House C",
+        "address": "32560 MATHER RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -10031,15 +9987,6 @@
       {
         "name": "Sustainable Streets Paint Shop/Truck Parking",
         "address": "1528 YOSEMITE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Rincon Hill Dog Park",
-        "address": "BEALE ST & BRYANT ST",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -10488,6 +10435,15 @@
         "category": "other"
       },
       {
+        "name": "Rincon Hill Dog Park",
+        "address": "BEALE ST & BRYANT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Pier 70 - Pier 68 - Boiler/Steam Power House - #103",
         "address": "590 20TH ST",
         "city": "San Francisco",
@@ -10821,6 +10777,15 @@
         "category": "other"
       },
       {
+        "name": "Corp Cabin",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Library Support Services",
         "address": "190 9TH ST",
         "city": "San Francisco",
@@ -11136,15 +11101,6 @@
         "category": "other"
       },
       {
-        "name": "Valve Station",
-        "address": "AT 17TH GREEN STNFORD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "16th ST./FOLSOM SFMTA Operator Bathroom",
         "address": "16TH ST & FOLSOM ST",
         "city": "San Francisco",
@@ -11345,15 +11301,6 @@
       {
         "name": "Oceanside Water Pollution Control Plant",
         "address": "3500 GREAT HWY",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "West Marina Harbor",
-        "address": "5 YACHT RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -12162,6 +12109,15 @@
         "category": "other"
       },
       {
+        "name": "Swimming Pool",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Ortega Branch Library",
         "address": "3223 ORTEGA ST",
         "city": "San Francisco",
@@ -12216,6 +12172,15 @@
         "category": "other"
       },
       {
+        "name": "Mather Bath House B",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Equestrian Ctr Shed 1",
         "address": "1451 JOHN F KENNEDY DR",
         "city": "San Francisco",
@@ -12227,6 +12192,15 @@
       {
         "name": "Harding Park Maintenance Bldg",
         "address": "99 HARDING RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "West Marina Harbor",
+        "address": "5 YACHT RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -12457,6 +12431,52 @@
         "type": "facility",
         "department": "",
         "category": "other"
+      },
+      {
+        "name": "Dr George Washington Carver Elementary",
+        "address": "1360 OAKDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "CARGO BUILDING - 944",
+        "address": "944 NORTH FIELD RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Anglers Lodge Parking Lot Trailer",
+        "address": "ANGLER'S LODGE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 40 1/2 (S Beach Harbor Wharf)",
+        "address": "89 KING ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "El Colocho Hot Dogs",
+        "address": "Assessors Block /Lot",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Hot Dogs and Tacos",
+        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+        "schedule": ""
       },
       {
         "name": "El Alambre",
@@ -15940,78 +15960,6 @@
         "category": "other"
       },
       {
-        "name": "Kelloch/Velasco Maintenance Shed",
-        "address": "100 VELASCO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SHARP PARK GARDENERS SHED",
-        "address": "2600 FRANCISCO BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SHARP PARK CLUBHOUSE & REST.",
-        "address": "2600 FRANCISCO BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mather Bath House C",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Corp Cabin",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Swimming Pool",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mather Bath House B",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lakeside Bathouse",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Pier 70 - SWL 349 Heavy Machine Shop - Bldg #113",
         "address": "420 22ND ST",
         "city": "San Francisco",
@@ -16095,6 +16043,15 @@
       {
         "name": "1660 Mission St Building",
         "address": "1660 MISSION ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Kelloch/Velasco Maintenance Shed",
+        "address": "100 VELASCO AVE",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -16248,6 +16205,15 @@
       {
         "name": "Old Fire Station 21",
         "address": "1152 OAK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SHARP PARK GARDENERS SHED",
+        "address": "2600 FRANCISCO BLVD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -16669,15 +16635,6 @@
         "category": "other"
       },
       {
-        "name": "Pier 80 - Service Building",
-        "address": "PIER 80",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Moscone Maintenance Facility",
         "address": "1800 CHESTNUT ST",
         "city": "San Francisco",
@@ -16795,6 +16752,15 @@
         "category": "other"
       },
       {
+        "name": "SHARP PARK CLUBHOUSE & REST.",
+        "address": "2600 FRANCISCO BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Connolly CPA Maintenance Facility",
         "address": "KEZAR DR & MARTIN LUTHER KING JR DR",
         "city": "San Francisco",
@@ -16887,6 +16853,15 @@
       {
         "name": "MOSCONE CENTER Parking Garage",
         "address": "255 3RD ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 80 - Service Building",
+        "address": "PIER 80",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -17335,15 +17310,6 @@
         "category": "other"
       },
       {
-        "name": "Cabin #72 & #73",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Ocean Park Health Center",
         "address": "1351 24TH AVE",
         "city": "San Francisco",
@@ -17560,15 +17526,6 @@
         "category": "other"
       },
       {
-        "name": "LONG TERM PARKING GARAGE 2 - 794",
-        "address": "794 SOUTH AIRPORT BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "KING SUBSTATION",
         "address": "2 BERRY ST",
         "city": "San Francisco",
@@ -17679,6 +17636,15 @@
       {
         "name": "Fire Division of Training - Folsom St",
         "address": "2310 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Mather Bath House C",
+        "address": "32560 MATHER RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -18003,15 +17969,6 @@
       {
         "name": "Sustainable Streets Paint Shop/Truck Parking",
         "address": "1528 YOSEMITE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Rincon Hill Dog Park",
-        "address": "BEALE ST & BRYANT ST",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -18460,6 +18417,15 @@
         "category": "other"
       },
       {
+        "name": "Rincon Hill Dog Park",
+        "address": "BEALE ST & BRYANT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Pier 70 - Pier 68 - Boiler/Steam Power House - #103",
         "address": "590 20TH ST",
         "city": "San Francisco",
@@ -18793,6 +18759,15 @@
         "category": "other"
       },
       {
+        "name": "Corp Cabin",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Library Support Services",
         "address": "190 9TH ST",
         "city": "San Francisco",
@@ -19108,15 +19083,6 @@
         "category": "other"
       },
       {
-        "name": "Valve Station",
-        "address": "AT 17TH GREEN STNFORD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "16th ST./FOLSOM SFMTA Operator Bathroom",
         "address": "16TH ST & FOLSOM ST",
         "city": "San Francisco",
@@ -19317,15 +19283,6 @@
       {
         "name": "Oceanside Water Pollution Control Plant",
         "address": "3500 GREAT HWY",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "West Marina Harbor",
-        "address": "5 YACHT RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -20134,6 +20091,15 @@
         "category": "other"
       },
       {
+        "name": "Swimming Pool",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Ortega Branch Library",
         "address": "3223 ORTEGA ST",
         "city": "San Francisco",
@@ -20188,6 +20154,15 @@
         "category": "other"
       },
       {
+        "name": "Mather Bath House B",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
         "name": "Equestrian Ctr Shed 1",
         "address": "1451 JOHN F KENNEDY DR",
         "city": "San Francisco",
@@ -20199,6 +20174,15 @@
       {
         "name": "Harding Park Maintenance Bldg",
         "address": "99 HARDING RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "West Marina Harbor",
+        "address": "5 YACHT RD",
         "city": "San Francisco",
         "county": "San Francisco",
         "type": "facility",
@@ -20429,6 +20413,52 @@
         "type": "facility",
         "department": "",
         "category": "other"
+      },
+      {
+        "name": "Dr George Washington Carver Elementary",
+        "address": "1360 OAKDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "CARGO BUILDING - 944",
+        "address": "944 NORTH FIELD RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Anglers Lodge Parking Lot Trailer",
+        "address": "ANGLER'S LODGE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 40 1/2 (S Beach Harbor Wharf)",
+        "address": "89 KING ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "El Colocho Hot Dogs",
+        "address": "Assessors Block /Lot",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Hot Dogs and Tacos",
+        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+        "schedule": ""
       },
       {
         "name": "El Alambre",
@@ -23855,10 +23885,10 @@
     "parks": 422,
     "libraries": 0,
     "recreation": 0,
-    "food_vendors": 4,
+    "food_vendors": 5,
     "services": 0,
     "other": 0,
-    "total": 926,
+    "total": 927,
     "cities": 27,
     "counties": 2
   }
