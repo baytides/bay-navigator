@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T06:11:51.921Z",
+  "generated": "2026-12-20T06:12:10.728Z",
   "period": "last_30_days",
   "dataFreshness": {
     "cloudflare": "live",
@@ -15,26 +15,29 @@
     "carbonNeutral": true
   },
   "usage": {
-    "cdnRequests": 140914,
-    "cdnBytesTransferred": 6481121564,
+    "cdnRequests": 144536,
+    "cdnBytesTransferred": 6505886672,
     "cdnCacheHitRate": "3.9",
     "aiQueries": 0,
     "aiChatQueries": 0,
-    "functionExecutions": 15,
+    "functionExecutions": 14,
     "ciRuns": 100,
     "ciMinutes": 200,
     "ciWorkflows": {
+      "Sync NPS Parks": 1,
       "Update Carbon Stats": 1,
-      "Sync API Data (Alerts, Weather, Air Quality, Water Levels, Sports)": 49,
+      "Sync API Data (Alerts, Weather, Air Quality, Water Levels, Sports)": 47,
       "Sync Open Data Cache": 1,
-      "Sync Missing Persons": 48,
-      "Regenerate PMTiles": 1
+      "Sync Missing Persons": 47,
+      "Sync GitHub IPs to Storage": 1,
+      "CodeQL Security Analysis": 1,
+      "Carbon Footprint Tracking": 1
     }
   },
   "emissionsBySource": {
     "cdn": {
-      "grams": "14.1",
-      "percent": "15.0"
+      "grams": "14.5",
+      "percent": "15.3"
     },
     "ai": {
       "grams": "0.0",
@@ -48,7 +51,7 @@
     },
     "ci": {
       "grams": "80.0",
-      "percent": "85.0"
+      "percent": "84.7"
     }
   },
   "providers": {
