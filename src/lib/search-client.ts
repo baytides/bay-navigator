@@ -46,12 +46,12 @@ function makeCountyResolver(cityToCounty: Record<string, string>) {
     // Longest first so "san mateo county" wins over "san mateo".
     .sort((a, b) => b[0].length - a[0].length);
 
-  return (normalizedQuery: string): string | null => {
+  return (normalizedQuery: string): { county: string; match: string } | null => {
     for (const [city, county] of entries) {
       if (
         new RegExp(`\\b${city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(normalizedQuery)
       ) {
-        return county;
+        return { county, match: city };
       }
     }
     return null;

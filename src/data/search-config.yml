@@ -25,6 +25,21 @@ synonyms:
   meals: [food, lunch, dinner, breakfast, eating]
   hungry: [food, meals, food bank, food stamps]
 
+  # Everyday words people type in a hard moment (added Dec 2026)
+  sleep: [shelter, emergency shelter, homeless services, navigation center]
+  evicted: [eviction defense, tenant rights, eviction]
+  depressed: [mental health, crisis line, counseling, behavioral health]
+  depression: [mental health, crisis line, counseling, behavioral health]
+  anxiety: [mental health, counseling, behavioral health]
+  suicidal: [crisis line, suicide prevention, mental health]
+  therapy: [counseling, mental health, behavioral health]
+  dentist: [dental, denti-cal]
+  teeth: [dental, denti-cal]
+  clinic: [health center, primary care, community health]
+  no insurance: [medi-cal, covered california, uninsured]
+  pills: [prescription, medication, pharmacy]
+  ride: [paratransit, transportation, clipper]
+
   # Housing and rent (expanded)
   section 8: [housing voucher, rental assistance, hud, housing choice, hcv]
   housing voucher: [section 8, rental assistance, rent help, housing choice voucher]
@@ -153,34 +168,39 @@ synonyms:
 # These appear at the top of search results
 best_bets:
   # Food
+  food stamps:
+    - calfresh
+  calfresh:
+    - calfresh
+  snap:
+    - calfresh
   food:
-    - second-harvest-food-bank
+    - second-harvest-silicon-valley
     - sf-marin-food-bank
-    - calfresh-food-assistance
-    - meals-on-wheels
+    - calfresh
+    - mow-san-francisco
   groceries:
-    - calfresh-food-assistance
-    - second-harvest-food-bank
+    - calfresh
+    - second-harvest-silicon-valley
     - sf-marin-food-bank
   hungry:
-    - second-harvest-food-bank
+    - second-harvest-silicon-valley
     - sf-marin-food-bank
-    - community-meal-programs
 
   # Rent/Housing
   rent:
     - federal-department-of-housing-choice-voucher-section-8
-    - rental-assistance-program
-    - eviction-prevention
+    - season-of-sharing
+    - eviction-defense-collaborative
   eviction:
     - bay-area-legal-aid
     - eviction-defense-collaborative
-    - tenants-union
-    - rental-assistance-program
+    - tenants-union-sf
+    - season-of-sharing
   homeless:
     - coordinated-entry
-    - navigation-centers
-    - shelter-access
+    - sf-hsh-housing
+    - coordinated-entry
 
   # Healthcare
   health insurance:
@@ -188,29 +208,29 @@ best_bets:
     - medi-cal
     - federal-centers-for-medicare-with-retirement
   mental health:
-    - 988-suicide-crisis-lifeline
-    - county-behavioral-health
-    - community-mental-health
+    - 988-lifeline
+    - sf-behavioral-health-access
+    - alameda-crisis-support
   crisis:
-    - 988-suicide-crisis-lifeline
-    - crisis-text-line
-    - sf-mobile-crisis
+    - 988-lifeline
+    - 988-lifeline
+    - sf-mobile-crisis-team
 
   # Utilities
   utility bill:
-    - care-program-pge
+    - pge-care
     - liheap
-    - fera-program
-    - reach-utility-assistance
+    - pge-care
+    - pge-reach
   pge:
-    - care-program-pge
-    - fera-program
+    - pge-care
+    - pge-care
     - medical-baseline
 
   # Seniors
   senior:
-    - senior-center
-    - meals-on-wheels
+    - friendly-voices-seniors
+    - mow-san-francisco
     - federal-social-security-retirement-benefits
     - federal-centers-for-medicare-with-retirement
   retirement:
@@ -220,12 +240,12 @@ best_bets:
 
   # Veterans
   veteran:
-    - va-health-care
+    - va-health-benefits
     - federal-veterans-affairs-disability-compensation
-    - calvet-benefits
-    - vet-center
+    - calvet-benefits-portal
+    - va-vet-centers
   military:
-    - va-health-care
+    - va-health-benefits
     - federal-veterans-affairs-disability-compensation
     - federal-veterans-affairs-veteran-readiness-and-employment-vr-e
 
@@ -233,8 +253,7 @@ best_bets:
   disability:
     - federal-social-security-supplemental-security-income-ssi
     - federal-social-security-social-security-disability-insurance
-    - in-home-supportive-services
-    - regional-center
+    - ihss
 
   # Jobs/Employment
   job:
@@ -410,20 +429,20 @@ refinement:
       icon: apple
       description: 'Food assistance & nutrition'
       search_terms: ['food', 'calfresh', 'snap', 'meals']
-      best_bets: ['calfresh-food-assistance', 'sf-marin-food-bank', 'second-harvest-food-bank']
+      best_bets: ['calfresh', 'sf-marin-food-bank', 'second-harvest-silicon-valley']
       sub_options:
         - label: "Can't afford groceries"
           search_terms: ['calfresh', 'food stamps', 'snap']
-          best_bets: ['calfresh-food-assistance']
+          best_bets: ['calfresh']
         - label: 'Need food right now'
           search_terms: ['food bank', 'food pantry', 'emergency food']
-          best_bets: ['sf-marin-food-bank', 'second-harvest-food-bank']
+          best_bets: ['sf-marin-food-bank', 'second-harvest-silicon-valley']
         - label: 'Baby food or formula'
           search_terms: ['wic', 'baby food', 'formula', 'infant nutrition']
           best_bets: ['wic-program']
         - label: 'Senior meals'
           search_terms: ['meals on wheels', 'senior meals', 'congregate meals']
-          best_bets: ['meals-on-wheels']
+          best_bets: ['mow-san-francisco']
 
     - id: housing
       label: Housing
@@ -434,16 +453,16 @@ refinement:
       sub_options:
         - label: "Can't pay rent"
           search_terms: ['rental assistance', 'rent help', 'emergency rental']
-          best_bets: ['rental-assistance-program', 'eviction-prevention']
+          best_bets: ['season-of-sharing', 'eviction-defense-collaborative']
         - label: 'Facing eviction'
           search_terms: ['eviction', 'eviction defense', 'tenant rights']
           best_bets: ['bay-area-legal-aid', 'eviction-defense-collaborative']
         - label: 'Need a place to stay'
           search_terms: ['shelter', 'homeless', 'navigation center', 'coordinated entry']
-          best_bets: ['coordinated-entry', 'navigation-centers']
+          best_bets: ['coordinated-entry', 'sf-hsh-housing']
         - label: 'Looking to buy a home'
           search_terms: ['first-time homebuyer', 'down payment', 'mortgage assistance']
-          best_bets: ['calhfa-first-time-homebuyer']
+          best_bets: ['calhfa-first-time']
 
     - id: healthcare
       label: Healthcare
@@ -457,13 +476,13 @@ refinement:
           best_bets: ['medi-cal', 'covered-california']
         - label: 'Mental health support'
           search_terms: ['mental health', 'counseling', 'therapy', 'crisis']
-          best_bets: ['988-suicide-crisis-lifeline', 'county-behavioral-health']
+          best_bets: ['988-lifeline', 'sf-behavioral-health-access']
         - label: 'Dental care'
           search_terms: ['dental', 'dentist', 'denti-cal']
           best_bets: ['denti-cal']
         - label: 'Need to see a doctor'
           search_terms: ['clinic', 'community health', 'primary care']
-          best_bets: ['community-health-centers']
+          best_bets: ['api-wellness-transthrive']
 
     - id: jobs
       label: Jobs
@@ -483,24 +502,24 @@ refinement:
           best_bets: ['nova-workforce', 'job-corps']
         - label: 'Resume help'
           search_terms: ['resume', 'interview', 'job search']
-          best_bets: ['career-counseling-centers']
+          best_bets: ['caljobs']
 
     - id: money
       label: Money
       icon: dollar
       description: 'Cash aid & bill help'
       search_terms: ['cash', 'money', 'welfare', 'bills']
-      best_bets: ['calworks-cash-assistance']
+      best_bets: ['calworks']
       sub_options:
         - label: 'Need cash assistance'
           search_terms: ['calworks', 'welfare', 'cash aid', 'general assistance']
-          best_bets: ['calworks-cash-assistance', 'general-assistance']
+          best_bets: ['calworks', 'alameda-county-social-services']
         - label: 'Disability benefits'
           search_terms: ['ssi', 'ssdi', 'disability']
           best_bets: ['federal-social-security-supplemental-security-income-ssi']
         - label: 'Help with utility bills'
           search_terms: ['utility', 'liheap', 'care', 'pgcap', 'energy']
-          best_bets: ['care-program-pge', 'liheap']
+          best_bets: ['pge-care', 'liheap']
         - label: 'Retirement/Social Security'
           search_terms: ['retirement', 'social security', 'pension']
           best_bets: ['federal-social-security-retirement-benefits']
@@ -517,10 +536,10 @@ refinement:
           best_bets: ['bay-area-legal-aid', 'legal-aid-at-work']
         - label: 'Tenant/landlord issues'
           search_terms: ['tenant rights', 'eviction', 'landlord']
-          best_bets: ['bay-area-legal-aid', 'tenants-union']
+          best_bets: ['bay-area-legal-aid', 'tenants-union-sf']
         - label: 'Immigration help'
           search_terms: ['immigration', 'citizenship', 'daca', 'visa']
-          best_bets: ['centro-legal-de-la-raza', 'immigration-legal-services']
+          best_bets: ['centro-legal-de-la-raza', 'ilrc']
 
     - id: family
       label: Family
@@ -531,16 +550,16 @@ refinement:
       sub_options:
         - label: 'Childcare/preschool'
           search_terms: ['childcare', 'daycare', 'preschool', 'head start']
-          best_bets: ['head-start-bay-area', 'subsidized-childcare']
+          best_bets: ['head-start-bay-area', 'calworks-child-care']
         - label: 'After school programs'
           search_terms: ['after school', 'youth programs', 'tutoring']
-          best_bets: ['after-school-all-stars']
+          best_bets: ['free-library-tutoring']
         - label: 'Senior services'
           search_terms: ['senior', 'elderly', 'aging', 'meals on wheels']
-          best_bets: ['senior-center', 'meals-on-wheels']
+          best_bets: ['friendly-voices-seniors', 'mow-san-francisco']
         - label: 'Diapers/baby supplies'
           search_terms: ['diapers', 'baby', 'infant', 'wic']
-          best_bets: ['diaper-bank', 'wic-program']
+          best_bets: ['sf-diaper-bank', 'wic-program']
 
     - id: education
       label: Education
@@ -557,7 +576,7 @@ refinement:
           best_bets: ['career-online-high-school', 'adult-school-sf']
         - label: 'ESL/English classes'
           search_terms: ['esl', 'english', 'language']
-          best_bets: ['esl-classes']
+          best_bets: ['adult-school-sf']
         - label: 'School meals'
           search_terms: ['school meals', 'free lunch', 'summer meals']
-          best_bets: ['national-school-lunch-program']
+          best_bets: ['universal-school-meals']

@@ -1,6 +1,6 @@
 {
-  "total": 808,
-  "count": 808,
+  "total": 812,
+  "count": 812,
   "offset": 0,
   "programs": [
     {
@@ -10369,6 +10369,46 @@
       "sourceUrl": null
     },
     {
+      "id": "calworks",
+      "name": "CalWORKs (cash aid for families)",
+      "category": "finance",
+      "subcategory": null,
+      "description": "CalWORKs gives monthly cash aid and job services to families with children who have little or no income. It also helps pay for child care and transportation while parents work or train.",
+      "fullDescription": "CalWORKs gives monthly cash aid and job services to families with children who have little or no income. It also helps pay for child care and transportation while parents work or train.",
+      "whatTheyOffer": "- Monthly cash payments\n- Job training and employment help\n- Child care while you work or go to school\n- Help with transportation costs\n",
+      "howToGetIt": "Apply online at BenefitsCal.com or at your county social services office. Families with a child under 18, or a pregnant person, can apply.",
+      "groups": [
+        "income-eligible",
+        "families",
+        "pregnant"
+      ],
+      "areas": [
+        "Statewide"
+      ],
+      "areaLabel": null,
+      "counties": [
+        "all"
+      ],
+      "impact": "high",
+      "city": null,
+      "website": "https://www.cdss.ca.gov/calworks",
+      "cost": null,
+      "phone": null,
+      "email": null,
+      "address": null,
+      "requirements": null,
+      "howToApply": null,
+      "expires": null,
+      "expiresLabel": null,
+      "keywords": "CalWORKs, cash aid, welfare, TANF, cash assistance, families with children, BenefitsCal",
+      "lifeEvents": [],
+      "agency": null,
+      "lastUpdated": "2026-12-21",
+      "dataSource": "bayNavigator",
+      "externalId": null,
+      "sourceUrl": null
+    },
+    {
       "id": "alameda-food-bank",
       "name": "Alameda County Community Food Bank",
       "category": "food",
@@ -11472,6 +11512,49 @@
       "lifeEvents": [],
       "agency": null,
       "lastUpdated": "2026-09-14",
+      "dataSource": "bayNavigator",
+      "externalId": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "calfresh",
+      "name": "CalFresh (food stamps)",
+      "category": "food",
+      "subcategory": null,
+      "description": "CalFresh is California's version of SNAP, often called food stamps. It puts money for groceries on an EBT card every month for people with low incomes, including working families, seniors, students, and people without housing.",
+      "fullDescription": "CalFresh is California's version of SNAP, often called food stamps. It puts money for groceries on an EBT card every month for people with low incomes, including working families, seniors, students, and people without housing.",
+      "whatTheyOffer": "- Monthly grocery money on an EBT card\n- Use at most grocery stores, farmers markets, and some online retailers\n- Emergency benefits within three days for people with very little money\n- Free help applying from county offices and food banks\n",
+      "howToGetIt": "Apply online at BenefitsCal.com or GetCalFresh.org, by phone at 1-877-847-3663, or at your county social services office. You can apply on your own behalf even if you are not sure you qualify. The county will schedule a short interview and decide within 30 days.",
+      "groups": [
+        "income-eligible",
+        "families",
+        "seniors",
+        "college-students",
+        "unhoused",
+        "disability"
+      ],
+      "areas": [
+        "Statewide"
+      ],
+      "areaLabel": null,
+      "counties": [
+        "all"
+      ],
+      "impact": "high",
+      "city": null,
+      "website": "https://www.getcalfresh.org",
+      "cost": null,
+      "phone": "1-877-847-3663",
+      "email": null,
+      "address": null,
+      "requirements": null,
+      "howToApply": null,
+      "expires": null,
+      "expiresLabel": null,
+      "keywords": "CalFresh, food stamps, SNAP, EBT, apply for food stamps, grocery money, food assistance, BenefitsCal, GetCalFresh",
+      "lifeEvents": [],
+      "agency": null,
+      "lastUpdated": "2026-12-21",
       "dataSource": "bayNavigator",
       "externalId": null,
       "sourceUrl": null
@@ -13200,6 +13283,83 @@
       "lifeEvents": [],
       "agency": null,
       "lastUpdated": "2026-09-14",
+      "dataSource": "bayNavigator",
+      "externalId": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "covered-california",
+      "name": "Covered California",
+      "category": "health",
+      "subcategory": null,
+      "description": "Covered California is the state health insurance marketplace. Most people who buy a plan here get financial help that lowers the monthly cost, and the same application also checks whether you qualify for free Medi-Cal.",
+      "fullDescription": "Covered California is the state health insurance marketplace. Most people who buy a plan here get financial help that lowers the monthly cost, and the same application also checks whether you qualify for free Medi-Cal.",
+      "whatTheyOffer": "- Compare and buy health and dental plans\n- Financial help to lower monthly premiums\n- Screening for Medi-Cal on the same application\n- Free in-person help from certified enrollers\n",
+      "howToGetIt": "Apply at CoveredCA.com or call 1-800-300-1506. Open enrollment runs each fall into January, and you can enroll at other times after a life change such as losing a job or moving.",
+      "groups": [
+        "everyone",
+        "income-eligible"
+      ],
+      "areas": [
+        "Statewide"
+      ],
+      "areaLabel": null,
+      "counties": [
+        "all"
+      ],
+      "impact": "high",
+      "city": null,
+      "website": "https://www.coveredca.com",
+      "cost": null,
+      "phone": "1-800-300-1506",
+      "email": null,
+      "address": null,
+      "requirements": null,
+      "howToApply": null,
+      "expires": null,
+      "expiresLabel": null,
+      "keywords": "Covered California, health insurance, no insurance, uninsured, Obamacare, ACA, marketplace, health plan, financial help",
+      "lifeEvents": [],
+      "agency": null,
+      "lastUpdated": "2026-12-21",
+      "dataSource": "bayNavigator",
+      "externalId": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "988-lifeline",
+      "name": "988 Suicide & Crisis Lifeline",
+      "category": "health",
+      "subcategory": null,
+      "description": "The 988 Lifeline connects you with a trained counselor at any hour, free and confidential, by call, text, or chat. It is for anyone in emotional distress or a suicidal crisis, or anyone worried about someone else.",
+      "fullDescription": "The 988 Lifeline connects you with a trained counselor at any hour, free and confidential, by call, text, or chat. It is for anyone in emotional distress or a suicidal crisis, or anyone worried about someone else.",
+      "whatTheyOffer": "- Call or text 988 at any hour\n- Online chat at 988lifeline.org\n- Spanish-language support and interpretation in over 200 languages\n- Veterans can press 1 for the Veterans Crisis Line\n",
+      "howToGetIt": "Call or text 988, or chat at 988lifeline.org. If someone is in immediate danger, call 911.",
+      "groups": [
+        "everyone"
+      ],
+      "areas": [
+        "Nationwide"
+      ],
+      "areaLabel": null,
+      "counties": [
+        "all"
+      ],
+      "impact": "high",
+      "city": null,
+      "website": "https://988lifeline.org",
+      "cost": null,
+      "phone": "988",
+      "email": null,
+      "address": null,
+      "requirements": null,
+      "howToApply": null,
+      "expires": null,
+      "expiresLabel": null,
+      "keywords": "988, suicide, crisis line, crisis, mental health emergency, depressed, hopeless, talk to someone, hotline, veterans crisis line",
+      "lifeEvents": [],
+      "agency": null,
+      "lastUpdated": "2026-12-21",
       "dataSource": "bayNavigator",
       "externalId": null,
       "sourceUrl": null

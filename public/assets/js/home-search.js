@@ -131,8 +131,9 @@
 
     results.forEach(function (r) {
       var card = document.createElement('a');
-      card.href = r.link || '/directory?program=' + encodeURIComponent(r.id);
-      if (r.link) {
+      card.href = r.link || '/programs/' + encodeURIComponent(r.id) + '/';
+      // Program pages are internal; only an external link opens a new tab.
+      if (r.link && !r.link.startsWith('/')) {
         card.target = '_blank';
         card.rel = 'noopener';
       }
@@ -143,7 +144,7 @@
         var pill = document.createElement('span');
         pill.className =
           'inline-block text-[11px] font-medium uppercase tracking-wide text-primary-900 dark:text-primary-300 bg-primary-50 dark:bg-primary-900/40 px-2 py-0.5 rounded-md mb-2';
-        pill.textContent = r.category;
+        pill.textContent = r.categoryLabel || r.category;
         card.appendChild(pill);
       }
 

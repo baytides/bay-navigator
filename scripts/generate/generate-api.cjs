@@ -33,6 +33,7 @@ if (!fs.existsSync(PROGRAMS_DIR)) {
 
 // Category metadata with icons
 const CATEGORY_METADATA = {
+  'benefits-offices': { name: 'Benefits Offices', icon: '🏢' },
   community: { name: 'Community', icon: '🏘️' },
   education: { name: 'Education', icon: '📚' },
   employment: { name: 'Employment', icon: '💼' },
@@ -437,6 +438,7 @@ function generateSearchIndex(programs) {
     name: program.name,
     description: program.description || '',
     category: program.category || '',
+    categoryLabel: (CATEGORY_METADATA[program.category] || {}).name || '',
     area: Array.isArray(program.areas) ? program.areas.join(', ') : program.areas || '',
     keywords: program.keywords || '',
     city: program.city || '',
@@ -447,6 +449,9 @@ function generateSearchIndex(programs) {
     groups: Array.isArray(program.groups) ? program.groups : [],
     // Surfaced so results can show provenance without a second fetch.
     lastUpdated: program.lastUpdated || '',
+    // Results link to the program's own page, which carries contact details
+    // and how to apply, rather than straight to an external site.
+    link: `/programs/${program.id}/`,
   }));
 
   // No serialized Fuse index. Both search surfaces now build a MiniSearch

@@ -1102,3 +1102,44 @@
   link: https://www.solanocounty.gov/government/health-social-services-hss/behavioral-health/quality-improvement/solano-county-behavioral-health-plan-provider-directory
   link_text: View Directory
   verified_date: '2026-09-14'
+- id: covered-california
+  name: Covered California
+  area: Statewide
+  counties: [all]
+  impact: high
+  groups:
+    - everyone
+    - income-eligible
+  keywords: Covered California, health insurance, no insurance, uninsured, Obamacare, ACA, marketplace, health plan, financial help
+  description: Covered California is the state health insurance marketplace. Most people who buy a plan here get financial help that lowers the monthly cost, and the same application also checks whether you qualify for free Medi-Cal.
+  what_they_offer: |
+    - Compare and buy health and dental plans
+    - Financial help to lower monthly premiums
+    - Screening for Medi-Cal on the same application
+    - Free in-person help from certified enrollers
+  how_to_get_it: Apply at CoveredCA.com or call 1-800-300-1506. Open enrollment runs each fall into January, and you can enroll at other times after a life change such as losing a job or moving.
+  phone: '1-800-300-1506'
+  timeframe: Ongoing
+  link: https://www.coveredca.com
+  link_text: Shop for Coverage
+  verified_date: '2026-12-21'
+- id: 988-lifeline
+  name: 988 Suicide & Crisis Lifeline
+  area: Nationwide
+  counties: [all]
+  impact: high
+  groups:
+    - everyone
+  keywords: 988, suicide, crisis line, crisis, mental health emergency, depressed, hopeless, talk to someone, hotline, veterans crisis line
+  description: The 988 Lifeline connects you with a trained counselor at any hour, free and confidential, by call, text, or chat. It is for anyone in emotional distress or a suicidal crisis, or anyone worried about someone else.
+  what_they_offer: |
+    - Call or text 988 at any hour
+    - Online chat at 988lifeline.org
+    - Spanish-language support and interpretation in over 200 languages
+    - Veterans can press 1 for the Veterans Crisis Line
+  how_to_get_it: Call or text 988, or chat at 988lifeline.org. If someone is in immediate danger, call 911.
+  phone: '988'
+  timeframe: Ongoing
+  link: https://988lifeline.org
+  link_text: Get Help Now
+  verified_date: '2026-12-21'

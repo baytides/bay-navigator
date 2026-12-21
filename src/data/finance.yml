@@ -630,3 +630,24 @@
   link: https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html
   link_text: Check Eligibility
   verified_date: '2026-09-14'
+- id: calworks
+  name: CalWORKs (cash aid for families)
+  area: Statewide
+  counties: [all]
+  impact: high
+  groups:
+    - income-eligible
+    - families
+    - pregnant
+  keywords: CalWORKs, cash aid, welfare, TANF, cash assistance, families with children, BenefitsCal
+  description: CalWORKs gives monthly cash aid and job services to families with children who have little or no income. It also helps pay for child care and transportation while parents work or train.
+  what_they_offer: |
+    - Monthly cash payments
+    - Job training and employment help
+    - Child care while you work or go to school
+    - Help with transportation costs
+  how_to_get_it: Apply online at BenefitsCal.com or at your county social services office. Families with a child under 18, or a pregnant person, can apply.
+  timeframe: Ongoing
+  link: https://www.cdss.ca.gov/calworks
+  link_text: Learn How to Apply
+  verified_date: '2026-12-21'

@@ -646,3 +646,28 @@
   link: https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf
   link_text: View Directory (PDF)
   verified_date: '2026-09-14'
+- id: calfresh
+  name: CalFresh (food stamps)
+  area: Statewide
+  counties: [all]
+  impact: high
+  groups:
+    - income-eligible
+    - families
+    - seniors
+    - college-students
+    - unhoused
+    - disability
+  keywords: CalFresh, food stamps, SNAP, EBT, apply for food stamps, grocery money, food assistance, BenefitsCal, GetCalFresh
+  description: CalFresh is California's version of SNAP, often called food stamps. It puts money for groceries on an EBT card every month for people with low incomes, including working families, seniors, students, and people without housing.
+  what_they_offer: |
+    - Monthly grocery money on an EBT card
+    - Use at most grocery stores, farmers markets, and some online retailers
+    - Emergency benefits within three days for people with very little money
+    - Free help applying from county offices and food banks
+  how_to_get_it: Apply online at BenefitsCal.com or GetCalFresh.org, by phone at 1-877-847-3663, or at your county social services office. You can apply on your own behalf even if you are not sure you qualify. The county will schedule a short interview and decide within 30 days.
+  phone: '1-877-847-3663'
+  timeframe: Ongoing
+  link: https://www.getcalfresh.org
+  link_text: Apply for CalFresh
+  verified_date: '2026-12-21'
