@@ -62,11 +62,8 @@ jobs:
         env:
           PUBLIC_PMTILES_URL: ${{ secrets.PUBLIC_PMTILES_URL }}
 
-      # Meilisearch sync removed 2026-09-16: the self-hosted search server was
-      # shut down, so this step pushed data to a host that returns 502 on every
-      # deploy. Search is now entirely client-side (Fuse.js over
-      # /data/search-index.json). scripts/sync/sync-meilisearch.cjs is kept for
-      # whenever a search server returns.
+      # Search is client-side (MiniSearch over /data/search-index.json), so
+      # there is no search server to sync.
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7

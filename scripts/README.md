@@ -274,20 +274,6 @@ node scripts/filter-bay-area-schools.cjs
 
 ---
 
-### sync-github-ips.sh
-
-**Purpose:** Syncs GitHub IP ranges for Azure Static Web Apps security configuration.
-
-**Usage:**
-
-```bash
-./scripts/sync-github-ips.sh
-```
-
-See [GITHUB_IP_SYNC.md](./GITHUB_IP_SYNC.md) for details.
-
----
-
 ### update-git-date.sh
 
 **Purpose:** Updates git commit dates (utility for maintenance).
