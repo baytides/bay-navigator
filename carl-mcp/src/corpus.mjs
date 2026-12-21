@@ -136,28 +136,70 @@ function openCached() {
 }
 
 let corpusPromise = null;
+let corpusBuiltAt = 0;
+let refreshing = null;
+
+/** When the corpus on disk was built, or 0 if unknown. */
+function stampBuiltAt() {
+  try {
+    return JSON.parse(fs.readFileSync(stampPath(), 'utf8')).builtAt || 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function loadCorpus({ log, ttlMs }) {
+  if (cacheIsFresh(ttlMs)) {
+    try {
+      log('using cached corpus');
+      const db = openCached();
+      corpusBuiltAt = stampBuiltAt() || Date.now();
+      return db;
+    } catch {
+      /* fall through to rebuild */
+    }
+  }
+  const db = await buildAndCache({ log });
+  corpusBuiltAt = Date.now();
+  return db;
+}
 
 /**
  * Get the shared corpus handle, building it on first use.
  * Concurrent callers share one build (the promise is memoized before await).
+ *
+ * A long-lived process (the stdio server, a self-hosted HTTP server, a warm
+ * Function instance) used to keep its first corpus forever, because the TTL was
+ * only checked when no corpus was loaded. Now a stale corpus keeps answering
+ * while a replacement builds in the background, and the swap happens only when
+ * the new build succeeds.
  */
 export function getCorpus({ log = () => {}, ttlMs = CACHE_TTL_MS, force = false } = {}) {
   if (force) corpusPromise = null;
   if (!corpusPromise) {
-    corpusPromise = (async () => {
-      if (cacheIsFresh(ttlMs)) {
-        try {
-          log('using cached corpus');
-          return openCached();
-        } catch {
-          /* fall through to rebuild */
-        }
-      }
-      return buildAndCache({ log });
-    })().catch((err) => {
+    corpusPromise = loadCorpus({ log, ttlMs }).catch((err) => {
       corpusPromise = null; // let the next call retry rather than cache a failure
       throw err;
     });
+    return corpusPromise;
+  }
+  if (!refreshing && corpusBuiltAt && Date.now() - corpusBuiltAt > ttlMs) {
+    const previous = corpusPromise;
+    refreshing = buildAndCache({ log })
+      .then((db) => {
+        corpusPromise = Promise.resolve(db);
+        corpusBuiltAt = Date.now();
+        cityAreaCache = null;
+        // Every query on a handle is synchronous after its await, so nothing
+        // is mid-read on the old handle by the time a timer fires.
+        previous
+          .then((old) => setTimeout(() => old.close?.(), 30_000).unref?.())
+          .catch(() => {});
+      })
+      .catch((err) => log(`background refresh failed, keeping the current corpus: ${err.message}`))
+      .finally(() => {
+        refreshing = null;
+      });
   }
   return corpusPromise;
 }
