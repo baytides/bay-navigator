@@ -218,9 +218,31 @@ const situations = [
 
 const DEFAULT_ICON = icons.eligibility;
 
+const HELP_FIRST = [
+  'Food',
+  'Housing',
+  'Health',
+  'Utilities',
+  'Legal',
+  'Employment',
+  'Federal Benefits',
+  'Benefits Offices',
+  'Finance',
+  'Safety',
+  'Transportation',
+  'Education',
+];
+
 const categories = Object.entries(categoryCounts)
   .filter(([, count]) => count > 0)
-  .sort((a, b) => b[1] - a[1])
+  // The help people come for leads, in a fixed order; everything else follows
+  // by size. Sorting by size alone put Recreation (181) first.
+  .sort((a, b) => {
+    const ra = HELP_FIRST.indexOf(a[0]);
+    const rb = HELP_FIRST.indexOf(b[0]);
+    if (ra !== -1 || rb !== -1) return (ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb);
+    return b[1] - a[1];
+  })
   .map(([name, count]) => ({
     name: name === 'Lgbtq' ? 'LGBTQ+' : name,
     count,
@@ -312,8 +334,8 @@ const pillColorMap: Record<string, string> = {
           </a>
         </li>
         <li>
-          <a href="tel:211">
-            <strong>211</strong> <span>Local resource helpline, 24 hours</span>
+          <a href="sms:988">
+            <strong>Text 988</strong> <span>Crisis support by text message</span>
           </a>
         </li>
       </ul>
@@ -340,7 +362,7 @@ const pillColorMap: Record<string, string> = {
       <li>
         <a href="/airports">
           <strong>Airports</strong>
-          <span>SFO, OAK and SJC — ground transport, parking and flight status.</span>
+          <span>SFO, OAK, and SJC ground transport, parking, and flight status.</span>
         </a>
       </li>
     </ul>
@@ -369,8 +391,8 @@ const pillColorMap: Record<string, string> = {
     <section class="ds-shell block" aria-labelledby="who-h">
       <h2 id="who-h">Programs for people like you</h2>
       <p class="block__sub">
-        Not sure what you qualify for? <a href="/eligibility">Answer a few questions</a> — about two
-        minutes, and nothing you enter leaves your device.
+        Not sure what you qualify for? <a href="/eligibility">Answer a few questions</a>. It takes
+        about two minutes, and nothing you enter leaves your device.
       </p>
       <ul class="who">
         {groups.slice(0, 10).map((g) => (

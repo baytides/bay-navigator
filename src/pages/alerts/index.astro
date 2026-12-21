@@ -1,10 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Alerts', href: '/alerts' },
-];
+// SiteLayout supplies "Home"; the current page is the last crumb and is not a link.
+const breadcrumbs = [{ label: 'Alerts' }];
 ---
 
 <SiteLayout
@@ -637,33 +635,25 @@ const breadcrumbs = [
       const badge = caseTypeColors[c.caseType] || caseTypeColors['Unknown'];
       document.title = `Missing: ${c.name} - Bay Area Alert | Bay Navigator`;
 
-      const breadcrumbNav = document.querySelector('nav[aria-label="Breadcrumb"]');
-      if (breadcrumbNav) {
-        const ol = breadcrumbNav.querySelector('ol');
-        if (ol) {
-          const items = Array.from(ol.querySelectorAll('li'));
-          while (items.length > 2) ol.removeChild(items.pop());
-          const li = document.createElement('li');
-          li.className = 'flex items-center';
-          const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          chevron.setAttribute('class', 'w-4 h-4 text-neutral-500 mx-1');
-          chevron.setAttribute('fill', 'none');
-          chevron.setAttribute('viewBox', '0 0 24 24');
-          chevron.setAttribute('stroke', 'currentColor');
-          chevron.setAttribute('stroke-width', '2');
-          chevron.setAttribute('aria-hidden', 'true');
-          const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          pathEl.setAttribute('stroke-linecap', 'round');
-          pathEl.setAttribute('stroke-linejoin', 'round');
-          pathEl.setAttribute('d', 'm8.25 4.5 7.5 7.5-7.5 7.5');
-          chevron.appendChild(pathEl);
-          li.appendChild(chevron);
-          const span = document.createElement('span');
-          span.className = 'text-neutral-700 dark:text-neutral-300';
-          span.textContent = c.name;
-          li.appendChild(span);
-          ol.appendChild(li);
-        }
+      // Match SiteLayout's crumbs: Home / Alerts (link) / case name (current).
+      const ol = document.querySelector('nav[aria-label="Breadcrumb"] ol');
+      if (ol) {
+        const home = document.createElement('li');
+        const homeLink = document.createElement('a');
+        homeLink.href = '/';
+        homeLink.textContent = 'Home';
+        home.appendChild(homeLink);
+        const alerts = document.createElement('li');
+        const alertsLink = document.createElement('a');
+        alertsLink.href = '/alerts';
+        alertsLink.textContent = 'Alerts';
+        alerts.appendChild(alertsLink);
+        const current = document.createElement('li');
+        const span = document.createElement('span');
+        span.setAttribute('aria-current', 'page');
+        span.textContent = c.name;
+        current.appendChild(span);
+        ol.replaceChildren(home, alerts, current);
       }
 
       function addDlRow(dl, label, value) {
