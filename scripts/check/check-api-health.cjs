@@ -112,22 +112,6 @@ const CHECKS = [
     required: false,
     note: 'scraped by deep-scrape-municipal-codes',
   },
-
-  // --- Retired: listed so their absence is documented, not alarming ---
-  {
-    group: 'Retired 2026-09-16',
-    name: 'ollama.baytides.org',
-    url: 'https://ollama.baytides.org/api/tags',
-    required: false,
-    expect: 502,
-  },
-  {
-    group: 'Retired 2026-09-16',
-    name: 'search.baytides.org',
-    url: 'https://search.baytides.org/health',
-    required: false,
-    expect: 502,
-  },
 ];
 
 async function probe(check) {

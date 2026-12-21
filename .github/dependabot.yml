@@ -84,20 +84,7 @@ updates:
     commit-message:
       prefix: 'deps(scripts)'
 
-  # Telegram bot
-  - package-ecosystem: 'npm'
-    directory: '/telegram-bot'
-    schedule:
-      interval: 'weekly'
-      day: 'monday'
-    open-pull-requests-limit: 5
-    labels:
-      - 'dependencies'
-      - 'automated'
-    commit-message:
-      prefix: 'deps(telegram-bot)'
-
-  # Docker images used for self-hosted services
+  # Tor onion service image (docker/tor-proxy)
   - package-ecosystem: 'docker'
     directory: '/docker/tor-proxy'
     schedule:

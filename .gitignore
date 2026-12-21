@@ -124,16 +124,8 @@ ExportOptions.plist
 google-services.json
 GoogleService-Info.plist
 
-# Local machine automation.
-#
-# Ignore the directory's CONTENTS, not the directory itself. Two files in here
-# are deliberately tracked, and git cannot re-include a file whose parent
-# directory is excluded — so `/local` made `git add local` fail outright, which
-# is what printed a FAILED block from lint-staged on every commit that touched
-# this folder. Logs, plists and generated state stay ignored.
-/local/*
-!/local/README.md
-!/local/run-missing-persons-sync.sh
+# Mac Mini launchd automation, retired 2026-09-16.
+/local
 
 # Telegram bot — removed 2026-09-16, kept ignored so a stale working copy on any
 # machine does not get re-committed.
@@ -150,11 +142,6 @@ GoogleService-Info.plist
 *\ [0-9]*
 *\ [0-9].*
 /.claude
-
-# Meilisearch
-docker/meilisearch/.env
-docker/meilisearch/data/
-/docker/meilisearch/backups
 
 # Generated on-device AI Knowledge Pack (build artifact; run `npm run generate:pack`)
 /public/api/knowledge-pack/

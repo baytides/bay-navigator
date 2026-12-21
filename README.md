@@ -217,7 +217,6 @@ Contributor setup docs reference this section:
 - [MiniSearch](https://github.com/lucaong/minisearch) - directory and homepage search, over a prebuilt index in the browser (`src/lib/search-core.ts`)
 - [Fuse.js](https://fusejs.io/) - fuzzy matching in the standalone search bar component
 - [Azure Functions](https://azure.microsoft.com/products/functions) - the MCP server plus ~11 small endpoints in `azure-functions/`
-- _Retired September 2026:_ vLLM/Ollama with Qwen2.5-3B and Typesense, both self-hosted
 - [Flutter](https://flutter.dev/) + [SwiftUI](https://developer.apple.com/swift/) - Mobile/desktop apps
 - [Cloudflare](https://www.cloudflare.com/) - CDN, DDoS protection, and a Worker that serves `/mcp`
 - YAML - Structured data storage for programs
@@ -229,10 +228,9 @@ Contributor setup docs reference this section:
 - `src/components/` - Astro components (SmartAssistant, SearchBar, etc.)
 - `scripts/` - Build, sync, and scraping scripts (100+)
 - `carl-mcp/` - The Carl MCP server (also published as `@baytides/carl-mcp`)
-- `azure-functions/` - Serverless backend (geocoding, push, forms, transit alerts, link checking)
+- `azure-functions/` - Serverless backend on `baytides-integrity` (geocoding, transit alerts, traffic tiles, carbon stats, congress lookup, link checking) and `baynavigator-push` (push registration and sending)
 - `apps/` - Flutter mobile/desktop + Swift native iOS apps
-- `local/` - launchd service configs for data syncs that ran on a self-hosted Mac Mini. **Dormant since September 2026** — that machine was retired, so these syncs (missing persons, NPS parks) are not currently running and their data will go stale until they are rehomed.
-- `workers/ai-proxy/` - **Dormant.** A Cloudflare Worker that proxied `ai.baytides.org` and `ollama.baytides.org`, both retired in September 2026. The Worker is still deployed but its origins no longer resolve. Not to be confused with `infrastructure/cloudflare/mcp-proxy/`, which is live and serves `/mcp`.
+- `.github/workflows/` - Scheduled data syncs (alerts, weather, missing persons, open data, California codes, NPS parks, map tiles, civic data, carbon stats, and municipal codes) and the production deploy, which runs on every push to `main` and every 6 hours
 - `infrastructure/` - Bicep templates (`tor-onion/`) and the Cloudflare Worker that routes `/mcp` (`cloudflare/`)
 
 ---
@@ -250,11 +248,9 @@ bay-navigator/
 │   └── styles/            # CSS stylesheets
 ├── public/api/            # Generated JSON API (auto-generated at build)
 ├── apps/                  # Flutter mobile/desktop + Swift native iOS
-├── azure-functions/       # Serverless backend (geocode, push, congress)
+├── azure-functions/       # Serverless backend (geocode, push, transit alerts, traffic tiles)
 ├── scripts/               # Build, sync, and scraping scripts (100+)
 ├── carl-mcp/              # Carl as an MCP server (stdio + HTTP)
-├── local/                 # launchd configs for data syncs (dormant, see below)
-├── workers/               # Cloudflare Worker for the retired AI proxy (dormant)
 ├── infrastructure/        # Bicep templates (Tor) + the Cloudflare Worker serving /mcp
 ├── tests/                 # Playwright E2E + unit tests
 ├── docs/                  # Documentation

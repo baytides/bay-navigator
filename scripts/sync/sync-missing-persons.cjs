@@ -2,7 +2,7 @@
 /**
  * Sync Missing Persons Alerts
  * Fetches missing children data from NCMEC (National Center for Missing & Exploited Children),
- * filters to Bay Area counties, enriches via Ollama (Carl), and outputs JSON.
+ * filters to Bay Area counties, and outputs JSON.
  *
  * Data source: NCMEC RSS feed (California) + NCMEC webservice for full details
  * Output: public/api/missing-persons.json
@@ -11,7 +11,13 @@
  *
  * Environment variables:
  *   PUSH_FUNCTION_KEY - Azure Function key for push-send endpoint (optional)
- *   CARL_API_URL - Ollama API endpoint (default: https://ai.baytides.org)
+ *   AZURE_STORAGE_KEY - Azure Blob key for publishing the output (optional)
+ *
+ * The previous sync's output is read from public/api/ when present, and
+ * otherwise from the public blob. CI runners start with no local copy, so
+ * without the blob fallback every run treated every case as new: it re-scraped
+ * every poster, re-uploaded the blob, and would have sent a push notification
+ * for every open case every 15 minutes.
  */
 
 const fs = require('fs');
@@ -39,10 +45,6 @@ const NCMEC_RSS_URL =
   'https://www.missingkids.org/missingkids/servlet/XmlServlet?act=rss&LanguageCountry=en_US&orgPrefix=NCMC&state=CA';
 const NCMEC_POSTER_BASE = 'https://www.missingkids.org/poster';
 
-// Ollama / Carl config
-const CARL_API_URL = process.env.CARL_API_URL || 'https://ai.baytides.org';
-const CARL_MODEL = 'qwen2.5:3b';
-
 // Push notification config
 const PUSH_SEND_URL = 'https://baynavigator-push.azurewebsites.net/api/push-send';
 const PUSH_FUNCTION_KEY = process.env.PUSH_FUNCTION_KEY || '';
@@ -50,6 +52,7 @@ const PUSH_FUNCTION_KEY = process.env.PUSH_FUNCTION_KEY || '';
 // Azure Blob Storage config
 const AZURE_STORAGE_CONTAINER = 'missing-persons';
 const AZURE_STORAGE_BLOB = 'missing-persons.json';
+const PUBLIC_BLOB_URL = `https://baytidesstorage.blob.core.windows.net/${AZURE_STORAGE_CONTAINER}/${AZURE_STORAGE_BLOB}`;
 
 // Bay Area counties
 const BAY_AREA_COUNTIES = [
@@ -336,8 +339,13 @@ async function fetchCaseDetails(ncmecId) {
 function parsePosterPage(html) {
   const details = {};
 
-  // Physical details
-  details.sex = extractFieldFromHtml(html, 'Sex') || '';
+  // Physical details. The current poster layout only carries sex, as
+  // <p class="sex">…<span class="dynamic">Female</span></p>; the labelled
+  // fields below are kept for older layouts that still list them.
+  const sexMatch = html.match(
+    /<p\s+class="sex"[^>]*>[\s\S]*?<span\s+class="dynamic">([^<]+)<\/span>/i
+  );
+  details.sex = (sexMatch && sexMatch[1].trim()) || extractFieldFromHtml(html, 'Sex') || '';
   details.race = extractFieldFromHtml(html, 'Race') || '';
   details.hairColor = extractFieldFromHtml(html, 'Hair Color') || '';
   details.eyeColor = extractFieldFromHtml(html, 'Eye Color') || '';
@@ -345,10 +353,13 @@ function parsePosterPage(html) {
   details.weight = extractFieldFromHtml(html, 'Weight') || '';
   details.dateOfBirth = extractFieldFromHtml(html, 'Date of Birth') || '';
 
-  // Circumstances
-  const circumstancesMatch = html.match(
-    /(?:Circumstances|circumstances)[^>]*>[\s\S]*?<[^>]*>([\s\S]*?)<\//
-  );
+  // Circumstances. The current layout puts them in a poster-container's
+  // <p class="description">, with a commented-out duplicate first, so strip HTML comments before matching.
+  const uncommented = html.replace(/<!--[\s\S]*?-->/g, '');
+  const circumstancesMatch =
+    uncommented.match(
+      /class="poster-container"[^>]*>\s*<p\s+class="description"[^>]*>([\s\S]*?)<\/p>/i
+    ) || uncommented.match(/(?:Circumstances|circumstances)[^>]*>[\s\S]*?<[^>]*>([\s\S]*?)<\//);
   if (circumstancesMatch) {
     details.circumstances = stripHtmlTags(circumstancesMatch[1]).replace(/\s+/g, ' ').trim();
   }
@@ -369,64 +380,6 @@ function extractFieldFromHtml(html, fieldName) {
   const regex = new RegExp(`${fieldName}[^>]*>[^<]*</[^>]+>\\s*<[^>]+>([^<]+)`, 'i');
   const match = html.match(regex);
   return match ? match[1].trim() : '';
-}
-
-// ─── Ollama / Carl Enrichment ────────────────────────────────────────────────
-
-/**
- * Call Ollama (Carl) to normalize and enrich a case record
- */
-async function enrichWithCarl(caseData) {
-  log(`Enriching case ${caseData.name} via Carl...`);
-
-  const prompt = `You are a data processor. Given this missing person case data, output ONLY a valid JSON object with these fields:
-- "summary": A 1-2 sentence plain-language summary suitable for a public alert
-- "caseType": One of: "Missing", "Endangered Runaway", "Family Abduction", "Non-Family Abduction", "Lost/Injured/Missing", "Unknown"
-- "lastSeenWearing": Extract clothing description if available, or ""
-- "normalizedName": The person's full name in "First Last" format
-
-Raw case data:
-Name: ${caseData.name}
-Age: ${caseData.age}
-Missing Date: ${caseData.missingDate}
-Missing From: ${caseData.missingCity}, ${caseData.missingState}
-Circumstances: ${caseData.circumstances || 'Not available'}
-Sex: ${caseData.sex || 'Unknown'}
-
-Output ONLY the JSON object, no markdown, no explanation.`;
-
-  try {
-    const resp = await fetch(`${CARL_API_URL}/v1/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: CARL_MODEL,
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.1,
-        max_tokens: 300,
-      }),
-      signal: AbortSignal.timeout(30000),
-    });
-
-    if (!resp.ok) {
-      log(`Carl API HTTP ${resp.status}`);
-      return null;
-    }
-
-    const data = await resp.json();
-    const content = data.choices?.[0]?.message?.content?.trim();
-
-    if (!content) return null;
-
-    // Extract JSON from response (handle potential markdown wrapping)
-    const jsonMatch = content.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) return null;
-
-    return JSON.parse(jsonMatch[0]);
-  } catch (e) {
-    log(`Carl enrichment error: ${e.message}`);
-    return null;
-  }
 }
 
 // ─── Push Notifications ──────────────────────────────────────────────────────
@@ -475,6 +428,27 @@ async function sendPushNotification(newCase) {
 
 // ─── Main Pipeline ───────────────────────────────────────────────────────────
 
+/**
+ * Read the last published output from the public blob. Returns null when it
+ * cannot be fetched or parsed, in which case the sync starts fresh.
+ */
+async function fetchPublishedData() {
+  try {
+    const resp = await fetch(PUBLIC_BLOB_URL, { signal: AbortSignal.timeout(15000) });
+    if (!resp.ok) {
+      warn(`Published data HTTP ${resp.status}, starting fresh`);
+      return null;
+    }
+    const data = await resp.json();
+    if (!Array.isArray(data.cases)) return null;
+    log(`Loaded ${data.cases.length} previously published cases from blob`);
+    return data;
+  } catch (e) {
+    warn(`Could not load published data (${e.message}), starting fresh`);
+    return null;
+  }
+}
+
 async function main() {
   console.log('[missing-persons] Starting sync...');
 
@@ -489,6 +463,8 @@ async function main() {
     } catch {
       warn('Could not parse existing data, starting fresh');
     }
+  } else {
+    existingData = (await fetchPublishedData()) || existingData;
   }
 
   const idMap = existingData.idMap || {};
@@ -564,8 +540,13 @@ async function main() {
       syncedAt: new Date().toISOString(),
     };
 
-    // Fetch detailed info from NCMEC poster page (only for new cases)
-    if (isNew) {
+    const existing = existingData.cases?.find((c) => c.sourceId === item.ncmecId);
+    // Cases scraped while the poster parser was out of date have no sex and no
+    // circumstances. Re-fetch those once so the backfill happens on its own.
+    const needsBackfill = !isNew && existing && !existing.physical?.sex && !existing.circumstances;
+
+    // Fetch detailed info from NCMEC poster page (new cases and backfills only)
+    if (isNew || needsBackfill) {
       const details = await fetchCaseDetails(item.ncmecId);
       if (details) {
         caseObj.physical = {
@@ -596,37 +577,27 @@ async function main() {
         }
       }
 
-      // Enrich with Carl (Ollama)
-      const enrichment = await enrichWithCarl({
-        ...caseObj,
-        missingCity: item.missingCity,
-        missingState: item.missingState,
-        sex: caseObj.physical?.sex,
-      });
+      // LLM enrichment was removed with the retired inference server. The
+      // fields stay in the output because the apps and the site read them.
+      caseObj.summary = caseObj.circumstances || '';
+      caseObj.caseType = 'Missing';
+      caseObj.lastSeenWearing = '';
+      caseObj.enrichedByLlm = false;
 
-      if (enrichment) {
-        caseObj.summary = enrichment.summary || '';
-        caseObj.caseType = enrichment.caseType || 'Missing';
-        caseObj.lastSeenWearing = enrichment.lastSeenWearing || '';
-        caseObj.enrichedByLlm = true;
-        if (enrichment.normalizedName) {
-          caseObj.name = enrichment.normalizedName;
-        }
-      } else {
-        caseObj.summary = '';
-        caseObj.caseType = 'Missing';
-        caseObj.lastSeenWearing = '';
-        caseObj.enrichedByLlm = false;
+      if (isNew) {
+        newCases.push(caseObj);
+      } else if (existing?.syncedAt) {
+        caseObj.syncedAt = existing.syncedAt;
       }
-
-      newCases.push(caseObj);
 
       // Be polite to NCMEC servers
       await new Promise((r) => setTimeout(r, 1000));
     } else {
-      // Reuse existing enriched data for known cases
-      const existing = existingData.cases?.find((c) => c.sourceId === item.ncmecId);
+      // Reuse existing data for known cases
       if (existing) {
+        // Keep the first-seen timestamp so an unchanged case does not change
+        // the fingerprint below and trigger a re-upload.
+        caseObj.syncedAt = existing.syncedAt || caseObj.syncedAt;
         caseObj.physical = existing.physical;
         caseObj.dateOfBirth = existing.dateOfBirth;
         caseObj.circumstances = existing.circumstances;
@@ -655,13 +626,7 @@ async function main() {
 
   // 4. Check if case data actually changed before writing/uploading
   const caseFingerprint = JSON.stringify(cases);
-  let existingFingerprint = '';
-  try {
-    const existingData = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf-8'));
-    existingFingerprint = JSON.stringify(existingData.cases);
-  } catch (_) {
-    // No existing file or parse error — treat as changed
-  }
+  const existingFingerprint = JSON.stringify(existingData.cases || []);
 
   if (caseFingerprint === existingFingerprint && newCases.length === 0) {
     console.log(

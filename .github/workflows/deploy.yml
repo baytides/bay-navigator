@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  # Most commits to main come from bots. Dependabot merges by the auto-merge
+  # workflow and the data-sync commits are pushed with GITHUB_TOKEN, and
+  # GitHub does not start workflows for GITHUB_TOKEN pushes; the sync commits
+  # also carry [skip ci]. Without a schedule, synced data and new
+  # /alerts/<id> pages (built from the missing-persons blob) never reach
+  # production. Every 6 hours, starting after the 06:00 UTC daily syncs.
+  schedule:
+    - cron: '30 1,7,13,19 * * *'
 
 # Prevent concurrent deploys
 concurrency:
@@ -54,11 +62,8 @@ jobs:
         env:
           PUBLIC_PMTILES_URL: ${{ secrets.PUBLIC_PMTILES_URL }}
 
-      # Meilisearch sync removed 2026-09-16: the self-hosted search server was
-      # shut down, so this step pushed data to a host that returns 502 on every
-      # deploy. Search is now entirely client-side (Fuse.js over
-      # /data/search-index.json). scripts/sync/sync-meilisearch.cjs is kept for
-      # whenever a search server returns.
+      # Search is client-side (MiniSearch over /data/search-index.json), so
+      # there is no search server to sync.
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
