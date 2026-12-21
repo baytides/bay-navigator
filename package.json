@@ -27,7 +27,6 @@
     "validate:links": "node scripts/validate/validate-links.cjs --report",
     "generate:simple": "node scripts/generate/generate-simple-language-descriptions.cjs",
     "categorize": "node scripts/util/categorize-program.cjs",
-    "diagnose:carl": "node scripts/util/diagnose-carl.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
