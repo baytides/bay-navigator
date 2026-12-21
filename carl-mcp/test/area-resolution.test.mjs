@@ -209,3 +209,27 @@ test('an area-scoped search excludes ordinances from other counties', async () =
     'ordinances from cities outside Santa Clara County leaked into a San Jose search'
   );
 });
+
+test('resolves Bay Area cities that no record names', async () => {
+  // These cities had no record with both a city and an area, so the old
+  // corpus-only lookup returned null and the tools reported them as outside
+  // the Bay Area. The vendored cities.yml table covers them.
+  const expected = {
+    Dublin: 'Alameda County',
+    Piedmont: 'Alameda County',
+    Campbell: 'Santa Clara County',
+    Cupertino: 'Santa Clara County',
+    'San Bruno': 'San Mateo County',
+  };
+  for (const [city, county] of Object.entries(expected)) {
+    assert.equal(resolveArea(city, db), county, `${city} should resolve to ${county}`);
+  }
+
+  const hits = await search('calfresh', { area: 'Dublin', limit: 10 });
+  assert.equal(hits.unresolvedArea, undefined, 'Dublin was reported as not covered');
+  assert.ok(hits.length > 0, 'expected statewide CalFresh results for Dublin');
+
+  const { listAll } = await import('../src/corpus.mjs');
+  const rows = await listAll({ area: 'Cupertino', contains: 'calfresh' });
+  assert.equal(rows.unresolvedArea, undefined, 'Cupertino was reported as not covered');
+});

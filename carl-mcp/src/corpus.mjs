@@ -31,6 +31,7 @@ import {
 
 const require = createRequire(import.meta.url);
 const kp = require('./vendor/knowledge-pack.cjs');
+const BAY_AREA_CITIES = require('./vendor/bay-area-cities.json');
 
 export const CORPUS_FILE = 'corpus.sqlite';
 export const STAMP_FILE = 'corpus.stamp.json';
@@ -364,19 +365,27 @@ const UNIVERSAL_AREAS = new Set(['bay area', 'statewide', 'nationwide', '']);
 let cityAreaCache = null;
 
 /**
- * city -> canonical area label, derived from the corpus itself rather than a
- * bundled table, so it cannot drift from the data it describes. Where a city
- * appears under several areas the most common one wins.
+ * city -> canonical area label.
+ *
+ * The vendored copy of src/data/cities.yml comes first: it lists every Bay Area
+ * city, town, and CDP, whether or not a record names it. Deriving cities from
+ * the corpus alone left Dublin, Piedmont, Campbell, Cupertino, and San Bruno
+ * unresolved, so a search there reported "not covered" and dropped even
+ * statewide programs. Cities that only the corpus knows are added after, and
+ * where a city appears under several areas the most common one wins.
  */
 function cityToArea(db) {
   if (cityAreaCache) return cityAreaCache;
+  cityAreaCache = new Map();
+  for (const [city, county] of Object.entries(BAY_AREA_CITIES)) {
+    cityAreaCache.set(city.toLowerCase(), county);
+  }
   const rows = db
     .prepare(
       `SELECT LOWER(city) AS city, area, COUNT(*) AS n FROM resources
        WHERE city <> '' AND area <> '' GROUP BY LOWER(city), area ORDER BY n DESC`
     )
     .all();
-  cityAreaCache = new Map();
   for (const r of rows) if (!cityAreaCache.has(r.city)) cityAreaCache.set(r.city, r.area);
   return cityAreaCache;
 }
