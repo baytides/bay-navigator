@@ -11,8 +11,10 @@ export default defineConfig({
   timeout: process.env.CI ? 90000 : 60000,
   // Run tests in parallel for better CI performance
   fullyParallel: true,
-  // Single worker in CI to reduce resource contention on shared runners
-  workers: process.env.CI ? 1 : undefined,
+  // GitHub's Linux runners have 4 vCPUs and the server under test is a static
+  // preview, so a single worker left most of the runner idle. Retries cover
+  // the occasional slow runner.
+  workers: process.env.CI ? 4 : undefined,
   // Hard ceiling on the whole run.
   //
   // Without this the test job could not fail, only stop. Six projects on a
