@@ -59,6 +59,20 @@ export async function getStaticPaths() {
 
 const { caseData } = Astro.props;
 
+// The feed's URLs go into href and src. Allow only http and https, so a
+// javascript: or data: value in the feed cannot reach the page.
+function safeUrl(value: unknown): string {
+  if (typeof value !== 'string' || !value) return '';
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+const photoUrl = safeUrl(caseData.photoUrl);
+const posterUrl = safeUrl(caseData.posterUrl);
+
 // Format missing date
 let formattedDate = 'Unknown';
 if (caseData.missingDate) {
@@ -124,7 +138,7 @@ const shareUrl = `https://baynavigator.org/alerts/${caseData.id}`;
 <SiteLayout
   title={pageTitle}
   description={pageDescription}
-  image={caseData.photoUrl || '/og-image.png'}
+  image={photoUrl || '/og-image.png'}
   type="article"
   breadcrumb={breadcrumbs}
 >
@@ -148,8 +162,8 @@ const shareUrl = `https://baynavigator.org/alerts/${caseData.id}`;
 
       <div class="al-detail-grid">
         <div class="al-photo">
-          {caseData.photoUrl ? (
-            <img src={caseData.photoUrl} alt={`Photo of ${caseData.name}`} />
+          {photoUrl ? (
+            <img src={photoUrl} alt={`Photo of ${caseData.name}`} />
           ) : (
             <svg class="al-icon" viewBox="0 0 24 24" role="img" aria-label="No photo available">
               <path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
@@ -286,9 +300,9 @@ const shareUrl = `https://baynavigator.org/alerts/${caseData.id}`;
           </svg>
           Share this alert
         </button>
-        {caseData.posterUrl && (
+        {posterUrl && (
           <a
-            href={caseData.posterUrl}
+            href={posterUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="ds-btn ds-btn--secondary"

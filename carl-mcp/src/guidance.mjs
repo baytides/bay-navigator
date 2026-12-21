@@ -80,9 +80,16 @@ export async function emergencyData() {
   if (!data) {
     return { live: false, national: FALLBACK_CONTACTS, bayArea: [], note: null, updated: null };
   }
+  // The tool promises 911, 988, and 2-1-1 every time, but the published feed
+  // lists only national hotlines such as 988. Add any always-valid number the
+  // feed leaves out, so the promise holds when the feed is up, too.
+  const national = (data.national_hotlines || []).map(contact);
+  const digits = (p) => String(p || '').replace(/\D/g, '');
+  const listed = new Set(national.map((h) => digits(h.phone)).filter(Boolean));
+  for (const f of FALLBACK_CONTACTS) if (!listed.has(digits(f.phone))) national.push(f);
   return {
     live: true,
-    national: (data.national_hotlines || []).map(contact),
+    national,
     bayArea: (data.bay_area_crisis || []).map(contact),
     note: data.note || null,
     updated: data.updated || null,

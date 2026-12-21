@@ -155,3 +155,23 @@ test('the ChatGPT plugin package matches this release', async () => {
     'shortDescription is limited to 30 characters'
   );
 });
+
+test('get_emergency_help always includes 911, 988, and 2-1-1', async () => {
+  const r = await client.callTool({ name: 'get_emergency_help', arguments: {} });
+  const phones = new Set(r.structuredContent.national.map((h) => h.phone));
+  for (const p of ['911', '988', '211']) assert.ok(phones.has(p), `missing ${p}`);
+});
+
+test('an area outside the Bay Area is reported, not silently dropped', async () => {
+  const list = await client.callTool({ name: 'list_all_matching', arguments: { area: 'Fresno' } });
+  assert.ok(!list.isError);
+  assert.equal(list.structuredContent.total, 0);
+  assert.match(list.content[0].text, /does not cover "Fresno"/);
+
+  const s = await client.callTool({
+    name: 'search_resources',
+    arguments: { query: 'food bank', area: 'Fresno' },
+  });
+  assert.equal(s.structuredContent.results.length, 0);
+  assert.match(s.content[0].text, /does not cover "Fresno"/);
+});

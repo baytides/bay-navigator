@@ -31,6 +31,7 @@ import {
   TOO_MANY_REQUESTS,
   clientAddress,
   createRateLimiter,
+  fromTrustedProxy,
   jsonRpcError,
 } from '@baytides/carl-mcp/http-policy';
 
@@ -63,7 +64,14 @@ async function handler(request, context) {
   if (request.method === 'OPTIONS') return { status: 204, headers: CORS_HEADERS };
   if (request.method !== 'POST') return json(405, METHOD_NOT_ALLOWED, { allow: 'POST, OPTIONS' });
 
-  const verdict = rateLimiter(clientAddress((h) => request.headers.get(h)));
+  // The function's own hostname is public, so forwarding headers are only
+  // believed from the Cloudflare Worker, which proves itself with
+  // CARL_PROXY_SECRET. Until that secret is configured on both sides
+  // (fromTrustedProxy returns null), the previous behavior is kept so the
+  // production limiter does not suddenly pool every Worker request together.
+  const getHeader = (h) => request.headers.get(h);
+  const proxied = fromTrustedProxy(getHeader);
+  const verdict = rateLimiter(clientAddress(getHeader, { trusted: proxied !== false }));
   if (!verdict.allowed) {
     return json(429, TOO_MANY_REQUESTS, { 'retry-after': String(verdict.retryAfterSeconds) });
   }
@@ -77,6 +85,10 @@ async function handler(request, context) {
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined, // stateless
     enableJsonResponse: true, // plain JSON replies; no SSE stream to keep open
+    // Content-Length is optional, so the header check above misses chunked
+    // bodies. The transport counts bytes as it reads; hold it to our limit
+    // rather than the SDK's 4 MiB default.
+    maxRequestBodySize: MAX_BODY_BYTES,
     ...(ALLOWED_HOSTS.length
       ? { enableDnsRebindingProtection: true, allowedHosts: ALLOWED_HOSTS }
       : {}),
@@ -111,7 +123,8 @@ app.http('health', {
     try {
       return json(200, JSON.stringify(await healthReport()));
     } catch (err) {
-      return json(503, JSON.stringify({ ok: false, error: err.message }));
+      console.log(`[carl] health failed: ${err?.name || 'Error'}`);
+      return json(503, JSON.stringify({ ok: false, error: 'corpus unavailable' }));
     }
   },
 });

@@ -43,6 +43,18 @@ const pkg = require('../package.json');
 export const SERVER_NAME = 'carl';
 export const SERVER_TITLE = 'Carl by Bay Navigator';
 export const SERVER_VERSION = pkg.version;
+
+/**
+ * Deploy id stamped by scripts/deploy-azure.sh, so the deploy can confirm the
+ * new build is the one answering. Absent in a checkout.
+ */
+const BUILD_ID = (() => {
+  try {
+    return require('./build-info.json').build || null;
+  } catch {
+    return null;
+  }
+})();
 export const WEBSITE_URL = 'https://baynavigator.org';
 export const SERVER_ICONS = [
   { src: `${WEBSITE_URL}/favicon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -168,6 +180,12 @@ const pagePayload = (query, hits, bodyChars) => ({
 /** An absolute URL for citation, which ChatGPT requires to be non-empty. */
 const citeUrl = (row) => toEntry(row).pageUrl || row.url || WEBSITE_URL;
 
+/** Text for an area filter that names somewhere outside the corpus. */
+const areaNotCovered = (area) =>
+  `Bay Navigator does not cover "${area}". It lists programs in the nine San Francisco Bay ` +
+  `Area counties, plus statewide and national programs. list_filters shows every valid area. ` +
+  `These services can help:\n${FALLBACK_LINES}`;
+
 const ENTRY_TYPES = ['resource', 'muni_code', 'ca_code', 'museum_program', 'museum_venue'];
 
 export function createCarlServer({ log = () => {} } = {}) {
@@ -222,6 +240,9 @@ export function createCarlServer({ log = () => {} } = {}) {
     async ({ query, category, area, limit }) => {
       try {
         const hits = await search(query, { category, area, limit });
+        if (hits.unresolvedArea) {
+          return ok(areaNotCovered(hits.unresolvedArea), pagePayload(query, hits, 300));
+        }
         return ok(
           formatResults(hits, { query, bodyChars: 300, noMatch }),
           pagePayload(query, hits, 300)
@@ -229,7 +250,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'search_resources', err);
         return fail(
-          `Carl could not reach Bay Navigator's data (${err.message}). These services can help ` +
+          `Carl could not reach Bay Navigator's data. These services can help ` +
             `in the meantime:\n${FALLBACK_LINES}`
         );
       }
@@ -269,7 +290,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(formatDetail(row), { found: true, id, entry: toEntry(row) });
       } catch (err) {
         logFailure(log, 'get_resource', err);
-        return fail(`Carl could not load "${id}" (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load "${id}". Try again shortly.`);
       }
     }
   );
@@ -333,6 +354,14 @@ export function createCarlServer({ log = () => {} } = {}) {
       }
       try {
         const rows = await listAll({ category, area, city, type, contains, max });
+        if (rows.unresolvedArea) {
+          return ok(areaNotCovered(rows.unresolvedArea), {
+            total: 0,
+            shown: 0,
+            complete: true,
+            results: [],
+          });
+        }
         const total = rows.totalMatches ?? rows.length;
         return ok(
           formatRoster(rows, {
@@ -357,7 +386,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'list_all_matching', err);
         return fail(
-          `Carl could not reach Bay Navigator's data (${err.message}). These services can help ` +
+          `Carl could not reach Bay Navigator's data. These services can help ` +
             `in the meantime:\n${FALLBACK_LINES}`
         );
       }
@@ -442,7 +471,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'find_local_code', err);
         return fail(
-          `Carl could not search local codes (${err.message}). The city's own website publishes ` +
+          `Carl could not search local codes. The city's own website publishes ` +
             `its municipal code.`
         );
       }
@@ -492,7 +521,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         );
       } catch (err) {
         logFailure(log, 'list_filters', err);
-        return fail(`Carl could not load filters (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load filters. Try again shortly.`);
       }
     }
   );
@@ -596,7 +625,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'get_local_conditions', err);
         return fail(
-          `Carl could not reach the air-quality or weather feed (${err.message}). AirNow ` +
+          `Carl could not reach the air-quality or weather feed. AirNow ` +
             `(https://www.airnow.gov) has current readings, and 2-1-1 knows where to go for ` +
             `clean air, cooling, or warmth.`
         );
@@ -629,7 +658,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(renderSports(d), d);
       } catch (err) {
         logFailure(log, 'get_bay_area_sports', err);
-        return fail(`Carl could not reach the sports feed (${err.message}). Try again shortly.`);
+        return fail(`Carl could not reach the sports feed. Try again shortly.`);
       }
     }
   );
@@ -687,7 +716,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(JSON.stringify({ results }), { results });
       } catch (err) {
         logFailure(log, 'search', err);
-        return fail(`Carl could not reach Bay Navigator's data (${err.message}).`);
+        return fail(`Carl could not reach Bay Navigator's data. Try again shortly.`);
       }
     }
   );
@@ -732,7 +761,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(JSON.stringify(doc), doc);
       } catch (err) {
         logFailure(log, 'fetch', err);
-        return fail(`Carl could not load "${id}" (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load "${id}". Try again shortly.`);
       }
     }
   );
@@ -761,6 +790,7 @@ export async function healthReport() {
     ok: true,
     name: SERVER_NAME,
     version: SERVER_VERSION,
+    build: BUILD_ID,
     records: types.reduce((sum, t) => sum + t.n, 0),
     byType: Object.fromEntries(types.map((t) => [t.type, t.n])),
     site: SITE_BASE,

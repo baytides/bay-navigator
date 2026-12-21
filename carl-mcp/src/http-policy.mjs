@@ -41,21 +41,66 @@ export const RATE_WINDOW_MS = Number(process.env.CARL_RATE_WINDOW_MS || 60_000);
 const SALT = crypto.randomBytes(16);
 const MAX_TRACKED = 50_000;
 
-/** The first address in X-Forwarded-For, without a port. */
-export function clientAddress(getHeader, fallback = '') {
-  const raw =
-    getHeader('cf-connecting-ip') ||
-    String(getHeader('x-forwarded-for') || '')
-      .split(',')[0]
-      .trim() ||
-    fallback ||
-    '';
-  // "1.2.3.4:5678" and "[::1]:5678" carry ports; bare IPv6 does not.
+/** Strip a port from "1.2.3.4:5678" or "[::1]:5678". Bare IPv6 carries none. */
+function stripPort(raw) {
   const v6 = raw.match(/^\[([^\]]+)\](?::\d+)?$/);
   if (v6) return v6[1];
   if (/^\d+\.\d+\.\d+\.\d+:\d+$/.test(raw)) return raw.replace(/:\d+$/, '');
   return raw;
 }
+
+function forwardedList(getHeader) {
+  return String(getHeader('x-forwarded-for') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/**
+ * The address to rate-limit a request by.
+ *
+ * WHY NOT JUST THE FIRST X-Forwarded-For: the client writes that header. Both
+ * the Function's own hostname and a self-hosted server are reachable directly,
+ * so a script that sends a new X-Forwarded-For (or CF-Connecting-IP) on every
+ * request lands in a new limiter bucket every time. Forwarding headers are only
+ * believed when a trusted proxy wrote them:
+ *
+ *   trusted: true   CF-Connecting-IP, then the first X-Forwarded-For entry.
+ *   otherwise       `peer` when the caller knows the socket address (the
+ *                   self-hosted server); else the LAST X-Forwarded-For entry,
+ *                   which the hosting front end appends and the client cannot
+ *                   choose (Azure Functions).
+ */
+export function clientAddress(getHeader, { peer = '', trusted = false } = {}) {
+  const list = forwardedList(getHeader);
+  let raw;
+  if (trusted) {
+    raw = getHeader('cf-connecting-ip') || list[0] || peer || '';
+  } else {
+    raw = peer || list[list.length - 1] || '';
+  }
+  return stripPort(String(raw).trim());
+}
+
+/**
+ * Shared secret the Cloudflare Worker sends to prove a request came through
+ * it. When set, only requests that carry it have their forwarding headers
+ * believed. Unset (the default) keeps the old behavior for deployments where
+ * the Worker has not been given the secret yet.
+ */
+export const PROXY_SECRET_HEADER = 'x-carl-proxy-secret';
+
+const digest = (v) => crypto.createHash('sha256').update(String(v)).digest();
+
+/** Constant-time check of the proxy secret header against the configured one. */
+export function fromTrustedProxy(getHeader, secret = process.env.CARL_PROXY_SECRET || '') {
+  if (!secret) return null; // not configured: the caller decides
+  const sent = getHeader(PROXY_SECRET_HEADER);
+  if (!sent) return false;
+  return crypto.timingSafeEqual(digest(sent), digest(secret));
+}
+
+export class BodyTooLarge extends Error {}
 
 /**
  * Fixed-window limiter. Returns { allowed, retryAfterSeconds }.

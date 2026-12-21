@@ -239,6 +239,18 @@ const breadcrumbs = [{ label: 'Alerts' }];
       return node;
     }
 
+    // Feed URLs go into href and src. Allow only http and https, so a
+    // javascript: or data: value in a feed cannot run in this page.
+    function safeUrl(value) {
+      if (typeof value !== 'string' || !value) return '';
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
     function smoothScrollTop() {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
@@ -438,9 +450,10 @@ const breadcrumbs = [{ label: 'Alerts' }];
       item.dataset.county = c.missingFrom?.county || '';
 
       const photoWrap = el('div', 'al-thumb');
-      if (c.photoUrl) {
+      const thumbUrl = safeUrl(c.photoUrl);
+      if (thumbUrl) {
         const img = document.createElement('img');
-        img.src = c.photoUrl;
+        img.src = thumbUrl;
         img.alt = `Photo of ${c.name}`;
         img.loading = 'lazy';
         photoWrap.appendChild(img);
@@ -530,9 +543,10 @@ const breadcrumbs = [{ label: 'Alerts' }];
 
       const grid = el('div', 'al-detail-grid');
       const photo = el('div', 'al-photo');
-      if (c.photoUrl) {
+      const photoUrl = safeUrl(c.photoUrl);
+      if (photoUrl) {
         const img = document.createElement('img');
-        img.src = c.photoUrl;
+        img.src = photoUrl;
         img.alt = `Photo of ${c.name}`;
         photo.appendChild(img);
       } else {
@@ -674,8 +688,9 @@ const breadcrumbs = [{ label: 'Alerts' }];
           );
         })
       );
-      if (c.posterUrl) {
-        actions.appendChild(makeLinkBtn('View on NCMEC', ICON_EXTERNAL, c.posterUrl, true));
+      const posterUrl = safeUrl(c.posterUrl);
+      if (posterUrl) {
+        actions.appendChild(makeLinkBtn('View on NCMEC', ICON_EXTERNAL, posterUrl, true));
       }
       actions.appendChild(makeLinkBtn('All alerts', ICON_BACK, '/alerts', false));
       article.appendChild(actions);
@@ -927,7 +942,7 @@ const breadcrumbs = [{ label: 'Alerts' }];
         const body = el('div', 'al-row-body');
         const title = el('h3', 'al-row-title');
         const link = el('a', '');
-        link.href = eq.url;
+        link.href = safeUrl(eq.url) || 'https://earthquake.usgs.gov/';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.appendChild(el('span', 'ds-visually-hidden', `Magnitude ${mag}, `));

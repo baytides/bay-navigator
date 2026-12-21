@@ -20,6 +20,7 @@ import {
   METHOD_NOT_ALLOWED,
   TOO_LARGE,
   TOO_MANY_REQUESTS,
+  BodyTooLarge,
   clientAddress,
   createRateLimiter,
   jsonRpcError,
@@ -31,7 +32,12 @@ const MCP_PATH = process.env.CARL_MCP_PATH || '/mcp';
 
 const log = (msg) => process.stderr.write(`[carl] ${msg}\n`);
 
-class BodyTooLarge extends Error {}
+/**
+ * Believe X-Forwarded-For and CF-Connecting-IP only when this server sits
+ * behind a proxy that overwrites them. Exposed directly, a client could set
+ * them and get a fresh rate-limit bucket on every request.
+ */
+const TRUST_PROXY = process.env.CARL_TRUST_PROXY === '1';
 
 /** Read and parse a JSON body, rejecting oversized payloads. */
 function readJsonBody(req) {
@@ -65,7 +71,10 @@ function send(res, status, body, extra = {}) {
   res.end(body);
 }
 
-export function createHttpServer({ rateLimiter = createRateLimiter() } = {}) {
+export function createHttpServer({
+  rateLimiter = createRateLimiter(),
+  trustProxy = TRUST_PROXY,
+} = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
@@ -79,7 +88,8 @@ export function createHttpServer({ rateLimiter = createRateLimiter() } = {}) {
       try {
         send(res, 200, JSON.stringify(await healthReport()));
       } catch (err) {
-        send(res, 503, JSON.stringify({ ok: false, error: err.message }));
+        log(`health failed: ${err?.name || 'Error'}`);
+        send(res, 503, JSON.stringify({ ok: false, error: 'corpus unavailable' }));
       }
       return;
     }
@@ -94,7 +104,10 @@ export function createHttpServer({ rateLimiter = createRateLimiter() } = {}) {
       return;
     }
 
-    const address = clientAddress((h) => req.headers[h], req.socket.remoteAddress);
+    const address = clientAddress((h) => req.headers[h], {
+      peer: req.socket.remoteAddress,
+      trusted: trustProxy,
+    });
     const verdict = rateLimiter(address);
     if (!verdict.allowed) {
       send(res, 429, TOO_MANY_REQUESTS, { 'retry-after': String(verdict.retryAfterSeconds) });
