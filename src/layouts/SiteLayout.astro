@@ -461,6 +461,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         font-size: var(--ds-text-lg);
         text-decoration: none;
         margin-inline-end: auto;
+        /* The wordmark is hidden on phones, so the 40px logo alone sets the
+           width. Keep the link a full 44px target. */
+        min-width: var(--ds-tap);
+        justify-content: center;
       }
       .site-brand__logo {
         width: 2.5rem;
@@ -509,9 +513,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           border-top: 1px solid var(--ds-border-soft);
           padding-block: var(--ds-gap-2xs);
         }
+        /* Wrap instead of scrolling sideways: a scrolling row hid Alerts and
+           About past the right edge of a phone with nothing to show they were
+           there. */
         .site-nav ul {
-          overflow-x: auto;
-          flex-wrap: nowrap;
+          flex-wrap: wrap;
         }
         .site-header__inner {
           flex-wrap: wrap;
@@ -577,12 +583,18 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       .site-breadcrumb ol {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: var(--ds-gap-xs);
         margin: 0;
-        padding-block: var(--ds-gap-xs);
+        padding-block: 0;
         list-style: none;
         font-size: var(--ds-text-xs);
         color: var(--ds-text-muted);
+      }
+      .site-breadcrumb li {
+        display: flex;
+        align-items: center;
+        min-height: var(--ds-tap);
       }
       .site-breadcrumb li + li::before {
         content: '/';
@@ -591,7 +603,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       }
       .site-breadcrumb a {
         color: var(--ds-brand-strong);
-        min-height: 2rem;
+        min-height: var(--ds-tap);
+        min-width: var(--ds-tap);
         display: inline-flex;
         align-items: center;
       }
@@ -627,7 +640,9 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       .site-footer__links a {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         min-height: var(--ds-tap);
+        min-width: var(--ds-tap);
         color: var(--ds-text);
         font-size: var(--ds-text-sm);
         font-weight: 600;

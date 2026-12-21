@@ -511,7 +511,7 @@ const previewAlertCode = Astro.url.searchParams.get('previewAlert')?.toUpperCase
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
+      min-height: 44px;
       border-radius: 0.625rem;
       border: 1px solid var(--air-border-light);
       background: rgba(255, 255, 255, 0.92);
@@ -549,6 +549,10 @@ const previewAlertCode = Astro.url.searchParams.get('previewAlert')?.toUpperCase
       flex-direction: column;
       gap: 0.55rem;
       width: 100%;
+    }
+    .airport-actions > a,
+    .airport-actions > button {
+      min-height: 44px;
     }
 
     @media (min-width: 1024px) {
