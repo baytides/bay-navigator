@@ -20,6 +20,8 @@ defaults:
 
 jobs:
   build-macos:
+    # Paused: the focus is Carl over MCP. Remove to re-enable.
+    if: false
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v6
@@ -358,6 +360,8 @@ jobs:
 
   create-release:
     needs: [build-macos, build-windows, build-linux]
+    # Paused macOS build: release Windows and Linux without it. Remove to re-enable.
+    if: ${{ !cancelled() && needs.build-windows.result == 'success' && needs.build-linux.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -109,6 +109,8 @@ jobs:
           whatsNewDirectory: apps/whatsnew
 
   build-ios:
+    # Paused: the focus is Carl over MCP. Remove to re-enable.
+    if: false
     runs-on: macos-latest
 
     steps:
