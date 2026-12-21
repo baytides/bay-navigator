@@ -59,7 +59,8 @@
      the Tailwind font-display utility resolved to nothing. The :root block
      further down is what actually sets the family, and html.font-hyperlegible
      / html.font-dyslexic override that for the Settings font toggle. */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display:
+    'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans:
     var(--font-body), 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
@@ -125,14 +126,6 @@
 
 /* Default fonts — loaded on every page */
 @font-face {
-  font-family: 'Fraunces';
-  src: url('/assets/fonts/fraunces-variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Public Sans';
   src: url('/assets/fonts/public-sans-variable.woff2') format('woff2');
   font-weight: 100 900;
@@ -197,7 +190,8 @@
      Keep these as variables: html.font-hyperlegible and html.font-dyslexic
      below reassign them, and that toggle must keep working. */
   --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display:
+    'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Dark mode elevated surface (distinct from card bg for layered UI) */
   --dark-surface-elevated: #1a2d47;
@@ -567,7 +561,7 @@ html {
     @apply bg-neutral-900 text-neutral-300;
   }
 
-  /* Headings — use display font (Fraunces) by default, overridden by accessible font classes */
+  /* Headings — use display font (Public Sans) by default, overridden by accessible font classes */
   h1,
   h2,
   h3,
@@ -1042,6 +1036,9 @@ html {
 
   .search-bar-input {
     @apply flex-1 bg-transparent text-base outline-none;
+    /* The field row is tall, but the input inside it was 22-26px: a tap on
+       the row's padding missed the field. */
+    min-height: 2.75rem;
     @apply text-neutral-900 placeholder:text-neutral-500;
     @apply dark:text-white dark:placeholder:text-neutral-400;
   }

@@ -1262,12 +1262,15 @@ try {
     @apply relative;
   }
 
+  /* Top-aligned: when the chips wrap to a second row, a centred label sat
+     between the rows instead of beside the first one. */
   .search-hints {
-    @apply flex items-center gap-2 text-sm;
+    @apply flex items-start gap-2 text-sm;
   }
 
   .search-hints-label {
-    @apply text-xs font-medium text-neutral-700 dark:text-neutral-300;
+    @apply inline-flex shrink-0 items-center text-xs font-medium text-neutral-700 dark:text-neutral-300;
+    min-height: 2.75rem;
   }
 
   .search-hints-list {

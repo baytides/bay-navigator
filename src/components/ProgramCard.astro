@@ -462,14 +462,16 @@ const displayLocation = city || area;
   .pc-facts li {
     display: flex;
     gap: var(--ds-gap-xs);
-    align-items: flex-start;
-    margin: 0.25rem 0 0;
-  }
-  .pc-facts svg {
-    margin-top: 0.3rem;
+    align-items: center;
+    margin: 0;
   }
   .pc-facts a {
     color: inherit;
+    /* Address and phone links are the actions people take most on a phone:
+       keep each one a full 44px target. */
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-tap);
   }
   .pc-amenities {
     list-style: none;
