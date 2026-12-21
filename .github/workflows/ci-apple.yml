@@ -1,20 +1,22 @@
 name: CI - Apple Platforms (Native Swift)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/apple/**'
-      - 'scripts/generate/generate-knowledge-pack.cjs'
-      - '.github/actions/knowledge-pack/**'
-      - '.github/workflows/ci-apple.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'apps/apple/**'
-      - 'scripts/generate/generate-knowledge-pack.cjs'
-      - '.github/actions/knowledge-pack/**'
-      - '.github/workflows/ci-apple.yml'
+  workflow_dispatch:
+  # Paused: the focus is Carl over MCP. Remove to re-enable.
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - 'apps/apple/**'
+  #     - 'scripts/generate/generate-knowledge-pack.cjs'
+  #     - '.github/actions/knowledge-pack/**'
+  #     - '.github/workflows/ci-apple.yml'
+  # pull_request:
+  #   branches: [main]
+  #   paths:
+  #     - 'apps/apple/**'
+  #     - 'scripts/generate/generate-knowledge-pack.cjs'
+  #     - '.github/actions/knowledge-pack/**'
+  #     - '.github/workflows/ci-apple.yml'
 
 permissions:
   contents: read

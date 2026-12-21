@@ -204,6 +204,8 @@ jobs:
           security delete-keychain $RUNNER_TEMP/app-signing.keychain-db || true
 
   build-visionos:
+    # Paused: the focus is Carl over MCP. Remove to re-enable.
+    if: false
     runs-on: macos-15
 
     steps:
