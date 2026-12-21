@@ -91,7 +91,7 @@
         {
           label: 'Mental health support',
           search_terms: ['mental health', 'counseling', 'therapy', 'crisis'],
-          best_bets: ['988-suicide-crisis-lifeline', 'county-behavioral-health'],
+          best_bets: ['988-lifeline', 'county-behavioral-health'],
         },
         {
           label: 'Dental care',

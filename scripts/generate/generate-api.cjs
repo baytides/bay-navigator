@@ -33,6 +33,7 @@ if (!fs.existsSync(PROGRAMS_DIR)) {
 
 // Category metadata with icons
 const CATEGORY_METADATA = {
+  'benefits-offices': { name: 'Benefits Offices', icon: '🏢' },
   community: { name: 'Community', icon: '🏘️' },
   education: { name: 'Education', icon: '📚' },
   employment: { name: 'Employment', icon: '💼' },
@@ -193,6 +194,9 @@ const RESTRICTED_SOURCES = ['ThroughLine'];
 
 // Load all programs from YAML files
 const allPrograms = [];
+// Restricted-license entries stay off the API but are still listed on the
+// website, so the site's program count is the API total plus these.
+let restrictedListedOnSite = 0;
 // Filter out non-program files (metadata files that don't contain program arrays)
 const NON_PROGRAM_FILES = [
   'airports.yml',
@@ -244,6 +248,7 @@ categoryFiles.forEach((file) => {
 
     // Skip programs from restricted data sources (license doesn't allow redistribution)
     if (program.verified_by && RESTRICTED_SOURCES.includes(program.verified_by)) {
+      restrictedListedOnSite++;
       console.log(`      🔒 Excluding from API (restricted license): ${program.name}`);
       return;
     }
@@ -341,6 +346,7 @@ console.log(`\n✅ Generated ${allPrograms.length} individual program files`);
 const programsResponse = {
   total: allPrograms.length,
   count: allPrograms.length,
+  site_total: allPrograms.length + restrictedListedOnSite,
   offset: 0,
   programs: allPrograms,
 };
@@ -437,6 +443,7 @@ function generateSearchIndex(programs) {
     name: program.name,
     description: program.description || '',
     category: program.category || '',
+    categoryLabel: (CATEGORY_METADATA[program.category] || {}).name || '',
     area: Array.isArray(program.areas) ? program.areas.join(', ') : program.areas || '',
     keywords: program.keywords || '',
     city: program.city || '',
@@ -447,6 +454,9 @@ function generateSearchIndex(programs) {
     groups: Array.isArray(program.groups) ? program.groups : [],
     // Surfaced so results can show provenance without a second fetch.
     lastUpdated: program.lastUpdated || '',
+    // Results link to the program's own page, which carries contact details
+    // and how to apply, rather than straight to an external site.
+    link: `/programs/${program.id}/`,
   }));
 
   // No serialized Fuse index. Both search surfaces now build a MiniSearch

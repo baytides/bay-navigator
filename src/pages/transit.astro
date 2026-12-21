@@ -135,690 +135,314 @@ const agencyLinks: Record<string, { website: string; alerts: string; fares: stri
     fares: 'https://www.capitolcorridor.org/fares',
   },
 };
+
+// Line icons, drawn on a 24px grid with stroke="currentColor".
+const ICONS = {
+  rail: 'M8 3h8a4 4 0 0 1 4 4v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a4 4 0 0 1 4-4zM4 11h16M8 21l2-4M16 21l-2-4M8 14h.01M16 14h.01',
+  ferry:
+    'M3 18c1.5 1 3 1.5 4.5 1.5S10.5 19 12 18c1.5 1 3 1.5 4.5 1.5S19.5 19 21 18M5 15l1-6h12l1 6M9 9V5h6v4M12 3v2',
+  bus: 'M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 11h16M8 21v-3M16 21v-3M8 15h.01M16 15h.01',
+  card: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z',
+  coin: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  youth: 'M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  heart:
+    'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+  shield:
+    'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  phone: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
+  map: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
+  external:
+    'M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25',
+  warning:
+    'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z',
+  clock: 'M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z',
+};
+
+const clipperCards = [
+  {
+    name: 'Clipper Card',
+    who: 'All riders',
+    desc: 'Pay-as-you-go on BART, Muni, Caltrain, AC Transit, and 20+ agencies.',
+    href: 'https://www.clippercard.com',
+    icon: ICONS.card,
+  },
+  {
+    name: 'Clipper START',
+    who: 'Ages 19 to 64, income-qualified',
+    desc: '50% off single-ride fares on bus, BART, rail, and ferry for low-income riders.',
+    href: 'https://www.clipperstartcard.com',
+    icon: ICONS.coin,
+  },
+  {
+    name: 'Youth Clipper',
+    who: 'Ages 5 to 18',
+    desc: 'Reduced fares for children and teens on all participating transit agencies.',
+    href: 'https://www.clippercard.com/ClipperWeb/guest-discount-card-applications',
+    icon: ICONS.youth,
+  },
+  {
+    name: 'Senior Clipper',
+    who: 'Ages 65 and older',
+    desc: 'Discounted fares for seniors across all Bay Area transit systems.',
+    href: 'https://www.clippercard.com/ClipperWeb/guest-discount-card-applications',
+    icon: ICONS.heart,
+  },
+  {
+    name: 'Clipper ACCESS',
+    who: 'Under 65 with a qualifying disability',
+    desc: 'Up to 62.5% off BART and 50% off most other agencies for riders with disabilities. Free to apply.',
+    href: 'https://511.org/transit/clipper-access',
+    icon: ICONS.shield,
+  },
+  {
+    name: 'Digital Clipper',
+    who: 'Apple Pay or Google Pay',
+    desc: 'Skip the plastic. Add Clipper to your phone or watch and tap to ride.',
+    href: 'https://www.clippercard.com/pay-with-phone',
+    icon: ICONS.phone,
+  },
+];
+
+const tools = [
+  {
+    title: 'Trip planning apps',
+    desc: 'Find apps for routes and arrival times.',
+    href: 'https://511.org/getting-around/mobile-apps',
+  },
+  {
+    title: 'Clipper app',
+    desc: 'Add value, check your balance, and plan trips.',
+    href: 'https://www.clippercard.com/clipper-app',
+  },
+  {
+    title: '511 service hub',
+    desc: 'Regional alerts and maps.',
+    href: 'https://511.org',
+  },
+];
+
+const groups = [
+  {
+    key: 'rail',
+    title: 'Rail services',
+    i18n: 'transit.railServices',
+    unit: 'stations',
+    icon: ICONS.rail,
+    agencies: railAgencies,
+  },
+  {
+    key: 'ferry',
+    title: 'Ferry services',
+    i18n: 'transit.ferryServices',
+    unit: 'terminals',
+    icon: ICONS.ferry,
+    agencies: ferryAgencies,
+  },
+  {
+    key: 'bus',
+    title: 'Bus services',
+    i18n: 'transit.busServices',
+    unit: 'stops',
+    icon: ICONS.bus,
+    agencies: busAgencies,
+  },
+];
 ---
 
 <SiteLayout
   title="Bay Area Transit"
   description="Live service alerts and information for all Bay Area transit agencies including BART, Caltrain, Muni, AC Transit, VTA, and more."
-  breadcrumb={[{ label: 'Transit', href: '/transit' }]}
+  breadcrumb={[{ label: 'Transit' }]}
 >
-  <div class="ds-shell ds-stack">
-    <!-- Hero Section -->
-    <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mb-4">
-        <svg
-          class="w-8 h-8 text-primary-700 dark:text-primary-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M8 7h8m-8 4h8m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"
-          ></path>
-        </svg>
-      </div>
-      <h1
-        class="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4"
-        data-i18n="transit.title"
-      >
-        Bay Area Transit
-      </h1>
-      <p class="text-lg text-neutral-700 dark:text-neutral-300 max-w-2xl mx-auto">
+  <section class="tr-head">
+    <div class="ds-shell">
+      <h1 data-i18n="transit.title">Bay Area transit</h1>
+      <p class="ds-lede">
         <span data-i18n="transit.subtitle">
           Live service alerts and information for all {agencies.length} Bay Area transit agencies.
           Check current service status before you travel.
         </span>
       </p>
     </div>
+  </section>
 
-    <!-- Clipper Card Section -->
-    <section class="mb-10" aria-label="Clipper fare cards">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-          <svg
-            class="w-5 h-5 text-blue-600 dark:text-blue-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <h2 class="text-xl font-semibold text-neutral-900 dark:text-white">Clipper Cards</h2>
-          <p class="text-sm text-neutral-600 dark:text-neutral-300">
-            One card for all Bay Area transit &mdash; with discounts for those who qualify
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <!-- Standard Clipper -->
-        <a
-          href="https://www.clippercard.com"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-blue-600 dark:text-blue-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
-                Clipper Card
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">All riders</div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                Pay-as-you-go on BART, Muni, Caltrain, AC Transit, and 20+ agencies.
-              </p>
-            </div>
-          </div>
-        </a>
-
-        <!-- Clipper START -->
-        <a
-          href="https://www.clipperstartcard.com"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-green-300 dark:hover:border-green-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-green-50 dark:bg-green-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-green-600 dark:text-green-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-green-700 dark:group-hover:text-green-300 transition-colors">
-                Clipper START
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-                Ages 19&ndash;64 &middot; income-qualified
-              </div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                50% off single-ride fares on bus, BART, rail, and ferry for low-income riders.
-              </p>
-            </div>
-          </div>
-        </a>
-
-        <!-- Youth Clipper -->
-        <a
-          href="https://www.clippercard.com/ClipperWeb/guest-discount-card-applications"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-amber-600 dark:text-amber-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
-                Youth Clipper
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-                Ages 5&ndash;18
-              </div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                Reduced fares for children and teens on all participating transit agencies.
-              </p>
-            </div>
-          </div>
-        </a>
-
-        <!-- Senior Clipper -->
-        <a
-          href="https://www.clippercard.com/ClipperWeb/guest-discount-card-applications"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-purple-600 dark:text-purple-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
-                Senior Clipper
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">Ages 65+</div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                Discounted fares for seniors across all Bay Area transit systems.
-              </p>
-            </div>
-          </div>
-        </a>
-
-        <!-- Clipper ACCESS -->
-        <a
-          href="https://511.org/transit/clipper-access"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-teal-600 dark:text-teal-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
-                Clipper ACCESS
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-                Under 65 &middot; qualifying disability
-              </div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                Up to 62.5% off BART and 50% off most other agencies for riders with disabilities.
-                Free to apply.
-              </p>
-            </div>
-          </div>
-        </a>
-
-        <!-- Digital Clipper (Apple Pay / Google Pay) -->
-        <a
-          href="https://www.clippercard.com/pay-with-phone"
-          target="_blank"
-          rel="noopener"
-          class="group bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md hover:border-sky-300 dark:hover:border-sky-700 transition-all"
-        >
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <svg
-                class="w-4.5 h-4.5 text-sky-600 dark:text-sky-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-                ></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-neutral-900 dark:text-white text-sm group-hover:text-sky-700 dark:group-hover:text-sky-300 transition-colors">
-                Digital Clipper
-              </div>
-              <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-                Apple Pay &middot; Google Pay
-              </div>
-              <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 leading-relaxed">
-                Skip the plastic &mdash; add Clipper to your phone or watch and tap to ride.
-              </p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Quick Tools -->
-    <section class="mb-8" aria-label="Transit tools">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <a
-          href="https://511.org/getting-around/mobile-apps"
-          target="_blank"
-          rel="noopener"
-          class="tool-link"
-        >
-          <span class="tool-title">Trip Planning Apps</span>
-          <span class="tool-subtitle">Find apps for routes and ETAs</span>
-        </a>
-        <a
-          href="https://www.clippercard.com/clipper-app"
-          target="_blank"
-          rel="noopener"
-          class="tool-link"
-        >
-          <span class="tool-title">Clipper App</span>
-          <span class="tool-subtitle">Add value, check balance, plan trips</span>
-        </a>
-        <a href="https://511.org" target="_blank" rel="noopener" class="tool-link">
-          <span class="tool-title">511 Service Hub</span>
-          <span class="tool-subtitle">Regional alerts and maps</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Live Alerts Section -->
-    <section class="mb-10 transit-alerts">
-      <div class="flex items-center gap-3 mb-4">
-        <div id="alerts-indicator" class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
-        <h2
-          class="text-xl font-semibold text-neutral-900 dark:text-white"
-          data-i18n="transit.liveAlerts"
-        >
-          Live Service Alerts
+  <div class="ds-shell tr-body">
+    <!-- Live alerts first: it is the reason most people open this page. -->
+    <section class="tr-section" aria-labelledby="alerts-heading">
+      <div class="tr-section-head">
+        <h2 id="alerts-heading" class="tr-h2">
+          <span data-i18n="transit.liveAlerts">Live service alerts</span>
         </h2>
-        <span
-          id="alerts-status"
-          class="text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded-full"
-          data-i18n="transit.loading"
-        >
-          Loading...
-        </span>
+        <p id="alerts-status" class="tr-status" data-state="loading" role="status">
+          <span id="alerts-indicator" class="tr-status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d={ICONS.clock}></path>
+            </svg>
+          </span>
+          <span id="alerts-status-text" data-i18n="transit.loading">
+            Loading alerts
+          </span>
+        </p>
       </div>
-      <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-3">
+      <p class="tr-intro">
         These are regional disruptions from 511. If your route appears below, check the agency link
         for alternatives.
       </p>
 
-      <div
-        id="alerts-container"
-        class="space-y-3 bg-neutral-50 dark:bg-neutral-800/50 rounded-lg p-4 min-h-[120px] max-h-[28rem] overflow-y-auto"
+      <div id="alerts-container" class="tr-alerts" aria-live="polite">
+        <p class="tr-empty">Loading alerts.</p>
+      </div>
+      <button
+        type="button"
+        id="alerts-more"
+        class="tr-more"
+        aria-expanded="false"
+        aria-controls="alerts-container"
+        hidden
       >
-        <div class="flex items-center justify-center h-20 text-neutral-500">
-          <svg class="animate-spin h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-          Loading alerts...
-        </div>
-      </div>
+        Show all alerts
+      </button>
 
-      <p class="text-xs text-neutral-500 dark:text-neutral-300 mt-2">
+      <!-- prettier-ignore -->
+      <p class="tr-meta">
         Data from{' '}
-        <a
-          href="https://511.org"
-          target="_blank"
-          rel="noopener"
-          class="text-primary-700 hover:underline"
-        >
-          511.org
-        </a>
-        . Alerts refresh every 5 minutes.
-      </p>
-      <p id="alerts-updated" class="text-xs text-neutral-500 dark:text-neutral-300 mt-1">
-        Updated: --
+        <a href="https://511.org" target="_blank" rel="noopener">
+          511.org<span class="ds-visually-hidden"> (opens in a new tab)</span></a>. Alerts refresh every 5 minutes.
+        <span id="alerts-updated">Updated: --</span>
       </p>
     </section>
 
-    <!-- Rail Services -->
-    <section class="mb-8">
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-white mb-4 flex items-center gap-2">
-        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M8 7h8m-8 4h8m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"
-          ></path>
-        </svg>
-        <span data-i18n="transit.railServices">Rail Services</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {railAgencies.map((agency) => (
-          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md transition-shadow">
-            <div class="flex items-center gap-3 mb-3">
-              {agencyLogos[agency.id] ? (
-                <div class="agency-logo-wrap w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-white dark:bg-neutral-700 p-1.5">
-                  <img
-                    src={`/images/transit/${agencyLogos[agency.id].file}.${agencyLogos[agency.id].format}`}
-                    alt={`${agency.name} logo`}
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.parentElement.classList.add('is-broken')"
-                  />
-                  <span class="agency-logo-fallback" aria-hidden="true">
-                    {agency.id}
-                  </span>
-                </div>
-              ) : (
-                <div
-                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={`background-color: ${agency.color}20`}
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    style={`color: ${agency.color}`}
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M8 7h8m-8 4h8m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"
+    {groups.map((group) => (
+      <section class="tr-section" aria-labelledby={`${group.key}-heading`}>
+        <div class="tr-section-head">
+          <h2 id={`${group.key}-heading`} class="tr-h2">
+            <svg class="tr-h2-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={group.icon}></path>
+            </svg>
+            <span data-i18n={group.i18n}>{group.title}</span>
+          </h2>
+        </div>
+        <ul class="tr-rows" role="list">
+          {group.agencies.map((agency) => (
+            <li class="tr-agency">
+              <div class="tr-agency-id">
+                {agencyLogos[agency.id] ? (
+                  <span class="agency-logo-wrap tr-logo">
+                    <img
+                      src={`/images/transit/${agencyLogos[agency.id].file}.${agencyLogos[agency.id].format}`}
+                      alt=""
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-broken')"
                     />
-                  </svg>
+                    <span class="agency-logo-fallback" aria-hidden="true">
+                      {agency.id}
+                    </span>
+                  </span>
+                ) : (
+                  <span class="tr-logo tr-logo--icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d={group.icon}></path>
+                    </svg>
+                  </span>
+                )}
+                <div class="tr-agency-text">
+                  <h3 class="tr-agency-name">{agency.name}</h3>
+                  <p class="tr-agency-meta">
+                    {Number(agency.stations).toLocaleString('en-US')} {group.unit}
+                  </p>
                 </div>
-              )}
-              <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-neutral-900 dark:text-white truncate">
-                  {agency.name}
-                </h3>
-                <p class="text-xs text-neutral-500 dark:text-neutral-300">
-                  {agency.stations} stations
+                <p data-agency-id={agency.id} class="agency-alert-badge tr-flag" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={ICONS.warning}></path>
+                  </svg>
+                  Has service alerts
                 </p>
               </div>
-              <span
-                data-agency-id={agency.id}
-                class="agency-alert-badge hidden text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded-full"
-              >
-                Alerts
-              </span>
-            </div>
-            <div class="flex gap-2 text-xs">
-              <a
-                href={agencyLinks[agency.id]?.website || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Website
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.alerts || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Alerts
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.fares || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Fares
-              </a>
-              <a
-                href="https://511.org/getting-around/mobile-apps"
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Trip apps
-              </a>
-            </div>
-          </div>
-        ))}
+              <ul class="tr-agency-links" role="list">
+                <li>
+                  <a href={agencyLinks[agency.id]?.website || '#'} target="_blank" rel="noopener">
+                    Website
+                    <span class="ds-visually-hidden"> for {agency.name} (opens in a new tab)</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={agencyLinks[agency.id]?.alerts || '#'} target="_blank" rel="noopener">
+                    Alerts
+                    <span class="ds-visually-hidden"> from {agency.name} (opens in a new tab)</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={agencyLinks[agency.id]?.fares || '#'} target="_blank" rel="noopener">
+                    Fares
+                    <span class="ds-visually-hidden"> for {agency.name} (opens in a new tab)</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="tr-section" aria-labelledby="clipper-heading">
+      <div class="tr-section-head">
+        <h2 id="clipper-heading" class="tr-h2">
+          <svg class="tr-h2-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={ICONS.card}></path>
+          </svg>
+          Clipper cards
+        </h2>
       </div>
+      <p class="tr-intro">
+        One card for all Bay Area transit, with discounts for those who qualify.
+      </p>
+      <ul class="tr-rows tr-rows--two" role="list">
+        {clipperCards.map((card) => (
+          <li class="tr-item">
+            <svg class="tr-item-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={card.icon}></path>
+            </svg>
+            <div>
+              <h3 class="tr-item-title">
+                <a href={card.href} target="_blank" rel="noopener">
+                  {card.name}
+                  <span class="ds-visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </h3>
+              <p class="tr-item-who">{card.who}</p>
+              <p class="tr-item-desc">{card.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <!-- Ferry Services -->
-    <section class="mb-8">
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-white mb-4 flex items-center gap-2">
-        <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
-          ></path>
-        </svg>
-        <span data-i18n="transit.ferryServices">Ferry Services</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {ferryAgencies.map((agency) => (
-          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md transition-shadow">
-            <div class="flex items-center gap-3 mb-3">
-              {agencyLogos[agency.id] ? (
-                <div class="agency-logo-wrap w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-white dark:bg-neutral-700 p-1.5">
-                  <img
-                    src={`/images/transit/${agencyLogos[agency.id].file}.${agencyLogos[agency.id].format}`}
-                    alt={`${agency.name} logo`}
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.parentElement.classList.add('is-broken')"
-                  />
-                  <span class="agency-logo-fallback" aria-hidden="true">
-                    {agency.id}
-                  </span>
-                </div>
-              ) : (
-                <div
-                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={`background-color: ${agency.color}20`}
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    style={`color: ${agency.color}`}
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
-                    />
-                  </svg>
-                </div>
-              )}
-              <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-neutral-900 dark:text-white truncate">
-                  {agency.name}
-                </h3>
-                <p class="text-xs text-neutral-500 dark:text-neutral-300">
-                  {agency.stations} terminals
-                </p>
-              </div>
-              <span
-                data-agency-id={agency.id}
-                class="agency-alert-badge hidden text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded-full"
-              >
-                Alerts
-              </span>
-            </div>
-            <div class="flex gap-2 text-xs">
-              <a
-                href={agencyLinks[agency.id]?.website || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Website
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.alerts || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Alerts
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.fares || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Fares
-              </a>
-              <a
-                href="https://511.org/getting-around/mobile-apps"
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Trip apps
-              </a>
-            </div>
-          </div>
-        ))}
+    <section class="tr-section" aria-labelledby="tools-heading">
+      <div class="tr-section-head">
+        <h2 id="tools-heading" class="tr-h2">
+          <svg class="tr-h2-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={ICONS.map}></path>
+          </svg>
+          Trip planning tools
+        </h2>
       </div>
-    </section>
-
-    <!-- Bus Services -->
-    <section class="mb-8">
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-white mb-4 flex items-center gap-2">
-        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M8 7h8m-4-3v3m-4 0h8a2 2 0 012 2v6a2 2 0 01-2 2h-1l-1 2H10l-1-2H8a2 2 0 01-2-2V9a2 2 0 012-2z"
-          ></path>
-        </svg>
-        <span data-i18n="transit.busServices">Bus Services</span>
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {busAgencies.map((agency) => (
-          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-4 hover:shadow-md transition-shadow">
-            <div class="flex items-center gap-3 mb-3">
-              {agencyLogos[agency.id] ? (
-                <div class="agency-logo-wrap w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-white dark:bg-neutral-700 p-1.5">
-                  <img
-                    src={`/images/transit/${agencyLogos[agency.id].file}.${agencyLogos[agency.id].format}`}
-                    alt={`${agency.name} logo`}
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.parentElement.classList.add('is-broken')"
-                  />
-                  <span class="agency-logo-fallback" aria-hidden="true">
-                    {agency.id}
-                  </span>
-                </div>
-              ) : (
-                <div
-                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={`background-color: ${agency.color}20`}
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    style={`color: ${agency.color}`}
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M8 7h8m-4-3v3m-4 0h8a2 2 0 012 2v6a2 2 0 01-2 2h-1l-1 2H10l-1-2H8a2 2 0 01-2-2V9a2 2 0 012-2z"
-                    />
-                  </svg>
-                </div>
-              )}
-              <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-neutral-900 dark:text-white text-sm truncate">
-                  {agency.name}
-                </h3>
-                <p class="text-xs text-neutral-500 dark:text-neutral-300">
-                  {agency.stations.toLocaleString()} stops
-                </p>
-              </div>
-              <span
-                data-agency-id={agency.id}
-                class="agency-alert-badge hidden text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded-full"
-              >
-                Alerts
-              </span>
+      <ul class="tr-rows tr-rows--three" role="list">
+        {tools.map((tool) => (
+          <li class="tr-item tr-item--plain">
+            <div>
+              <h3 class="tr-item-title">
+                <a href={tool.href} target="_blank" rel="noopener" class="tool-link">
+                  {tool.title}
+                  <span class="ds-visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </h3>
+              <p class="tr-item-desc">{tool.desc}</p>
             </div>
-            <div class="flex gap-2 text-xs">
-              <a
-                href={agencyLinks[agency.id]?.website || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Website
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.alerts || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Alerts
-              </a>
-              <a
-                href={agencyLinks[agency.id]?.fares || '#'}
-                target="_blank"
-                rel="noopener"
-                class="flex-1 text-center py-1.5 bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 rounded text-neutral-700 dark:text-neutral-300 no-underline"
-              >
-                Fares
-              </a>
-            </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   </div>
 
@@ -848,16 +472,63 @@ const agencyLinks: Record<string, { website: string; alerts: string; fares: stri
       }
     }
 
+    // Status icons. Each state has its own shape and its own words, so the
+    // status never depends on colour alone.
+    const STATUS_ICONS: Record<string, string> = {
+      loading: 'M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z',
+      ok: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+      alerts:
+        'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z',
+      offline: 'M18.36 5.64a9 9 0 1 1-12.72 0M12 2v10',
+    };
+
+    // Rows shown before the "Show all" button. Long feeds otherwise push the
+    // agency list off the first screen.
+    const VISIBLE_ALERTS = 6;
+
+    function setStatus(state: keyof typeof STATUS_ICONS, text: string) {
+      const status = document.getElementById('alerts-status');
+      const statusText = document.getElementById('alerts-status-text');
+      const indicator = document.getElementById('alerts-indicator');
+      if (status) status.dataset.state = state;
+      if (statusText) statusText.textContent = text;
+      const path = indicator?.querySelector('path');
+      if (path) path.setAttribute('d', STATUS_ICONS[state]);
+    }
+
+    let expanded = false;
+
+    function applyExpanded() {
+      const container = document.getElementById('alerts-container');
+      const more = document.getElementById('alerts-more') as HTMLButtonElement | null;
+      if (!container || !more) return;
+      const rows = container.querySelectorAll<HTMLElement>('.tr-alert');
+      rows.forEach((row, i) => {
+        row.hidden = !expanded && i >= VISIBLE_ALERTS;
+      });
+      if (rows.length <= VISIBLE_ALERTS) {
+        more.hidden = true;
+        return;
+      }
+      more.hidden = false;
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? 'Show fewer alerts' : `Show all ${rows.length} alerts`;
+    }
+
+    document.getElementById('alerts-more')?.addEventListener('click', () => {
+      expanded = !expanded;
+      applyExpanded();
+    });
+
     // Fetch and display live alerts
     async function loadAlerts() {
       const container = document.getElementById('alerts-container');
-      const indicator = document.getElementById('alerts-indicator');
-      const status = document.getElementById('alerts-status');
       const updated = document.getElementById('alerts-updated');
+      if (!container) return;
 
       // Reset badges on each refresh before applying current alert set
-      document.querySelectorAll('.agency-alert-badge').forEach((badge) => {
-        badge.classList.add('hidden');
+      document.querySelectorAll<HTMLElement>('.agency-alert-badge').forEach((badge) => {
+        badge.hidden = true;
       });
 
       try {
@@ -876,73 +547,58 @@ const agencyLinks: Record<string, { website: string; alerts: string; fares: stri
         }
 
         if (!data.alerts || data.alerts.length === 0) {
-          container!.innerHTML = `
-            <div class="text-center py-4 text-green-600 dark:text-green-400">
-              <svg class="w-8 h-8 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              <p class="font-medium">All services running normally</p>
-              <p class="text-xs text-neutral-500 mt-1">No active service alerts</p>
-            </div>
+          container.innerHTML = `
+            <p class="tr-empty">All services are running normally. There are no active service alerts.</p>
           `;
-          indicator!.className = 'w-3 h-3 bg-green-500 rounded-full';
-          status!.textContent = 'All clear';
-          status!.className =
-            'text-xs bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 px-2 py-0.5 rounded-full';
+          setStatus('ok', 'All clear');
         } else {
-          // Show alerts
           const alertsHtml = data.alerts
             .map((alert: any) => {
-              // Restrict the colour to a hex literal so it cannot break out of
-              // the style attribute and inject further declarations.
-              const dotColor = /^#[0-9a-f]{3,8}$/i.test(String(alert.color ?? ''))
-                ? alert.color
-                : '#f59e0b';
               const infoUrl = safeUrl(alert.url);
+              const agency = escapeHtml(alert.agency);
               return `
-            <div class="bg-white dark:bg-neutral-800 rounded-lg p-3 border-l-4 border-yellow-500">
-              <div class="flex items-start gap-2">
-                <span class="w-3 h-3 rounded-full flex-shrink-0 mt-1" style="background-color: ${escapeHtml(dotColor)}"></span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="font-medium text-sm text-neutral-900 dark:text-white">${escapeHtml(alert.agency)}</span>
-                    <span class="text-xs text-neutral-500">${escapeHtml(alert.timeAgo || '')}</span>
-                  </div>
-                  <p class="text-sm text-neutral-700 dark:text-neutral-300">${escapeHtml(alert.title)}</p>
-                  ${infoUrl ? `<a href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary-700 hover:underline mt-1 inline-block">More info →</a>` : ''}
-                </div>
-              </div>
-            </div>
+            <li class="tr-alert">
+              <p class="tr-alert-meta">
+                <span class="tr-alert-agency">${agency}</span>
+                ${alert.timeAgo ? `<span class="tr-alert-time">${escapeHtml(alert.timeAgo)}</span>` : ''}
+              </p>
+              <p class="tr-alert-title">${escapeHtml(alert.title)}</p>
+              ${
+                infoUrl
+                  ? `<a href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer" class="tr-alert-link">More information<span class="ds-visually-hidden"> about this ${agency} alert (opens in a new tab)</span></a>`
+                  : ''
+              }
+            </li>
           `;
             })
             .join('');
 
-          container!.innerHTML = alertsHtml;
-          indicator!.className = 'w-3 h-3 bg-yellow-500 rounded-full animate-pulse';
-          status!.textContent = `${data.alerts.length} active alerts`;
+          container.innerHTML = `<ul class="tr-alert-list" role="list">${alertsHtml}</ul>`;
+          const n = data.alerts.length;
+          setStatus('alerts', `${n} active ${n === 1 ? 'alert' : 'alerts'}`);
 
           // Update agency badges
           const agenciesWithAlerts = new Set(data.alerts.map((a: any) => a.agencyId));
-          document.querySelectorAll('.agency-alert-badge').forEach((badge) => {
-            const agencyId = (badge as HTMLElement).dataset.agencyId;
+          document.querySelectorAll<HTMLElement>('.agency-alert-badge').forEach((badge) => {
+            const agencyId = badge.dataset.agencyId;
             if (agencyId && agenciesWithAlerts.has(agencyId)) {
-              badge.classList.remove('hidden');
+              badge.hidden = false;
             }
           });
         }
+        applyExpanded();
       } catch (error) {
         console.error('Failed to load alerts:', error);
-        container!.innerHTML = `
-          <div class="text-center py-4 text-neutral-500">
-            <p>Unable to load live alerts</p>
-            <p class="text-xs mt-1">Check <a href="https://511.org" target="_blank" rel="noopener" class="text-primary-700 hover:underline">511.org</a> for current service status</p>
-          </div>
+        container.innerHTML = `
+          <p class="tr-empty">
+            Live alerts could not be loaded. Check
+            <a href="https://511.org" target="_blank" rel="noopener">511.org<span class="ds-visually-hidden"> (opens in a new tab)</span></a>
+            for current service status.
+          </p>
         `;
-        indicator!.className = 'w-3 h-3 bg-neutral-400 rounded-full';
-        status!.textContent = 'Offline';
-        status!.className =
-          'text-xs bg-neutral-100 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 px-2 py-0.5 rounded-full';
+        setStatus('offline', 'Offline');
         if (updated) updated.textContent = 'Updated: unavailable';
+        applyExpanded();
       }
     }
 
@@ -958,105 +614,352 @@ const agencyLinks: Record<string, { website: string; alerts: string; fares: stri
   </script>
 
   <style>
-    .tool-link {
+    .tr-head {
+      background: var(--ds-surface);
+      border-bottom: 1px solid var(--ds-border-soft);
+      padding-block: var(--ds-gap-lg) var(--ds-gap-md);
+    }
+    .tr-head h1 {
+      margin: 0;
+    }
+    .tr-head .ds-lede {
+      margin: var(--ds-gap-xs) 0 0;
+    }
+    .tr-body {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
-      border-radius: 0.75rem;
-      border: 1px solid var(--color-neutral-200, #e2e5ea);
-      background: #fff;
-      padding: 0.85rem 1rem;
-      text-decoration: none;
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+      gap: var(--ds-gap-xl);
+      padding-block: var(--ds-gap-lg) var(--ds-gap-xl);
+    }
+    :global([hidden]) {
+      display: none !important;
     }
 
-    .tool-link:hover {
-      border-color: var(--color-primary-300, #5ba3c9);
-      box-shadow: 0 8px 16px rgba(15, 23, 32, 0.08);
-      transform: translateY(-1px);
+    /* Section heading: sans, with the 4px brand rule used across the site. */
+    .tr-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-gap-xs) var(--ds-gap);
+      padding-bottom: var(--ds-gap-xs);
+      border-bottom: 4px solid var(--ds-brand);
     }
-
-    :global(.dark) .tool-link {
-      border-color: var(--color-neutral-700, #3b3f47);
-      background: var(--color-neutral-800, #1a2433);
-    }
-
-    :global(.dark) .tool-link:hover {
-      border-color: var(--color-primary-500, #1a6489);
-      box-shadow: none;
-    }
-
-    .tool-title {
-      color: var(--color-neutral-900, #0f1720);
-      font-size: 0.9rem;
+    .tr-h2 {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-gap-xs);
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-xl);
       font-weight: 700;
     }
-
-    :global(.dark) .tool-title {
-      color: #fff;
+    .tr-h2-icon,
+    .tr-item-icon,
+    .tr-status-icon svg,
+    .tr-flag svg,
+    .tr-logo--icon svg {
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tr-h2-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--ds-brand);
+    }
+    .tr-intro {
+      margin: var(--ds-gap-sm) 0 0;
+      color: var(--ds-text-muted);
+    }
+    .tr-meta {
+      margin: var(--ds-gap-sm) 0 0;
+      font-size: var(--ds-text-xs);
+      color: var(--ds-text-muted);
+    }
+    .tr-meta #alerts-updated {
+      display: block;
     }
 
-    .tool-subtitle {
-      color: var(--color-neutral-600, #4a5060);
-      font-size: 0.76rem;
+    /* Live status: icon shape and text both change with the state. */
+    .tr-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ds-gap-xs);
+      margin: 0;
+      padding: 0.25rem 0.625rem;
+      border: 1px solid var(--ds-border-soft);
+      border-radius: var(--ds-radius-sm);
+      font-size: var(--ds-text-sm);
+      font-weight: 700;
+      color: var(--ds-text);
+      background: var(--ds-surface);
+    }
+    .tr-status-icon {
+      display: inline-flex;
+    }
+    .tr-status-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    .tr-status[data-state='ok'] {
+      color: var(--ds-success);
+      background: var(--ds-success-soft);
+      border-color: currentColor;
+    }
+    /* The warning ink clears 7:1 on white but not on its own soft fill, so
+       text stays in body ink and the warning colour goes to the icon and edge. */
+    .tr-status[data-state='alerts'] {
+      color: var(--ds-text);
+      background: var(--ds-warning-soft);
+      border-color: var(--ds-warning);
+    }
+    .tr-status[data-state='alerts'] .tr-status-icon {
+      color: var(--ds-warning);
     }
 
-    :global(.dark) .tool-subtitle {
-      color: var(--color-neutral-400, #8a92a1);
+    /* Alert rows */
+    .tr-alerts {
+      margin-top: var(--ds-gap-sm);
+    }
+    .tr-alerts :global(.tr-alert-list) {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tr-alerts :global(.tr-alert) {
+      max-width: none;
+      padding-block: var(--ds-gap-sm);
+      border-top: 1px solid var(--ds-border-soft);
+    }
+    .tr-alerts :global(.tr-alert:first-child) {
+      border-top: 0;
+    }
+    .tr-alerts :global(.tr-alert-meta) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-gap-xs);
+      margin: 0;
+      font-size: var(--ds-text-xs);
+      color: var(--ds-text-muted);
+    }
+    .tr-alerts :global(.tr-alert-agency) {
+      font-weight: 700;
+      color: var(--ds-text);
+    }
+    .tr-alerts :global(.tr-alert-time) {
+      padding-left: var(--ds-gap-xs);
+      border-left: 1px solid var(--ds-border-soft);
+    }
+    .tr-alerts :global(.tr-alert-title) {
+      margin: 0.125rem 0 0;
+      color: var(--ds-text);
+    }
+    .tr-alerts :global(.tr-alert-link) {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--ds-tap);
+      font-size: var(--ds-text-sm);
+      font-weight: 600;
+    }
+    .tr-alerts :global(.tr-empty),
+    .tr-empty {
+      margin: 0;
+      padding-block: var(--ds-gap);
+      color: var(--ds-text);
+    }
+    .tr-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--ds-tap);
+      margin-top: var(--ds-gap-xs);
+      padding: 0 var(--ds-gap-sm);
+      border: 2px solid var(--ds-border);
+      border-radius: var(--ds-radius);
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tr-more:hover {
+      background: var(--ds-surface-2);
     }
 
-    .transit-alerts {
-      border: 1px solid var(--color-neutral-200, #e2e5ea);
-      border-radius: 0.9rem;
-      background: rgba(255, 255, 255, 0.86);
-      padding: 1rem;
+    /* Rows shared by agencies, Clipper cards, and tools */
+    .tr-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tr-rows > li {
+      max-width: none;
     }
 
-    .agency-logo-wrap {
+    .tr-agency {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-gap-xs) var(--ds-gap-md);
+      padding-block: var(--ds-gap-sm);
+      border-bottom: 1px solid var(--ds-border-soft);
+    }
+    .tr-agency-id {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-gap-xs) var(--ds-gap-sm);
+      min-width: 0;
+    }
+    .tr-logo {
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0.25rem;
       overflow: hidden;
+      /* Agency marks are drawn for a white ground, so the tile stays white in
+         dark mode too. */
+      background: #ffffff;
+      border: 1px solid var(--ds-border-soft);
+      border-radius: var(--ds-radius-sm);
     }
-
+    .tr-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .tr-logo--icon {
+      background: var(--ds-surface);
+      color: var(--ds-text);
+    }
+    .tr-logo--icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
     .agency-logo-fallback {
       display: none;
       position: absolute;
       inset: 0;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: var(--ds-text-xs);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--color-neutral-700, #3b3f47);
-      background: #f5f7fb;
+      color: #0b0c0c;
+      background: #ffffff;
     }
-
     .agency-logo-wrap.is-broken img {
       display: none;
     }
-
     .agency-logo-wrap.is-broken .agency-logo-fallback {
       display: flex;
     }
-
-    :global(.dark) .transit-alerts {
-      border-color: var(--color-neutral-700, #3b3f47);
-      background: rgba(26, 36, 51, 0.9);
+    .tr-agency-name {
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-lg);
+      font-weight: 700;
+    }
+    .tr-agency-meta {
+      margin: 0;
+      font-size: var(--ds-text-xs);
+      color: var(--ds-text-muted);
+    }
+    .tr-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin: 0;
+      padding: 0.125rem 0.5rem;
+      border: 1px solid var(--ds-warning);
+      border-radius: var(--ds-radius-sm);
+      font-size: var(--ds-text-xs);
+      font-weight: 600;
+      color: var(--ds-text);
+      background: var(--ds-warning-soft);
+    }
+    .tr-flag svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--ds-warning);
+    }
+    .tr-agency-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--ds-gap-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tr-agency-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--ds-tap);
+      min-width: var(--ds-tap);
+      font-weight: 600;
     }
 
-    :global(.dark) .agency-logo-fallback {
-      color: var(--color-neutral-300, #c4ccd8);
-      background: var(--color-neutral-700, #3b3f47);
+    .tr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--ds-gap-sm);
+      padding-block: var(--ds-gap);
+      border-bottom: 1px solid var(--ds-border-soft);
+    }
+    .tr-item-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-top: 0.6rem;
+      color: var(--ds-text);
+    }
+    .tr-item-title {
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-lg);
+      font-weight: 700;
+    }
+    .tr-item-title a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--ds-tap);
+    }
+    .tr-item-who {
+      margin: 0;
+      font-size: var(--ds-text-sm);
+      font-weight: 600;
+      color: var(--ds-text);
+    }
+    .tr-item-desc {
+      margin: 0.125rem 0 0;
+      font-size: var(--ds-text-sm);
+      color: var(--ds-text-muted);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .tool-link,
-      .tool-link:hover {
-        transition: none;
-        transform: none;
-        box-shadow: none;
+    @media (min-width: 48rem) {
+      .tr-rows--two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--ds-gap-lg);
+      }
+      .tr-rows--three {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--ds-gap-lg);
+      }
+    }
+
+    @media (forced-colors: active) {
+      .tr-status,
+      .tr-flag,
+      .tr-logo {
+        border: 1px solid CanvasText;
       }
     }
   </style>

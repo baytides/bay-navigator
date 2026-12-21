@@ -63,8 +63,6 @@ const NON_PROGRAM_FILES = new Set([
   'quick-answers.yml',
   'datasf-services.yml',
   'assistant-system-prompt.ts',
-  'carl-knowledge.ts',
-  'carl-responses.ts',
 ]);
 
 function programDataFiles(dir) {

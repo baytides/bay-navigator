@@ -59,30 +59,42 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-6 mb-6">
             <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">
-              Income Limits (2026)
+              Income Limits (April 2026 to March 2027)
             </h3>
             <ul class="space-y-2 text-neutral-700 dark:text-neutral-300">
               <li>
-                • <strong>Adults (19-64):</strong> Up to $21,597/year individual, $44,367/year
-                family of 4 (138% FPL)
+                • <strong>Adults (19-64):</strong> Up to $1,835/month for one person, $3,795/month
+                for a family of 4 (138% FPL)
               </li>
               <li>
-                • <strong>Children (0-18):</strong> Up to $85,519/year family of 4 (266% FPL)
+                • <strong>Children (0-18):</strong> Up to $7,315/month for a family of 4 (266% FPL)
               </li>
               <li>
-                • <strong>Pregnant women:</strong> Up to $45,050/year if single (213% FPL)
+                • <strong>Pregnant people:</strong> Full coverage up to 213% FPL. The Medi-Cal
+                Access Program covers pregnancy up to 322% FPL.
               </li>
               <li>
-                • <strong>Seniors/Disabled:</strong> Similar to adult limits, with some variations
+                • <strong>Seniors/Disabled:</strong> Up to 138% FPL, with an asset limit (see below)
               </li>
             </ul>
           </div>
 
           <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-6 mb-6">
-            <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">Asset Limits (2026)</h3>
+            <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">
+              Asset Limits (Since January 1, 2026)
+            </h3>
+            <p class="text-neutral-700 dark:text-neutral-300 mb-3">
+              The asset test applies to adults 65 and older, people who are blind or disabled,
+              long-term care, and the Medicare Savings Programs. Most adults under 65, children, and
+              pregnant people have no asset test.
+            </p>
             <ul class="space-y-2 text-neutral-700 dark:text-neutral-300">
               <li>• Individual: $130,000</li>
               <li>• Each additional household member: +$65,000</li>
+              <li>
+                • A lower limit of $21,000 for one person or $31,000 for a couple starts no sooner
+                than July 1, 2027
+              </li>
               <li class="text-sm text-neutral-600 dark:text-neutral-300">
                 (Home, one vehicle, and retirement accounts generally not counted)
               </li>
@@ -91,10 +103,38 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-4 rounded-r-lg mb-6">
             <p class="text-neutral-700 dark:text-neutral-300">
-              <strong>2026 Immigration Changes:</strong> Adults applying after January 1, 2026 with
-              unsatisfactory immigration status receive restricted Medi-Cal (emergency/pregnancy
-              only). Children and pregnant individuals remain eligible for full-scope regardless of
-              status.
+              <strong>2026 Immigration Changes:</strong> Since January 1, 2026, adults 19 and older
+              with unsatisfactory immigration status cannot newly enroll in full-scope Medi-Cal. New
+              applicants in this group get restricted Medi-Cal, which covers emergencies, pregnancy,
+              and long-term care. Children under 19, pregnant people, former foster youth under 26,
+              and current members keep full coverage. Full dental coverage for adults in this group
+              ends July 1, 2027.
+              <a
+                href="https://dhcs.ca.gov/medi-cal/updates/medi-cal-changes/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-primary-700 dark:text-primary-300 hover:underline"
+              >
+                DHCS: Medi-Cal changes
+              </a>
+            </p>
+          </div>
+
+          <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-4 rounded-r-lg mb-6">
+            <p class="text-neutral-700 dark:text-neutral-300">
+              <strong>Work Requirements (2027):</strong> Starting January 1, 2027, many adults 19 to
+              64 who do not care for a child age 13 or younger must show 80 hours a month of work,
+              school, job training, or volunteering, or earn at least $580 a month, to keep
+              Medi-Cal. California has asked to delay this rule until July 2027. Ask your county
+              office about exemptions.
+              <a
+                href="https://dhcs.ca.gov/medi-cal/updates/medi-cal-changes/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-primary-700 dark:text-primary-300 hover:underline"
+              >
+                DHCS: Medi-Cal changes
+              </a>
             </p>
           </div>
 
@@ -155,8 +195,15 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             </h3>
             <ul class="space-y-2 text-neutral-700 dark:text-neutral-300">
               <li>• Income above Medi-Cal limits but need help with premiums</li>
+              <li>
+                • Income up to 400% FPL for federal help in 2027: $63,840/year for one person,
+                $132,000/year for a family of 4
+              </li>
               <li>• No affordable employer coverage available</li>
-              <li>• U.S. citizen or lawfully present immigrant</li>
+              <li>
+                • U.S. citizen, lawful permanent resident, Cuban or Haitian entrant, or COFA migrant
+                (2027 rule for federal help)
+              </li>
               <li>• California resident</li>
             </ul>
           </div>
@@ -171,14 +218,26 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                 • <strong>Cost-Sharing Reductions:</strong> Lower deductibles and copays (Silver
                 plans)
               </li>
-              <li>• Many Bay Area residents pay $0-50/month with subsidies</li>
+              <li>
+                • <strong>California Premium Subsidy:</strong> Extra state help for incomes up to
+                200% FPL ($31,920/year for one person) in 2027
+              </li>
             </ul>
           </div>
 
           <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">Enrollment Periods</h3>
           <ul class="space-y-2 text-neutral-700 dark:text-neutral-300 mb-4">
             <li>
-              • <strong>Open Enrollment:</strong> November 1 - January 31 each year
+              • <strong>Open Enrollment:</strong> November 1, 2026, to January 31, 2027. Choose a
+              plan by December 31 for coverage that starts January 1.
+              <a
+                href="https://www.coveredca.com/press-releases/covered-california-s-open-enrollment-2027-amid-federal-changes-covered-california-continues-to"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-primary-700 dark:text-primary-300 hover:underline"
+              >
+                Covered California
+              </a>
             </li>
             <li>
               • <strong>Special Enrollment:</strong> After qualifying life events (job loss, move,
@@ -245,7 +304,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                 • <strong>Part A (Hospital):</strong> Usually premium-free if you worked 10+ years
               </li>
               <li>
-                • <strong>Part B (Medical):</strong> Monthly premium (~$175/month in 2026)
+                • <strong>Part B (Medical):</strong> Monthly premium ($209.40/month in 2027)
               </li>
               <li>
                 • <strong>Part C (Medicare Advantage):</strong> Private plan alternative

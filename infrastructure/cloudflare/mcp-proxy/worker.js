@@ -29,7 +29,7 @@ const CORS = {
 };
 
 export default {
-  async fetch(request) {
+  async fetch(request, env = {}) {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') {
@@ -51,6 +51,12 @@ export default {
     if (clientIp) headers.set('X-Forwarded-For', clientIp);
     headers.set('X-Forwarded-Host', url.host);
     headers.set('X-Forwarded-Proto', 'https');
+    // Prove to the Function that this request came through the Worker, so it
+    // believes the forwarded client address. A client-supplied copy is never
+    // passed on. Set with: wrangler secret put CARL_PROXY_SECRET (and the same
+    // value as the CARL_PROXY_SECRET app setting on the Function App).
+    headers.delete('x-carl-proxy-secret');
+    if (env.CARL_PROXY_SECRET) headers.set('x-carl-proxy-secret', env.CARL_PROXY_SECRET);
 
     let upstream;
     try {
@@ -61,7 +67,7 @@ export default {
         // Do not let the platform buffer an SSE stream while it waits for an end.
         redirect: 'manual',
       });
-    } catch (err) {
+    } catch {
       // Say which hop failed. A bare 502 here sends people hunting in the wrong
       // codebase, because the MCP server itself is fine.
       return new Response(
@@ -69,7 +75,8 @@ export default {
           jsonrpc: '2.0',
           error: {
             code: -32000,
-            message: `Bay Navigator MCP is unreachable at the origin (${err.message}). The proxy is healthy; the Function App is not responding.`,
+            message:
+              'Bay Navigator MCP is unreachable at the origin. The proxy is healthy; the Function App is not responding.',
           },
           id: null,
         }),

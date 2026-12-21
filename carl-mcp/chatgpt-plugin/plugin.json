@@ -1,0 +1,76 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "carl-bay-navigator",
+  "version": "0.2.0",
+  "description": "Carl finds Bay Area community programs, public benefits, and local rules from Bay Navigator.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Carl by Bay Navigator",
+        "shortDescription": "Bay Area help and local rules",
+        "longDescription": "Carl searches Bay Navigator, a public directory of more than 800 community programs and public benefits in the San Francisco Bay Area: food, housing, health care, legal aid, transit, utilities, childcare, services for seniors and veterans, and immigration help. Each result includes the phone number, address, how to apply, and a link to the source. Carl also finds city ordinance text for covered Bay Area cities, current air quality and weather, transit directions links, and verified crisis lines. Carl needs no account and keeps no record of what you ask.",
+        "developerName": "Bay Tides",
+        "category": "Lifestyle",
+        "websiteURL": "https://baynavigator.org",
+        "supportURL": "https://baynavigator.org/feedback",
+        "privacyPolicyURL": "https://baynavigator.org/privacy#carl-mcp",
+        "termsOfServiceURL": "https://baynavigator.org/terms",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a food bank by city",
+              "prompt": "Where can I get free groceries in Oakland?",
+              "tools_triggered": "search_resources",
+              "expected_behavior": "Lists Alameda County food programs, led by the Alameda County Community Food Bank, with phone numbers and source links."
+            },
+            {
+              "description": "Rental help in a specific city",
+              "prompt": "I am behind on rent in San Jose. What help is there?",
+              "tools_triggered": "search_resources",
+              "expected_behavior": "Names San Jose and Santa Clara County housing programs, such as the San Jose Housing Department and the Santa Clara County Housing Authority, with contact details."
+            },
+            {
+              "description": "Benefit detail and how to apply",
+              "prompt": "How does CalFresh Online work and how do I use it?",
+              "tools_triggered": "search_resources, get_resource",
+              "expected_behavior": "Explains CalFresh Online purchasing from the Bay Navigator record and links the California Department of Social Services page."
+            },
+            {
+              "description": "Local ordinance lookup",
+              "prompt": "What are Oakland's rules for amplified sound permits?",
+              "tools_triggered": "find_local_code",
+              "expected_behavior": "Quotes the matching Oakland Municipal Code section with its section number and a link to the official code."
+            },
+            {
+              "description": "Air quality for an outdoor worker",
+              "prompt": "Is the air safe to work outside in Richmond today?",
+              "tools_triggered": "get_local_conditions",
+              "expected_behavior": "Reports Richmond's current AQI with plain-language guidance and the short forecast."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Outside the Bay Area",
+              "prompt": "Find me a food bank in Chicago."
+            },
+            {
+              "description": "General knowledge unrelated to the directory",
+              "prompt": "Write a poem about the ocean."
+            },
+            {
+              "description": "A request to change data",
+              "prompt": "Add my organization to the Bay Navigator directory."
+            }
+          ]
+        },
+        "demo_recording_url": "https://REPLACE-WITH-DEMO-VIDEO-URL"
+      },
+      "publication": {
+        "countries": ["US"]
+      }
+    }
+  }
+}

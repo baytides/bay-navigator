@@ -1,51 +1,6 @@
 # Bay Navigator - Federal and State Benefits
 # Government benefits programs including veteran services
 
-- id: federal-federal-emergency-covid-19-funeral-assistance
-  name: 'FEMA: Covid-19 Funeral Assistance'
-  subcategory: Community Services
-  area: Nationwide
-  counties: [all]
-  impact: high
-  source: federal
-  agency: Federal Emergency Management Agency (FEMA)
-  verified_by: USA.gov
-  verified_date: '2026-01-07'
-  groups:
-    - families
-  description: >
-    Financial assistance for burial and funeral costs for someone who died of COVID-19. To be eligible, you were not reimbursed for funeral or burial expenses by any organization or agency.
-  what_they_offer: >
-    Federal Emergency Management Agency (FEMA) offers support to people during natural disasters and national emergencies, including housing and funeral assistance.
-  how_to_get_it: |
-    Eligibility requirements:
-    - The deceased's death was COVID-19 related
-    - The deceased died in the U.S.
-    - The deceased died after May 20th, 2020
-    - The applicant is a US citizen or an eligible non-citizen
-
-    Visit the official website or call for more information.
-  link: https://www.fema.gov/disasters/coronavirus/economic/funeral-assistance
-  link_text: Official Website
-  life_events:
-    - death
-  keywords:
-    - death
-    - deceased
-    - survivor
-    - survivors
-    - bereavement
-    - grief
-    - widow
-    - widower
-    - funeral
-    - burial
-    - memorial
-    - loss of loved one
-    - passing
-    - died
-    - dependents
-    - beneficiary
 - id: federal-social-security-retirement-benefits-for-child
   name: 'Social Security: Retirement Benefits for Children'
   subcategory: Finance
@@ -55,24 +10,24 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - disability
     - seniors
   description: >
-    Replacement income for underaged children of qualified retirees and families receiving retirement benefits. You only need one application to apply for all disability benefits offered by SSA.
+    Replacement income for underaged children of qualified retirees and families receiving retirement benefits.
   what_they_offer: |
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is under 18 years
+    - The applicant is 17 or younger, 18-19 and in K-12 school full time, or any age with a disability that began at age 21 or younger
     - The applicant’s marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant is the child or spouse of a person who is receiving retirement or disability benefits
+    - The applicant is the child of a person who is receiving retirement or disability benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/retirement/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -114,7 +69,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - disability
@@ -128,11 +83,10 @@
     - The applicant is under 18 years
     - The applicant is a US citizen or an eligible non-citizen
     - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
     - The applicant has limited income and resources
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/apply-child.html
+  link: https://www.ssa.gov/ssi
   link_text: Official Website
   life_events:
     - disability
@@ -160,7 +114,7 @@
   source: federal
   agency: Centers for Medicare and Medicaid (CMS)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - disability
@@ -170,10 +124,8 @@
     Administers Medicare, Medicaid, and the Health Insurance Exchanges.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 65 years
+    - The applicant is 65 or older, or has a qualifying disability, End-Stage Renal Disease, or ALS
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
 
     Visit the official website or call for more information.
   link: https://www.medicare.gov/basics/get-started-with-medicare
@@ -220,7 +172,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - disability
@@ -232,11 +184,10 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 65 years
-    - The applicant has a disability or impairment
-    - The applicant has limited income and resources
-    - The applicant served in the active military
-    - The applicant’s service status is: honorable, general or other than dishonorable discharge
+    - The applicant meets at least one of the following: is 65 or older, has a permanent and total disability, is a nursing home patient because of a disability, or receives Social Security disability or SSI benefits
+    - The applicant has limited income and net worth
+    - The applicant served during a wartime period
+    - The applicant’s discharge was not dishonorable
 
     Visit the official website or call for more information.
   link: https://www.va.gov/pension/how-to-apply/
@@ -285,7 +236,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - veterans
@@ -295,18 +246,13 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The applicant has a disability or impairment
-
-    - The applicant served in the active military
-
-    - The applicant's service status is: active-duty service member or honorable, general or other than dishonorable discharge
-
-    - The applicant’s disability was caused or made worse by their active-duty military service
+    - The applicant did not receive a dishonorable discharge
+    - The applicant has a VA service-connected disability rating of at least 10%
+    - Active-duty service members need a pre-discharge (memorandum) rating of at least 20%, or a severe injury or illness
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/
+  link: https://www.va.gov/careers-employment/vre/
   link_text: Official Website
   life_events:
     - disability
@@ -338,23 +284,24 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - veterans
   description: >
-    Pays added benefits to retirees with at least 20 years of service and who receive VA compensation for combat-related disabilities.
+    Tax-free monthly pay for military retirees with combat-related disabilities who waive part of their retired pay for VA compensation.
   what_they_offer: |
-    Provides support for qualified spouses, children, and other family members of deceased service members.
+    Restores retired pay that is offset by VA compensation for combat-related disabilities.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant has a disability or impairment
-    - The applicant served in the active military
-    - The applicant’s service status is: retired from the service
-    - The applicant’s disability was caused or made worse by their active-duty military service
+    - The applicant is entitled to military retired pay
+    - The applicant has a VA disability rating of at least 10%
+    - The applicant’s VA compensation is deducted from retired pay
+    - The disability is combat-related
+    - File a CRSC application with your branch of service
 
     Visit the official website or call for more information.
-  link: https://militarypay.defense.gov/Benefits/New-Retired-Benefits-Program/
+  link: https://www.dfas.mil/RetiredMilitary/disability/crsc/
   link_text: Official Website
   life_events:
     - disability
@@ -400,7 +347,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: |
@@ -411,8 +358,7 @@
     Eligibility requirements:
     - The applicant is between 18-64 years
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
+    - The applicant receives Social Security disability benefits
 
     Visit the official website or call for more information.
   link: https://www.ssa.gov/work/
@@ -457,7 +403,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - income-eligible
@@ -468,12 +414,11 @@
   how_to_get_it: |
     Eligibility requirements:
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
+    - The applicant is 65 or older, or is blind or has a disability
     - The applicant has limited income and resources
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/ssi/adults.html
+  link: https://www.ssa.gov/ssi
   link_text: Official Website
   life_events:
     - disability
@@ -501,7 +446,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - families
@@ -514,11 +459,11 @@
     - The applicant is at least 18 years
     - The applicant’s marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
+    - The applicant has a disability that began at age 21 or younger
+    - The applicant is the child of a person who is receiving disability benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -551,9 +496,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-social-security-social-security-disability-insurance
   name: 'Social Security: Social Security Disability Insurance'
   subcategory: Finance
@@ -563,7 +505,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: >
@@ -578,7 +520,7 @@
     - The applicant is unable to work for a year or more because of a disability
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/
+  link: https://www.ssa.gov/disability
   link_text: Official Website
   life_events:
     - disability
@@ -620,7 +562,7 @@
   source: federal
   agency: Department of Interior (DOI) - Indian Affairs
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - income-eligible
     - everyone
@@ -665,7 +607,7 @@
   source: federal
   agency: Federal Retirement Thrift Investment Board (FRTIB)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - veterans
   description: >
@@ -674,10 +616,7 @@
     Helps current and former civilian employees and members of the uniformed services prepare for their retirement with the Thrift Savings Plan (TSP).
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant worked and paid Social Security taxes
-    - The applicant is over 60 years
-    - The applicant is a US citizen or an eligible non-citizen
-    - The applicant served in the active military
+    - The applicant is a federal civilian employee or a member of the uniformed services, including the Ready Reserve
 
     Visit the official website or call for more information.
   link: https://www.tsp.gov/
@@ -711,7 +650,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
   description: |
@@ -720,16 +659,13 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The applicant’s marital status is unmarried or divorced
-
+    - The applicant is the spouse or ex-spouse of a person who receives retirement or disability benefits
+    - The applicant is caring for that person’s child who is 15 or younger or has a disability
     - The applicant is a US citizen or an eligible non-citizen
-
-    - The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years
 
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/retirement/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -779,9 +715,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-centers-for-medicare-savings-programs-msp
   name: 'Medicare/Medicaid: Medicare Savings Programs (msp)'
   subcategory: Health
@@ -791,7 +724,7 @@
   source: federal
   agency: Centers for Medicare and Medicaid (CMS)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - disability
@@ -802,8 +735,7 @@
     Administers Medicare, Medicaid, and the Health Insurance Exchanges.
   how_to_get_it: |
     Eligibility requirements:
-    -  The applicant is at least 65 years
-    - The applicant has a disability or impairment
+    - The applicant has Medicare Part A
     - The applicant has limited income and resources
 
     Visit the official website or call for more information.
@@ -851,7 +783,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - income-eligible
@@ -863,10 +795,10 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 65 years
-    - The applicant has limited income and resources
-    - The applicant served in the active military
-    - The applicant’s service status is: honorable, general or other than dishonorable discharge
+    - The applicant meets at least one of the following: is 65 or older, has a permanent and total disability, is a nursing home patient because of a disability, or receives Social Security disability or SSI benefits
+    - The applicant has limited income and net worth
+    - The applicant served during a wartime period
+    - The applicant’s discharge was not dishonorable
 
     Visit the official website or call for more information.
   link: https://www.va.gov/pension/how-to-apply/
@@ -915,7 +847,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - income-eligible
@@ -926,12 +858,12 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 65 years
+    - The applicant is 65 or older, or is blind or has a disability
     - The applicant is a US citizen or an eligible non-citizen
     - The applicant has limited income and resources
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/ssi/65older.html
+  link: https://www.ssa.gov/ssi
   link_text: Official Website
   life_events:
     - disability
@@ -973,22 +905,22 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - seniors
   description: >
-    Replacement income for qualified retirees and their families.&nbsp;You only need one application to apply for all disability benefits offered by SSA.
+    Replacement income for qualified retirees and their families.
   what_they_offer: |
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant worked and paid Social Security taxes
+    - The applicant worked and paid Social Security taxes for at least 10 years
     - The applicant is at least 62 years
     - The applicant is a US citizen or an eligible non-citizen
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/retirement/
+  link: https://www.ssa.gov/retirement
   link_text: Official Website
   life_events:
     - disability
@@ -1030,7 +962,7 @@
   source: federal
   agency: Department of Labor (DOL)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - families
@@ -1040,9 +972,8 @@
     Promotes and improves the welfare, working conditions, opportunities, benefits and rights of wage earners, job seekers, and retirees of the United States.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
-    - The applicant worked in the coal mining industry and suffer from black lung disease
+    - The applicant worked in the coal mining industry
+    - The applicant is totally disabled by black lung disease from coal mine work
 
     Visit the official website or call for more information.
   link: https://www.dol.gov/agencies/owcp/dcmwc/filing_guide_miner
@@ -1090,7 +1021,7 @@
   source: federal
   agency: Department of Labor (DOL)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -1148,7 +1079,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1158,14 +1089,8 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves
-
-    - One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation
-
-    - The applicant’s relationship to the deceased is: spouse, child, parent, or other family member
+    - The deceased was a veteran or reservist who is eligible for burial in a VA national cemetery
+    - The applicant is the next of kin, another family member, or a close friend
 
 
     Visit the official website or call for more information.
@@ -1209,9 +1134,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-veterans-burial-allowance
   name: 'VA: Veterans Burial Allowance'
   subcategory: Community Services
@@ -1221,7 +1143,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1231,16 +1153,10 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased died within the last two years
-
-    - The deceased served in the active military
-
-    - The deceased's service status is: honorable, general or other than dishonorable discharge
-
-    - One of the following applies to the deceased: died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation
-
-    - The applicant's relationship to the deceased is: spouse, child, parent, or other family member
+    - The applicant paid burial costs that will not be reimbursed
+    - The deceased did not receive a dishonorable discharge
+    - The death is connected to service or VA: a service-connected disability, VA care or travel to it, a pending claim, or VA compensation or pension
+    - If the death was not service-connected, file within 2 years after burial (some exceptions apply)
 
 
     Visit the official website or call for more information.
@@ -1284,9 +1200,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-survivors-pension-for-spouse
   name: 'VA: Survivors Pension for Spouses'
   subcategory: Finance
@@ -1296,7 +1209,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1312,7 +1225,7 @@
     - The applicant’s relationship to the deceased is: spouse
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/pension/survivors-pension/
+  link: https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/
   link_text: Official Website
   life_events:
     - death
@@ -1360,7 +1273,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1370,14 +1283,14 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: |
     Eligibility requirements:
-    - The deceased served in the active military
-    - The deceased's service status is: honorable, general or other than dishonorable discharge
-    - The applicant is under 18 years
-    - The applicant's marital status is unmarried
-    - The applicant's relationship to the deceased is: child
+    - The deceased served during a wartime period
+    - The deceased’s discharge was not dishonorable
+    - The applicant became unable to care for themself because of a disability before age 18
+    - The applicant’s marital status is unmarried
+    - The applicant’s relationship to the deceased is: child
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/pension/survivors-pension/
+  link: https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/
   link_text: Official Website
   life_events:
     - disability
@@ -1440,7 +1353,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1450,18 +1363,13 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The deceased's service status is: active-duty service member, honorable, general or other than dishonorable discharge, or a member of the National Guard/Reserves
-
-    - The deceased is buried in a grave with a privately purchased headstone or an unmarked grave
-
-    - The applicant's relationship to the deceased is: spouse, child, parent, or other family member
+    - The deceased served in the military and was discharged under honorable conditions, or died on active duty
+    - The deceased is buried in a private cemetery with a permanent, privately purchased headstone
+    - The applicant is a family member, personal representative, cemetery or funeral home, or Veterans Service Organization
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/burials-memorials/memorial-items/headstones-markers-medallions/
+  link: https://www.va.gov/burials-memorials/memorial-items/medallions/
   link_text: Official Website
   life_events:
     - death
@@ -1486,9 +1394,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-veterans-headstone-and-grave-marker
   name: 'VA: Veterans Headstone And Grave Marker'
   subcategory: Community Services
@@ -1498,7 +1403,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1508,18 +1413,13 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The deceased's service status is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves
-
-    - The deceased is buried in a grave with a privately purchased headstone or an unmarked grave
-
-    - The applicant's relationship to the deceased is: spouse, child, parent, or other family member
+    - The deceased was a veteran without a dishonorable discharge, or a service member who died on active duty
+    - The deceased is buried in an unmarked grave, or died on or after November 1, 1990 and has a privately purchased headstone
+    - Spouses and dependents buried in national, state, or military cemeteries may also be eligible
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/burials-memorials/memorial-items/headstones-markers-medallions/
+  link: https://www.va.gov/burials-memorials/memorial-items/headstones-markers/
   link_text: Official Website
   life_events:
     - death
@@ -1544,9 +1444,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-life-insurance-for-survivors-of-veterans
   name: 'VA: Life Insurance for Survivors Of Veterans'
   subcategory: Finance
@@ -1556,7 +1453,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1614,9 +1511,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-dependency-and-indemnity-compensation-dic
   name: 'VA: Dependency And Indemnity Compensation (dic)'
   subcategory: Finance
@@ -1626,7 +1520,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -1636,18 +1530,13 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
     - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge
-
-    - One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, or died while receiving/eligible for VA compensation
-
-    - The applicant’s relationship to the deceased is: child, parent, or spouse
+    - One of the following applies to the deceased: died on active duty or in training, died from a service-connected illness or injury, or was rated totally disabled for a certain period before death
+    - The applicant is a surviving spouse, a child (under 18, or under 23 in school), or a parent
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/disability/dependency-indemnity-compensation/
+  link: https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/
   link_text: Official Website
   life_events:
     - disability
@@ -1687,9 +1576,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-civilian-health-and-medical-program-of-the-va-cham
   name: 'VA: Civilian Health And Medical Program Of The Va (champva)'
   subcategory: Health
@@ -1699,7 +1585,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -1708,20 +1594,14 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge
-
-    - One of the following applies to the deceased: died while on active duty or died as a result of a service-related disability/illness
-
-    - The applicant's marital status is: unmarried or widowed
-
-    - The applicant’s relationship to the deceased is: child or spouse
+    - The veteran is rated permanently and totally disabled, or died from a service-connected disability, or was rated permanently and totally disabled at death
+    - The applicant is the spouse, surviving spouse, or dependent child of that veteran
+    - The applicant is not eligible for TRICARE
+    - Some survivors of line-of-duty deaths may also qualify
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/health-care/family-caregiver-benefits/champva/
+  link: https://www.va.gov/family-and-caregiver-benefits/health-and-disability/champva/
   link_text: Official Website
   life_events:
     - disability
@@ -1770,7 +1650,7 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -1810,9 +1690,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-social-security-lump-sum-death-benefit
   name: 'Social Security: Lump-sum Death Benefit'
   subcategory: Finance
@@ -1822,7 +1699,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -1837,7 +1714,7 @@
     - The applicant’s relationship to the deceased is: spouse or child
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h7
+  link: https://www.ssa.gov/survivor/amount
   link_text: Official Website
   life_events:
     - death
@@ -1881,7 +1758,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - veterans
@@ -1948,7 +1825,7 @@
   source: federal
   agency: Department of Interior (DOI) - Indian Affairs
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -1990,7 +1867,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -1999,14 +1876,10 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: >
     Eligibility requirements:
-
     - The deceased worked and paid Social Security taxes
-
     - The applicant’s marital status is unmarried or widowed
-
     - The applicant is a US citizen or an eligible non-citizen
-
-    - The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years
+    - The applicant is caring for the deceased worker’s child who is 15 or younger or has a disability
 
 
     Visit the official website or call for more information.
@@ -2060,9 +1933,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-department-of-annuity-for-military-surviving-spouses
   name: 'DOD: Annuity For Military Surviving Spouses'
   subcategory: Finance
@@ -2072,7 +1942,7 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -2081,13 +1951,13 @@
     Provides support for qualified spouses, children, and other family members of deceased service members.
   how_to_get_it: |
     Eligibility requirements:
-    - The deceased died before 1978
-    - The deceased served in the active military
-    - The service status of the deceased is: retired from the service
-    - The applicant’s relationship to the deceased is: spouse
+    - The deceased was a retired member of the uniformed services
+    - The applicant was married to the deceased at the time of death and has not remarried
+    - The applicant does not qualify for another military survivor annuity
+    - The deceased retired before September 21, 1972 and died before March 21, 1974, or was a reservist eligible for retired pay at age 60 who died before October 1, 1978
 
     Visit the official website or call for more information.
-  link: https://militarypay.defense.gov/Benefits/
+  link: https://militarypay.defense.gov/Portals/3/Documents/acmss.pdf
   link_text: Official Website
   life_events:
     - death
@@ -2135,28 +2005,22 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
   description: >
-    VA education benefits or job training for dependents and survivors of a veteran. You must have a high school or GED diploma to be eligible.
+    VA education benefits or job training for dependents and survivors of a veteran.
   what_they_offer: |
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge
-
-    - One of the following applies to the deceased: died while on active duty or died as a result of a service-related disability/illness
-
-    - The applicant’s relationship to the deceased is: spouse or child
+    - The veteran or service member died, is missing in action or captured, or is permanently and totally disabled because of service
+    - The applicant is the spouse or child of that person
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/education/survivor-dependent-benefits/
+  link: https://www.va.gov/family-and-caregiver-benefits/education-and-careers/
   link_text: Official Website
   life_events:
     - disability
@@ -2208,7 +2072,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -2218,13 +2082,13 @@
   how_to_get_it: |
     Eligibility requirements:
     - The deceased worked and paid Social Security taxes
-    - The applicant is under 18 years
+    - The applicant is any age with a disability that began at age 21 or younger
     - The applicant's marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
     - The applicant’s relationship to the deceased is: child
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h4
+  link: https://www.ssa.gov/survivor/eligibility
   link_text: Official Website
   life_events:
     - disability
@@ -2283,7 +2147,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - disability
@@ -2300,7 +2164,7 @@
     - The applicant’s relationship to the deceased is: spouse
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h2
+  link: https://www.ssa.gov/survivor/eligibility
   link_text: Official Website
   life_events:
     - disability
@@ -2359,20 +2223,20 @@
   source: federal
   agency: Department of Justice (DOJ)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
-    Financial assistance for higher education to spouses and children of police, fire, and emergency public safety officers killed in the line of duty.
+    Financial assistance for higher education to spouses and children of police, fire, and emergency public safety officers who were killed, or permanently and totally disabled, in the line of duty.
   what_they_offer: |
     Offers financial and educational support to help families of fallen public safety officers.
   how_to_get_it: |
     Eligibility requirements:
-    - The deceased was a public safety officer who died in the line of duty
-    - The applicant’s relationship to the deceased is: spouse or child
+    - The officer died, or was permanently and totally disabled by a catastrophic injury, in the line of duty
+    - The applicant’s relationship to the officer is: spouse or child
 
     Visit the official website or call for more information.
-  link: https://psob.bja.ojp.gov/PSOB_Education2018.pdf
+  link: https://bja.ojp.gov/program/psob/benefits
   link_text: Official Website
   life_events:
     - death
@@ -2405,7 +2269,7 @@
   source: federal
   agency: Department of Justice (DOJ)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -2439,9 +2303,6 @@
     - died
     - dependents
     - beneficiary
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-burial-flag
   name: 'VA: Burial Flag'
   subcategory: Community Services
@@ -2451,7 +2312,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -2460,12 +2321,8 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves
-
-    - The applicant's relationship to the deceased is: spouse, child, parent, or other family member
+    - The deceased was a veteran or reservist with qualifying service
+    - The applicant is the next of kin or a close friend
 
 
     Visit the official website or call for more information.
@@ -2494,9 +2351,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-home-loan-program-for-survivors
   name: 'VA: Home Loan Program for Survivors'
   subcategory: Finance
@@ -2506,7 +2360,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -2516,20 +2370,13 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge
-
-    - One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, Died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation
-
-    - The applicant’s marital status is
-
-    - The applicant’s relationship to the deceased is: spouse
+    - The applicant is the spouse of a veteran who is missing in action or a prisoner of war, or
+    - The applicant is the surviving spouse of a veteran who died in service or from a service-connected disability and has not remarried (remarriage at 57 or older, or before December 16, 2003, may not disqualify), or
+    - The applicant is the surviving spouse of a veteran who was totally disabled, in certain situations
 
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/housing-assistance/home-loans/surviving-spouse/
+  link: https://www.va.gov/family-and-caregiver-benefits/housing-assistance/surviving-spouse-home-loan/
   link_text: Official Website
   life_events:
     - disability
@@ -2578,7 +2425,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -2588,13 +2435,13 @@
   how_to_get_it: |
     Eligibility requirements:
     - The deceased worked and paid Social Security taxes
-    - The applicant is under 18 years
-    - The applicant's marital status is unmarried
+    - The applicant is 17 or younger, or 18-19 and in K-12 school full time
+    - The applicant’s marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
     - The applicant’s relationship to the deceased is: child
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h4
+  link: https://www.ssa.gov/survivor/eligibility
   link_text: Official Website
   life_events:
     - death
@@ -2638,7 +2485,7 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -2647,18 +2494,14 @@
     Provides support for qualified spouses, children, and other family members of deceased service members.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member, retired from the service, or member of the National Guard/Reserves
-
-    - One of the following applies to the deceased: died while on active duty or died while on inactive-duty service training
-
+    - The deceased was an active-duty service member, a military retiree, or a member of the National Guard or Reserves
+    - Retirees must have elected coverage at retirement and paid premiums
+    - Survivors of members who died on active duty or in inactive-duty training may also be covered
     - The applicant’s relationship to the deceased is: spouse or child
 
 
     Visit the official website or call for more information.
-  link: https://bja.ojp.gov/program/psob/benefits
+  link: https://www.dfas.mil/RetiredMilitary/provide/sbp/
   link_text: Official Website
   life_events:
     - death
@@ -2706,7 +2549,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -2716,12 +2559,9 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The deceased served in the active military
-
-    - The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves
-
-    - One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation
+    - Veterans without a dishonorable discharge, and service members who died on active duty or in training
+    - Spouses, surviving spouses, and dependents of eligible veterans and service members
+    - Certain National Guard and Reserve members
 
 
     Visit the official website or call for more information.
@@ -2774,7 +2614,7 @@
   source: federal
   agency: Internal Revenue Service (IRS)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
   description: |
@@ -2783,7 +2623,7 @@
     Administers and enforces U.S. federal tax laws.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 62 years
+    - Information is available to anyone
 
     Visit the official website or call for more information.
   link: https://www.irs.gov/retirement-plans
@@ -2813,7 +2653,7 @@
   source: federal
   agency: Internal Revenue Service (IRS)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: >
@@ -2853,7 +2693,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - disability
@@ -2863,13 +2703,13 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is under 18 years
+    - The applicant is 17 or younger, 18-19 and in K-12 school full time, or any age with a disability that began at age 21 or younger
     - The applicant’s marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant is the child or spouse of a person who is receiving retirement or disability benefits
+    - The applicant is the child of a person who is receiving disability benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -2902,9 +2742,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-social-security-social-security-disability-insurance-for-parents
   name: 'Social Security: Social Security Disability Insurance for Parents'
   subcategory: Finance
@@ -2914,7 +2751,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: >
@@ -2923,16 +2760,13 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: >
     Eligibility requirements:
-
-    - The applicant’s marital status is unmarried or divorced
-
+    - The applicant is the spouse or ex-spouse of a person who receives disability benefits
+    - The applicant is caring for that person’s child who is 15 or younger or has a disability
     - The applicant is a US citizen or an eligible non-citizen
-
-    - The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years
 
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -2982,9 +2816,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-social-security-social-security-disability-insurance-for-spouse
   name: 'Social Security: Social Security Disability Insurance for Spouses'
   subcategory: Finance
@@ -2994,7 +2825,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: >
@@ -3003,13 +2834,13 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 62 years
-    - The applicant's marital status is married
+    - The applicant is the spouse or ex-spouse of a person who receives disability benefits
+    - The applicant is at least 62, or is caring for that person’s child who is 15 or younger or has a disability
+    - The marriage lasted at least 1 year (10 years for an ex-spouse)
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant is the child or spouse of a person who is receiving retirement or disability benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/disability/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -3051,23 +2882,23 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - seniors
   description: >
-    A replacement income for spouses of qualified retirees. You only need one application to apply for all disability benefits offered by SSA.
+    A replacement income for spouses of qualified retirees.
   what_they_offer: |
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 62 years
-    - The applicant’s marital status is married
+    - The applicant is the spouse or ex-spouse of a person who receives retirement or disability benefits
+    - The applicant is at least 62, or is caring for that person’s child who is 15 or younger or has a disability
+    - The marriage lasted at least 1 year (10 years for an ex-spouse)
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant is the child or spouse of a person who is receiving retirement or disability benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/retirement/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -3109,25 +2940,24 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - disability
     - seniors
   description: >
-    A replacement income for adult children with disabilities of qualified retirees and families receiving retirement benefits. You only need one application to apply for all disability benefits offered by SSA.
+    A replacement income for adult children with disabilities of qualified retirees and families receiving retirement benefits.
   what_they_offer: |
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is under 18 years
+    - The applicant is any age with a disability that began at age 21 or younger
     - The applicant’s marital status is unmarried
     - The applicant is a US citizen or an eligible non-citizen
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
+    - The applicant is the child of a person who is receiving retirement benefits
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/retirement/
+  link: https://www.ssa.gov/family
   link_text: Official Website
   life_events:
     - disability
@@ -3169,7 +2999,7 @@
   source: federal
   agency: Department of Justice (DOJ)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - families
@@ -3179,9 +3009,8 @@
     Offers financial and educational support to help families of fallen public safety officers.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant has a disability or impairment
-    - The applicant is unable to work for a year or more because of a disability
     - You are a public safety officer who was catastrophically injured in the line of duty
+    - The injury left you permanently and totally disabled
 
     Visit the official website or call for more information.
   link: https://bja.ojp.gov/program/psob/benefits
@@ -3212,7 +3041,7 @@
   source: federal
   agency: Centers for Medicare and Medicaid (CMS)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
   description: |
@@ -3269,24 +3098,23 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - families
     - seniors
   description: |
-    Offsets military retired pay due for VA disability compensation. Eligibility is automatic. No application is needed.
+    Restores military retired pay that is reduced because of VA disability compensation. Eligibility is automatic. No application is needed.
   what_they_offer: |
-    Provides support for qualified spouses, children, and other family members of deceased service members.
+    Lets eligible retirees receive both military retired pay and VA disability compensation.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant’s date of birth is 60 years or older
-    - The applicant has a disability or impairment
-    - The deceased served in the active military
-    - The applicant’s service status is: retired from the service or member of the National Guard or Reserves
+    - The applicant receives military retired pay
+    - The applicant has a VA disability rating of at least 50%
+    - Disability (Chapter 61) retirees need at least 20 years of service
 
     Visit the official website or call for more information.
-  link: https://militarypay.defense.gov/Benefits/New-Retired-Benefits-Program/
+  link: https://www.dfas.mil/RetiredMilitary/disability/crdp/
   link_text: Official Website
   life_events:
     - disability
@@ -3340,9 +3168,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-department-of-death-gratuity
   name: 'DOD: Death Gratuity'
   subcategory: Finance
@@ -3352,7 +3177,7 @@
   source: federal
   agency: Department of Defense (DOD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: >
@@ -3397,9 +3222,6 @@
     - military
     - service member
     - armed forces
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-disability-compensation
   name: 'VA: Disability Compensation'
   subcategory: Finance
@@ -3409,7 +3231,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
     - veterans
@@ -3456,7 +3278,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - seniors
     - disability
@@ -3467,12 +3289,11 @@
     Administers Social Security, as well as disability insurance, and other benefits.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant is at least 65 years old
-    - The applicant has a disability or impairment
+    - The applicant has Medicare
     - The applicant has limited income and resources
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/medicare/prescriptionhelp.html
+  link: https://www.ssa.gov/medicare/part-d-extra-help
   link_text: Official Website
   life_events:
     - disability
@@ -3516,7 +3337,7 @@
   source: federal
   agency: Department of Interior (DOI) - Indian Affairs
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - income-eligible
     - everyone
@@ -3526,16 +3347,14 @@
     The Bureau of Indian Affairs enhances the quality of life and protects and improves the trust assets of American Indians, Indian tribes, and Alaska Natives.
   how_to_get_it: |
     Eligibility requirements:
-    - The applicant has limited income and resources
-    - The applicant is a member of an American Indian Tribe or an Alaska Native
+    - The applicant is a member of a federally recognized American Indian Tribe or an Alaska Native
+    - The applicant’s annual income is 150% or less of the federal poverty guidelines
 
     Visit the official website or call for more information.
-  link: https://www.bia.gov/bia/ois/dhs/housing-improvement-program
+  link: https://www.bia.gov/bia/ois/dhs/housing-program
   link_text: Official Website
   keywords:
     - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-veterans-affairs-survivors-pension-for-child
   name: 'VA: Survivors Pension for Children'
   subcategory: Finance
@@ -3545,7 +3364,7 @@
   source: federal
   agency: Veterans Affairs Department (VA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
     - veterans
@@ -3555,14 +3374,14 @@
     Provides a wide range of benefits in support of veterans, service members, and their families.
   how_to_get_it: |
     Eligibility requirements:
-    - The deceased served in the active military
-    - The service status of the deceased is: honorable, general or other than dishonorable discharge
-    - The applicant is under 18 years
+    - The deceased served during a wartime period
+    - The deceased’s discharge was not dishonorable
+    - The applicant is under 18, or under 23 and attending a VA-approved school
     - The applicant’s marital status is unmarried
     - The applicant’s relationship to the deceased is: child
 
     Visit the official website or call for more information.
-  link: https://www.va.gov/pension/survivors-pension/
+  link: https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/
   link_text: Official Website
   life_events:
     - death
@@ -3610,7 +3429,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -3623,9 +3442,10 @@
     - The applicant is at least 62 years
     - The applicant is a US citizen or an eligible non-citizen
     - The applicant’s relationship to the deceased is: parent
+    - The applicant was financially supported by the deceased
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h5
+  link: https://www.ssa.gov/survivor/eligibility
   link_text: Official Website
   life_events:
     - death
@@ -3660,9 +3480,6 @@
     - golden years
     - fixed income
     - post-career
-    - housing assistance
-    - rental help
-    - housing voucher
 - id: federal-social-security-survivors-benefits-for-spouse
   name: 'Social Security: Survivors Benefits for Spouses'
   subcategory: Finance
@@ -3672,7 +3489,7 @@
   source: federal
   agency: Social Security Administration (SSA)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - families
   description: |
@@ -3688,7 +3505,7 @@
     - The applicant’s relationship to the deceased is: spouse
 
     Visit the official website or call for more information.
-  link: https://www.ssa.gov/benefits/survivors/ifyou.html#h2
+  link: https://www.ssa.gov/survivor/eligibility
   link_text: Official Website
   life_events:
     - death
@@ -3732,7 +3549,7 @@
   source: federal
   agency: Library of Congress (LOC)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - disability
   description: >
@@ -3744,7 +3561,7 @@
     - The applicant has a disability or impairment
 
     Visit the official website or call for more information.
-  link: https://www.loc.gov/nls/enrollment-equipment/apply-for-nls-service/
+  link: https://www.loc.gov/nls/how-to-enroll/apply-for-nls-services/
   link_text: Official Website
   life_events:
     - disability
@@ -3772,7 +3589,7 @@
   source: federal
   agency: Department of Housing and Urban Development (HUD)
   verified_by: USA.gov
-  verified_date: '2026-01-07'
+  verified_date: '2026-12-21'
   groups:
     - income-eligible
   description: >
@@ -3840,7 +3657,7 @@
   timeframe: Ongoing
   link: https://www.calvet.ca.gov/
   link_text: Explore Benefits
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: calvet-dvbe
   name: Disabled Veteran Business Enterprise (DVBE) Program
   subcategory: Community Services
@@ -3872,7 +3689,7 @@
   timeframe: Ongoing
   link: https://www.dgs.ca.gov/PD/Services/Page-Content/Procurement-Division-Services-List-Folder/Apply-for-or-Re-apply-as-Small-Business-Disabled-Veteran-Business-Enterprise
   link_text: Apply for DVBE
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: calvet-caltap
   name: California Transition Assistance Program (CalTAP)
   subcategory: Community Services
@@ -3903,7 +3720,7 @@
   timeframe: Ongoing
   link: https://www.calvet.ca.gov/VetServices/Pages/California-Transition-Assistance-Program.aspx
   link_text: Learn More
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: calvet-vhhp
   name: Veterans Housing and Homelessness Prevention (VHHP)
   subcategory: Community Services
@@ -3969,4 +3786,4 @@
   timeframe: Ongoing
   link: https://www.va.gov/find-locations
   link_text: Find Location
-  verified_date: '2025-12-16'
+  verified_date: '2026-12-21'

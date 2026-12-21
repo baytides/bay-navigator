@@ -19,7 +19,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 /// Handles FCM registration and notification preferences
 class PushNotificationService {
   static const String _registerEndpoint =
-      'https://baynavigator-functions.azurewebsites.net/api/push-register';
+      'https://baynavigator-push.azurewebsites.net/api/push-register';
 
   static const String _enabledKey = 'baynavigator:push_enabled';
   static const String _tokenKey = 'baynavigator:push_token';

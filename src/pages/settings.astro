@@ -155,6 +155,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </div>
           <select
             id="settings-language"
+            aria-label="Language"
             class="bg-neutral-100 dark:bg-neutral-700 border-0 rounded-lg px-3 py-1.5 text-sm text-neutral-900 dark:text-white cursor-pointer focus:ring-2 focus:ring-primary-500"
           >
             <option value="en">English</option>
@@ -311,13 +312,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <input
             type="range"
             id="settings-text-size-slider"
+            aria-label="Font Size"
             min="80"
             max="150"
             value="100"
             step="10"
             class="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-primary-600"
           />
-          <div class="flex justify-between text-xs text-neutral-500 mt-1">
+          <div class="flex justify-between text-xs text-neutral-700 dark:text-neutral-300 mt-1">
             <span>80%</span>
             <span>150%</span>
           </div>
@@ -337,13 +339,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <input
             type="range"
             id="settings-line-height-slider"
+            aria-label="Line Spacing"
             min="1"
             max="3"
             value="1"
             step="1"
             class="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-primary-600"
           />
-          <div class="flex justify-between text-xs text-neutral-500 mt-1">
+          <div class="flex justify-between text-xs text-neutral-700 dark:text-neutral-300 mt-1">
             <span>Normal</span>
             <span>Wide</span>
             <span>Extra Wide</span>
@@ -364,13 +367,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <input
             type="range"
             id="settings-letter-spacing-slider"
+            aria-label="Letter Spacing"
             min="1"
             max="3"
             value="1"
             step="1"
             class="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-primary-600"
           />
-          <div class="flex justify-between text-xs text-neutral-500 mt-1">
+          <div class="flex justify-between text-xs text-neutral-700 dark:text-neutral-300 mt-1">
             <span>Normal</span>
             <span>Wide</span>
             <span>Extra Wide</span>
@@ -391,13 +395,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <input
             type="range"
             id="settings-word-spacing-slider"
+            aria-label="Word Spacing"
             min="1"
             max="3"
             value="1"
             step="1"
             class="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-primary-600"
           />
-          <div class="flex justify-between text-xs text-neutral-500 mt-1">
+          <div class="flex justify-between text-xs text-neutral-700 dark:text-neutral-300 mt-1">
             <span>Normal</span>
             <span>Wide</span>
             <span>Extra Wide</span>
@@ -416,6 +421,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             id="settings-simple-language-toggle"
             type="button"
             role="switch"
+            aria-label="Simple Language"
             aria-checked="false"
             class="toggle-switch relative w-12 h-7 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-colors"
           >
@@ -457,6 +463,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             id="settings-colorblind-toggle"
             type="button"
             role="switch"
+            aria-label="Color Blind Mode"
             aria-checked="false"
             class="toggle-switch relative w-12 h-7 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-colors"
           >
@@ -476,6 +483,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             id="settings-underline-links-toggle"
             type="button"
             role="switch"
+            aria-label="Underline Links"
             aria-checked="false"
             class="toggle-switch relative w-12 h-7 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-colors"
           >
@@ -511,6 +519,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             id="settings-shortcuts-toggle"
             type="button"
             role="switch"
+            aria-label="Keyboard shortcuts"
             aria-checked="true"
             class="toggle-switch relative w-12 h-7 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-colors"
           >
@@ -528,6 +537,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             id="settings-quick-exit-toggle"
             type="button"
             role="switch"
+            aria-label="Quick Exit"
             aria-checked="false"
             class="toggle-switch relative w-12 h-7 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-colors"
           >
@@ -542,7 +552,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <button
         id="settings-reset-all"
         type="button"
-        class="text-sm text-red-600 dark:text-red-400 hover:underline"
+        class="text-sm text-red-800 dark:text-red-300 hover:underline"
       >
         Reset all settings to defaults
       </button>

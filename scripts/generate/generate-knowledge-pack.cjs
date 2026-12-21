@@ -33,7 +33,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'public', 'api', 'knowledge-pack');
 const MUNICIPAL_BLOB = 'https://baytidesstorage.blob.core.windows.net/municipal-codes';
 
-// Mirrors generate-search-index.cjs SEARCH_KEYS (kept in sync intentionally).
+// Mirrors the search-index SEARCH_KEYS in generate-api.cjs (kept in sync intentionally).
 const SEARCH_KEYS = [
   { name: 'name', weight: 0.4 },
   { name: 'keywords', weight: 0.3 },

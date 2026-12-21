@@ -7,8 +7,9 @@ name: Sync Missing Persons
 # stomped on whatever branch was checked out. Running it here removes that
 # hazard and the dependency on one machine being awake.
 #
-# Carl enrichment is skipped: CARL_API_URL pointed at the retired inference
-# server, and the script already degrades to unenriched records when it fails.
+# The script reads the previous output from the public blob, so a case counts
+# as new only once. LLM enrichment was removed with the retired inference
+# server.
 
 on:
   # NCMEC data is time-sensitive; keep it frequent.

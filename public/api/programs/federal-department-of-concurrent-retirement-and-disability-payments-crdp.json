@@ -3,10 +3,10 @@
   "name": "DOD: Concurrent Retirement And Disability Payments (crdp)",
   "category": "federal-benefits",
   "subcategory": "Finance",
-  "description": "Offsets military retired pay due for VA disability compensation. Eligibility is automatic. No application is needed.\n",
-  "fullDescription": "Offsets military retired pay due for VA disability compensation. Eligibility is automatic. No application is needed.\n",
-  "whatTheyOffer": "Provides support for qualified spouses, children, and other family members of deceased service members.\n",
-  "howToGetIt": "Eligibility requirements:\n- The applicant’s date of birth is 60 years or older\n- The applicant has a disability or impairment\n- The deceased served in the active military\n- The applicant’s service status is: retired from the service or member of the National Guard or Reserves\n\nVisit the official website or call for more information.\n",
+  "description": "Restores military retired pay that is reduced because of VA disability compensation. Eligibility is automatic. No application is needed.\n",
+  "fullDescription": "Restores military retired pay that is reduced because of VA disability compensation. Eligibility is automatic. No application is needed.\n",
+  "whatTheyOffer": "Lets eligible retirees receive both military retired pay and VA disability compensation.\n",
+  "howToGetIt": "Eligibility requirements:\n- The applicant receives military retired pay\n- The applicant has a VA disability rating of at least 50%\n- Disability (Chapter 61) retirees need at least 20 years of service\n\nVisit the official website or call for more information.\n",
   "groups": [
     "disability",
     "families",
@@ -21,7 +21,7 @@
   ],
   "impact": "medium",
   "city": null,
-  "website": "https://militarypay.defense.gov/Benefits/New-Retired-Benefits-Program/",
+  "website": "https://www.dfas.mil/RetiredMilitary/disability/crdp/",
   "cost": null,
   "phone": null,
   "email": null,
@@ -77,10 +77,7 @@
     "veteran",
     "military",
     "service member",
-    "armed forces",
-    "housing assistance",
-    "rental help",
-    "housing voucher"
+    "armed forces"
   ],
   "lifeEvents": [
     "disability",
@@ -88,7 +85,7 @@
     "retirement"
   ],
   "agency": "Department of Defense (DOD)",
-  "lastUpdated": "2026-01-07",
+  "lastUpdated": "2026-12-21",
   "dataSource": "bayNavigator",
   "externalId": null,
   "sourceUrl": null

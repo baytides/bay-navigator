@@ -250,18 +250,14 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
             fill="none"
             stroke="currentColor"
             stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 15a3 3 0 100-6 3 3 0 000 6z"
-            ></path>
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1.08-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1.08 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V10a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"
-            ></path>
+            <path d="M20 7h-9"></path>
+            <path d="M14 17H5"></path>
+            <circle cx="17" cy="17" r="3"></circle>
+            <circle cx="7" cy="7" r="3"></circle>
           </svg>
         </a>
         <LanguageSelector />
@@ -475,7 +471,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 
       .site-nav ul {
         display: flex;
-        flex-wrap: wrap;
+        /* Never wrap onto a second line inside the header row: at laptop
+           widths "Alerts" and "About" dropped beneath the other links. Below
+           the breakpoint the nav takes its own full-width row instead. */
+        flex-wrap: nowrap;
         gap: var(--ds-gap-2xs);
         margin: 0;
         padding: 0;
@@ -491,6 +490,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         font-size: var(--ds-text-sm);
         font-weight: 600;
         text-decoration: none;
+        white-space: nowrap;
       }
       .site-nav a:hover {
         background: var(--ds-surface-2);
@@ -502,7 +502,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         box-shadow: inset 0 -4px 0 var(--ds-text);
         border-radius: 0;
       }
-      @media (max-width: 52rem) {
+      @media (max-width: 68rem) {
         .site-nav {
           order: 3;
           width: 100%;

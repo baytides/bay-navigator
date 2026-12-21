@@ -14,7 +14,7 @@ final class PushNotificationService: NSObject, Sendable {
 
     // MARK: - Configuration
 
-    private static let registerEndpoint = "https://baynavigator-functions.azurewebsites.net/api/push-register"
+    private static let registerEndpoint = "https://baynavigator-push.azurewebsites.net/api/push-register"
 
     // MARK: - State
 

@@ -110,12 +110,37 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const target = document.getElementById('alert-recovery');
     if (!notFound || !target) return;
 
-    const photo = found.photoUrl
-      ? `<img src="${esc(found.photoUrl)}" alt="Photo of ${esc(found.name)}" class="rounded-lg max-w-[220px] mb-4" />`
+    // Only http and https URLs from the feed reach href and src, so a
+    // javascript: value cannot run here.
+    const httpUrl = (value: unknown): string => {
+      if (typeof value !== 'string') return '';
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    };
+    const photoUrl = httpUrl(found.photoUrl);
+    const posterUrl = httpUrl(found.posterUrl);
+    const photo = photoUrl
+      ? `<img src="${esc(photoUrl)}" alt="Photo of ${esc(found.name)}" class="rounded-lg max-w-[220px] mb-4" />`
       : '';
+    // missingFrom is an object ({ city, county, state }); the city arrives in
+    // upper case from NCMEC. Interpolating the object printed "[object Object]".
+    const titleCase = (s: string) =>
+      String(s || '')
+        .toLowerCase()
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    const from = found.missingFrom || {};
+    const fromText =
+      typeof from === 'string'
+        ? from
+        : [titleCase(from.city), from.state].filter(Boolean).join(', ') +
+          (from.county ? ` (${from.county})` : '');
     const rows = [
       ['Missing since', found.missingDate],
-      ['Missing from', found.missingFrom],
+      ['Missing from', fromText],
       ['Age', found.age],
       ['Last seen wearing', found.lastSeenWearing],
     ]
@@ -135,7 +160,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <strong>If you have information, call 911</strong>, or the National Center for Missing &amp;
         Exploited Children at <a href="tel:18008435678" class="text-primary-700 dark:text-primary-300">1-800-843-5678</a>.
       </p>
-      ${found.posterUrl ? `<p><a href="${esc(found.posterUrl)}" rel="noopener" class="text-primary-700 dark:text-primary-300">View the official NCMEC poster</a></p>` : ''}
+      ${posterUrl ? `<p><a href="${esc(posterUrl)}" rel="noopener" class="text-primary-700 dark:text-primary-300">View the official NCMEC poster</a></p>` : ''}
       <p class="mt-6"><a href="/alerts" class="text-primary-700 dark:text-primary-300">All Bay Area alerts</a></p>
     `;
     target.hidden = false;

@@ -1,10 +1,16 @@
 {
   "categories": [
     {
+      "id": "benefits-offices",
+      "name": "Benefits Offices",
+      "icon": "🏢",
+      "programCount": 10
+    },
+    {
       "id": "community",
       "name": "Community",
       "icon": "🏘️",
-      "programCount": 56
+      "programCount": 55
     },
     {
       "id": "education",
@@ -34,19 +40,19 @@
       "id": "finance",
       "name": "Finance",
       "icon": "💰",
-      "programCount": 21
+      "programCount": 22
     },
     {
       "id": "food",
       "name": "Food",
       "icon": "🍎",
-      "programCount": 28
+      "programCount": 29
     },
     {
       "id": "health",
       "name": "Health",
       "icon": "💊",
-      "programCount": 45
+      "programCount": 47
     },
     {
       "id": "housing",
@@ -82,7 +88,7 @@
       "id": "recreation",
       "name": "Recreation",
       "icon": "⚽",
-      "programCount": 181
+      "programCount": 173
     },
     {
       "id": "retail",

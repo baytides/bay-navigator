@@ -546,10 +546,8 @@ try {
   const originalOrder = programs.map((program) => program.element);
   const resultsContainer = document.getElementById('programs-grid');
 
-  // Shared Meilisearch config — single source of truth for all search surfaces
-  import { searchMeilisearch as sharedSearchMeilisearch } from '@/lib/search';
-  import { MEILISEARCH_CONFIG, FUSE_SEARCH_KEYS, FUSE_OPTIONS } from '@/lib/search-config';
-  import { resolveLocationInput, buildCountiesFilter } from '@/lib/location';
+  import { FUSE_SEARCH_KEYS, FUSE_OPTIONS } from '@/lib/search-config';
+  import { resolveLocationInput } from '@/lib/location';
   import { getSearcher } from '@/lib/search-client';
 
   /**
@@ -564,17 +562,6 @@ try {
       CITY_TO_COUNTY
     );
   }
-
-  const MEILI_BASE_URL = import.meta.env.DEV
-    ? MEILISEARCH_CONFIG.devBaseUrl
-    : MEILISEARCH_CONFIG.baseUrl;
-
-  // Detect if accessing via Tor (.onion) - Meilisearch won't work over Tor, use Fuse.js fallback
-  const isOnionSite = typeof window !== 'undefined' && window.location.hostname.endsWith('.onion');
-  // MEILISEARCH_CONFIG.enabled is the kill switch: when the search server is
-  // down, skip it entirely rather than making every visitor wait for a request
-  // we know will fail before the Fuse.js fallback runs.
-  const USE_MEILISEARCH = MEILISEARCH_CONFIG.enabled && !isOnionSite;
 
   const searchInput = document.getElementById('search-input');
   const searchHints = document.getElementById('search-hints');
@@ -713,11 +700,6 @@ try {
     FuseConstructor: Fuse,
     fuseSearchKeys: FUSE_SEARCH_KEYS,
     fuseOptions: FUSE_OPTIONS,
-    sharedSearchMeilisearch,
-    resolveLocationInput,
-    buildCountiesFilter,
-    meiliBaseUrl: MEILI_BASE_URL,
-    useMeilisearch: USE_MEILISEARCH,
     getCurrentLocation: () => currentLocation,
     getActiveFilters,
   });
@@ -955,7 +937,7 @@ try {
         CITY_TO_COUNTY
       );
       if (resolved) {
-        // Click the matching county pill to sync DOM filtering with Meilisearch filtering
+        // Click the matching county pill so the DOM filter matches the location
         const countyBtn = document.querySelector(
           `.county-filter-btn[data-county="${resolved.countySlug}"]`
         ) as HTMLElement | null;

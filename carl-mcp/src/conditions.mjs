@@ -125,8 +125,11 @@ function aqiAdvice(aqi) {
   };
 }
 
-/** Air quality + forecast for one city, as text an assistant can read aloud. */
-export async function localConditions(city) {
+/**
+ * Air quality and forecast for one city, as data.
+ * Throws only when both feeds are unreachable.
+ */
+export async function conditionsData(city) {
   const [air, weather] = await Promise.all([
     load('air-quality').catch(() => null),
     load('weather-forecast').catch(() => null),
@@ -141,64 +144,103 @@ export async function localConditions(city) {
 
   if (!airCity && !wxCity) {
     const known = (air?.cities || weather?.cities || []).map((c) => c.name);
+    return { found: false, query: city, coveredCities: known };
+  }
+
+  // Feeds occasionally omit a field; NaN must never reach a client as a number.
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : null);
+  const days = (wxCity?.daily || []).slice(0, 3).map((d) => ({
+    date: String(d.date || ''),
+    description: String(d.description || ''),
+    lowF: num(d.low),
+    highF: num(d.high),
+    precipProbability: num(d.precipProbability),
+  }));
+
+  // Heat and cold are the two conditions that most often need a referral.
+  const high = wxCity?.daily?.[0]?.high;
+  const low = wxCity?.daily?.[0]?.low;
+  const alert = high != null && high >= 95 ? 'heat' : low != null && low <= 40 ? 'cold' : null;
+
+  const c = wxCity?.current;
+  return {
+    found: true,
+    city: airCity?.name || wxCity?.name,
+    airQuality: airCity ? { aqi: num(airCity.aqi), ...aqiAdvice(airCity.aqi) } : null,
+    current: c
+      ? {
+          temperatureF: num(c.temperature),
+          description: String(c.description || ''),
+          windMph: num(c.windSpeed),
+          humidity: num(c.humidity),
+        }
+      : null,
+    forecast: days,
+    alert,
+    generated: air?.generated || weather?.generated || null,
+    source: 'Open-Meteo',
+  };
+}
+
+/** Render conditionsData() as text an assistant can read aloud. */
+export function renderConditions(d) {
+  if (!d.found) {
+    const known = d.coveredCities || [];
     return [
-      `No readings for "${city}".`,
+      `No readings for "${d.query}".`,
       '',
       known.length
         ? `Covered cities include: ${known.slice(0, 25).join(', ')}${known.length > 25 ? `, and ${known.length - 25} more` : ''}.`
         : '',
-      'Do not estimate air quality from a nearby city — smoke and inversion layers vary block to block.',
+      'Readings from a nearby city are not a substitute: smoke and inversion layers vary block to block.',
     ]
       .filter(Boolean)
       .join('\n');
   }
 
-  const name = airCity?.name || wxCity?.name;
-  const lines = [`# Conditions in ${name}`, ''];
-
-  if (airCity) {
-    const { label, advice } = aqiAdvice(airCity.aqi);
-    lines.push(`**Air quality:** AQI ${airCity.aqi} — ${label}`, advice, '');
-  }
-
-  if (wxCity?.current) {
-    const c = wxCity.current;
+  const lines = [`# Conditions in ${d.city}`, ''];
+  if (d.airQuality) {
     lines.push(
-      `**Now:** ${Math.round(c.temperature)}°F, ${c.description}` +
-        (c.windSpeed != null ? ` · wind ${Math.round(c.windSpeed)} mph` : '') +
+      `**Air quality:** AQI ${d.airQuality.aqi}, ${d.airQuality.label}`,
+      d.airQuality.advice,
+      ''
+    );
+  }
+  if (d.current) {
+    const c = d.current;
+    lines.push(
+      `**Now:** ${c.temperatureF ?? '?'}°F, ${c.description}` +
+        (c.windMph != null ? ` · wind ${c.windMph} mph` : '') +
         (c.humidity != null ? ` · humidity ${c.humidity}%` : ''),
       ''
     );
   }
-
-  const days = (wxCity?.daily || []).slice(0, 3);
-  if (days.length) {
+  if (d.forecast.length) {
     lines.push('**Next few days:**');
-    for (const d of days) {
+    for (const f of d.forecast) {
       lines.push(
-        `- ${d.date}: ${d.description}, ${Math.round(d.low)}–${Math.round(d.high)}°F` +
-          (d.precipProbability != null ? ` · ${d.precipProbability}% chance of rain` : '')
+        `- ${f.date}: ${f.description}, ${f.lowF}–${f.highF}°F` +
+          (f.precipProbability != null ? ` · ${f.precipProbability}% chance of rain` : '')
       );
     }
     lines.push('');
   }
-
-  // Heat and cold are the two conditions that most often need a referral.
-  const high = days[0]?.high;
-  const low = days[0]?.low;
-  if (high != null && high >= 95) {
+  if (d.alert === 'heat') {
     lines.push(
-      '_It is dangerously hot. Cooling centers open during heat waves — call 2-1-1 to find the nearest one._'
+      '_It is dangerously hot. Cooling centers open during heat waves. 2-1-1 can name the nearest one._'
     );
-  } else if (low != null && low <= 40) {
+  } else if (d.alert === 'cold') {
     lines.push(
-      '_It is cold enough to be dangerous without shelter. Call 2-1-1 to ask about warming centers and shelter beds._'
+      '_It is cold enough to be dangerous without shelter. 2-1-1 can name warming centers and shelter beds._'
     );
   }
-
-  const stamp = air?.generated || weather?.generated;
-  if (stamp) lines.push('', `_Readings from ${stamp}. Source: Open-Meteo._`);
+  if (d.generated) lines.push('', `_Readings from ${d.generated}. Source: ${d.source}._`);
   return lines.join('\n');
+}
+
+/** Air quality and forecast for one city, as text. Kept for library callers. */
+export async function localConditions(city) {
+  return renderConditions(await conditionsData(city));
 }
 
 /** Bay Area pro team records and next games. */
@@ -228,23 +270,45 @@ function nextGameLines(t) {
   return out;
 }
 
-export async function sports(team) {
+/** Team records and games as data. */
+export async function sportsData(team) {
   const data = await load('sports-data');
-  const teams = data.teams || {};
-  const entries = Object.entries(teams);
-  if (entries.length === 0) return 'No team data available right now.';
-
+  const entries = Object.entries(data.teams || {});
   const wanted = normalize(team);
   const chosen = wanted
     ? entries.filter(([key, t]) => normalize(key) === wanted || normalize(t.name).includes(wanted))
     : entries;
+  return {
+    query: team || null,
+    covered: entries.map(([, t]) => t.name),
+    // Rosters are large and nobody asked; only what the text answer uses.
+    teams: chosen.map(([, t]) => ({
+      name: t.name,
+      sport: t.sport,
+      record: t.record || null,
+      streak: t.streak || null,
+      standings: t.standings
+        ? {
+            divisionRank: t.standings.divisionRank ?? null,
+            gamesBack: t.standings.gamesBack ?? null,
+          }
+        : null,
+      nextGame: t.nextGame || null,
+      lastGame: t.lastGame || null,
+      homeVenue: t.homeVenue || null,
+    })),
+    generated: data.generated || null,
+  };
+}
 
-  if (chosen.length === 0) {
-    return `No Bay Area team matching "${team}". Covered: ${entries.map(([, t]) => t.name).join(', ')}.`;
+/** Render sportsData() as Markdown. */
+export function renderSports(d) {
+  if (d.covered.length === 0) return 'No team data is available right now.';
+  if (d.teams.length === 0) {
+    return `No Bay Area team matching "${d.query}". Covered: ${d.covered.join(', ')}.`;
   }
-
   const lines = ['# Bay Area teams', ''];
-  for (const [, t] of chosen) {
+  for (const t of d.teams) {
     lines.push(`### ${t.name} (${t.sport})`);
     if (t.record)
       lines.push(
@@ -256,15 +320,21 @@ export async function sports(team) {
           (t.standings.gamesBack ? ` (${t.standings.gamesBack} back)` : '')
       );
     if (t.nextGame) lines.push(...nextGameLines(t));
+    else lines.push('Next game: none scheduled (off-season or not yet announced)');
     if (t.lastGame?.result)
       lines.push(
         `Last game: ${t.lastGame.date} ${t.lastGame.home ? 'vs' : 'at'} ` +
-          `${t.lastGame.opponent} — ${t.lastGame.result}`
+          `${t.lastGame.opponent}, ${t.lastGame.result}`
       );
     lines.push('');
   }
-  if (data.generated) lines.push(`_Updated ${data.generated}._`);
+  if (d.generated) lines.push(`_Updated ${d.generated}._`);
   return lines.join('\n');
+}
+
+/** Team records as text. Kept for library callers. */
+export async function sports(team) {
+  return renderSports(await sportsData(team));
 }
 
 export const __testing = { aqiAdvice, findCity, normalize };

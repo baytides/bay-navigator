@@ -33,6 +33,7 @@ export interface ProgramLike {
   category?: string | null;
   areas?: string[] | null;
   counties?: string[] | null;
+  groups?: string[] | null;
   city?: string | null;
 }
 
@@ -47,6 +48,10 @@ export interface SearchResult<T extends ProgramLike> {
   stage: string;
   rewritten: string | null;
   county: string | null;
+  /** Every county the query resolved to; regions such as "east bay" give several. */
+  counties: string[];
+  /** Categories the query asks about, from INTENTS. */
+  intents: string[];
   /** No document contains all of the user's actual words — present as "closest matches". */
   lowConfidence: boolean;
   /** Ids promoted by a validated best-bet pin, in pin order. */
@@ -74,6 +79,7 @@ const CORE_NEED = new Set([
   'employment',
   'finance',
   'federal-benefits',
+  'benefits-offices',
   'safety',
 ]);
 const NEUTRAL = new Set([
@@ -85,8 +91,6 @@ const NEUTRAL = new Set([
   'library-resources',
   'equipment',
 ]);
-const NEED_BOOST = 1.6;
-const NEED_PENALTY = 0.28;
 
 /**
  * Off-domain categories are suppressed unless the query names that domain.
@@ -99,8 +103,115 @@ const OFF_DOMAIN: Record<string, RegExp> = {
   retail: /\b(discount|deal|deals|coupon|shopping|store|sale)\b/,
 };
 
-const NEED_RE =
-  /\b(help|assist|afford|cant|cheap|free|low income|emergency|pay|bill|rent|evict|hungry|food|shelter|homeless|sick|doctor|medicine|benefit)\b/;
+/**
+ * What the person is asking about, read from their own words. Each intent
+ * names the categories that answer it. A query can carry several ("cant pay
+ * rent or food"). Matching runs on the normalised query, so "cant", "can't"
+ * and "can not" are one form.
+ */
+const INTENTS: Array<{ re: RegExp; categories: string[] }> = [
+  {
+    re: /\b(food|hungry|hunger|meal|meals|grocer\w*|pantry|pantries|calfresh|snap|ebt|wic|formula|lunch|dinner|breakfast|eat)\b/,
+    categories: ['food', 'benefits-offices', 'federal-benefits'],
+  },
+  {
+    re: /\b(rent|rental|evict\w*|landlord|tenant\w*|shelter|homeless\w*|unhoused|sleep|housing|house|apartment|section 8|motel|deposit)\b/,
+    categories: ['housing', 'legal', 'safety'],
+  },
+  {
+    re: /\b(doctor|clinic\w*|medical|medic\w*|health|hospital|dent\w*|teeth|tooth|insurance|uninsured|prescription\w*|medicine|pharmacy|therap\w*|counsel\w*|mental|depress\w*|anxiety|suicid\w*|addiction|rehab|sober|pregnan\w*|vision|glasses|hearing|medi cal|medi-cal|medicare|medicaid|covered california)\b/,
+    categories: ['health', 'benefits-offices', 'federal-benefits'],
+  },
+  {
+    re: /\b(bill|bills|pge|pg e|electric\w*|power|gas|water|utilit\w*|energy|heating|internet|wifi|broadband|phone|cell)\b/,
+    categories: ['utilities', 'technology'],
+  },
+  {
+    re: /\b(lawyer|attorney|legal|court|immigra\w*|visa|daca|asylum|citizenship|record|expunge\w*|ticket)\b/,
+    categories: ['legal'],
+  },
+  {
+    re: /\b(job|jobs|work|unemploy\w*|career|resume|hiring|employ\w*|training|laid off)\b/,
+    categories: ['employment', 'education', 'finance'],
+  },
+  {
+    re: /\b(childcare|child care|daycare|preschool|diaper\w*|baby|babies|infant|toddler|kids|children)\b/,
+    categories: ['education', 'food', 'health', 'community'],
+  },
+  {
+    re: /\b(domestic|abuse\w*|violence|assault|unsafe|stalk\w*|traffick\w*|rape)\b/,
+    categories: ['safety', 'legal', 'health'],
+  },
+  {
+    re: /\b(money|cash|tax|taxes|debt|loan|bank|savings|ssi|ssdi|social security|benefit\w*|calworks)\b/,
+    categories: ['finance', 'federal-benefits', 'benefits-offices'],
+  },
+  {
+    re: /\b(bus|bart|muni|clipper|transit|train|ferry|fare|ride|car|parking)\b/,
+    categories: ['transportation'],
+  },
+];
+
+/**
+ * Who the person is. A match boosts programs whose `groups` include it; it
+ * never filters, because statewide programs often omit groups.
+ */
+const GROUP_TERMS: Array<{ re: RegExp; group: string }> = [
+  { re: /\b(senior|seniors|elder\w*|older adults?|aging|retire\w*)\b/, group: 'seniors' },
+  { re: /\b(veteran\w*|vets?|military)\b/, group: 'veterans' },
+  { re: /\b(disab\w*|wheelchair|blind|deaf)\b/, group: 'disability' },
+  { re: /\b(youth|teen\w*|young adults?)\b/, group: 'youth' },
+  { re: /\b(student\w*|college)\b/, group: 'college-students' },
+  { re: /\b(famil\w*|kids|children|parent\w*|single mom|single dad)\b/, group: 'families' },
+  { re: /\b(immigrant\w*|undocumented)\b/, group: 'immigrants' },
+  { re: /\b(homeless|unhoused)\b/, group: 'unhoused' },
+  { re: /\b(pregnan\w*|expecting)\b/, group: 'pregnant' },
+  { re: /\b(lgbt\w*|queer|trans|transgender|gay|lesbian)\b/, group: 'lgbtq' },
+  { re: /\b(low income|income eligible|poor)\b/, group: 'income-eligible' },
+];
+
+/**
+ * County names and the shorthand people use. City names come from the
+ * caller's countyOf resolver. Regions map to several counties.
+ */
+const COUNTY_ALIASES: Array<[string, string[]]> = [
+  ['san francisco county', ['san-francisco']],
+  ['san francisco', ['san-francisco']],
+  ['san fran', ['san-francisco']],
+  ['sf', ['san-francisco']],
+  ['alameda county', ['alameda']],
+  ['contra costa county', ['contra-costa']],
+  ['contra costa', ['contra-costa']],
+  ['marin county', ['marin']],
+  ['marin', ['marin']],
+  ['napa county', ['napa']],
+  ['san mateo county', ['san-mateo']],
+  ['santa clara county', ['santa-clara']],
+  ['solano county', ['solano']],
+  ['solano', ['solano']],
+  ['sonoma county', ['sonoma']],
+  ['sonoma', ['sonoma']],
+  ['east bay', ['alameda', 'contra-costa']],
+  ['south bay', ['santa-clara']],
+  ['silicon valley', ['santa-clara']],
+  ['the peninsula', ['san-mateo']],
+  ['peninsula', ['san-mateo']],
+  ['north bay', ['marin', 'sonoma', 'napa', 'solano']],
+];
+
+const escapeRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Find a county alias in the query; return its counties and the text it matched. */
+function findCountyAlias(norm: string): { counties: string[]; match: string } | null {
+  for (const [alias, counties] of COUNTY_ALIASES) {
+    if (new RegExp(`\\b${escapeRe(alias)}\\b`).test(norm)) return { counties, match: alias };
+  }
+  return null;
+}
+
+const OFF_DOMAIN_FACTOR = 0.3;
+const INTENT_BOOST = 2.2;
+const GROUP_BOOST = 1.5;
 
 const STOP = new Set([
   'i',
@@ -134,6 +245,31 @@ const STOP = new Set([
   'do',
   'can',
   'where',
+  'near',
+  'nearby',
+  'around',
+  'tonight',
+  'today',
+  'now',
+  'asap',
+  'urgent',
+  'getting',
+  'got',
+  'someone',
+  'something',
+  'what',
+  'who',
+  'there',
+  'place',
+  'places',
+  'or',
+  'at',
+  'this',
+  'that',
+  'it',
+  'be',
+  'have',
+  'has',
 ]);
 
 /**
@@ -152,14 +288,59 @@ export function normalize(q: string): string {
     .trim();
 }
 
-/** Collapse trivial plurals so "food banks" matches "food bank". */
+/**
+ * Conservative English stemmer, applied to the index and to queries alike.
+ *
+ * Plural folding alone missed the forms people type when they are in
+ * trouble: "evicted" never met "eviction", "dentist" never met "dental", and
+ * "depressed" never met "depression", so each returned nothing. Suffixes are
+ * stripped only when a stem of at least four letters remains, which keeps
+ * short, distinctive words ("bus", "gas", "wic", "snap") intact.
+ */
+const SUFFIXES = [
+  'ations',
+  'ation',
+  'itions',
+  'ition',
+  'ions',
+  'ion',
+  'ments',
+  'ment',
+  'ingly',
+  'ings',
+  'ing',
+  'ists',
+  'ist',
+  'ally',
+  'ers',
+  'er',
+  'ed',
+  'al',
+  'ly',
+  'es',
+  's',
+];
+
+export function stem(term: string): string {
+  let t = term.toLowerCase();
+  if (t.length <= 4 || /\d/.test(t)) return t;
+  if (t.endsWith('ies')) return `${t.slice(0, -3)}y`;
+  if (t.endsWith('ss')) return t;
+  for (const suf of SUFFIXES) {
+    if (t.endsWith(suf) && t.length - suf.length >= 4) {
+      t = t.slice(0, -suf.length);
+      break;
+    }
+  }
+  // "evict" / "evicte", "housing" / "hous": fold a trailing e so both sides agree.
+  if (t.length > 4 && t.endsWith('e')) t = t.slice(0, -1);
+  return t;
+}
+
 function processTerm(term: string): string | null {
   const t = term.toLowerCase();
   if (t.length < 2) return null;
-  if (t.length > 3 && t.endsWith('ies')) return `${t.slice(0, -3)}y`;
-  if (t.length > 3 && t.endsWith('es')) return t.slice(0, -2);
-  if (t.length > 3 && t.endsWith('s') && !t.endsWith('ss')) return t.slice(0, -1);
-  return t;
+  return stem(t);
 }
 
 export function buildIndex<T extends ProgramLike>(programs: T[]): MiniSearch {
@@ -186,8 +367,12 @@ export function buildIndex<T extends ProgramLike>(programs: T[]): MiniSearch {
 }
 
 export interface SearcherOptions {
-  /** Resolve a normalised query to a county slug, e.g. "oakland" -> "alameda". */
-  countyOf?: (normalizedQuery: string) => string | null;
+  /**
+   * Resolve a normalised query to a county slug, e.g. "oakland" -> "alameda".
+   * Returning `{ county, match }` lets the searcher drop the place name from
+   * the words it must match; a bare slug still filters but leaves the text.
+   */
+  countyOf?: (normalizedQuery: string) => string | { county: string; match: string } | null;
 }
 
 export function makeSearcher<T extends ProgramLike>(
@@ -210,7 +395,8 @@ export function makeSearcher<T extends ProgramLike>(
       deadBets.push(`${q} -> ${id}`);
       return false;
     });
-    if (live.length) bestBets.set(normalize(q), live);
+    // A repeated id would render the same card twice and cost a result slot.
+    if (live.length) bestBets.set(normalize(q), [...new Set(live)]);
   }
 
   const rewrites = new Map(
@@ -253,6 +439,8 @@ export function makeSearcher<T extends ProgramLike>(
       stage,
       rewritten: null,
       county: null,
+      counties: [],
+      intents: [],
       lowConfidence: false,
       pinned: [],
       total: 0,
@@ -260,12 +448,50 @@ export function makeSearcher<T extends ProgramLike>(
     });
     if (!norm) return empty('empty');
 
-    const rewritten = rewrites.get(norm) || null;
-    const effective = normalize(rewritten || norm);
-    const { terms, extra } = expand(effective, norm);
-    if (!terms.length) return empty('stopwords-only');
+    // Location is a facet, not free text. Resolve it first and remove the
+    // place name from the words that must match: "food bank oakland" used to
+    // demand "oakland" in the program text, so it fell to the loose stage.
+    let counties: string[] = opts.county ? [opts.county] : [];
+    let text = norm;
+    if (!counties.length) {
+      const alias = findCountyAlias(norm);
+      const viaCity = countyOf ? countyOf(norm) : null;
+      if (alias) {
+        counties = alias.counties;
+        text = norm.replace(new RegExp(`\\b${escapeRe(alias.match)}\\b`), ' ');
+      } else if (viaCity && typeof viaCity === 'object') {
+        counties = [viaCity.county];
+        text = norm.replace(new RegExp(`\\b${escapeRe(viaCity.match)}\\b`), ' ');
+      } else if (typeof viaCity === 'string') {
+        counties = [viaCity];
+      }
+      text = text
+        .replace(/\b(in|near|around)\s*$/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
-    const need = Boolean(rewritten) || NEED_RE.test(norm);
+    const rewritten = rewrites.get(text) || rewrites.get(norm) || null;
+    const effective = normalize(rewritten || text);
+    const { terms, extra } = expand(effective, text);
+    if (!terms.length) return { ...empty('stopwords-only'), counties, county: counties[0] || null };
+
+    const intentCats = new Set<string>();
+    const primaryCats = new Set<string>();
+    for (const i of INTENTS) {
+      if (i.re.test(norm) || i.re.test(effective)) {
+        primaryCats.add(i.categories[0]);
+        i.categories.forEach((c) => intentCats.add(c));
+      }
+    }
+    // Naming a niche domain ("pet food", "museum pass") makes it the answer.
+    for (const [cat, gate] of Object.entries(OFF_DOMAIN)) {
+      if (gate.test(norm)) {
+        primaryCats.add(cat);
+        intentCats.add(cat);
+      }
+    }
+    const groups = GROUP_TERMS.filter((g) => g.re.test(norm)).map((g) => g.group);
     const core = terms.join(' ');
 
     // Does ANY document contain all of the user's actual words? Score
@@ -298,12 +524,29 @@ export function makeSearcher<T extends ProgramLike>(
     let hits: Array<{ id: string; score: number }> = [];
     let stage = 'none';
     let gap = 0.3;
+    // The first AND stage that matched anything, even if it was too few to
+    // stop on. Those programs contain every word the person typed.
+    let strict: Array<{ id: string; score: number }> = [];
     for (const s of stages) {
       const q = s.name === 'or-syn' ? [...terms, ...extra].join(' ') : core;
       hits = mini.search(q, { boost: FIELD_BOOST, ...s.o }) as never;
       stage = s.name;
       gap = s.gap;
+      if (s.name !== 'or-syn' && !strict.length) strict = hits;
       if (hits.length >= 3) break;
+    }
+
+    // Falling back to OR widens recall, but a program that matched every word
+    // must still lead. Without this, "calfresh online" put the main CalFresh
+    // entry, boosted by its synonyms, above the program named CalFresh Online.
+    if (stage === 'or-syn' && strict.length) {
+      const lift = (hits[0]?.score || 0) + 1;
+      const strictIds = new Set(strict.map((h) => h.id));
+      const strictTop = strict[0].score || 1;
+      hits = [
+        ...strict.map((h) => ({ ...h, score: lift + (h.score / strictTop) * lift })),
+        ...hits.filter((h) => !strictIds.has(h.id)),
+      ];
     }
 
     // Synonyms always contribute, never merely as a fallback. A precise AND
@@ -325,34 +568,40 @@ export function makeSearcher<T extends ProgramLike>(
       for (const h of related) hits.push({ ...h, score: (h.score / relTop) * top * 0.5 });
     }
 
-    if (!hits.length) return { ...empty('no-match'), rewritten };
+    if (!hits.length)
+      return { ...empty('no-match'), rewritten, counties, county: counties[0] || null };
 
-    if (need) {
-      for (const h of hits) {
-        const cat = byId.get(h.id)?.category || '';
-        if (CORE_NEED.has(cat)) {
-          h.score *= NEED_BOOST;
-          continue;
-        }
-        if (NEUTRAL.has(cat)) continue;
-        const gate = OFF_DOMAIN[cat];
-        h.score *= gate && gate.test(norm) ? 1 : NEED_PENALTY;
-      }
+    // Topic. Programs in a category the query asks about rise; recreation,
+    // retail, and pet programs fall unless the query names their domain. This
+    // applies to every query, not only ones that look like a request for help:
+    // "seniors" previously led with a dog rescue and a pharmacy discount day.
+    for (const h of hits) {
+      const doc = byId.get(h.id);
+      const cat = doc?.category || '';
+      // The first category an intent names is its answer; the rest are related.
+      if (primaryCats.has(cat)) h.score *= INTENT_BOOST;
+      else if (intentCats.has(cat)) h.score *= INTENT_BOOST * 0.55;
+      else if (intentCats.size && !CORE_NEED.has(cat)) h.score *= 0.6;
+      const gate = OFF_DOMAIN[cat];
+      if (gate && !gate.test(norm))
+        h.score *= intentCats.size ? OFF_DOMAIN_FACTOR * 0.6 : OFF_DOMAIN_FACTOR;
+      if (groups.length && (doc?.groups || []).some((g) => groups.includes(g)))
+        h.score *= GROUP_BOOST;
     }
 
-    // Location is a facet, not free text. Typing a city previously did nothing
-    // but add a term to the bag of words.
-    const county = opts.county || (countyOf ? countyOf(norm) : null) || null;
-    if (county) {
+    if (counties.length) {
       hits = hits.filter((h) => {
         const c = byId.get(h.id)?.counties || [];
-        return c.includes(county) || c.includes('all');
+        return c.includes('all') || c.some((x) => counties.includes(x));
       });
       for (const h of hits) {
-        if ((byId.get(h.id)?.counties || []).includes(county)) h.score *= 1.25;
+        if ((byId.get(h.id)?.counties || []).some((x) => counties.includes(x))) h.score *= 1.25;
       }
     }
-    if (!hits.length) return { ...empty('no-match-in-county'), rewritten, county };
+    const county = counties[0] || null;
+    const intents = [...intentCats];
+    if (!hits.length)
+      return { ...empty('no-match-in-county'), rewritten, county, counties, intents };
 
     hits.sort((a, b) => b.score - a.score);
 
@@ -362,9 +611,19 @@ export function makeSearcher<T extends ProgramLike>(
     const top = hits[0].score;
     const kept = hits.filter((h) => h.score >= top * gap);
 
-    const pinned = (bestBets.get(norm) || bestBets.get(effective) || []).filter((id) =>
-      byId.has(id)
-    );
+    // A pin is a curated answer, but never one from the wrong county.
+    const pinned = (
+      bestBets.get(norm) ||
+      bestBets.get(text) ||
+      bestBets.get(effective) ||
+      []
+    ).filter((id) => {
+      const c = byId.get(id)?.counties || [];
+      return (
+        byId.has(id) &&
+        (!counties.length || c.includes('all') || c.some((x) => counties.includes(x)))
+      );
+    });
     const rest = kept.map((h) => h.id).filter((id) => !pinned.includes(id));
     const ordered = [...pinned, ...rest].slice(0, limit);
 
@@ -373,6 +632,8 @@ export function makeSearcher<T extends ProgramLike>(
       stage,
       rewritten,
       county,
+      counties,
+      intents,
       lowConfidence: exactEvidence === 0,
       pinned,
       total: ordered.length,

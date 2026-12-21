@@ -131,10 +131,10 @@ const delays = previewAlert
 
 <style>
   .airport-status {
-    border: 1px solid var(--border-color, #e5e7eb);
+    border: 1px solid var(--ds-border);
     border-radius: 8px;
     padding: 12px;
-    background: var(--card-bg, #fff);
+    background: var(--ds-surface);
   }
 
   .airport-status.compact {
@@ -152,11 +152,11 @@ const delays = previewAlert
   .airport-code {
     font-weight: 700;
     font-size: 1.1em;
-    color: var(--text-primary, #1f2937);
+    color: var(--ds-text);
   }
 
   .airport-name {
-    color: var(--text-secondary, #6b7280);
+    color: var(--ds-text-muted);
     font-size: 0.9em;
   }
 
@@ -172,32 +172,32 @@ const delays = previewAlert
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #94a3b8;
+    background: var(--ds-text-muted);
     flex-shrink: 0;
   }
 
   [data-status='ok'] .status-dot {
-    background: #22c55e;
+    background: var(--ds-success);
   }
 
   [data-status='ok'] .status-text {
-    color: #16a34a;
+    color: var(--ds-success);
   }
 
   [data-status='delay'] .status-dot {
-    background: #f59e0b;
+    background: var(--ds-warning);
   }
 
   [data-status='delay'] .status-text {
-    color: #d97706;
+    color: var(--ds-warning);
   }
 
   [data-status='unavailable'] .status-dot {
-    background: #94a3b8;
+    background: var(--ds-text-muted);
   }
 
   [data-status='unavailable'] .status-text {
-    color: #6b7280;
+    color: var(--ds-text-muted);
   }
 
   .status-label {
@@ -206,25 +206,25 @@ const delays = previewAlert
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: #64748b;
+    color: var(--ds-text-muted);
   }
 
   .status-detail {
     margin: 2px 0 0;
     font-size: 0.86rem;
-    color: #334155;
+    color: var(--ds-text);
   }
 
   .status-updated {
     margin: 2px 0 0;
     font-size: 0.76rem;
-    color: #64748b;
+    color: var(--ds-text-muted);
   }
 
   .weather-info {
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px dashed #cbd5e1;
+    border-top: 1px dashed var(--ds-border);
   }
 
   .weather-label {
@@ -233,21 +233,21 @@ const delays = previewAlert
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: #64748b;
+    color: var(--ds-text-muted);
   }
 
   .weather-list {
     margin: 6px 0 0;
     padding-left: 18px;
     font-size: 0.84rem;
-    color: var(--text-secondary, #6b7280);
+    color: var(--ds-text-muted);
     line-height: 1.35;
   }
 
   .weather-unavailable {
     margin: 6px 0 0;
     font-size: 0.82rem;
-    color: #64748b;
+    color: var(--ds-text-muted);
   }
 
   .compact .weather-info {
@@ -264,16 +264,16 @@ const delays = previewAlert
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: #92400e;
+    color: var(--ds-warning);
   }
 
   :global(.delay-alert) {
-    background: #fef3c7;
-    border: 1px solid #fbbf24;
+    background: var(--ds-warning-soft);
+    border: 1px solid var(--ds-warning);
     border-radius: 4px;
     padding: 8px 10px;
     font-size: 0.9em;
-    color: #92400e;
+    color: var(--ds-warning);
     margin-top: 4px;
   }
 
@@ -284,50 +284,5 @@ const delays = previewAlert
   .compact :global(.delay-alert) {
     padding: 6px 8px;
     font-size: 0.8em;
-  }
-
-  /* Dark mode support */
-  @media (prefers-color-scheme: dark) {
-    .airport-status {
-      border-color: var(--border-color, #374151);
-      background: var(--card-bg, #1f2937);
-    }
-
-    .airport-code {
-      color: var(--text-primary, #f9fafb);
-    }
-
-    .airport-name {
-      color: var(--text-secondary, #9ca3af);
-    }
-
-    .status-label,
-    .status-updated,
-    .weather-label,
-    .weather-unavailable {
-      color: #94a3b8;
-    }
-
-    .status-detail {
-      color: #cbd5e1;
-    }
-
-    .weather-info {
-      border-top-color: #334155;
-    }
-
-    .weather-list {
-      color: var(--text-secondary, #9ca3af);
-    }
-
-    .delay-label {
-      color: #fbbf24;
-    }
-
-    :global(.delay-alert) {
-      background: #78350f;
-      border-color: #b45309;
-      color: #fef3c7;
-    }
   }
 </style>

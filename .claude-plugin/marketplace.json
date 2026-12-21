@@ -1,0 +1,15 @@
+{
+  "name": "bay-navigator",
+  "owner": {
+    "name": "Bay Tides",
+    "url": "https://baynavigator.org"
+  },
+  "description": "Bay Navigator plugins for Claude: free and low-cost help across the San Francisco Bay Area.",
+  "plugins": [
+    {
+      "name": "bay-navigator",
+      "source": "./plugins/bay-navigator",
+      "description": "Find free and low-cost help in the San Francisco Bay Area with Carl, the Bay Navigator connector."
+    }
+  ]
+}

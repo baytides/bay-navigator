@@ -1,397 +1,212 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import AlertStyles from '../../components/AlertStyles.astro';
 
-const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Alerts', href: '/alerts' },
-];
+// SiteLayout supplies "Home"; the current page is the last crumb and is not a link.
+const breadcrumbs = [{ label: 'Alerts' }];
 ---
 
 <SiteLayout
   title="Bay Area Alerts"
-  description="Active alerts for the San Francisco Bay Area — missing persons, earthquakes, and weather."
+  description="Active alerts for the San Francisco Bay Area: missing persons, earthquakes, and weather."
   breadcrumb={breadcrumbs}
 >
-  <div class="ds-shell ds-stack">
-    <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900 dark:text-white flex items-center gap-3">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-7 h-7 text-red-600 dark:text-red-400"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-          ></path>
-        </svg>
-        Bay Area Alerts
-      </h1>
-      <p class="text-neutral-700 dark:text-neutral-300 mt-1">
-        Active alerts for the San Francisco Bay Area.
-      </p>
-    </div>
+  <AlertStyles />
+  <div class="al-page">
+    <section class="al-head" id="alerts-header">
+      <div class="ds-shell">
+        <h1>Bay Area alerts</h1>
+        <p class="ds-lede">Active alerts for the San Francisco Bay Area.</p>
+      </div>
+    </section>
 
-    {/* Tabs */}
-    <div
-      class="flex gap-1 mb-6 border-b border-neutral-200 dark:border-neutral-700"
-      id="alert-tabs"
-      role="tablist"
-    >
-      <button
-        role="tab"
-        aria-selected="true"
-        aria-controls="panel-missing"
-        id="tab-missing"
-        class="alert-tab px-6 py-3 text-sm font-medium border-b-2 border-red-600 text-red-700 dark:text-red-400 dark:border-red-400 -mb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-        data-tab="missing"
-      >
-        Missing Persons
-        <span
-          id="tab-missing-count"
-          aria-label="alert count"
-          class="ml-1 text-xs bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1.5 py-0.5 rounded-full hidden"
+    <div class="ds-shell al-body">
+      {/* Tabs: role=tablist with roving tabindex and arrow keys. */}
+      <div class="al-tabs" id="alert-tabs" role="tablist" aria-label="Alert types">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-missing"
+          id="tab-missing"
+          class="alert-tab al-tab"
+          data-tab="missing"
         >
-          0
-        </span>
-      </button>
-      <button
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-earthquakes"
-        id="tab-earthquakes"
-        class="alert-tab px-6 py-3 text-sm font-medium border-b-2 border-transparent text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 -mb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-        data-tab="earthquakes"
-      >
-        Earthquakes
-        <span
-          id="tab-earthquakes-count"
-          aria-label="earthquake count"
-          class="ml-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full hidden"
+          Missing persons
+          <span id="tab-missing-count" class="al-tab-count" hidden></span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-earthquakes"
+          id="tab-earthquakes"
+          class="alert-tab al-tab"
+          data-tab="earthquakes"
         >
-          0
-        </span>
-      </button>
-      <button
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-weather"
-        id="tab-weather"
-        class="alert-tab px-6 py-3 text-sm font-medium border-b-2 border-transparent text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 -mb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-        data-tab="weather"
-      >
-        Weather
-        <span
-          id="tab-weather-count"
-          aria-label="weather alert count"
-          class="ml-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded-full hidden"
+          Earthquakes
+          <span id="tab-earthquakes-count" class="al-tab-count" hidden></span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-weather"
+          id="tab-weather"
+          class="alert-tab al-tab"
+          data-tab="weather"
         >
-          0
-        </span>
-      </button>
-    </div>
+          Weather
+          <span id="tab-weather-count" class="al-tab-count" hidden></span>
+        </button>
+      </div>
 
-    {/* ═══ MISSING PERSONS PANEL ═══ */}
-    <div id="panel-missing" role="tabpanel" aria-labelledby="tab-missing">
-      <div id="alerts-list-view">
-        <p class="text-neutral-700 dark:text-neutral-300 text-sm mb-4">
-          Active cases from the National Center for Missing & Exploited Children.
-        </p>
-        <p id="alerts-count" class="text-sm text-neutral-700 dark:text-neutral-300 mb-4 hidden"></p>
+      {/* ═══ MISSING PERSONS PANEL ═══ */}
+      <div id="panel-missing" role="tabpanel" aria-labelledby="tab-missing" tabindex="0">
+        <div id="alerts-list-view">
+          <h2 class="al-h2">Missing persons</h2>
+          <p class="al-intro">
+            Active cases from the National Center for Missing & Exploited Children.
+          </p>
+          <p id="alerts-count" class="al-count" hidden></p>
 
-        <div
-          id="alert-subscribe-banner"
-          class="hidden mb-6 p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20"
-        >
-          <div class="flex items-center justify-between gap-4">
+          <div id="alert-subscribe-banner" class="al-subscribe" hidden>
             <div>
-              <p class="font-medium text-amber-900 dark:text-amber-200">
-                Get notified of new alerts
-              </p>
-              <p class="text-sm text-amber-700 dark:text-amber-400">
+              <p class="al-subscribe-title">Get notified of new alerts</p>
+              <p>
                 Receive push notifications when a missing person alert is issued in the Bay Area.
               </p>
             </div>
-            <button
-              id="alert-subscribe-btn"
-              class="flex-shrink-0 px-4 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-amber-600 text-white hover:bg-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-            >
+            <button id="alert-subscribe-btn" type="button" class="ds-btn ds-btn--primary">
               Enable
             </button>
           </div>
-        </div>
 
-        <div class="flex flex-wrap gap-2 mb-6 hidden" id="county-filters"></div>
+          <fieldset class="al-filters" id="county-filters-group" hidden>
+            <legend>County</legend>
+            <div class="al-filter-list" id="county-filters"></div>
+          </fieldset>
 
-        <div
-          id="alerts-loading"
-          class="grid gap-4 sm:grid-cols-2"
-          aria-busy="true"
-          aria-label="Loading missing person alerts"
-        >
-          {[1, 2, 3, 4].map(() => (
-            <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4 animate-pulse">
-              <div class="flex gap-4">
-                <div class="w-24 h-28 rounded-lg bg-neutral-200 dark:bg-neutral-700" />
-                <div class="flex-1 space-y-2">
-                  <div class="h-5 bg-neutral-200 dark:bg-neutral-700 rounded w-3/4" />
-                  <div class="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-1/2" />
-                  <div class="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-2/3" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2 hidden" id="cases-grid" aria-live="polite"></div>
-
-        {/* Pagination */}
-        <div
-          id="missing-pagination"
-          class="flex items-center justify-center gap-2 mt-6 hidden"
-        ></div>
-
-        <div id="alerts-empty" class="text-center py-12 hidden" role="status">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-16 h-16 mx-auto text-neutral-300 dark:text-neutral-600 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"
-            ></path>
-          </svg>
-          <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-            No active missing person alerts in the Bay Area
+          <p id="alerts-loading" class="al-status" role="status">
+            Loading missing person alerts.
           </p>
-          <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">
+
+          <ul class="al-list al-list--two" id="cases-grid" role="list" hidden></ul>
+
+          <nav id="missing-pagination" class="al-pagination" aria-label="Case pages" hidden></nav>
+
+          <div id="alerts-empty" class="al-status" role="status" hidden>
+            <strong>There are no active missing person alerts in the Bay Area.</strong>
             Data syncs every 15 minutes from NCMEC.
-          </p>
+          </div>
+
+          <div id="alerts-error" class="al-status" role="alert" hidden>
+            <strong>Missing person alerts could not be loaded.</strong>
+            Please try again later.
+          </div>
+
+          <div class="al-source">
+            <!-- prettier-ignore -->
+            <p>
+              Data provided by the{' '}
+              <a href="https://www.missingkids.org" target="_blank" rel="noopener noreferrer">
+                National Center for Missing & Exploited Children<span class="ds-visually-hidden"> (opens in a new tab)</span></a>. If you have information about any of these cases, please call{' '}
+              <strong>1-800-THE-LOST</strong> (1-800-843-5678).
+            </p>
+            <p id="alerts-last-sync" hidden></p>
+          </div>
         </div>
 
-        <div id="alerts-error" class="text-center py-12 hidden" role="alert">
-          <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-            Unable to load alerts data
+        <div id="alerts-detail-view" hidden>
+          <p id="detail-loading" class="al-status" role="status">
+            Loading alert details.
           </p>
-          <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">Please try again later.</p>
+          <div id="detail-content" hidden></div>
+          <div id="detail-not-found" class="al-status" role="status" hidden>
+            <h1>Alert not found</h1>
+            <p>This case may have been resolved or removed.</p>
+            <p>
+              <a href="/alerts" class="ds-btn ds-btn--secondary">
+                View all alerts
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══ EARTHQUAKES PANEL ═══ */}
+      <div
+        id="panel-earthquakes"
+        role="tabpanel"
+        aria-labelledby="tab-earthquakes"
+        tabindex="0"
+        hidden
+      >
+        <h2 class="al-h2">Earthquakes</h2>
+        <p class="al-intro">Recent earthquakes in the Bay Area from the USGS. Updated hourly.</p>
+        <p id="eq-count" class="al-count" hidden></p>
+
+        <p id="eq-loading" class="al-status" role="status">
+          Loading earthquake data.
+        </p>
+
+        <ul id="eq-list" class="al-list" role="list" hidden></ul>
+
+        <div id="eq-empty" class="al-status" role="status" hidden>
+          <strong>There have been no recent earthquakes in the Bay Area.</strong>
+          This list shows earthquakes of magnitude 1.0 or greater from the past 7 days.
         </div>
 
-        <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-700">
-          <p class="text-xs text-neutral-700 dark:text-neutral-300">
+        <div id="eq-error" class="al-status" role="alert" hidden>
+          <strong>Earthquake data could not be loaded.</strong>
+          Please try again later.
+        </div>
+
+        <div class="al-source">
+          <!-- prettier-ignore -->
+          <p>
             Data provided by the{' '}
-            <a
-              href="https://www.missingkids.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="underline hover:text-primary-700"
-            >
-              National Center for Missing & Exploited Children
-              <span class="sr-only">(opens in new tab)</span>
-            </a>
-            . If you have information about any of these cases, please call{' '}
-            <strong>1-800-THE-LOST</strong> (1-800-843-5678).
+            <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">
+              USGS Earthquake Hazards Program<span class="ds-visually-hidden"> (opens in a new tab)</span></a>. Earthquake data is sourced from seismographic networks and may update as events are
+            reviewed.
           </p>
-          <p
-            id="alerts-last-sync"
-            class="text-xs text-neutral-700 dark:text-neutral-300 mt-1 hidden"
-          ></p>
+          <p id="eq-last-sync" hidden></p>
         </div>
       </div>
 
-      <div id="alerts-detail-view" class="hidden" aria-live="polite">
-        <div
-          id="detail-loading"
-          class="animate-pulse space-y-4"
-          aria-busy="true"
-          aria-label="Loading alert details"
-        >
-          <div class="h-8 bg-neutral-200 dark:bg-neutral-700 rounded w-1/2"></div>
-          <div class="h-6 bg-neutral-200 dark:bg-neutral-700 rounded w-3/4"></div>
-          <div class="grid gap-6 md:grid-cols-3">
-            <div class="h-64 bg-neutral-200 dark:bg-neutral-700 rounded-xl"></div>
-            <div class="md:col-span-2 space-y-4">
-              <div class="h-40 bg-neutral-200 dark:bg-neutral-700 rounded-xl"></div>
-              <div class="h-32 bg-neutral-200 dark:bg-neutral-700 rounded-xl"></div>
-            </div>
-          </div>
+      {/* ═══ WEATHER PANEL ═══ */}
+      <div id="panel-weather" role="tabpanel" aria-labelledby="tab-weather" tabindex="0" hidden>
+        <h2 class="al-h2">Weather</h2>
+        <p class="al-intro">
+          Active weather alerts for the Bay Area from the National Weather Service.
+        </p>
+        <p id="wx-count" class="al-count" hidden></p>
+
+        <p id="wx-loading" class="al-status" role="status">
+          Loading weather alerts.
+        </p>
+
+        <ul id="wx-list" class="al-list" role="list" hidden></ul>
+
+        <div id="wx-empty" class="al-status" role="status" hidden>
+          <strong>There are no active weather alerts for the Bay Area.</strong>
+          There are no watches, warnings, or advisories.
         </div>
-        <div id="detail-content" class="hidden"></div>
-        <div id="detail-not-found" class="text-center py-12 hidden" role="status">
-          <p class="text-neutral-700 dark:text-neutral-300 font-medium text-lg">Alert not found</p>
-          <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1 mb-4">
-            This case may have been resolved or removed.
+
+        <div id="wx-error" class="al-status" role="alert" hidden>
+          <strong>Weather alerts could not be loaded.</strong>
+          Please try again later.
+        </div>
+
+        <div class="al-source">
+          <!-- prettier-ignore -->
+          <p>
+            Data provided by the{' '}
+            <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">
+              National Weather Service<span class="ds-visually-hidden"> (opens in a new tab)</span></a>. Weather alerts are issued by NWS offices and may update as conditions change.
           </p>
-          <a
-            href="/alerts"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-neutral-400 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-          >
-            View all alerts
-          </a>
+          <p id="wx-last-sync" hidden></p>
         </div>
-      </div>
-    </div>
-
-    {/* ═══ EARTHQUAKES PANEL ═══ */}
-    <div
-      id="panel-earthquakes"
-      role="tabpanel"
-      aria-labelledby="tab-earthquakes"
-      class="hidden"
-      aria-hidden="true"
-    >
-      <p class="text-neutral-700 dark:text-neutral-300 text-sm mb-4">
-        Recent earthquakes in the Bay Area from the USGS. Updated hourly.
-      </p>
-      <p id="eq-count" class="text-sm text-neutral-700 dark:text-neutral-300 mb-4 hidden"></p>
-
-      <div id="eq-loading" class="space-y-3" aria-busy="true" aria-label="Loading earthquake data">
-        {[1, 2, 3].map(() => (
-          <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4 animate-pulse">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-full bg-neutral-200 dark:bg-neutral-700" />
-              <div class="flex-1 space-y-2">
-                <div class="h-5 bg-neutral-200 dark:bg-neutral-700 rounded w-2/3" />
-                <div class="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-1/2" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div id="eq-list" class="space-y-3 hidden" aria-live="polite"></div>
-
-      <div id="eq-empty" class="text-center py-12 hidden" role="status">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-16 h-16 mx-auto text-neutral-300 dark:text-neutral-600 mb-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"
-          ></path>
-        </svg>
-        <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-          No recent earthquakes in the Bay Area
-        </p>
-        <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">
-          Showing M1.0+ quakes from the past 7 days.
-        </p>
-      </div>
-
-      <div id="eq-error" class="text-center py-12 hidden" role="alert">
-        <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-          Unable to load earthquake data
-        </p>
-        <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">Please try again later.</p>
-      </div>
-
-      <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-700">
-        <p class="text-xs text-neutral-700 dark:text-neutral-300">
-          Data provided by the{' '}
-          <a
-            href="https://earthquake.usgs.gov/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline hover:text-primary-700"
-          >
-            USGS Earthquake Hazards Program<span class="sr-only"> (opens in new tab)</span>
-          </a>
-          . Earthquake data is sourced from seismographic networks and may update as events are
-          reviewed.
-        </p>
-        <p id="eq-last-sync" class="text-xs text-neutral-700 dark:text-neutral-300 mt-1 hidden"></p>
-      </div>
-    </div>
-
-    {/* ═══ WEATHER PANEL ═══ */}
-    <div
-      id="panel-weather"
-      role="tabpanel"
-      aria-labelledby="tab-weather"
-      class="hidden"
-      aria-hidden="true"
-    >
-      <p class="text-neutral-700 dark:text-neutral-300 text-sm mb-4">
-        Active weather alerts for the Bay Area from the National Weather Service.
-      </p>
-      <p id="wx-count" class="text-sm text-neutral-700 dark:text-neutral-300 mb-4 hidden"></p>
-
-      <div id="wx-loading" class="space-y-3" aria-busy="true" aria-label="Loading weather data">
-        {[1, 2].map(() => (
-          <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4 animate-pulse">
-            <div class="space-y-2">
-              <div class="h-5 bg-neutral-200 dark:bg-neutral-700 rounded w-1/2" />
-              <div class="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-3/4" />
-              <div class="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-2/3" />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div id="wx-list" class="space-y-3 hidden" aria-live="polite"></div>
-
-      <div id="wx-empty" class="text-center py-12 hidden" role="status">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-16 h-16 mx-auto text-neutral-300 dark:text-neutral-600 mb-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z"
-          ></path>
-        </svg>
-        <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-          No active weather alerts for the Bay Area
-        </p>
-        <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">
-          All clear! No watches, warnings, or advisories.
-        </p>
-      </div>
-
-      <div id="wx-error" class="text-center py-12 hidden" role="alert">
-        <p class="text-neutral-700 dark:text-neutral-300 font-medium">
-          Unable to load weather data
-        </p>
-        <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-1">Please try again later.</p>
-      </div>
-
-      <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-700">
-        <p class="text-xs text-neutral-700 dark:text-neutral-300">
-          Data provided by the{' '}
-          <a
-            href="https://www.weather.gov/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline hover:text-primary-700"
-          >
-            National Weather Service<span class="sr-only"> (opens in new tab)</span>
-          </a>
-          . Weather alerts are issued by NWS offices and may update as conditions change.
-        </p>
-        <p id="wx-last-sync" class="text-xs text-neutral-700 dark:text-neutral-300 mt-1 hidden"></p>
       </div>
     </div>
   </div>
@@ -399,21 +214,41 @@ const breadcrumbs = [
   <script>
     // ─── SVG icon helper (avoids innerHTML for security) ───
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    function makeSvgIcon(pathD, cls) {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', cls || 'w-4 h-4');
-      svg.setAttribute('fill', 'none');
+    function makeSvgIcon(pathD, label) {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'al-icon');
       svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '2');
-      svg.setAttribute('aria-hidden', 'true');
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('stroke-linecap', 'round');
-      p.setAttribute('stroke-linejoin', 'round');
+      if (label) {
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', label);
+      } else {
+        svg.setAttribute('aria-hidden', 'true');
+      }
+      const p = document.createElementNS(SVG_NS, 'path');
       p.setAttribute('d', pathD);
       svg.appendChild(p);
       return svg;
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    // Feed URLs go into href and src. Allow only http and https, so a
+    // javascript: or data: value in a feed cannot run in this page.
+    function safeUrl(value) {
+      if (typeof value !== 'string' || !value) return '';
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
     }
 
     function smoothScrollTop() {
@@ -428,37 +263,93 @@ const breadcrumbs = [
     const ICON_BACK = 'M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18';
     const ICON_PERSON =
       'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z';
+    const ICON_BUILDING =
+      'M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21';
+    const ICON_PHONE =
+      'M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z';
+    const ICON_WAVE =
+      'M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0';
+
+    // ─── Severity ───
+    // Each level has its own icon shape and its own word, so severity never
+    // depends on colour alone: octagon for urgent, triangle for warning,
+    // circle for information.
+    const SEVERITY = {
+      urgent: {
+        label: 'Urgent',
+        icon: 'M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2zM12 8v4M12 16h.01',
+      },
+      warning: {
+        label: 'Warning',
+        icon: 'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z',
+      },
+      info: {
+        label: 'Information',
+        icon: 'M12 16v-4M12 8h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z',
+      },
+    };
+
+    function makeSeverity(level) {
+      const sev = SEVERITY[level] || SEVERITY.info;
+      const span = el('span', 'al-sev');
+      span.dataset.level = level in SEVERITY ? level : 'info';
+      span.appendChild(makeSvgIcon(sev.icon));
+      span.append(sev.label);
+      return span;
+    }
+
+    // USGS buckets and NWS severities, mapped onto the three site levels.
+    const EQ_LEVEL = {
+      major: 'urgent',
+      moderate: 'urgent',
+      light: 'warning',
+      minor: 'info',
+      micro: 'info',
+    };
+    const WX_LEVEL = {
+      Extreme: 'urgent',
+      Severe: 'urgent',
+      Moderate: 'warning',
+      Minor: 'info',
+      Unknown: 'info',
+    };
+
+    // ─── Place names ───
+    // NCMEC sends cities in capitals ("SAN JOSE"). Title-case them, but only
+    // when the value has no lowercase letters, so "McKinleyville" survives.
+    // The state code is a separate field and stays uppercase.
+    function titleCase(value) {
+      const raw = String(value || '').trim();
+      if (!raw || /[a-z]/.test(raw)) return raw;
+      return raw.toLowerCase().replace(/(^|[\s\-/(.])([a-z])/g, (_m, p, c) => p + c.toUpperCase());
+    }
+
+    function formatPlace(from) {
+      const city = titleCase(from?.city);
+      const state = String(from?.state || '')
+        .trim()
+        .toUpperCase();
+      return [city, state].filter(Boolean).join(', ');
+    }
 
     // ─── Tab switching ───
-    const tabColors = {
-      missing: 'border-red-600 text-red-700 dark:text-red-400 dark:border-red-400',
-      earthquakes: 'border-amber-600 text-amber-700 dark:text-amber-400 dark:border-amber-400',
-      weather: 'border-blue-600 text-blue-700 dark:text-blue-400 dark:border-blue-400',
-    };
-    const tabInactive =
-      'alert-tab px-6 py-3 text-sm font-medium border-b-2 border-transparent text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 -mb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
+    const tabOrder = ['missing', 'earthquakes', 'weather'];
 
     function switchTab(tabName) {
       document.querySelectorAll('.alert-tab').forEach((t) => {
-        t.className = tabInactive;
         t.setAttribute('aria-selected', 'false');
         t.setAttribute('tabindex', '-1');
       });
       const activeTab = document.getElementById(`tab-${tabName}`);
-      activeTab.className = `alert-tab px-6 py-3 text-sm font-medium border-b-2 -mb-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${tabColors[tabName]}`;
       activeTab.setAttribute('aria-selected', 'true');
       activeTab.setAttribute('tabindex', '0');
       document.querySelectorAll('[role="tabpanel"]').forEach((p) => {
-        p.classList.add('hidden');
-        p.setAttribute('aria-hidden', 'true');
+        p.hidden = true;
       });
-      const panel = document.getElementById(`panel-${tabName}`);
-      panel.classList.remove('hidden');
-      panel.removeAttribute('aria-hidden');
+      document.getElementById(`panel-${tabName}`).hidden = false;
       history.replaceState(null, '', tabName === 'missing' ? '/alerts' : `/alerts#${tabName}`);
     }
 
-    const tabOrder = ['missing', 'earthquakes', 'weather'];
     document.querySelectorAll('.alert-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchTab(tab.dataset.tab));
       tab.addEventListener('keydown', (e) => {
@@ -485,23 +376,28 @@ const breadcrumbs = [
       switchTab(hash);
     }
 
-    // ─── Shared utilities ───
-    function escapeHtml(str) {
-      if (!str) return '';
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+    // Tab counts: the number is visible, the noun is for screen readers so
+    // the tab reads "Missing persons, 67 alerts".
+    function setTabCount(id, count) {
+      const badge = document.getElementById(id);
+      if (!badge || !count) return;
+      badge.textContent = '';
+      const lead = el('span', 'ds-visually-hidden', ', ');
+      const tail = el('span', 'ds-visually-hidden', count === 1 ? ' alert' : ' alerts');
+      badge.append(lead, String(count), tail);
+      badge.hidden = false;
     }
 
+    // ─── Shared utilities ───
     function timeAgo(dateStr) {
       const diff = Date.now() - new Date(dateStr).getTime();
       const mins = Math.floor(diff / 60000);
-      if (mins < 1) return 'just now';
-      if (mins < 60) return `${mins}m ago`;
+      if (mins < 1) return 'Less than a minute ago';
+      if (mins < 60) return `${mins} ${mins === 1 ? 'minute' : 'minutes'} ago`;
       const hrs = Math.floor(mins / 60);
-      if (hrs < 24) return `${hrs}h ago`;
+      if (hrs < 24) return `${hrs} ${hrs === 1 ? 'hour' : 'hours'} ago`;
       const days = Math.floor(hrs / 24);
-      return `${days}d ago`;
+      return `${days} ${days === 1 ? 'day' : 'days'} ago`;
     }
 
     // ═══════════════════════════════════════
@@ -512,22 +408,20 @@ const breadcrumbs = [
       'https://baytidesstorage.blob.core.windows.net/missing-persons/missing-persons.json';
     const CASES_PER_PAGE = 10;
 
-    const caseTypeColors = {
-      Missing: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
-      'Endangered Runaway':
-        'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
-      'Family Abduction': 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300',
-      'Non-Family Abduction': 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
-      Unknown: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-900/30 dark:text-neutral-300',
-    };
-
     function formatDate(dateStr) {
       if (!dateStr) return 'Unknown';
       try {
         const parts = dateStr.split('/');
         if (parts.length !== 3) return dateStr;
         const d = new Date(`${parts[2]}-${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}`);
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        return d.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          // The date is built at UTC midnight; format it in UTC so it does not
+          // slip to the previous day west of Greenwich.
+          timeZone: 'UTC',
+        });
       } catch {
         return dateStr;
       }
@@ -544,6 +438,7 @@ const breadcrumbs = [
           month: 'long',
           day: 'numeric',
           year: 'numeric',
+          timeZone: 'UTC',
         });
       } catch {
         return dateStr;
@@ -551,360 +446,232 @@ const breadcrumbs = [
     }
 
     function createCard(c) {
-      const badge = caseTypeColors[c.caseType] || caseTypeColors['Unknown'];
-      const wrapper = document.createElement('div');
-      wrapper.className = 'case-card';
-      wrapper.dataset.county = c.missingFrom?.county || '';
+      const item = el('li', 'case-card al-case');
+      item.dataset.county = c.missingFrom?.county || '';
 
-      const link = document.createElement('a');
-      link.href = `/alerts/${c.id}`;
-      link.className =
-        'group block rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 shadow-sm hover:shadow-md overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
-      link.setAttribute('aria-label', `${c.name} — ${c.caseType || 'Missing'} person alert`);
-
-      const row = document.createElement('div');
-      row.className = 'flex gap-4 p-4';
-
-      const photoWrap = document.createElement('div');
-      photoWrap.className =
-        'flex-shrink-0 w-24 h-28 rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-700';
-      if (c.photoUrl) {
+      const photoWrap = el('div', 'al-thumb');
+      const thumbUrl = safeUrl(c.photoUrl);
+      if (thumbUrl) {
         const img = document.createElement('img');
-        img.src = c.photoUrl;
+        img.src = thumbUrl;
         img.alt = `Photo of ${c.name}`;
-        img.className = 'w-full h-full object-cover';
         img.loading = 'lazy';
         photoWrap.appendChild(img);
       } else {
-        const placeholder = document.createElement('div');
-        placeholder.className =
-          'w-full h-full flex items-center justify-center text-neutral-700 dark:text-neutral-300';
-        placeholder.setAttribute('aria-label', 'No photo available');
-        placeholder.appendChild(makeSvgIcon(ICON_PERSON, 'w-10 h-10'));
-        photoWrap.appendChild(placeholder);
+        photoWrap.appendChild(makeSvgIcon(ICON_PERSON, 'No photo available'));
       }
 
-      const details = document.createElement('div');
-      details.className = 'flex-1 min-w-0';
-      const header = document.createElement('div');
-      header.className = 'flex items-start justify-between gap-2';
-      const name = document.createElement('h3');
-      name.className =
-        'font-semibold text-neutral-900 dark:text-white group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors truncate';
-      name.textContent = c.name;
-      const badgeSpan = document.createElement('span');
-      badgeSpan.className = `flex-shrink-0 text-xs font-medium px-2 py-0.5 rounded-full ${badge}`;
-      badgeSpan.textContent = c.caseType || 'Missing';
-      header.appendChild(name);
-      header.appendChild(badgeSpan);
-      details.appendChild(header);
+      const details = el('div', 'al-case-body');
+      const name = el('h3', 'al-case-name');
+      const link = el('a', '', c.name);
+      link.href = `/alerts/${c.id}`;
+      name.appendChild(link);
+      details.appendChild(name);
 
-      if (c.age) {
-        const ageLine = document.createElement('p');
-        ageLine.className = 'text-sm text-neutral-700 dark:text-neutral-300 mt-0.5';
-        ageLine.textContent = `Current Age: ${c.age}`;
-        details.appendChild(ageLine);
-      }
+      const flags = el('p', 'al-flags');
+      flags.appendChild(makeSeverity('urgent'));
+      flags.appendChild(el('span', '', c.caseType || 'Missing'));
+      details.appendChild(flags);
 
-      const dateLine = document.createElement('p');
-      dateLine.className = 'text-sm text-neutral-700 dark:text-neutral-300 mt-0.5';
-      dateLine.textContent = `Missing since ${formatDate(c.missingDate)}`;
-      details.appendChild(dateLine);
+      const lines = el('div', 'al-case-lines');
+      if (c.age) lines.appendChild(el('p', '', `Current age: ${c.age}`));
+      lines.appendChild(el('p', '', `Missing since ${formatDate(c.missingDate)}`));
+      const place = formatPlace(c.missingFrom);
+      if (place) lines.appendChild(el('p', '', `From ${place}`));
+      details.appendChild(lines);
 
-      const fromLine = document.createElement('p');
-      fromLine.className = 'text-sm text-neutral-700 dark:text-neutral-300';
-      fromLine.textContent = `From: ${c.missingFrom?.city || ''}, ${c.missingFrom?.state || ''}`;
-      details.appendChild(fromLine);
+      if (c.summary) details.appendChild(el('p', 'al-case-summary', c.summary));
 
-      if (c.summary) {
-        const summaryLine = document.createElement('p');
-        summaryLine.className =
-          'text-xs text-neutral-500 dark:text-neutral-300 mt-1.5 line-clamp-2';
-        summaryLine.textContent = c.summary;
-        details.appendChild(summaryLine);
-      }
-
-      row.appendChild(photoWrap);
-      row.appendChild(details);
-      link.appendChild(row);
-      wrapper.appendChild(link);
-      return wrapper;
+      item.appendChild(photoWrap);
+      item.appendChild(details);
+      return item;
     }
 
     // ─── Detail rendering ───
+    // Mirrors the markup in src/pages/alerts/[id].astro so both share the
+    // styles in AlertStyles.astro.
     function renderDetailInto(container, c) {
       const shareUrl = `https://baynavigator.org/alerts/${c.id}`;
-      const badge = caseTypeColors[c.caseType] || caseTypeColors['Unknown'];
+      const place = formatPlace(c.missingFrom);
       document.title = `Missing: ${c.name} - Bay Area Alert | Bay Navigator`;
 
-      const breadcrumbNav = document.querySelector('nav[aria-label="Breadcrumb"]');
-      if (breadcrumbNav) {
-        const ol = breadcrumbNav.querySelector('ol');
-        if (ol) {
-          const items = Array.from(ol.querySelectorAll('li'));
-          while (items.length > 2) ol.removeChild(items.pop());
-          const li = document.createElement('li');
-          li.className = 'flex items-center';
-          const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          chevron.setAttribute('class', 'w-4 h-4 text-neutral-500 mx-1');
-          chevron.setAttribute('fill', 'none');
-          chevron.setAttribute('viewBox', '0 0 24 24');
-          chevron.setAttribute('stroke', 'currentColor');
-          chevron.setAttribute('stroke-width', '2');
-          chevron.setAttribute('aria-hidden', 'true');
-          const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          pathEl.setAttribute('stroke-linecap', 'round');
-          pathEl.setAttribute('stroke-linejoin', 'round');
-          pathEl.setAttribute('d', 'm8.25 4.5 7.5 7.5-7.5 7.5');
-          chevron.appendChild(pathEl);
-          li.appendChild(chevron);
-          const span = document.createElement('span');
-          span.className = 'text-neutral-700 dark:text-neutral-300';
-          span.textContent = c.name;
-          li.appendChild(span);
-          ol.appendChild(li);
-        }
+      // Match SiteLayout's crumbs: Home / Alerts (link) / case name (current).
+      const ol = document.querySelector('nav[aria-label="Breadcrumb"] ol');
+      if (ol) {
+        const home = document.createElement('li');
+        const homeLink = el('a', '', 'Home');
+        homeLink.href = '/';
+        home.appendChild(homeLink);
+        const alerts = document.createElement('li');
+        const alertsLink = el('a', '', 'Alerts');
+        alertsLink.href = '/alerts';
+        alerts.appendChild(alertsLink);
+        const current = document.createElement('li');
+        const span = el('span', '', c.name);
+        span.setAttribute('aria-current', 'page');
+        current.appendChild(span);
+        ol.replaceChildren(home, alerts, current);
       }
 
-      function addDlRow(dl, label, value) {
+      function addDlRow(dl, label, value, note) {
         if (!value) return;
-        const dt = document.createElement('dt');
-        dt.className = 'text-neutral-500 dark:text-neutral-300';
-        dt.textContent = label;
-        const dd = document.createElement('dd');
-        dd.className = 'text-neutral-900 dark:text-white font-medium';
-        dd.textContent = value;
-        dl.appendChild(dt);
+        dl.appendChild(el('dt', '', label));
+        const dd = el('dd', '', value);
+        if (note) dd.appendChild(el('span', 'al-dd-note', ` (${note})`));
         dl.appendChild(dd);
       }
 
-      // Badge row
-      const badgeRow = document.createElement('div');
-      badgeRow.className = 'flex items-center gap-2 mb-4';
-      const badgeSpan = document.createElement('span');
-      badgeSpan.className = `text-sm font-medium px-3 py-1 rounded-full ${badge}`;
-      badgeSpan.textContent = c.caseType || 'Missing';
-      badgeRow.appendChild(badgeSpan);
-      const caseNum = document.createElement('span');
-      caseNum.className = 'text-sm text-neutral-500 dark:text-neutral-300';
-      caseNum.textContent = `Case #${c.id}`;
-      badgeRow.appendChild(caseNum);
-      container.appendChild(badgeRow);
-
-      const h1 = document.createElement('h1');
-      h1.className = 'text-3xl font-bold text-neutral-900 dark:text-white mb-2';
-      h1.textContent = c.name;
-      container.appendChild(h1);
-
-      if (c.summary) {
-        const summaryP = document.createElement('p');
-        summaryP.className = 'text-lg text-neutral-700 dark:text-neutral-300 mb-6';
-        summaryP.textContent = c.summary;
-        container.appendChild(summaryP);
+      function section(id, title) {
+        const s = document.createElement('section');
+        s.setAttribute('aria-labelledby', id);
+        const h2 = el('h2', 'al-h2', title);
+        h2.id = id;
+        s.appendChild(h2);
+        return s;
       }
 
-      const grid = document.createElement('div');
-      grid.className = 'grid gap-6 md:grid-cols-3 mb-8';
+      const article = el('article', 'al-detail');
 
-      const photoCol = document.createElement('div');
-      photoCol.className = 'md:col-span-1';
-      const photoFrame = document.createElement('div');
-      photoFrame.className =
-        'rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-700 shadow-md';
-      if (c.photoUrl) {
+      const flags = el('p', 'al-flags');
+      flags.appendChild(makeSeverity('urgent'));
+      flags.appendChild(el('span', '', c.caseType || 'Missing'));
+      flags.appendChild(el('span', '', `Case #${c.id}`));
+      article.appendChild(flags);
+
+      article.appendChild(el('h1', '', c.name));
+      if (c.summary) article.appendChild(el('p', 'ds-lede', c.summary));
+
+      const grid = el('div', 'al-detail-grid');
+      const photo = el('div', 'al-photo');
+      const photoUrl = safeUrl(c.photoUrl);
+      if (photoUrl) {
         const img = document.createElement('img');
-        img.src = c.photoUrl;
+        img.src = photoUrl;
         img.alt = `Photo of ${c.name}`;
-        img.className = 'w-full aspect-[3/4] object-cover';
-        photoFrame.appendChild(img);
+        photo.appendChild(img);
       } else {
-        const placeholder = document.createElement('div');
-        placeholder.className =
-          'w-full aspect-[3/4] flex items-center justify-center text-neutral-500 dark:text-neutral-300';
-        placeholder.setAttribute('aria-label', 'No photo available');
-        placeholder.appendChild(makeSvgIcon(ICON_PERSON, 'w-20 h-20'));
-        photoFrame.appendChild(placeholder);
+        photo.appendChild(makeSvgIcon(ICON_PERSON, 'No photo available'));
       }
-      photoCol.appendChild(photoFrame);
-      grid.appendChild(photoCol);
+      grid.appendChild(photo);
 
-      const detailCol = document.createElement('div');
-      detailCol.className = 'md:col-span-2 space-y-4';
+      const info = el('div', 'al-detail-info');
 
-      // Key info card
-      const keyCard = document.createElement('div');
-      keyCard.className =
-        'rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4';
-      const keyH2 = document.createElement('h2');
-      keyH2.className = 'font-semibold text-neutral-900 dark:text-white mb-3';
-      keyH2.textContent = 'Key Information';
-      keyCard.appendChild(keyH2);
-      const keyDl = document.createElement('dl');
-      keyDl.className = 'grid grid-cols-2 gap-x-4 gap-y-2 text-sm';
-      addDlRow(keyDl, 'Current Age', c.age ? String(c.age) : '');
-      addDlRow(keyDl, 'Date of Birth', c.dateOfBirth);
-      const msDt = document.createElement('dt');
-      msDt.className = 'text-neutral-500 dark:text-neutral-300';
-      msDt.textContent = 'Missing Since';
-      keyDl.appendChild(msDt);
-      const msDd = document.createElement('dd');
-      msDd.className = 'text-neutral-900 dark:text-white font-medium';
-      msDd.textContent = formatDateLong(c.missingDate);
-      keyDl.appendChild(msDd);
-      const mfDt = document.createElement('dt');
-      mfDt.className = 'text-neutral-500 dark:text-neutral-300';
-      mfDt.textContent = 'Missing From';
-      keyDl.appendChild(mfDt);
-      const mfDd = document.createElement('dd');
-      mfDd.className = 'text-neutral-900 dark:text-white font-medium';
-      mfDd.textContent = `${c.missingFrom?.city || ''}, ${c.missingFrom?.state || ''}`;
-      const mfCounty = document.createElement('span');
-      mfCounty.className = 'text-neutral-500 dark:text-neutral-300 font-normal';
-      mfCounty.textContent = ` (${c.missingFrom?.county || ''})`;
-      mfDd.appendChild(mfCounty);
-      keyDl.appendChild(mfDd);
-      keyCard.appendChild(keyDl);
-      detailCol.appendChild(keyCard);
+      const keySection = section('key-info-heading', 'Key information');
+      const keyDl = el('dl', 'al-dl');
+      addDlRow(keyDl, 'Current age', c.age ? String(c.age) : '');
+      addDlRow(keyDl, 'Date of birth', c.dateOfBirth);
+      addDlRow(keyDl, 'Missing since', formatDateLong(c.missingDate));
+      addDlRow(keyDl, 'Missing from', place || 'Unknown', c.missingFrom?.county);
+      keySection.appendChild(keyDl);
+      info.appendChild(keySection);
 
-      if (c.physical) {
-        const fields = [
-          ['Sex', c.physical.sex],
-          ['Race/Ethnicity', c.physical.race],
-          ['Height', c.physical.height],
-          ['Weight', c.physical.weight],
-          ['Hair', c.physical.hairColor],
-          ['Eyes', c.physical.eyeColor],
-        ].filter(([, v]) => v);
-        if (fields.length > 0) {
-          const physCard = document.createElement('div');
-          physCard.className =
-            'rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4';
-          const physH2 = document.createElement('h2');
-          physH2.className = 'font-semibold text-neutral-900 dark:text-white mb-3';
-          physH2.textContent = 'Physical Description';
-          physCard.appendChild(physH2);
-          const physDl = document.createElement('dl');
-          physDl.className = 'grid grid-cols-2 gap-x-4 gap-y-2 text-sm';
-          for (const [label, value] of fields) addDlRow(physDl, label, value);
-          physCard.appendChild(physDl);
-          if (c.lastSeenWearing) {
-            const lswDiv = document.createElement('div');
-            lswDiv.className = 'mt-3 pt-3 border-t border-neutral-100 dark:border-neutral-700';
-            const lswDt = document.createElement('dt');
-            lswDt.className = 'text-sm text-neutral-500 dark:text-neutral-300';
-            lswDt.textContent = 'Last Seen Wearing';
-            const lswDd = document.createElement('dd');
-            lswDd.className = 'text-sm text-neutral-900 dark:text-white mt-0.5';
-            lswDd.textContent = c.lastSeenWearing;
-            lswDiv.appendChild(lswDt);
-            lswDiv.appendChild(lswDd);
-            physCard.appendChild(lswDiv);
-          }
-          detailCol.appendChild(physCard);
-        }
+      const clean = (v) => (v && v !== '-->' ? String(v).trim() : '');
+      const physical = c.physical || {};
+      const fields = [
+        ['Sex', clean(physical.sex)],
+        ['Race or ethnicity', clean(physical.race)],
+        ['Height', clean(physical.height)],
+        ['Weight', clean(physical.weight)],
+        ['Hair', clean(physical.hairColor)],
+        ['Eyes', clean(physical.eyeColor)],
+        ['Last seen wearing', clean(c.lastSeenWearing)],
+      ].filter(([, v]) => v);
+      if (fields.length > 0) {
+        const physSection = section('physical-heading', 'Physical description');
+        const physDl = el('dl', 'al-dl');
+        for (const [label, value] of fields) addDlRow(physDl, label, value);
+        physSection.appendChild(physDl);
+        info.appendChild(physSection);
       }
 
       if (c.circumstances) {
-        const circCard = document.createElement('div');
-        circCard.className =
-          'rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-4';
-        const circH2 = document.createElement('h2');
-        circH2.className = 'font-semibold text-neutral-900 dark:text-white mb-2';
-        circH2.textContent = 'Circumstances';
-        circCard.appendChild(circH2);
-        const circP = document.createElement('p');
-        circP.className = 'text-sm text-neutral-700 dark:text-neutral-300';
-        circP.textContent = c.circumstances;
-        circCard.appendChild(circP);
-        detailCol.appendChild(circCard);
+        const circSection = section('circumstances-heading', 'Circumstances');
+        circSection.appendChild(el('p', '', c.circumstances));
+        info.appendChild(circSection);
       }
 
-      grid.appendChild(detailCol);
-      container.appendChild(grid);
+      grid.appendChild(info);
+      article.appendChild(grid);
 
       // Contact box
-      const contactBox = document.createElement('div');
-      contactBox.className =
-        'rounded-xl border-2 border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-5 mb-6';
-      const contactH2 = document.createElement('h2');
-      contactH2.className = 'font-bold text-red-900 dark:text-red-200 mb-2';
-      contactH2.textContent = 'Have Information?';
-      contactBox.appendChild(contactH2);
-      const contactP = document.createElement('p');
-      contactP.className = 'text-sm text-red-800 dark:text-red-300 mb-3';
-      contactP.textContent = `If you have any information about ${c.name}, please contact:`;
-      contactBox.appendChild(contactP);
-      const contactInfo = document.createElement('div');
-      contactInfo.className = 'space-y-2';
-      if (c.contact?.agency) {
-        const agencyP = document.createElement('p');
-        agencyP.className = 'text-sm font-bold text-red-900 dark:text-red-200';
-        agencyP.textContent = c.contact.agency;
-        contactInfo.appendChild(agencyP);
-        if (c.contact.phone && !c.contact.phone.includes('800-THE-LOST')) {
-          const agencyPhoneLink = document.createElement('a');
-          agencyPhoneLink.href = 'tel:' + c.contact.phone.replace(/[^\d+]/g, '');
-          agencyPhoneLink.className =
-            'text-sm font-semibold text-red-800 dark:text-red-300 underline';
-          agencyPhoneLink.textContent = c.contact.phone;
-          contactInfo.appendChild(agencyPhoneLink);
+      const contact = document.createElement('section');
+      contact.className = 'al-contact';
+      contact.setAttribute('aria-labelledby', 'contact-heading');
+      const contactH2 = el('h2', '', 'Have information?');
+      contactH2.id = 'contact-heading';
+      contact.appendChild(contactH2);
+      contact.appendChild(
+        el('p', '', `If you have any information about ${c.name}, please contact:`)
+      );
+      const contactList = el('ul', 'al-contact-list');
+      contactList.setAttribute('role', 'list');
+
+      function contactItem(iconPath, label, href, linkText) {
+        const li = document.createElement('li');
+        li.appendChild(makeSvgIcon(iconPath));
+        const div = document.createElement('div');
+        div.appendChild(el('p', '', label));
+        if (href) {
+          const a = el('a', '', linkText);
+          a.href = href;
+          div.appendChild(a);
         }
+        li.appendChild(div);
+        return li;
       }
-      const ncmecPhoneP = document.createElement('p');
-      ncmecPhoneP.className = 'text-sm text-red-800 dark:text-red-300 mt-2';
-      ncmecPhoneP.textContent = 'NCMEC: ';
-      const ncmecPhoneLink = document.createElement('a');
-      ncmecPhoneLink.href = 'tel:18008435678';
-      ncmecPhoneLink.className = 'font-bold underline';
-      ncmecPhoneLink.textContent = '1-800-THE-LOST';
-      ncmecPhoneP.appendChild(ncmecPhoneLink);
-      ncmecPhoneP.append(' (1-800-843-5678)');
-      contactInfo.appendChild(ncmecPhoneP);
-      contactBox.appendChild(contactInfo);
-      container.appendChild(contactBox);
+
+      if (c.contact?.agency) {
+        const phone =
+          c.contact.phone && !c.contact.phone.includes('800-THE-LOST') ? c.contact.phone : '';
+        contactList.appendChild(
+          contactItem(
+            ICON_BUILDING,
+            c.contact.agency,
+            phone ? 'tel:' + phone.replace(/[^\d+]/g, '') : '',
+            phone
+          )
+        );
+      }
+      contactList.appendChild(
+        contactItem(
+          ICON_PHONE,
+          'National Center for Missing & Exploited Children',
+          'tel:18008435678',
+          '1-800-THE-LOST (1-800-843-5678)'
+        )
+      );
+      contact.appendChild(contactList);
+      article.appendChild(contact);
 
       // Action buttons
-      const actions = document.createElement('div');
-      actions.className = 'flex flex-wrap gap-3 mb-8';
+      const actions = el('div', 'al-actions');
 
       function makeBtn(text, iconPath, onClick) {
-        const btn = document.createElement('button');
-        btn.className =
-          'inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium rounded-lg border border-neutral-400 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
+        const btn = el('button', 'ds-btn ds-btn--secondary');
+        btn.type = 'button';
         btn.appendChild(makeSvgIcon(iconPath));
-        btn.append(` ${text}`);
+        btn.append(text);
         if (onClick) btn.addEventListener('click', onClick);
         return btn;
       }
       function makeLinkBtn(text, iconPath, href, external) {
-        const a = document.createElement('a');
+        const a = el('a', 'ds-btn ds-btn--secondary');
         a.href = href;
+        a.appendChild(makeSvgIcon(iconPath));
+        a.append(text);
         if (external) {
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          const srSpan = document.createElement('span');
-          srSpan.className = 'sr-only';
-          srSpan.textContent = ' (opens in new tab)';
-          a.dataset.externalHint = 'true';
-        }
-        a.className =
-          'inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium rounded-lg border border-neutral-400 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
-        a.appendChild(makeSvgIcon(iconPath));
-        a.append(` ${text}`);
-        if (external) {
-          const srHint = document.createElement('span');
-          srHint.className = 'sr-only';
-          srHint.textContent = ' (opens in new tab)';
-          a.appendChild(srHint);
+          a.appendChild(el('span', 'ds-visually-hidden', ' (opens in a new tab)'));
         }
         return a;
       }
 
       actions.appendChild(
-        makeBtn('Share This Alert', ICON_SHARE, async () => {
+        makeBtn('Share this alert', ICON_SHARE, async () => {
           const data = {
             title: `Missing: ${c.name}`,
-            text: `Missing person alert: ${c.name}, currently age ${c.age}, missing from ${c.missingFrom?.city}, CA. Help spread the word.`,
+            text: `Missing person alert: ${c.name}, currently age ${c.age}, missing from ${place || 'the Bay Area'}. Help spread the word.`,
             url: shareUrl,
           };
           if (navigator.share) {
@@ -921,27 +688,28 @@ const breadcrumbs = [
           );
         })
       );
-      actions.appendChild(makeLinkBtn('View on NCMEC', ICON_EXTERNAL, c.posterUrl, true));
-      actions.appendChild(makeLinkBtn('All Alerts', ICON_BACK, '/alerts', false));
-      container.appendChild(actions);
+      const posterUrl = safeUrl(c.posterUrl);
+      if (posterUrl) {
+        actions.appendChild(makeLinkBtn('View on NCMEC', ICON_EXTERNAL, posterUrl, true));
+      }
+      actions.appendChild(makeLinkBtn('All alerts', ICON_BACK, '/alerts', false));
+      article.appendChild(actions);
 
-      const attrDiv = document.createElement('div');
-      attrDiv.className = 'pt-6 border-t border-neutral-200 dark:border-neutral-700';
-      const attrP = document.createElement('p');
-      attrP.className = 'text-xs text-neutral-500 dark:text-neutral-300';
-      attrP.textContent = 'Data provided by the ';
-      const ncmecAttrLink = document.createElement('a');
-      ncmecAttrLink.href = 'https://www.missingkids.org';
-      ncmecAttrLink.target = '_blank';
-      ncmecAttrLink.rel = 'noopener noreferrer';
-      ncmecAttrLink.className = 'underline hover:text-primary-700';
-      ncmecAttrLink.textContent = 'National Center for Missing & Exploited Children';
-      attrP.appendChild(ncmecAttrLink);
-      attrP.append(
+      const source = el('div', 'al-source');
+      const sourceP = el('p', '', 'Data provided by the ');
+      const ncmecLink = el('a', '', 'National Center for Missing & Exploited Children');
+      ncmecLink.href = 'https://www.missingkids.org';
+      ncmecLink.target = '_blank';
+      ncmecLink.rel = 'noopener noreferrer';
+      ncmecLink.appendChild(el('span', 'ds-visually-hidden', ' (opens in a new tab)'));
+      sourceP.appendChild(ncmecLink);
+      sourceP.append(
         '. Bay Navigator syncs this data every 15 minutes but cannot guarantee real-time accuracy. Always verify with official sources.'
       );
-      attrDiv.appendChild(attrP);
-      container.appendChild(attrDiv);
+      source.appendChild(sourceP);
+      article.appendChild(source);
+
+      container.appendChild(article);
     }
 
     // ─── Load missing persons ───
@@ -951,6 +719,14 @@ const breadcrumbs = [
       const listView = document.getElementById('alerts-list-view');
       const detailView = document.getElementById('alerts-detail-view');
 
+      // A case URL served by this page shows only the case, with its own h1.
+      if (caseId) {
+        document.getElementById('alerts-header').hidden = true;
+        document.getElementById('alert-tabs').hidden = true;
+        listView.hidden = true;
+        detailView.hidden = false;
+      }
+
       let data;
       try {
         const resp = await fetch(BLOB_URL, { signal: AbortSignal.timeout(8000) });
@@ -959,35 +735,26 @@ const breadcrumbs = [
       } catch (e) {
         console.warn('[alerts] Failed to fetch missing persons data:', e.message);
         if (caseId) {
-          detailView.classList.remove('hidden');
-          listView.classList.add('hidden');
-          document.getElementById('detail-loading').classList.add('hidden');
-          document.getElementById('detail-not-found').classList.remove('hidden');
+          document.getElementById('detail-loading').hidden = true;
+          document.getElementById('detail-not-found').hidden = false;
         } else {
-          document.getElementById('alerts-loading').classList.add('hidden');
-          document.getElementById('alerts-error').classList.remove('hidden');
+          document.getElementById('alerts-loading').hidden = true;
+          document.getElementById('alerts-error').hidden = false;
         }
         return;
       }
 
       const cases = data.cases || [];
-      const countBadge = document.getElementById('tab-missing-count');
-      if (countBadge && cases.length > 0) {
-        countBadge.textContent = cases.length;
-        countBadge.classList.remove('hidden');
-      }
+      setTabCount('tab-missing-count', cases.length);
 
       if (caseId) {
-        document.getElementById('alert-tabs').classList.add('hidden');
-        listView.classList.add('hidden');
-        detailView.classList.remove('hidden');
         const caseData = cases.find((c) => c.id === caseId);
-        document.getElementById('detail-loading').classList.add('hidden');
+        document.getElementById('detail-loading').hidden = true;
         if (caseData) {
           renderDetailInto(document.getElementById('detail-content'), caseData);
-          document.getElementById('detail-content').classList.remove('hidden');
+          document.getElementById('detail-content').hidden = false;
         } else {
-          document.getElementById('detail-not-found').classList.remove('hidden');
+          document.getElementById('detail-not-found').hidden = false;
         }
         return;
       }
@@ -997,22 +764,24 @@ const breadcrumbs = [
       const emptyEl = document.getElementById('alerts-empty');
       const countEl = document.getElementById('alerts-count');
       const syncEl = document.getElementById('alerts-last-sync');
+      const filtersGroup = document.getElementById('county-filters-group');
       const filtersEl = document.getElementById('county-filters');
       const paginationEl = document.getElementById('missing-pagination');
 
-      loadingEl.classList.add('hidden');
+      loadingEl.hidden = true;
 
       if (cases.length === 0) {
-        emptyEl.classList.remove('hidden');
+        emptyEl.hidden = false;
         return;
       }
 
-      countEl.textContent = `${data.totalBayArea || cases.length} active ${cases.length === 1 ? 'case' : 'cases'} in the Bay Area`;
-      countEl.classList.remove('hidden');
+      const total = data.totalBayArea || cases.length;
+      countEl.textContent = `${total} active ${total === 1 ? 'case' : 'cases'} in the Bay Area`;
+      countEl.hidden = false;
 
       if (data.lastSync) {
         syncEl.textContent = `Last synced: ${new Date(data.lastSync).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
-        syncEl.classList.remove('hidden');
+        syncEl.hidden = false;
       }
 
       // Pagination state
@@ -1024,88 +793,60 @@ const breadcrumbs = [
         const start = (currentPage - 1) * CASES_PER_PAGE;
         const pageItems = filteredCases.slice(start, start + CASES_PER_PAGE);
         for (const c of pageItems) gridEl.appendChild(createCard(c));
-        gridEl.classList.remove('hidden');
+        gridEl.hidden = false;
         renderPagination();
+      }
+
+      function goTo(page) {
+        currentPage = page;
+        renderPage();
+        smoothScrollTop();
+      }
+
+      function pageButton(text, label, page, isCurrent) {
+        const btn = el('button', 'al-page-btn', text);
+        btn.type = 'button';
+        if (label) btn.setAttribute('aria-label', label);
+        if (isCurrent) btn.setAttribute('aria-current', 'page');
+        btn.addEventListener('click', () => goTo(page));
+        return btn;
       }
 
       function renderPagination() {
         paginationEl.textContent = '';
         const totalPages = Math.ceil(filteredCases.length / CASES_PER_PAGE);
         if (totalPages <= 1) {
-          paginationEl.classList.add('hidden');
+          paginationEl.hidden = true;
           return;
         }
-        paginationEl.classList.remove('hidden');
+        paginationEl.hidden = false;
 
-        const btnClass =
-          'min-h-[44px] min-w-[44px] px-4 py-2 text-sm font-medium rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
-        const activeClass = `${btnClass} bg-primary-600 text-white border-primary-600`;
-        const inactiveClass = `${btnClass} border-neutral-400 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700`;
-
-        // Prev button
         if (currentPage > 1) {
-          const prev = document.createElement('button');
-          prev.className = inactiveClass;
-          prev.textContent = 'Prev';
-          prev.setAttribute('aria-label', 'Previous page');
-          prev.addEventListener('click', () => {
-            currentPage--;
-            renderPage();
-            smoothScrollTop();
-          });
-          paginationEl.appendChild(prev);
+          paginationEl.appendChild(pageButton('Previous', 'Previous page', currentPage - 1));
         }
-
-        // Page numbers
         for (let i = 1; i <= totalPages; i++) {
-          const btn = document.createElement('button');
-          btn.className = i === currentPage ? activeClass : inactiveClass;
-          btn.textContent = String(i);
-          btn.setAttribute('aria-label', `Page ${i}`);
-          if (i === currentPage) btn.setAttribute('aria-current', 'page');
-          btn.addEventListener('click', () => {
-            currentPage = i;
-            renderPage();
-            smoothScrollTop();
-          });
-          paginationEl.appendChild(btn);
+          paginationEl.appendChild(pageButton(String(i), `Page ${i}`, i, i === currentPage));
         }
-
-        // Next button
         if (currentPage < totalPages) {
-          const next = document.createElement('button');
-          next.className = inactiveClass;
-          next.textContent = 'Next';
-          next.setAttribute('aria-label', 'Next page');
-          next.addEventListener('click', () => {
-            currentPage++;
-            renderPage();
-            smoothScrollTop();
-          });
-          paginationEl.appendChild(next);
+          paginationEl.appendChild(pageButton('Next', 'Next page', currentPage + 1));
         }
       }
 
       renderPage();
 
-      // County filters
+      // County filters: toggle buttons, state in aria-pressed.
       const counties = [...new Set(cases.map((c) => c.missingFrom?.county).filter(Boolean))].sort();
       if (counties.length > 1) {
-        const activeClasses =
-          'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border-primary-300 dark:border-primary-700';
-        const inactiveClasses =
-          'text-neutral-700 dark:text-neutral-300 border-neutral-400 dark:border-neutral-600 hover:border-primary-300 dark:hover:border-primary-700';
-
         function makeChip(label, county, isActive) {
-          const btn = document.createElement('button');
-          btn.className = `county-chip min-h-[44px] px-4 py-2 text-sm font-medium rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${isActive ? activeClasses : inactiveClasses}`;
+          const btn = el('button', 'county-chip ds-pill', label);
+          btn.type = 'button';
           btn.dataset.county = county;
-          btn.textContent = label;
+          btn.setAttribute('aria-pressed', String(isActive));
           btn.addEventListener('click', () => {
-            filtersEl.querySelectorAll('.county-chip').forEach((c) => {
-              c.className = `county-chip min-h-[44px] px-4 py-2 text-sm font-medium rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${inactiveClasses}`;
+            filtersEl.querySelectorAll('.county-chip').forEach((chip) => {
+              chip.setAttribute('aria-pressed', 'false');
             });
-            btn.className = `county-chip min-h-[44px] px-4 py-2 text-sm font-medium rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${activeClasses}`;
+            btn.setAttribute('aria-pressed', 'true');
             filteredCases =
               county === 'all' ? cases : cases.filter((c) => c.missingFrom?.county === county);
             currentPage = 1;
@@ -1114,10 +855,10 @@ const breadcrumbs = [
           return btn;
         }
 
-        filtersEl.appendChild(makeChip('All Counties', 'all', true));
+        filtersEl.appendChild(makeChip('All counties', 'all', true));
         for (const county of counties)
           filtersEl.appendChild(makeChip(county.replace(' County', ''), county, false));
-        filtersEl.classList.remove('hidden');
+        filtersGroup.hidden = false;
       }
 
       // Push notifications
@@ -1130,11 +871,11 @@ const breadcrumbs = [
         window.PushNotifications.isSupported()
       ) {
         const prefs = window.PushNotifications.getPreferences();
-        if (!prefs.subscribed || !prefs.missingPersons) subBanner.classList.remove('hidden');
+        if (!prefs.subscribed || !prefs.missingPersons) subBanner.hidden = false;
         subBtn.addEventListener('click', async () => {
           const result = await window.PushNotifications.subscribe({ missingPersons: true });
           if (result.success) {
-            subBanner.classList.add('hidden');
+            subBanner.hidden = true;
             if (window.toast) window.toast.success('Missing person alerts enabled');
           } else {
             if (window.toast) window.toast.error(result.error || 'Failed to enable notifications');
@@ -1166,96 +907,71 @@ const breadcrumbs = [
         data = await resp.json();
       } catch (e) {
         console.warn('[alerts] Failed to fetch earthquake data:', e.message);
-        loadingEl.classList.add('hidden');
-        errorEl.classList.remove('hidden');
+        loadingEl.hidden = true;
+        errorEl.hidden = false;
         return;
       }
 
       const alerts = data.alerts || [];
-      const countBadge = document.getElementById('tab-earthquakes-count');
-      if (countBadge && alerts.length > 0) {
-        countBadge.textContent = alerts.length;
-        countBadge.classList.remove('hidden');
-      }
+      setTabCount('tab-earthquakes-count', alerts.length);
 
-      loadingEl.classList.add('hidden');
+      loadingEl.hidden = true;
       if (alerts.length === 0) {
-        emptyEl.classList.remove('hidden');
+        emptyEl.hidden = false;
         return;
       }
 
-      countEl.textContent = `${alerts.length} ${alerts.length === 1 ? 'earthquake' : 'earthquakes'} in the past 7 days (M1.0+)`;
-      countEl.classList.remove('hidden');
+      countEl.textContent = `${alerts.length} ${alerts.length === 1 ? 'earthquake' : 'earthquakes'} of magnitude 1.0 or greater in the past 7 days`;
+      countEl.hidden = false;
 
       if (data.generated) {
         syncEl.textContent = `Last updated: ${new Date(data.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
-        syncEl.classList.remove('hidden');
+        syncEl.hidden = false;
       }
-
-      const magColors = {
-        major: 'bg-red-600 text-white',
-        moderate: 'bg-orange-500 text-white',
-        light: 'bg-amber-500 text-white',
-        minor: 'bg-yellow-400 text-neutral-900',
-        micro: 'bg-neutral-200 dark:bg-neutral-600 text-neutral-700 dark:text-neutral-200',
-      };
 
       for (const eq of alerts) {
-        const card = document.createElement('a');
-        card.href = eq.url;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-        card.className =
-          'group block rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 shadow-sm hover:shadow-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
-        card.setAttribute(
-          'aria-label',
-          `Magnitude ${eq.magnitude?.toFixed(1) || 'unknown'} ${eq.severity} earthquake — ${eq.place} (opens in new tab)`
-        );
+        const mag = typeof eq.magnitude === 'number' ? eq.magnitude.toFixed(1) : '?';
+        const row = el('li', 'al-row');
 
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-4';
+        const magBox = el('div', 'al-mag');
+        magBox.setAttribute('aria-hidden', 'true');
+        magBox.appendChild(el('span', 'al-mag-label', 'M'));
+        magBox.appendChild(el('span', 'al-mag-value', mag));
+        row.appendChild(magBox);
 
-        const magCircle = document.createElement('div');
-        magCircle.className = `flex-shrink-0 w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg ${magColors[eq.severity] || magColors.micro}`;
-        magCircle.textContent = eq.magnitude?.toFixed(1) || '?';
-        magCircle.setAttribute('aria-hidden', 'true');
-        row.appendChild(magCircle);
+        const body = el('div', 'al-row-body');
+        const title = el('h3', 'al-row-title');
+        const link = el('a', '');
+        link.href = safeUrl(eq.url) || 'https://earthquake.usgs.gov/';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.appendChild(el('span', 'ds-visually-hidden', `Magnitude ${mag}, `));
+        link.append(eq.place || 'Unknown location');
+        link.appendChild(makeSvgIcon(ICON_EXTERNAL));
+        link.appendChild(el('span', 'ds-visually-hidden', ' (opens in a new tab)'));
+        title.appendChild(link);
+        body.appendChild(title);
 
-        const details = document.createElement('div');
-        details.className = 'flex-1 min-w-0';
-        const place = document.createElement('h3');
-        place.className =
-          'font-semibold text-neutral-900 dark:text-white group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors truncate';
-        place.textContent = eq.place;
-        details.appendChild(place);
-
-        const meta = document.createElement('p');
-        meta.className = 'text-sm text-neutral-700 dark:text-neutral-300 mt-0.5';
-        const when = timeAgo(eq.time);
-        const depth = eq.depth ? ` \u00b7 ${eq.depth} km deep` : '';
-        const felt = eq.felt ? ` \u00b7 Felt by ${eq.felt}` : '';
-        meta.textContent = `${when}${depth}${felt}`;
-        details.appendChild(meta);
-
+        const flags = el('p', 'al-flags');
+        flags.appendChild(makeSeverity(EQ_LEVEL[eq.severity] || 'info'));
         if (eq.tsunami) {
-          const tsunamiBadge = document.createElement('span');
-          tsunamiBadge.className =
-            'inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 mt-1';
-          tsunamiBadge.textContent = 'Tsunami advisory';
-          details.appendChild(tsunamiBadge);
+          const tsunami = el('span', 'al-sev');
+          tsunami.dataset.level = 'urgent';
+          tsunami.appendChild(makeSvgIcon(ICON_WAVE));
+          tsunami.append('Tsunami advisory');
+          flags.appendChild(tsunami);
         }
+        body.appendChild(flags);
 
-        row.appendChild(details);
+        const parts = [timeAgo(eq.time)];
+        if (eq.depth) parts.push(`${eq.depth} km deep`);
+        if (eq.felt) parts.push(`Felt by ${eq.felt} ${eq.felt === 1 ? 'person' : 'people'}`);
+        body.appendChild(el('p', 'al-row-text', parts.join(' \u00b7 ')));
 
-        const extIcon = document.createElement('div');
-        extIcon.className = 'flex-shrink-0 text-neutral-500 dark:text-neutral-300';
-        extIcon.appendChild(makeSvgIcon(ICON_EXTERNAL));
-        row.appendChild(extIcon);
-
-        card.appendChild(row);
-        listEl.appendChild(card);
+        row.appendChild(body);
+        listEl.appendChild(row);
       }
-      listEl.classList.remove('hidden');
+      listEl.hidden = false;
     })();
 
     // ═══════════════════════════════════════
@@ -1279,149 +995,92 @@ const breadcrumbs = [
         data = await resp.json();
       } catch (e) {
         console.warn('[alerts] Failed to fetch weather data:', e.message);
-        loadingEl.classList.add('hidden');
-        errorEl.classList.remove('hidden');
+        loadingEl.hidden = true;
+        errorEl.hidden = false;
         return;
       }
 
       const alerts = data.alerts || [];
-      const countBadge = document.getElementById('tab-weather-count');
-      if (countBadge && alerts.length > 0) {
-        countBadge.textContent = alerts.length;
-        countBadge.classList.remove('hidden');
-      }
+      setTabCount('tab-weather-count', alerts.length);
 
-      loadingEl.classList.add('hidden');
+      loadingEl.hidden = true;
       if (alerts.length === 0) {
-        emptyEl.classList.remove('hidden');
+        emptyEl.hidden = false;
         return;
       }
 
       countEl.textContent = `${alerts.length} active weather ${alerts.length === 1 ? 'alert' : 'alerts'}`;
-      countEl.classList.remove('hidden');
+      countEl.hidden = false;
 
       if (data.generated) {
         syncEl.textContent = `Last updated: ${new Date(data.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
-        syncEl.classList.remove('hidden');
+        syncEl.hidden = false;
       }
 
-      const sevColors = {
-        Extreme: 'border-l-red-600 bg-red-50 dark:bg-red-900/20',
-        Severe: 'border-l-orange-500 bg-orange-50 dark:bg-orange-900/20',
-        Moderate: 'border-l-amber-500 bg-amber-50 dark:bg-amber-900/20',
-        Minor: 'border-l-yellow-400 bg-yellow-50 dark:bg-yellow-900/20',
-        Unknown: 'border-l-neutral-400 bg-neutral-50 dark:bg-neutral-800',
-      };
-      const sevBadgeColors = {
-        Extreme: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
-        Severe: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
-        Moderate: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300',
-        Minor: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
-        Unknown: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-900/30 dark:text-neutral-300',
+      const dateFmt = {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
       };
 
-      for (const wx of alerts) {
-        const card = document.createElement('div');
-        card.className = `rounded-xl border border-neutral-200 dark:border-neutral-700 border-l-4 ${sevColors[wx.severity] || sevColors.Unknown} p-4`;
+      alerts.forEach((wx, index) => {
+        const row = el('li', 'al-row');
+        const body = el('div', 'al-row-body');
 
-        const headerRow = document.createElement('div');
-        headerRow.className = 'flex items-start justify-between gap-2 mb-2';
-        const eventTitle = document.createElement('h3');
-        eventTitle.className = 'font-semibold text-neutral-900 dark:text-white';
-        eventTitle.textContent = wx.event;
-        headerRow.appendChild(eventTitle);
-        const sevBadge = document.createElement('span');
-        sevBadge.className = `flex-shrink-0 text-xs font-medium px-2 py-0.5 rounded-full ${sevBadgeColors[wx.severity] || sevBadgeColors.Unknown}`;
-        sevBadge.textContent = wx.severity;
-        headerRow.appendChild(sevBadge);
-        card.appendChild(headerRow);
+        body.appendChild(el('h3', 'al-row-title', wx.event));
 
-        if (wx.areaDesc) {
-          const area = document.createElement('p');
-          area.className = 'text-sm text-neutral-700 dark:text-neutral-300 mb-2';
-          area.textContent = wx.areaDesc;
-          card.appendChild(area);
-        }
+        const flags = el('p', 'al-flags');
+        flags.appendChild(makeSeverity(WX_LEVEL[wx.severity] || 'info'));
+        if (wx.severity) flags.appendChild(el('span', '', `NWS severity: ${wx.severity}`));
+        body.appendChild(flags);
+
+        if (wx.areaDesc) body.appendChild(el('p', 'al-row-text al-row-text--strong', wx.areaDesc));
 
         if (wx.onset || wx.ends) {
-          const timeRange = document.createElement('p');
-          timeRange.className = 'text-xs text-neutral-500 dark:text-neutral-300 mb-2';
-          const onset = wx.onset
-            ? new Date(wx.onset).toLocaleString('en-US', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-              })
-            : '';
-          const ends = wx.ends
-            ? new Date(wx.ends).toLocaleString('en-US', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-              })
-            : '';
-          if (onset && ends) timeRange.textContent = `${onset} \u2013 ${ends}`;
-          else if (onset) timeRange.textContent = `Starting ${onset}`;
-          else timeRange.textContent = `Until ${ends}`;
-          card.appendChild(timeRange);
+          const onset = wx.onset ? new Date(wx.onset).toLocaleString('en-US', dateFmt) : '';
+          const ends = wx.ends ? new Date(wx.ends).toLocaleString('en-US', dateFmt) : '';
+          let range;
+          if (onset && ends) range = `${onset} to ${ends}`;
+          else if (onset) range = `Starting ${onset}`;
+          else range = `Until ${ends}`;
+          body.appendChild(el('p', 'al-row-text', range));
         }
 
         if (wx.description) {
-          const descToggle = document.createElement('button');
-          descToggle.className =
-            'text-sm text-primary-700 dark:text-primary-400 hover:underline mb-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
-          descToggle.textContent = 'Show details';
+          const descId = `wx-desc-${index}`;
+          const descToggle = el('button', 'al-toggle', 'Show details');
+          descToggle.type = 'button';
           descToggle.setAttribute('aria-expanded', 'false');
-          const descP = document.createElement('p');
-          descP.className =
-            'text-sm text-neutral-700 dark:text-neutral-300 whitespace-pre-line hidden';
-          descP.textContent = wx.description;
+          descToggle.setAttribute('aria-controls', descId);
+          const descP = el('p', 'al-details', wx.description);
+          descP.id = descId;
+          descP.hidden = true;
           descToggle.addEventListener('click', () => {
-            const hidden = descP.classList.toggle('hidden');
-            descToggle.textContent = hidden ? 'Show details' : 'Hide details';
-            descToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+            descP.hidden = !descP.hidden;
+            descToggle.textContent = descP.hidden ? 'Show details' : 'Hide details';
+            descToggle.setAttribute('aria-expanded', descP.hidden ? 'false' : 'true');
           });
-          card.appendChild(descToggle);
-          card.appendChild(descP);
+          body.appendChild(descToggle);
+          body.appendChild(descP);
         }
 
         if (wx.instruction) {
-          const instrDiv = document.createElement('div');
-          instrDiv.className = 'mt-2 pt-2 border-t border-neutral-200 dark:border-neutral-700';
-          const instrLabel = document.createElement('p');
-          instrLabel.className = 'text-xs font-medium text-neutral-500 dark:text-neutral-300 mb-1';
-          instrLabel.textContent = 'What to do:';
-          instrDiv.appendChild(instrLabel);
-          const instrP = document.createElement('p');
-          instrP.className = 'text-sm text-neutral-700 dark:text-neutral-300';
-          instrP.textContent = wx.instruction;
-          instrDiv.appendChild(instrP);
-          card.appendChild(instrDiv);
+          const instr = el('div', 'al-instruction');
+          instr.appendChild(el('p', '', 'What to do'));
+          instr.appendChild(el('p', '', wx.instruction));
+          body.appendChild(instr);
         }
 
         if (wx.senderName) {
-          const sender = document.createElement('p');
-          sender.className = 'text-xs text-neutral-700 dark:text-neutral-300 mt-2';
-          sender.textContent = `Issued by ${wx.senderName}`;
-          card.appendChild(sender);
+          body.appendChild(el('p', 'al-row-text', `Issued by ${wx.senderName}`));
         }
 
-        listEl.appendChild(card);
-      }
-      listEl.classList.remove('hidden');
+        row.appendChild(body);
+        listEl.appendChild(row);
+      });
+      listEl.hidden = false;
     })();
   </script>
-
-  <style>
-    @media (prefers-reduced-motion: reduce) {
-      .animate-pulse {
-        animation: none !important;
-        opacity: 0.5;
-      }
-    }
-  </style>
 </SiteLayout>

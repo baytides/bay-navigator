@@ -31,8 +31,9 @@ We will acknowledge receipt within 48 hours and aim to release a fix within 7 da
 Strict CSP headers limit resource loading to explicitly allowed origins:
 
 - `default-src 'self'`
-- `script-src` allowlist: first-party only, plus Plausible and Cloudflare Insights
-- `connect-src` allowlist: Azure services, search, Carl AI endpoints, Plausible analytics
+- `script-src` allowlist: first-party only, plus Cloudflare Insights
+- `connect-src` allowlist: the forms endpoint, Azure Functions, the Carl MCP server, Azure Blob Storage, Nominatim, Cloudflare Insights, and 511.org
+- `frame-src 'none'`
 - `object-src 'none'` and `base-uri 'self'`
 - `frame-ancestors 'none'` (no embedding)
 - `upgrade-insecure-requests` enforced
@@ -55,8 +56,8 @@ per-request nonce. Moving to hashed inline scripts is tracked as future work.
 - **CodeQL** analysis on every push and PR, plus weekly scheduled scans
 - **OSV-Scanner** for dependency vulnerability detection on PRs and weekly
 - **Dependabot** automated dependency updates with auto-merge for patches, covering
-  the site, Azure Functions, scripts, the Telegram bot, GitHub Actions, Flutter
-  packages and Docker base images
+  the site, Azure Functions, scripts, GitHub Actions, Flutter packages, and the
+  Tor proxy Docker image
 - **Least-privilege `GITHUB_TOKEN`** — every workflow declares an explicit
   `permissions` block
 - **Pre-commit hooks** via Husky for local linting
@@ -65,21 +66,22 @@ per-request nonce. Moving to hashed inline scripts is tracked as future work.
 
 - **No user accounts, no cookies, no tracking pixels**
 - **No personal data collected or stored**
-- **Self-hosted Plausible Analytics** — aggregate metrics only, no IPs or identifiers
+- **No analytics service.** The self-hosted Plausible instance was retired in
+  September 2026, and the site ships no analytics script of its own.
 - **GPS coordinates never leave the device** — all distance calculations are client-side
 - Mobile crash reporting (Sentry) is opt-in only
 
 ### AI Services (Carl)
 
-- **Self-hosted on dedicated hardware** — Ollama + vLLM run on a Mac Mini, not third-party cloud AI
-- **Queries are not stored or used for training**
-- **No PII is sent to AI endpoints** — client-side sanitization before any LLM call
-- AI endpoints accessible via Tor for maximum privacy
-- `PUBLIC_OLLAMA_API_KEY` is a **public** token, not a secret. Astro inlines any
-  `PUBLIC_*` variable into the browser bundle, so this value is readable by
-  anyone who loads the site. It exists to identify traffic, not to authorise it —
-  the Carl endpoints must not rely on it for access control, and it should be
-  rotatable without treating disclosure as an incident.
+- **Bay Navigator runs no language model.** The self-hosted model server was
+  retired in September 2026.
+- **In the apps**, Carl runs on the device through Apple Intelligence, so
+  questions do not leave the device.
+- **Everywhere else**, Carl is an MCP server
+  (`baynavigator-carl-mcp.azurewebsites.net/mcp`) that AI chat clients call.
+  The server exposes read-only search over public program data, municipal
+  codes, and crisis resources. It logs only request failures, and it receives
+  only the search parameters the client sends, not the conversation.
 
 ### Azure Functions
 
@@ -93,7 +95,7 @@ The following are in scope for security reports:
 
 - baynavigator.org (web application)
 - Azure Functions endpoints
-- Carl AI endpoints (ai.baytides.org, ollama.baytides.org)
+- The Carl MCP server (baynavigator-carl-mcp.azurewebsites.net)
 - Mobile applications (iOS, Android)
 - GitHub Actions workflows
 - Infrastructure-as-code (Bicep templates)
@@ -101,5 +103,4 @@ The following are in scope for security reports:
 ## Out of Scope
 
 - Third-party services we link to (program websites)
-- Plausible Analytics instance
 - Denial of service attacks

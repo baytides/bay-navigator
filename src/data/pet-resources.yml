@@ -24,7 +24,7 @@
   timeframe: Ongoing
   link: https://www.banfieldfoundation.org/Banfield-Foundation-Resources-for-pet-owners
   link_text: Browse Resources
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: bebhs-spay-bay
   name: Berkeley-East Bay Humane Society - Spay the Bay
   area: Contra Costa County
@@ -54,7 +54,7 @@
   timeframe: Ongoing
   link: https://berkeleyhumane.org/spay-the-bay/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.9869568
   longitude: -122.310121
 - id: hssv-pet-pantry
@@ -85,7 +85,7 @@
   timeframe: Every 30 days
   link: https://www.hssv.org/pet-pantry/
   link_text: Learn More
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.4282086
   longitude: -121.8862646
 - id: humane-world
@@ -112,7 +112,7 @@
   timeframe: Ongoing
   link: https://www.humaneworld.org/en/resources/having-trouble-affording-your-pet#finance
   link_text: Browse Resources
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: joybound-vet-care
   name: Joybound People & Pets - Community Veterinary Care
   area: Contra Costa County
@@ -121,25 +121,25 @@
   groups:
     - income-eligible
   keywords: Joybound, ARF, Tony La Russa, low-cost vet, Contra Costa, veterinary care, pet medical, Walnut Creek, dog, cat, vaccinations
-  description: Joybound People & Pets (formerly Tony La Russa's ARF) Community Veterinary Care provides low-cost, non-urgent veterinary care at its Walnut Creek clinic for Contra Costa County residents facing serious financial crisis.
+  description: Joybound People & Pets (formerly Tony La Russa's ARF) Community Veterinary Care provides low-cost, non-urgent veterinary care at its Walnut Creek clinic for Contra Costa County residents who face barriers to getting veterinary care.
   what_they_offer: |
     - Low-cost, non-urgent medical treatment for pets
     - Care at Joybound's clinic in Walnut Creek
     - Care for dogs and cats
     - Not for routine, preventive, elective, exploratory, or specialty care
   how_to_get_it: |
-    1. Must be a Contra Costa County resident facing serious financial crisis
-    2. Household income must be at or below HUD very low income limits
-    3. Contact Joybound's Resource Center at 925-256-1273 ext. 450
-    4. Provide photo ID and proof of income for all household members (not including dependents)
-    5. If approved, schedule an appointment for your pet
+    1. Must be a Contra Costa County resident with proof of legal guardianship of the pet
+    2. The pet must be spayed or neutered, or you must be willing to do so once the pet is medically cleared
+    3. Submit the online application on the veterinary assistance page
+    4. Joybound reviews the application and contacts you within five business days
+    5. If approved, pay a $60 deposit when the appointment is scheduled (applied to the cost of care)
   phone: 925-256-1273
   address: 2890 Mitchell Drive, Walnut Creek, CA 94598
-  benefit: Low-cost non-urgent veterinary care for pets of very low income Contra Costa County residents
+  benefit: Low-cost, non-urgent veterinary care for pets of qualifying Contra Costa County residents
   timeframe: Ongoing
-  link: https://joybound.org/services/get-help/
+  link: https://joybound.org/services/get-help/veterinary-assistance/
   link_text: Contact
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.9330006
   longitude: -122.0206915
 - id: joybound-pet-food
@@ -160,15 +160,16 @@
   how_to_get_it: |
     1. Must be a Contra Costa County resident, 18 or older
     2. Check Joybound's website or events calendar for upcoming FoodShare pantry dates
-    3. Arrive early at 2890 Mitchell Drive, Walnut Creek (distribution starts at 2 pm and fills up quickly)
-    4. Questions? Email cs@joybound.org or call the Resource Center at ext. 450
+    3. Arrive early at the listed location (locations vary, and pickup is first come, first served)
+    4. Bring proof of Contra Costa County residency and a bag for the pet food
+    5. Questions? Call the Resource Center at ext. 450
   phone: 925-256-1273
   address: 2890 Mitchell Drive, Walnut Creek, CA 94598
   benefit: Free pet food for Contra Costa County residents at FoodShare pantry events
   timeframe: Pantry events (check schedule)
-  link: https://joybound.org/services/get-help/
+  link: https://joybound.org/services/get-help/foodshare-pantry/
   link_text: Contact
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.9330006
   longitude: -122.0206915
 - id: joybound-vaccinations
@@ -198,7 +199,7 @@
   timeframe: Monthly
   link: https://joybound.org/services/get-help/free-pet-vaccines-microchips/
   link_text: Find Clinic
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: joybound-pet-safety-net
   name: Joybound People & Pets - Pet Safety Net
   area: Contra Costa County
@@ -224,9 +225,9 @@
   address: 2890 Mitchell Drive, Walnut Creek, CA 94598
   benefit: Help to prevent pet surrender including vet care, food, rental deposits, boarding, and supplies
   timeframe: As needed
-  link: https://joybound.org/services/get-help/
+  link: https://joybound.org/services/get-help/pet-safety-net/
   link_text: Get Help
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.9330006
   longitude: -122.0206915
 - id: joybound-spay-neuter
@@ -242,12 +243,13 @@
   what_they_offer: |
     - Low-cost spay and neuter surgeries for dogs and cats
     - Open to Contra Costa County residents
-    - Free microchip, plus age-appropriate vaccines and post-surgery pain medication
+    - Cat neuter $120, cat spay $170, dog neuter $350, dog spay $450
+    - Add-on microchip ($10) and vaccines ($10 each)
     - Mobile spay/neuter clinic visits several times a month
     - Pet Safety Net may help qualifying residents with the cost
   how_to_get_it: |
-    1. Call the Joybound spay/neuter clinic at 925-296-3125 to schedule
-    2. Pay the required non-refundable deposit
+    1. Submit the online application (appointments are required and not guaranteed)
+    2. Pay the $60 non-refundable deposit when scheduling (questions: 925-296-3125)
     3. Follow pre-surgery instructions
     4. Bring pet to scheduled appointment
     5. Pay the remaining fee at time of service
@@ -257,7 +259,7 @@
   timeframe: Ongoing
   link: https://joybound.org/services/spay-and-neuter/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.9330006
   longitude: -122.0206915
 - id: marin-humane-pet-care
@@ -288,7 +290,7 @@
   timeframe: Ongoing
   link: https://marinhumane.org/get-help/safetynet/
   link_text: Learn More
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 38.0682551
   longitude: -122.5367087
 - id: muttville-cuddle-club
@@ -317,7 +319,7 @@
   timeframe: Ongoing
   link: https://muttville.org/seniors_for_seniors#cuddle
   link_text: Find Event
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.7597593
   longitude: -122.4109618
 - id: muttville-seniors-for-seniors
@@ -346,7 +348,7 @@
   timeframe: Ongoing
   link: https://muttville.org/seniors_for_seniors
   link_text: Adopt
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.7597593
   longitude: -122.4109618
 - id: phs-mobile-spay-neuter
@@ -377,7 +379,7 @@
   timeframe: By appointment
   link: https://phs-spca.org/spayneuter/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.5859249
   longitude: -122.328231
 - id: phs-vaccine-clinics
@@ -406,7 +408,7 @@
   timeframe: 1st and 3rd Saturdays and 2nd Wednesday of each month
   link: https://phs-spca.org/vaccination-clinics/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.5859249
   longitude: -122.328231
 - id: pet-help-finder
@@ -433,7 +435,7 @@
   timeframe: Ongoing
   link: https://www.pethelpfinder.org/
   link_text: Search
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: pets-in-need
   name: Pets in Need - Low-Cost Vet Services
   area: San Mateo County
@@ -462,7 +464,7 @@
   timeframe: Ongoing
   link: https://petsinneed.org/communityclinic/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: pets-of-homeless
   name: Pets of the Homeless
   area: Nationwide
@@ -487,7 +489,7 @@
   timeframe: Ongoing
   link: https://petsofthehomeless.org/get-help/find-locations/
   link_text: Find Location
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: sf-spca-community-clinic
   name: San Francisco SPCA - Community Clinic
   area: San Francisco
@@ -516,7 +518,7 @@
   timeframe: Ongoing
   link: https://www.sfspca.org/veterinary-care/community-clinic/
   link_text: Schedule
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.7258609
   longitude: -122.4337866
 - id: sf-spca-spay-neuter
@@ -544,7 +546,7 @@
   timeframe: Ongoing
   link: https://www.sfspca.org/veterinary-care/spay-neuter-clinic/
   link_text: Learn More
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
   latitude: 37.7672325
   longitude: -122.4124314
 - id: sf-aid-for-animals
@@ -571,7 +573,7 @@
   timeframe: Ongoing
   link: https://www.sfafa.org/gethelp
   link_text: Learn How
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: the-pet-fund
   name: The Pet Fund
   area: Nationwide
@@ -595,7 +597,7 @@
   timeframe: Ongoing
   link: https://www.thepetfund.com/for-pet-owners/
   link_text: Apply
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: vet-billing
   name: Vet Billing - Payment Plans
   area: Nationwide
@@ -619,7 +621,7 @@
   timeframe: Ongoing
   link: https://vetbilling.com/find-vet/
   link_text: Search
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: vetco-clinics
   name: VETCO Clinics
   area: Bay Area
@@ -664,11 +666,11 @@
     - Clinic dates, times, and prices vary by location
   how_to_get_it: |
     1. Visit vippetcare.com to find a clinic location and its dates and prices
-    2. Pre-register online to join the virtual line, or walk in and register at the clinic
+    2. Pre-register online to speed up check-in (this does not reserve a place in line), or walk in
     3. Pets are seen in order of registration and arrival
     4. Pay at time of service
   benefit: Walk-in pet store clinics for vaccines, microchipping, testing, and parasite prevention (no office visit fee)
   timeframe: Ongoing (clinic dates vary by location)
   link: https://www.vippetcare.com
   link_text: Find Clinic
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
