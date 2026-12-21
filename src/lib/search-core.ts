@@ -523,12 +523,29 @@ export function makeSearcher<T extends ProgramLike>(
     let hits: Array<{ id: string; score: number }> = [];
     let stage = 'none';
     let gap = 0.3;
+    // The first AND stage that matched anything, even if it was too few to
+    // stop on. Those programs contain every word the person typed.
+    let strict: Array<{ id: string; score: number }> = [];
     for (const s of stages) {
       const q = s.name === 'or-syn' ? [...terms, ...extra].join(' ') : core;
       hits = mini.search(q, { boost: FIELD_BOOST, ...s.o }) as never;
       stage = s.name;
       gap = s.gap;
+      if (s.name !== 'or-syn' && !strict.length) strict = hits;
       if (hits.length >= 3) break;
+    }
+
+    // Falling back to OR widens recall, but a program that matched every word
+    // must still lead. Without this, "calfresh online" put the main CalFresh
+    // entry, boosted by its synonyms, above the program named CalFresh Online.
+    if (stage === 'or-syn' && strict.length) {
+      const lift = (hits[0]?.score || 0) + 1;
+      const strictIds = new Set(strict.map((h) => h.id));
+      const strictTop = strict[0].score || 1;
+      hits = [
+        ...strict.map((h) => ({ ...h, score: lift + (h.score / strictTop) * lift })),
+        ...hits.filter((h) => !strictIds.has(h.id)),
+      ];
     }
 
     // Synonyms always contribute, never merely as a fallback. A precise AND

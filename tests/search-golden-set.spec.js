@@ -39,7 +39,7 @@ async function searchAndGetResults(page, query) {
 
   // Get visible program cards and descriptions (search may match on description too)
   //
-  // Scoped to `.card` and using Playwright's :visible, which reads computed
+  // Scoped to `.pc` (the ProgramCard root) and using Playwright's :visible, which reads computed
   // style. The old selector was
   // `[data-program-id]:not([style*="display: none"])`, and `data-program-id`
   // is ALSO on each card's favourite button. Those buttons carry no inline
@@ -47,7 +47,7 @@ async function searchAndGetResults(page, query) {
   // a zero-result search reported 812 "visible cards". They also contain no
   // h3, which is what made the old per-card heading lookup block for its full
   // 30s timeout.
-  const visibleCards = page.locator('[data-program-id].card:visible');
+  const visibleCards = page.locator('[data-program-id].pc:visible');
   const count = await visibleCards.count();
 
   // One batched read instead of two locator calls per card.
@@ -475,7 +475,7 @@ test.describe('Ranking & Typo Tolerance', () => {
 
     expect(count).toBeGreaterThan(0);
     const firstName = await page
-      .locator('[data-category]:not([style*="display: none"])')
+      .locator('[data-program-id].pc:visible')
       .first()
       .locator('h3')
       .textContent();
@@ -511,7 +511,7 @@ test.describe('Zero Results Handling', () => {
     await input.press('Enter');
 
     // Nothing may be left on screen pretending to be a result.
-    await expect(page.locator('[data-program-id].card:visible')).toHaveCount(0, {
+    await expect(page.locator('[data-program-id].pc:visible')).toHaveCount(0, {
       timeout: 15000,
     });
 
