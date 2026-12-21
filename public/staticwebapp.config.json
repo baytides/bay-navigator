@@ -17,11 +17,6 @@
       "statusCode": 302
     },
     {
-      "route": "/download/",
-      "redirect": "/chat",
-      "statusCode": 302
-    },
-    {
       "route": "/.well-known/*",
       "headers": {
         "Cache-Control": "public, max-age=3600"
