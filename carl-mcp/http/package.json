@@ -10,7 +10,7 @@
     "prestart": "npm install --no-audit --no-fund"
   },
   "dependencies": {
-    "@azure/functions": "^4.7.0",
+    "@azure/functions": "^4.17.1",
     "@baytides/carl-mcp": "file:.."
   }
 }
