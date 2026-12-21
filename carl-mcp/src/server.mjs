@@ -229,7 +229,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'search_resources', err);
         return fail(
-          `Carl could not reach Bay Navigator's data (${err.message}). These services can help ` +
+          `Carl could not reach Bay Navigator's data. These services can help ` +
             `in the meantime:\n${FALLBACK_LINES}`
         );
       }
@@ -269,7 +269,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(formatDetail(row), { found: true, id, entry: toEntry(row) });
       } catch (err) {
         logFailure(log, 'get_resource', err);
-        return fail(`Carl could not load "${id}" (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load "${id}". Try again shortly.`);
       }
     }
   );
@@ -357,7 +357,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'list_all_matching', err);
         return fail(
-          `Carl could not reach Bay Navigator's data (${err.message}). These services can help ` +
+          `Carl could not reach Bay Navigator's data. These services can help ` +
             `in the meantime:\n${FALLBACK_LINES}`
         );
       }
@@ -442,7 +442,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'find_local_code', err);
         return fail(
-          `Carl could not search local codes (${err.message}). The city's own website publishes ` +
+          `Carl could not search local codes. The city's own website publishes ` +
             `its municipal code.`
         );
       }
@@ -492,7 +492,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         );
       } catch (err) {
         logFailure(log, 'list_filters', err);
-        return fail(`Carl could not load filters (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load filters. Try again shortly.`);
       }
     }
   );
@@ -596,7 +596,7 @@ export function createCarlServer({ log = () => {} } = {}) {
       } catch (err) {
         logFailure(log, 'get_local_conditions', err);
         return fail(
-          `Carl could not reach the air-quality or weather feed (${err.message}). AirNow ` +
+          `Carl could not reach the air-quality or weather feed. AirNow ` +
             `(https://www.airnow.gov) has current readings, and 2-1-1 knows where to go for ` +
             `clean air, cooling, or warmth.`
         );
@@ -629,7 +629,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(renderSports(d), d);
       } catch (err) {
         logFailure(log, 'get_bay_area_sports', err);
-        return fail(`Carl could not reach the sports feed (${err.message}). Try again shortly.`);
+        return fail(`Carl could not reach the sports feed. Try again shortly.`);
       }
     }
   );
@@ -687,7 +687,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(JSON.stringify({ results }), { results });
       } catch (err) {
         logFailure(log, 'search', err);
-        return fail(`Carl could not reach Bay Navigator's data (${err.message}).`);
+        return fail(`Carl could not reach Bay Navigator's data. Try again shortly.`);
       }
     }
   );
@@ -732,7 +732,7 @@ export function createCarlServer({ log = () => {} } = {}) {
         return ok(JSON.stringify(doc), doc);
       } catch (err) {
         logFailure(log, 'fetch', err);
-        return fail(`Carl could not load "${id}" (${err.message}). Try again shortly.`);
+        return fail(`Carl could not load "${id}". Try again shortly.`);
       }
     }
   );
