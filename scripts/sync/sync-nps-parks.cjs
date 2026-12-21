@@ -310,25 +310,16 @@ async function main() {
       yamlOutput += parkToYaml(park) + '\n';
     });
 
-    // Save to exports folder
-    const exportPath = path.join(
-      __dirname,
-      '..',
-      'data-exports',
-      'gov-datasets',
-      'bay-area-nps-parks.yml'
-    );
+    // Save to the (gitignored) exports folder at the repo root. The script
+    // lives in scripts/sync/, so the root is two levels up.
+    const exportDir = path.join(__dirname, '..', '..', 'data-exports', 'gov-datasets');
+    fs.mkdirSync(exportDir, { recursive: true });
+    const exportPath = path.join(exportDir, 'bay-area-nps-parks.yml');
     fs.writeFileSync(exportPath, yamlOutput);
     console.log(`\nSaved YAML to: ${exportPath}`);
 
     // Also save as JSON for reference
-    const jsonPath = path.join(
-      __dirname,
-      '..',
-      'data-exports',
-      'gov-datasets',
-      'bay-area-nps-parks.json'
-    );
+    const jsonPath = path.join(exportDir, 'bay-area-nps-parks.json');
     fs.writeFileSync(
       jsonPath,
       JSON.stringify(
