@@ -16,6 +16,7 @@
 
 import {
   FPL,
+  CALFRESH_GROSS,
   CALWORKS_MBSAC,
   SECTION8_VLI,
   LIHEAP_LIMITS,
@@ -153,7 +154,7 @@ export const PROGRAMS: ProgramDef[] = [
     test: (a) =>
       withIncome(
         a,
-        fplMonthly(a.household, 200),
+        tableMonthly(CALFRESH_GROSS, a.household),
         'The CalFresh gross income limit',
         [],
         PROGRAM_FACTS.calfresh.caveats
@@ -297,6 +298,7 @@ export const PROGRAMS: ProgramDef[] = [
         [
           PROGRAM_FACTS['covered-ca'].enrollment,
           'Premium help is not available if you can get affordable coverage through a job.',
+          ...PROGRAM_FACTS['covered-ca'].caveats,
         ]
       );
     },
