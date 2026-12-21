@@ -1,0 +1,80 @@
+name: Deploy Carl MCP
+
+# Carl's MCP server (carl-mcp/) runs on the baynavigator-carl-mcp Function App
+# and is reached at https://baynavigator.org/mcp through a Cloudflare Worker.
+# Until this workflow existed it was deployed by hand, which is how the live
+# build fell months behind main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'carl-mcp/**'
+      - '.github/workflows/deploy-carl-mcp.yml'
+  pull_request:
+    paths:
+      - 'carl-mcp/**'
+      - '.github/workflows/deploy-carl-mcp.yml'
+  workflow_dispatch:
+
+# id-token lets azure/login exchange a GitHub token for an Azure one, using the
+# same federated credential as deploy-azure-functions.yml (no environment, so
+# the token subject stays the main branch). The app
+# has basic publishing credentials disabled, so OIDC is the only way in.
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-carl-mcp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: carl-mcp
+    steps:
+      - uses: actions/checkout@v6
+
+      # node:sqlite needs Node 22.5 or later; the app runs Node 22.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: carl-mcp/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      # The tests build the corpus from the live public data, so they also
+      # catch an upstream feed that has gone empty.
+      - run: npm test
+
+      - name: Stage the deploy bundle without deploying
+        run: CARL_DRY_RUN=1 CARL_SKIP_TESTS=1 bash scripts/deploy-azure.sh
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: carl-mcp/package-lock.json
+
+      - name: Azure Login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # The script stages the bundle, deploys it, and waits until /health
+      # reports this commit's package version, so a stale build cannot pass.
+      - name: Deploy and verify
+        run: CARL_SKIP_TESTS=1 bash carl-mcp/scripts/deploy-azure.sh

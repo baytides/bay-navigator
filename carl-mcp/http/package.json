@@ -1,6 +1,6 @@
 {
   "name": "carl-mcp-http",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Remote (Streamable HTTP) transport for the Carl MCP server, as an Azure Function.",
@@ -10,7 +10,7 @@
     "prestart": "npm install --no-audit --no-fund"
   },
   "dependencies": {
-    "@azure/functions": "^4.7.0",
+    "@azure/functions": "^4.17.1",
     "@baytides/carl-mcp": "file:.."
   }
 }

@@ -114,7 +114,7 @@ test('a truncated page says so and names the enumeration tool', async () => {
   const { noMatch } = await import('../src/guidance.mjs');
   const hits = await search('museums for all', { limit: 3 });
   const text = formatResults(hits, { query: 'museums for all', bodyChars: 50, noMatch });
-  assert.match(text, /Showing 3 of \d+/);
+  assert.match(text, /Showing 3 of (at least )?\d+/);
   assert.match(text, /list_all_matching/);
   assert.match(text, /NOT the full list/);
 });
@@ -128,7 +128,7 @@ test('an untruncated page does not cry wolf', async () => {
   // assume calfresh could never match more than that; it matched 58 as soon as
   // the county benefits offices were published, and the test failed on a data
   // change rather than a behaviour change. Note that `totalMatches` is itself
-  // bounded by the over-fetch (max(limit * 5, 40)), so one probe cannot tell
+  // bounded by the over-fetch pool, so one probe cannot tell
   // us the real total — we have to raise the limit until it stops moving.
   let limit = 50;
   let hits = await search('calfresh', { limit });
@@ -196,4 +196,16 @@ test('ordinances can be enumerated by city', async () => {
 
   const capped = await listAll({ type: 'muni_code', city: 'Oakland', max: 10 });
   assert.ok(capped.length <= 10, `max was ignored, got ${capped.length}`);
+});
+
+test('an area-scoped search excludes ordinances from other counties', async () => {
+  const hits = await search('rental', { area: 'San Jose', limit: 50 });
+  const foreign = hits.filter(
+    (h) => h.type === 'muni_code' && resolveArea(h.city, db) !== 'Santa Clara County'
+  );
+  assert.deepEqual(
+    foreign.map((h) => h.id),
+    [],
+    'ordinances from cities outside Santa Clara County leaked into a San Jose search'
+  );
 });

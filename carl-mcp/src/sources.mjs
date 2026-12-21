@@ -23,6 +23,12 @@ export const DATA_BASE = (process.env.CARL_DATA_BASE || 'https://baynavigator.or
   ''
 );
 
+/** Public site root, for links to program pages. Derived from DATA_BASE. */
+export const SITE_BASE = (process.env.CARL_SITE_BASE || new URL(DATA_BASE).origin).replace(
+  /\/+$/,
+  ''
+);
+
 /**
  * Cloudflare-free origin, tried when DATA_BASE refuses us.
  *
