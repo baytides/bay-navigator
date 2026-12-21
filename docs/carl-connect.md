@@ -157,13 +157,23 @@ without entering a URL.
 
 ### Before either submission
 
-- [ ] Deploy the current `carl-mcp` and confirm that `/health` reports its version.
+- [ ] Merge `refresh/dec-2026` to `main` and run the **Deploy Carl MCP** workflow.
+      Confirm that `/health` reports the new build id and that `tools/list` returns
+      eleven tools.
+- [ ] Set the same random value as `CARL_PROXY_SECRET` in the Cloudflare Worker
+      (`wrangler secret put CARL_PROXY_SECRET`) and in the Azure Function's app
+      settings. Without it, the Function trusts forwarded client addresses, and the rate
+      limit can be bypassed.
+- [ ] Confirm that the deploy identity (`AZURE_CLIENT_ID`) can deploy to the
+      `baynavigator-carl-mcp` Function app and write to `carlmcpstorage`.
 - [ ] Confirm that Cloudflare does not challenge or block requests to
       `baynavigator.org/mcp` from datacenter networks. Both Anthropic and OpenAI call
       the server from their own infrastructure, and the zone already challenges
-      datacenter traffic to other paths.
-- [ ] Confirm that the privacy policy section on using Carl inside another assistant
-      is current, and give that section a stable anchor.
+      datacenter traffic to other paths. If a rule must stay, allowlist Anthropic's
+      published outbound addresses
+      (<https://platform.claude.com/docs/en/api/ip-addresses>) for `/mcp` only.
+- [x] The privacy policy section on using Carl inside another assistant has the stable
+      anchor `https://baynavigator.org/privacy#carl-mcp`.
 
 ### Submit to the Claude Connectors Directory
 
@@ -174,15 +184,64 @@ without entering a URL.
       **Submit new**, and choose **MCP connector**. Any paid Claude plan can submit.
 - [ ] **Connection:** enter `https://baynavigator.org/mcp`.
 - [ ] **Tools:** confirm that no tool is flagged for a missing title or annotation.
-- [ ] **Listing:** use the name "Carl by Bay Navigator", the documentation URL
-      `https://github.com/baytides/bay-navigator/blob/main/docs/carl-connect.md`, the
-      privacy policy URL `https://baynavigator.org/privacy`, a support contact, and
-      the icon at `carl-mcp/chatgpt-plugin/assets/logo.png`.
+- [ ] **Listing:** use the values in [Listing text](#listing-text) below, the
+      documentation URL `https://baynavigator.org/chat`, the privacy policy URL
+      `https://baynavigator.org/privacy#carl-mcp`, the support contact
+      `https://github.com/baytides/bay-navigator/issues`, and the icon at
+      `plugins/bay-navigator/assets/icon.png`. The URL slug is permanent once
+      published; use `bay-navigator`.
+- [ ] **Use cases:** users need nothing before connecting. Carl only reads.
 - [ ] **Authentication:** choose no sign-in.
 - [ ] **Data handling:** the API is Bay Navigator's own. Carl handles no personal
       health data and no sponsored content.
 - [ ] **Compliance:** accept the seven policy acknowledgments, then submit.
 - [ ] After approval, select **Publish** on the listing's page in the portal.
+
+### Submit the Claude plugin
+
+The plugin in `plugins/bay-navigator/` bundles the Carl connector with a skill that
+tells Claude when to use it. Submit it after the connector, pointing at the same URL.
+
+- [ ] Run `claude plugin validate plugins/bay-navigator` and confirm
+      "Validation passed".
+- [ ] This repository archives to more than the 50 MiB the directory accepts. Either
+      give `plugins/bay-navigator` as the plugin path and confirm that validation
+      reads only that folder, or copy the folder into its own small public repository.
+- [ ] In the developer portal, select **Submit new**, choose **Plugin bundle**, connect
+      GitHub, and pick the repository and plugin path.
+- [ ] Answer the data questions: the plugin reads and stores no personal data, sends
+      search terms only to `baynavigator.org/mcp`, keeps nothing, and is not aimed at
+      people under 18.
+- [ ] Enter the contact email, accept the four acknowledgments, and submit.
+
+### Listing text
+
+- **Name:** Bay Navigator
+- **One-liner (up to 200 characters):** Find free and low-cost help across the San
+  Francisco Bay Area, with phone numbers, addresses, and source links.
+- **Categories:** Lifestyle, Reference, Government
+- **Description (up to 2,000 characters):**
+
+  > Bay Navigator is a free, open-source directory of more than 800 free and low-cost
+  > programs across the nine San Francisco Bay Area counties. Carl, its connector,
+  > lets Claude answer questions about food, housing, rent, shelter, health care,
+  > mental health, legal aid, utility bills, transit fares, and public benefits such as
+  > CalFresh and Medi-Cal. Each answer comes from the directory, with the program's
+  > phone number, address, hours, and a link to its source.
+  >
+  > Carl also finds the text of city ordinances and California law for questions such
+  > as "What are Oakland's rules on amplified sound at night?", reports air quality and heat
+  > conditions by city, plans transit trips, and returns verified crisis lines.
+  >
+  > Every tool is read-only. Carl needs no account, stores no personal data, and does
+  > not keep what you ask.
+
+- **Test prompts:**
+  1. Where can I get free groceries in Oakland?
+  2. How do I get a discount on my PG&E bill?
+  3. Is there free legal help for tenants in San Francisco?
+  4. What are Oakland's rules on amplified sound at night?
+  5. Is the air safe to be outside in Concord today?
 
 ### Submit to the ChatGPT directory
 
