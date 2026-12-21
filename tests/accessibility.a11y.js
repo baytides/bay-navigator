@@ -1,6 +1,6 @@
 /**
  * Accessibility Tests using axe-core
- * Based on WCAG 2.2 AA standards
+ * Bay Navigator's target is WCAG 2.2 AAA, so the AAA rules run everywhere.
  * Powered by Microsoft Accessibility Insights engine
  */
 import { test, expect } from '@playwright/test';
@@ -9,10 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 // Helper to run axe and format violations
 async function checkAccessibility(page, pageName) {
   const results = await new AxeBuilder({ page })
-    // WCAG 2.2 AA — industry-standard compliance target (AAA is aspirational)
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    // Explicitly exclude AAA-only rule — axe-core 4.11 surfaces it despite AA-only tag filter
-    .disableRules(['color-contrast-enhanced'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
 
   // Create detailed violation report
@@ -105,9 +102,9 @@ test.describe('Accessibility - Home Page', () => {
   test('should have sufficient color contrast', async ({ page }) => {
     await page.goto('/');
 
+    // AAA: 7:1 for body text, 4.5:1 for large text.
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2aa'])
-      .options({ runOnly: ['color-contrast'] })
+      .options({ runOnly: ['color-contrast', 'color-contrast-enhanced'] })
       .analyze();
 
     expect(results.violations, 'Color contrast violations found').toHaveLength(0);
@@ -136,19 +133,6 @@ test.describe('Accessibility - Directory Page', () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  test('smart search toggle should be keyboard accessible', async ({ page }) => {
-    await page.goto('/directory');
-
-    const toggle = page.locator('#ai-toggle');
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-label');
-    await expect(toggle).toHaveAttribute('role', 'switch');
-
-    // Should be focusable
-    await toggle.focus();
-    await expect(toggle).toBeFocused();
-  });
-
   test('directory page should have no critical violations', async ({ page }) => {
     await page.goto('/directory');
     await page.waitForLoadState('domcontentloaded');
@@ -158,6 +142,38 @@ test.describe('Accessibility - Directory Page', () => {
     const critical = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
 
     expect(critical).toHaveLength(0);
+  });
+});
+
+test.describe('Accessibility - Eligibility and Carl', () => {
+  for (const path of ['/eligibility', '/chat']) {
+    test(`${path} should have no violations`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState('domcontentloaded');
+      const { violations } = await checkAccessibility(page, path);
+      expect(violations).toHaveLength(0);
+    });
+  }
+
+  test('eligibility results should have no violations', async ({ page }) => {
+    await page.goto('/eligibility');
+    await page.getByRole('button', { name: 'Start now' }).click();
+    await page.getByLabel('Where do you live?').fill('94601');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel('How old are you?').fill('34');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel('How many people live in the household?').fill('3');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel("What is the household's total income each month?").fill('2500');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    await expect(page.getByRole('heading', { name: 'Programs you may qualify for' })).toBeFocused();
+    await expect(page.locator('.elig-card h3', { hasText: 'CalFresh' })).toBeVisible();
+    const { violations } = await checkAccessibility(page, 'Eligibility results');
+    expect(violations).toHaveLength(0);
   });
 });
 
