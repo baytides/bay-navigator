@@ -21,19 +21,19 @@
     - Three meals daily
     - Transportation to VA medical appointments
   how_to_get_it: |
-    1. Must be California veteran with 90+ days active duty
-    2. Must have honorable discharge
-    3. Apply online or by mail through CalVet
-    4. Submit DD214, medical records, and financial info
-    5. Complete health assessment
-    6. Select preferred home location
+    1. Must be a California resident who served on active duty and was discharged under conditions other than dishonorable
+    2. Must be 55 or older, disabled, or homeless, and covered by a medical insurance policy
+    3. Apply to one of the Veterans Homes (the application can be transferred to another Home later)
+    4. Submit a DD214 or equivalent proof of service
+    5. Have a physician complete the medical certificate in the application
+    6. Spouses and domestic partners apply jointly with the veteran
   phone: '800-952-5626'
   benefit: Residential care at 8 California locations with healthcare, meals, and activities for veterans and spouses
   how_to_use: Apply through CalVet; wait times vary by location and level of care
   timeframe: Ongoing
   link: https://www.calvet.ca.gov/VetHomes
   link_text: Apply Now
-  verified_date: '2026-01-03'
+  verified_date: '2026-12-21'
 
 - id: crisis-text-line
   name: Crisis Text Line
@@ -55,7 +55,7 @@
   link: https://www.crisistextline.org
   link_text: Text HOME to 741741
   verified_by: ThroughLine
-  verified_date: '2026-01-11'
+  verified_date: '2026-12-21'
 
 - id: sf-suicide-prevention
   name: San Francisco Suicide Prevention
@@ -79,7 +79,7 @@
   timeframe: 24/7
   link: https://felton.org/social-services/adult/san-francisco-suicide-prevention-sfsp/
   link_text: Call 415-781-0500
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: sf-behavioral-health-access
   name: SF Behavioral Health Access Line
@@ -100,7 +100,7 @@
   timeframe: 24/7
   link: https://www.sf.gov/information--get-help-mental-health-or-substance-use
   link_text: Call 415-255-3737
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: sf-mobile-crisis-team
   name: SF Mobile Crisis Team
@@ -121,7 +121,7 @@
   timeframe: 24/7
   link: https://www.sf.gov/information--get-help-mental-health-or-substance-use
   link_text: Call 628-217-7000
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: alameda-crisis-support
   name: Crisis Support Services of Alameda County
@@ -143,7 +143,7 @@
   timeframe: 24/7
   link: https://www.crisissupport.org/crisis-services
   link_text: Call 1-800-309-2131
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: contra-costa-crisis-center
   name: Contra Costa Crisis Center
@@ -160,12 +160,12 @@
     - 24-hour grief phone counseling and bereavement support groups in Walnut Creek
     - 211 information and referral to local resources
     - Free and confidential support
-  how_to_get_it: Call 988 or 800-273-8255 anytime for crisis support, or text HOPE to 20121. For grief counseling, call 211 or 800-830-5380.
+  how_to_get_it: Call 988 or 800-833-2900 anytime for crisis support, or text HOPE to 20121. For grief counseling, call 211 or 800-830-5380.
   phone: '988'
   timeframe: 24/7
-  link: https://www.crisis-center.org/talk-to-text-someone-now-988/
+  link: https://www.crisis-center.org/988-crisis-support/
   link_text: Call 988
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: santa-clara-suicide-crisis
   name: Santa Clara County Crisis Line
@@ -182,12 +182,12 @@
     - Referrals to county behavioral health services
     - Interpretation in more than 200 languages
     - Connection to mobile crisis response teams when needed
-  how_to_get_it: Call or text 988 anytime. If your phone doesn't have a 408, 650, or 669 area code, call 1-800-704-0900 and press 1 to reach Santa Clara County's local counselors. The same 800 number is for non-emergency behavioral health questions. Free, anonymous, and confidential.
+  how_to_get_it: Call or text 988 anytime. If your phone doesn't have a 408, 650, or 669 area code, call 1-800-704-0900 to reach Santa Clara County's local counselors. The same 800 number is for non-emergency behavioral health questions. Free, anonymous, and confidential.
   phone: '1-800-704-0900'
   timeframe: 24/7
-  link: https://bhsd.santaclaracounty.gov/get-prevention-services/crisis-and-suicide-prevention/crisis-suicide-prevention-lifeline-dial-988
+  link: https://bhsd.santaclaracounty.gov/get-help-now/crisis-suicide-prevention-lifeline-dial-988
   link_text: Call 988
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: marin-suicide-hotline
   name: Marin County Suicide Prevention Hotline
@@ -208,7 +208,7 @@
   timeframe: 24/7
   link: https://buckelew.org/services/suicide-prevention/
   link_text: Call 988
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: napa-crisis-hotline
   name: Napa County Mental Health Crisis Line
@@ -230,7 +230,7 @@
   timeframe: 24/7
   link: https://www.napacounty.gov/306/Mental-Health-Crisis-Services
   link_text: Call 707-253-4711
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: solano-crisis-line
   name: Solano County Crisis Line
@@ -252,7 +252,7 @@
   timeframe: 24/7
   link: https://www.solanocounty.gov/government/health-social-services-hss/behavioral-health/crisis-services-involuntary-treatment
   link_text: Call 707-806-0866
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: sf-women-against-rape
   name: San Francisco Women Against Rape (SFWAR)
@@ -274,7 +274,7 @@
   timeframe: 24/7
   link: https://www.sfwar.org/
   link_text: Call 415-647-7273
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: friendship-line-elderly
   name: Institute on Aging Friendship Line
@@ -298,7 +298,7 @@
   timeframe: 24/7
   link: https://www.ioaging.org/friendship-line/
   link_text: Call 888-670-1360
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: denti-cal
   name: Denti-Cal
@@ -321,7 +321,7 @@
   timeframe: Ongoing
   link: https://www.dental.dhcs.ca.gov/
   link_text: Find Provider
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: eyecare-america
   name: EyeCare America
@@ -345,7 +345,7 @@
   timeframe: Ongoing
   link: https://www.aao.org/eyecare-america/patients
   link_text: Check Eligibility
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: medi-cal
   name: Medi-Cal (Medicaid)
@@ -368,9 +368,9 @@
   how_to_get_it: Apply online at CoveredCA.com or BenefitsCal.com, through your county social services office, or by phone with Covered California at 1-800-300-1506 (Mon-Fri 8am-6pm). Adults generally qualify with income up to 138% of the poverty level (266% for children), or if they get CalFresh, SSI/SSP, or CalWORKs. You can apply any time of year and must renew once a year. Some benefits for certain adults are changing based on immigration status, so check with your county office.
   phone: '1-800-300-1506'
   timeframe: Ongoing
-  link: https://www.dhcs.ca.gov/Medi-Cal/Pages/apply.aspx
+  link: https://www.dhcs.ca.gov/medi-cal/apply/
   link_text: Apply Now
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: needymeds
   name: NeedyMeds
@@ -391,7 +391,7 @@
   timeframe: Ongoing
   link: https://www.needymeds.org/
   link_text: Search Programs
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: planned-parenthood
   name: Planned Parenthood
@@ -418,7 +418,7 @@
   timeframe: Ongoing
   link: https://www.plannedparenthood.org/health-center/california
   link_text: Find Health Center
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: ryan-white-program
   name: Ryan White HIV/AIDS Program
@@ -440,9 +440,9 @@
     - Housing assistance
   how_to_get_it: Contact your local Ryan White provider or AIDS service organization. You'll need proof of HIV diagnosis, residency, and income. Use the HIV care locator to find services near you.
   timeframe: Ongoing
-  link: https://findhivcare.hrsa.gov/index.html
+  link: https://findhivcare.hrsa.gov/
   link_text: Find HIV Care
-  verified_date: '2025-12-16'
+  verified_date: '2026-12-21'
 
 - id: samhsa-helpline
   name: SAMHSA National Helpline
@@ -466,7 +466,7 @@
   timeframe: 24/7
   link: https://www.samhsa.gov/find-help/helplines/national-helpline
   link_text: Call Now
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: va-health-benefits
   name: VA Health Benefits
@@ -491,7 +491,7 @@
   timeframe: Ongoing
   link: https://www.va.gov/health-care/
   link_text: Apply for VA Health Care
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: wic-health
   name: WIC (Women, Infants, Children)
@@ -515,9 +515,9 @@
   how_to_get_it: Contact your local WIC office, call 1-888-942-9675 (24 hours), or call 1-800-852-5770 during business hours. You'll need proof of income (up to 185% of poverty level; families on Medi-Cal or CalFresh usually qualify automatically), residency, and identity. Pregnant women, new mothers, infants, and children under 5 may qualify, and dads, grandparents, and foster parents of young children can apply too.
   phone: '1-888-942-9675'
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CFH/DWICSN/Pages/Program-Landing1.aspx
+  link: https://www.cdph.ca.gov/cfh/dwicsn/program-landing1/
   link_text: Find WIC Office
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: smc-bhrs
   name: Behavioral Health and Recovery Services (BHRS)
@@ -540,9 +540,9 @@
   how_to_get_it: Call the Access Call Center at 1-800-686-0101 (TDD 1-800-943-2833) for consultation, assessment, and referral. BHRS serves Medi-Cal members and uninsured or undocumented residents (some Medicare, HPSM, and private insurance members too), and helps people of any age in a major crisis. Pregnant and parenting women get priority for substance use services.
   phone: '1-800-686-0101'
   timeframe: Ongoing
-  link: https://www.smchealth.org/bhrs
+  link: https://smchealth.org/division/divisions/behavioral-health-recovery-services/
   link_text: Get Help
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: smc-aging-adult-services
   name: Aging and Disability Services
@@ -565,9 +565,9 @@
   how_to_get_it: Call the Aging and Disability Resource Connection at 888-762-2372 for information and referrals, or the main office at (650) 573-3900. To report abuse or get 24-hour emergency response, call the Aging and Disability Services Hotline at 1-844-868-0938 (711 for TDD). Services are for older adults and adults with disabilities.
   phone: '650-573-3900'
   timeframe: Ongoing
-  link: https://www.smchealth.org/services-aging-and-disability
+  link: https://smchealth.org/division/divisions/aging-and-disability-services/
   link_text: Get Help
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: smc-pregnancy-children-families
   name: San Mateo County Pregnancy, Children and Families
@@ -592,7 +592,7 @@
   how_to_get_it: Call (650) 573-2501 for program information. Services are free for families on Medi-Cal and on a sliding fee scale for other San Mateo County residents.
   phone: '650-573-2501'
   timeframe: Ongoing
-  link: https://www.smchealth.org/services-pregnancy-children-families
+  link: https://smchealth.org/services/smch-services/family-child-maternal-health/
   link_text: Learn More
   verified_date: '2026-09-14'
 
@@ -607,7 +607,7 @@
   description: CalRx is California's initiative to make naloxone, a life-saving medication that reverses opioid overdoses, affordable and accessible to all residents without a prescription.
   what_they_offer: |
     - 4mg naloxone nasal spray (Narcan-equivalent)
-    - Twin pack for $19 plus shipping and handling
+    - Twin pack for $17.50 plus shipping and handling
     - No prescription required
     - Well below typical retail price
     - Simple nasal spray administration
@@ -616,7 +616,7 @@
   timeframe: Ongoing
   link: https://calrx.ca.gov/get-naloxone/
   link_text: Order Naloxone
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: naloxone-distribution-project
   name: Naloxone Distribution Project (NDP)
@@ -636,7 +636,7 @@
   timeframe: Ongoing
   link: https://www.dhcs.ca.gov/individuals/naloxone-distribution-project/
   link_text: Apply
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: adap
   name: AIDS Drug Assistance Program (ADAP)
@@ -656,9 +656,9 @@
   how_to_get_it: Make an appointment with a certified ADAP Enrollment Worker at an ADAP enrollment site (use the state's site locator or call the ADAP call center at 844-421-7050, Monday-Friday 8am-5pm). You'll need proof of HIV diagnosis, California residency, income, and current insurance status. Re-enroll in person every year before your birthday.
   phone: '844-421-7050'
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CID/DOA/pages/OA_adap_eligibility.aspx
+  link: https://www.cdph.ca.gov/cid/doa/oa_adap_eligibility/
   link_text: Find Enrollment Site
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: kick-it-california
   name: Kick It California (Quit Smoking Helpline)
@@ -683,7 +683,7 @@
   timeframe: Ongoing
   link: https://kickitca.org/
   link_text: Start Today
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: black-infant-health
   name: Black Infant Health Program
@@ -705,9 +705,9 @@
     - Available through local health departments in participating counties
   how_to_get_it: Contact your local Black Infant Health program through the state website. Services are free and open to Black women and birthing people age 16+ who are pregnant or up to six months postpartum when they enroll, regardless of income.
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CFH/DMCAH/BIH/Pages/default.aspx
+  link: https://www.cdph.ca.gov/cfh/dmcah/bih/default/
   link_text: Find Local Program
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: california-home-visiting
   name: California Home Visiting Program
@@ -730,9 +730,9 @@
     - Services typically last two to three years
   how_to_get_it: Contact your local health department or use the state website to find programs in your area. Serves pregnant and newly parenting families with one or more risk factors, such as low income, unstable housing, domestic violence, less than 12 years of education, substance use, or depression/mental health challenges.
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CFH/DMCAH/CHVP/Pages/default.aspx
+  link: https://www.cdph.ca.gov/cfh/dmcah/chvp/default/
   link_text: Find Local Program
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: vaccines-for-children
   name: Vaccines for Children (VFC) Program
@@ -755,7 +755,7 @@
   timeframe: Ongoing
   link: https://eziz.cdph.ca.gov/programs/vfc/
   link_text: Learn About VFC
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: prep-assistance-program
   name: PrEP Assistance Program (PrEP-AP)
@@ -778,7 +778,7 @@
     - Helps uninsured and insured individuals
   how_to_get_it: Enroll at a PrEP-AP enrollment site, using the list of acceptable eligibility documents (proof of California residency and income). If uninsured, a minor, or concerned about confidentiality, see a provider in the PrEP-AP Clinical Provider Network; if insured, see a provider in your health plan. Anyone can get one free month by creating an account and enrolling in PrEP-AP Immediate Access.
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CID/DOA/Pages/OA_adap_enroll_prepAP.aspx
+  link: https://www.cdph.ca.gov/cid/doa/oa_adap_enroll_prepap/
   link_text: Enroll Now
   verified_date: '2026-09-14'
 
@@ -805,7 +805,7 @@
   timeframe: Ongoing
   link: https://www.dhcs.ca.gov/services/every-woman-counts/
   link_text: Call to Enroll
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: cpsp
   name: Comprehensive Perinatal Services Program (CPSP)
@@ -831,7 +831,7 @@
   timeframe: Ongoing
   link: https://www.dhcs.ca.gov/services/comprehensive-perinatal-services-program-cpsp/
   link_text: Learn More
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: childhood-lead-poisoning-prevention
   name: Childhood Lead Poisoning Prevention Program
@@ -852,9 +852,9 @@
     - Education for parents and caregivers
   how_to_get_it: Under updated state screening rules (effective July 6, 2026), almost all California children should get a blood lead test at ages 1 and 2 - ask your child's doctor. Contact your local health department's lead program if your child has been exposed to lead or you're concerned about lead in your home.
   timeframe: Ongoing
-  link: https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/Pages/CLPPBhome.aspx
+  link: https://www.cdph.ca.gov/chc/deodc/clppb/clppbhome/
   link_text: Find County Program
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: myturn
   name: MyTurn
@@ -878,7 +878,7 @@
   timeframe: Ongoing
   link: https://myturn.cdph.ca.gov/
   link_text: Find Vaccines
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 # Bay Area County Behavioral Health Provider Directories
 # These are official county directories for finding mental health and substance use providers
@@ -903,7 +903,7 @@
   timeframe: 24/7 Access Line
   link: https://www.sf.gov/mental-health-and-substance-use-disorder-provider-directories
   link_text: Search Directory
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: smc-behavioral-health-directory
   name: San Mateo County Behavioral Health Provider Directory
@@ -922,9 +922,9 @@
   how_to_get_it: Visit the online directory or call the Access Call Center at 1-800-686-0101 for help finding providers and getting assessed for services.
   phone: '1-800-686-0101'
   timeframe: Ongoing
-  link: https://www.smchealth.org/post/find-behavioral-health-provider-program-or-service
+  link: https://smchealth.org/division/divisions/behavioral-health-recovery-services/bhrs-directory/
   link_text: Search Directory
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: santa-clara-behavioral-health-directory
   name: Santa Clara County Behavioral Health Provider Directory
@@ -946,7 +946,7 @@
   timeframe: Ongoing
   link: https://bhdservices.santaclaracounty.gov/
   link_text: Search Directory
-  verified_date: '2026-01-05'
+  verified_date: '2026-12-21'
 
 - id: alameda-behavioral-health-directory
   name: Alameda County Behavioral Health Provider Directory
@@ -956,19 +956,18 @@
   groups:
     - everyone
   keywords: Alameda, Oakland, East Bay, mental health, substance use, provider directory, therapist, counselor, drug treatment, psychiatrist, clinic
-  description: Alameda County Behavioral Health's ACCESS line and online provider directory help Medi-Cal members and uninsured residents find mental health clinics, substance use treatment, and community resources throughout the county.
+  description: Alameda County Behavioral Health's First Step line and online provider directory help Medi-Cal members and uninsured residents find mental health clinics, substance use treatment, and community resources throughout the county.
   what_they_offer: |
-    - 24/7 ACCESS line for mental health screening and referrals
-    - Substance Use Access & Referral Helpline (screening, assessment, referral, care coordination)
+    - First Step: Behavioral Health Connection, Screening, and Referral (formerly ACCESS), for mental health and substance use services in one call
     - Online provider directory (acbh.my.site.com/ProviderDirectory)
     - Crisis services information
     - For Medi-Cal members and uninsured Alameda County residents
-  how_to_get_it: Call the 24/7 Mental Health ACCESS line at 1-800-491-9099. For substance use services, call the Substance Use Access & Referral Helpline at 1-844-682-7215. For crisis services, call 510-891-5600.
+  how_to_get_it: 'Call First Step at 1-800-491-9099 (TTY 1-800-533-5018) for mental health and substance use services. For crisis services, call 510-891-5600.'
   phone: '1-800-491-9099'
   timeframe: Ongoing
-  link: https://health.alamedacountyca.gov/division/access-support-referrals/
+  link: https://health.alamedacountyca.gov/department/behavioral-health-department/
   link_text: Get Referrals
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: contra-costa-behavioral-health-directory
   name: Contra Costa County Mental Health Provider Directory
@@ -988,9 +987,9 @@
   how_to_get_it: Search the online directory or call the 24/7 Access Line at 1-888-678-7277. For crisis support, call the A3 Miles Hall Crisis Center at 844-844-5544.
   phone: '1-888-678-7277'
   timeframe: 24/7 Access Line
-  link: https://cchealth.org/mentalhealth/provider/
+  link: https://www.cchealth.org/get-care/for-healthcare-providers/mental-health-provider-services
   link_text: Search Directory
-  verified_date: '2026-01-05'
+  verified_date: '2026-12-21'
 
 - id: marin-behavioral-health-directory
   name: Marin County Behavioral Health Provider Directory
@@ -1012,7 +1011,7 @@
   timeframe: Ongoing
   link: https://hhs.marincounty.gov/services/get-mental-health-or-substance-use-services/behavioral-health-provider-directory
   link_text: View Directory
-  verified_date: '2026-01-05'
+  verified_date: '2026-12-21'
 
 - id: sonoma-behavioral-health-directory
   name: Sonoma County Behavioral Health Provider Directory
@@ -1034,7 +1033,7 @@
   timeframe: Ongoing
   link: https://sonomacounty.gov/health-and-human-services/health-services/divisions/behavioral-health/contractor-resources/medi-cal-informing-materials
   link_text: View Directories
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: napa-behavioral-health-directory
   name: Napa County Behavioral Health Provider Directory
@@ -1056,7 +1055,7 @@
   timeframe: Ongoing
   link: https://www.napacounty.gov/3758/Partners-and-Providers-Directory
   link_text: View Directory
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 
 - id: solano-behavioral-health-directory
   name: Solano County Behavioral Health Provider Directory
@@ -1078,7 +1077,7 @@
   timeframe: Mon-Fri 8am-5pm
   link: https://www.solanocounty.gov/government/health-social-services-hss/behavioral-health/quality-improvement/solano-county-behavioral-health-plan-provider-directory
   link_text: View Directory
-  verified_date: '2026-09-14'
+  verified_date: '2026-12-21'
 - id: covered-california
   name: Covered California
   area: Statewide
