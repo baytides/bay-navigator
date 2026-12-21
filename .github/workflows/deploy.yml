@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  # Most commits to main come from bots. Dependabot merges by the auto-merge
+  # workflow and the data-sync commits are pushed with GITHUB_TOKEN, and
+  # GitHub does not start workflows for GITHUB_TOKEN pushes; the sync commits
+  # also carry [skip ci]. Without a schedule, synced data and new
+  # /alerts/<id> pages (built from the missing-persons blob) never reach
+  # production. Every 6 hours, starting after the 06:00 UTC daily syncs.
+  schedule:
+    - cron: '30 1,7,13,19 * * *'
 
 # Prevent concurrent deploys
 concurrency:
