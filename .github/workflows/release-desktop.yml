@@ -1,9 +1,10 @@
 name: Release Desktop Apps
 
 on:
-  push:
-    tags:
-      - 'v*'
+  # Paused: the focus is Carl over MCP. Remove to re-enable.
+  # push:
+  #   tags:
+  #     - 'v*'
   workflow_dispatch:
     inputs:
       version:
