@@ -62,7 +62,7 @@
      downloaded on every page and then never used, and the accessibility font
      toggle had no effect on anything built with the design system. */
   --ds-font-sans: var(--font-body, 'Public Sans', system-ui, sans-serif);
-  --ds-font-display: var(--font-display, 'Fraunces', Georgia, serif);
+  --ds-font-display: var(--font-display, 'Public Sans', system-ui, sans-serif);
   --ds-text-xs: 0.875rem; /* 14px — metadata floor, never body */
   --ds-text-sm: 1rem; /* 16px — body floor */
   --ds-text-base: 1.0625rem; /* 17px */
@@ -164,24 +164,22 @@
     font-family: var(--ds-font-display);
     line-height: var(--ds-leading-tight);
     text-wrap: balance;
-    /* Fraunces is a serif with generous sidebearings; the -0.015em tracking
-       that suited a grotesque closes it up too far at display sizes. */
-    letter-spacing: -0.005em;
+    /* Headings share Public Sans with the body, set heavier and slightly
+       tighter so they still stand apart from it. */
+    letter-spacing: -0.015em;
     color: var(--ds-text);
   }
   .ds h1 {
     font-size: var(--ds-text-3xl);
-    /* 800 was tuned for a grotesque. On a variable serif it reads as a slab
-       and swallows the counters at display size. */
-    font-weight: 600;
+    font-weight: 800;
   }
   .ds h2 {
     font-size: var(--ds-text-2xl);
-    font-weight: 600;
+    font-weight: 750;
   }
   .ds h3 {
     font-size: var(--ds-text-lg);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   /* Links: a 1px rule set 3px below the baseline, so descenders are not struck
