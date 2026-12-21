@@ -31,17 +31,29 @@ export function googleMapsURL(destination, origin) {
 /** 511.org is the Bay Area's official multi-agency trip planner. */
 export const TRIP_PLANNER = 'https://511.org/transit/trip-planner';
 
+/** Directions links as data. */
+export function transitData({ destination, origin }) {
+  return {
+    destination,
+    origin: origin || null,
+    appleMapsUrl: appleMapsURL(destination, origin),
+    googleMapsUrl: googleMapsURL(destination, origin),
+    tripPlannerUrl: TRIP_PLANNER,
+  };
+}
+
 export function transitDirections({ destination, origin }) {
+  const d = transitData({ destination, origin });
   const from = origin ? `from ${origin}` : 'from your current location';
   return [
     `Public-transit directions to **${destination}** (${from}):`,
     '',
-    `- Apple Maps: ${appleMapsURL(destination, origin)}`,
-    `- Google Maps: ${googleMapsURL(destination, origin)}`,
-    `- Bay Area 511 trip planner: ${TRIP_PLANNER}`,
+    `- Apple Maps: ${d.appleMapsUrl}`,
+    `- Google Maps: ${d.googleMapsUrl}`,
+    `- Bay Area 511 trip planner: ${d.tripPlannerUrl}`,
     '',
-    "Share the link that matches the rider's device. If cost might be a barrier, run " +
-      '`search_resources` for "Clipper START", "RTC discount card" or "paratransit" — discounted ' +
-      'fares exist for low-income riders, seniors, youth and riders with disabilities.',
+    'Discounted fares exist for low-income riders (Clipper START), seniors and riders with ' +
+      'disabilities (RTC Discount Card), youth, and paratransit users. search_resources has ' +
+      'details on each.',
   ].join('\n');
 }
