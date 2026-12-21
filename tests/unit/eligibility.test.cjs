@@ -59,7 +59,7 @@ test('family programs need children or pregnancy', async () => {
   }
 });
 
-test('FERA only covers households of 3+ above the CARE limit', async () => {
+test('FERA covers households of any size above the CARE limit', async () => {
   const { screen, tableMonthly } = await load();
   const t = await import('../../src/lib/eligibility-thresholds.ts');
   const care = tableMonthly(t.CARE_LIMITS, 3);
@@ -67,7 +67,14 @@ test('FERA only covers households of 3+ above the CARE limit', async () => {
   const between = Math.round((care + fera) / 2);
   const ms = ids(screen({ ...base, age: 40, household: 3, income: between }));
   assert.ok(ms.includes('fera') && !ms.includes('care'));
-  assert.ok(!ids(screen({ ...base, age: 40, household: 2, income: between })).includes('fera'));
+  // CPUC lists 1- and 2-person households: above $43,281 and up to $54,100 a year.
+  const care2 = tableMonthly(t.CARE_LIMITS, 2);
+  const fera2 = tableMonthly(t.FERA_LIMITS, 2);
+  const ms2 = ids(
+    screen({ ...base, age: 40, household: 2, income: Math.round((care2 + fera2) / 2) })
+  );
+  assert.ok(ms2.includes('fera') && !ms2.includes('care'));
+  assert.ok(!ids(screen({ ...base, age: 40, household: 2, income: fera2 + 50 })).includes('fera'));
 });
 
 test('interests filter the results', async () => {

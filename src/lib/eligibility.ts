@@ -527,11 +527,10 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.pge.com/fera', label: 'Apply with PG&E' },
     guide: '/eligibility/utility-programs',
     test: (a) => {
-      if (a.household < 3) return null;
       const careLimit = tableMonthly(CARE_LIMITS, a.household);
       if (a.income !== undefined && a.income <= careLimit) return null;
       return withIncome(a, tableMonthly(FERA_LIMITS, a.household), 'The FERA limit', [
-        'FERA is for households of 3 or more that earn a little too much for CARE.',
+        'FERA is for households that earn a little too much for CARE.',
       ]);
     },
   },
