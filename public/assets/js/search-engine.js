@@ -6,7 +6,7 @@
  * Exposes: window.SearchEngine = { init, expandWithSynonyms, rewriteQuery,
  *   getBestBets, buildSearchDocumentsFromDom, loadSearchIndex, ensureFuseReady,
  *   collectSearchResults, getLocationBoost, rankSearchResults, performFuzzySearch,
- *   searchWithMeilisearch, tryMeilisearchSearch }
+ * }
  */
 
 (function () {
@@ -91,12 +91,6 @@
   var fuse = null;
   var searchIndexReady = null;
 
-  // Shared Meilisearch helpers (set via init)
-  var sharedSearchMeilisearch = null;
-  var resolveLocationInput = null;
-  var buildCountiesFilter = null;
-  var MEILI_BASE_URL = '';
-  var USE_MEILISEARCH = true;
   var DEFAULT_SEARCH_KEYS = [];
   var DEFAULT_FUSE_OPTIONS = {};
   var SEARCH_INDEX_URL = '/data/search-index.json';
@@ -276,66 +270,6 @@
     });
   }
 
-  // ========== Meilisearch ==========
-
-  function searchWithMeilisearch(query, filters) {
-    if (!sharedSearchMeilisearch) return Promise.resolve([]);
-
-    var currentLocation = _getCurrentLocation();
-    var countiesFilter;
-    if (currentLocation && currentLocation.county) {
-      var resolved = resolveLocationInput(
-        currentLocation.city || currentLocation.county,
-        ZIP_TO_CITY,
-        CITY_TO_COUNTY
-      );
-      if (resolved) {
-        countiesFilter = buildCountiesFilter(resolved.countySlug);
-      }
-    }
-
-    return sharedSearchMeilisearch(query, {
-      limit: 50,
-      counties: countiesFilter,
-      category:
-        filters && filters.category && filters.category !== 'all' ? filters.category : undefined,
-      baseUrl: MEILI_BASE_URL,
-    })
-      .then(function (results) {
-        return results.map(function (r) {
-          return r.id;
-        });
-      })
-      .catch(function (error) {
-        console.warn('Meilisearch search failed, falling back to Fuse.js:', error);
-        return [];
-      });
-  }
-
-  function tryMeilisearchSearch(query) {
-    if (!USE_MEILISEARCH) return Promise.resolve(null);
-
-    var filters = _getActiveFilters();
-    return searchWithMeilisearch(query, { category: filters.category })
-      .then(function (ids) {
-        if (ids.length === 0) return null;
-
-        var resultsById = new Map();
-        ids.forEach(function (id, index) {
-          var program = programById.get(id);
-          if (program && matchesActiveFilters(program)) {
-            resultsById.set(id, { id: id, score: index * 0.01 });
-          }
-        });
-
-        return resultsById.size > 0 ? resultsById : null;
-      })
-      .catch(function (error) {
-        console.warn('Meilisearch search failed:', error);
-        return null;
-      });
-  }
-
   // ========== Fuse.js search ==========
 
   function collectSearchResults(terms) {
@@ -493,11 +427,6 @@
    * @param {Function} deps.FuseConstructor - Fuse.js constructor
    * @param {Object} deps.fuseSearchKeys - FUSE_SEARCH_KEYS from search-config
    * @param {Object} deps.fuseOptions - FUSE_OPTIONS from search-config
-   * @param {Function} [deps.sharedSearchMeilisearch]
-   * @param {Function} [deps.resolveLocationInput]
-   * @param {Function} [deps.buildCountiesFilter]
-   * @param {string} [deps.meiliBaseUrl]
-   * @param {boolean} [deps.useMeilisearch]
    * @param {Function} deps.getCurrentLocation - returns current location object or null
    * @param {Function} deps.getActiveFilters - returns { category, group, verifiedOnly }
    */
@@ -522,11 +451,6 @@
     Fuse = deps.FuseConstructor;
     DEFAULT_SEARCH_KEYS = deps.fuseSearchKeys ? [].concat(deps.fuseSearchKeys) : [];
     DEFAULT_FUSE_OPTIONS = deps.fuseOptions ? Object.assign({}, deps.fuseOptions) : {};
-    sharedSearchMeilisearch = deps.sharedSearchMeilisearch || null;
-    resolveLocationInput = deps.resolveLocationInput || null;
-    buildCountiesFilter = deps.buildCountiesFilter || null;
-    MEILI_BASE_URL = deps.meiliBaseUrl || '';
-    USE_MEILISEARCH = deps.useMeilisearch !== undefined ? deps.useMeilisearch : true;
     _getCurrentLocation =
       deps.getCurrentLocation ||
       function () {
@@ -550,8 +474,6 @@
     buildSearchDocumentsFromDom: buildSearchDocumentsFromDom,
     loadSearchIndex: loadSearchIndex,
     ensureFuseReady: ensureFuseReady,
-    searchWithMeilisearch: searchWithMeilisearch,
-    tryMeilisearchSearch: tryMeilisearchSearch,
     collectSearchResults: collectSearchResults,
     getLocationBoost: getLocationBoost,
     rankSearchResults: rankSearchResults,
