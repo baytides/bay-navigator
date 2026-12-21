@@ -615,12 +615,12 @@ export const PROGRAMS: ProgramDef[] = [
   },
   {
     id: 'clipper-access',
-    name: 'Regional Transit Connection discount card',
+    name: 'Clipper Access discount card',
     interest: 'transit',
     summary: 'Reduced fares on Bay Area transit for people with qualifying disabilities.',
     apply: {
       href: 'https://www.clippercard.com/ClipperWeb/discounts',
-      label: 'Apply for an RTC card',
+      label: 'Apply for Clipper Access',
     },
     guide: '/eligibility/disability',
     test: (a) =>
