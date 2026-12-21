@@ -163,42 +163,146 @@ export function getCorpus({ log = () => {}, ttlMs = CACHE_TTL_MS, force = false 
 }
 
 /**
- * How many distinct query tokens a hit actually contains.
+ * Words that say what kind of help someone wants without saying which help.
  *
- * WHY THIS EXISTS: the shared contract matches tokens with OR + prefix
- * (`a* OR b* OR c*`), which is correct for the web and on-device assistants
- * because a typo-correcting LLM step runs BEFORE search there. An MCP host has
- * no such step — it forwards the user's words raw — so the query
- * "zxqw nonexistent thing" matched 8 unrelated noise ordinances on "thing".
- *
- * Re-ranking in SQL would fork the retrieval contract, so instead we leave
- * searchCorpus authoritative for ORDER and apply precision as a post-filter.
+ * WHY: the precision floor below counts query tokens. With every token counted,
+ * "rental assistance" in San Jose passed on "assistance" alone and returned
+ * burial benefits, and "CalFresh eligibility" ranked a museum discount above
+ * CalFresh itself because its body says "eligibility" more often. These words
+ * still reach the full-text search; they only stop counting as evidence that a
+ * hit is relevant. When a query is made only of these words, every token counts
+ * again, so "free help" still finds something.
  */
-export function tokenOverlap(query, row) {
-  const tokens = [
+export const GENERIC_TERMS = new Set(
+  (
+    'a an and any are as at be by can do does for from get go how i in is it me my near ' +
+    'of on or our the to what where which who with you your need needs find help program ' +
+    'programs service services assistance resource resources eligibility eligible qualify ' +
+    'apply applying available ordinance ordinances code codes law laws rule rules allowed ' +
+    'city county area bay local'
+  ).split(' ')
+);
+
+/**
+ * Program bodies end with the program's keyword list, because the shared
+ * builder folds keywords into the searchable body. That is right for FTS and
+ * wrong for reading or relevance, so this removes the tail when it is there.
+ */
+export function stripKeywordTail(body, keywords) {
+  const b = String(body || '');
+  const kw = String(keywords || '').trim();
+  if (!kw) return b;
+  const norm = (x) => x.replace(/\s*,\s*/g, ',').trim();
+  const first = kw.split(',')[0].trim();
+  const idx = first ? b.lastIndexOf(first) : -1;
+  if (idx > 0 && norm(b.slice(idx)) === norm(kw)) return b.slice(0, idx).trimEnd();
+  return b;
+}
+
+/** Distinct lowercase word tokens of a query. */
+export function queryTokens(query) {
+  return [
     ...new Set(
       String(query || '')
         .toLowerCase()
         .match(/[a-z0-9]+/g) || []
     ),
   ];
-  if (tokens.length === 0) return { matched: 0, total: 0 };
-  const hay = [row.title, row.keywords, row.body, row.category, row.city, row.area]
-    .join(' ')
-    .toLowerCase();
-  return { matched: tokens.filter((t) => hay.includes(t)).length, total: tokens.length };
+}
+
+/** The tokens that identify what was asked for; see GENERIC_TERMS. */
+export function significantTokens(query) {
+  const all = queryTokens(query);
+  const sig = all.filter((t) => !GENERIC_TERMS.has(t));
+  return sig.length ? sig : all;
 }
 
 /**
- * Minimum fraction of query tokens a hit must contain to be returned.
+ * How many distinct significant query tokens a hit actually contains.
  *
- * TODO(steven): tune this — see the recall-vs-precision question in chat.
+ * WHY THIS EXISTS: the shared contract matches tokens with OR + prefix
+ * (`a* OR b* OR c*`), which is correct for the web and on-device assistants
+ * because a typo-correcting LLM step runs BEFORE search there. An MCP host has
+ * no such step: it forwards the user's words raw, so the query
+ * "zxqw nonexistent thing" matched 8 unrelated noise ordinances on "thing".
+ *
+ * Re-ranking in SQL would fork the retrieval contract, so instead searchCorpus
+ * stays authoritative for candidate selection and this module applies
+ * precision and a light re-rank afterwards.
+ */
+export function tokenOverlap(query, row) {
+  const tokens = significantTokens(query);
+  if (tokens.length === 0) return { matched: 0, total: 0, title: 0, text: 0 };
+  const hay = [row.title, row.keywords, row.body, row.category, row.city, row.area]
+    .join(' ')
+    .toLowerCase();
+  const title = String(row.title || '').toLowerCase();
+  const text = `${title} ${stripKeywordTail(row.body, row.keywords).toLowerCase()}`;
+  // Word-prefix, like the FTS prefix query: "rental" matches "rentals" but not
+  // "parental", which is how burial benefits once answered a rent question.
+  const at = (text, t) => new RegExp(`(^|[^a-z0-9])${t}`).test(text);
+  return {
+    matched: tokens.filter((t) => at(hay, t)).length,
+    total: tokens.length,
+    title: tokens.filter((t) => at(title, t)).length,
+    // Title and body only. Some feeds stamp the same broad keywords on every
+    // entry ("housing assistance, rental help" on burial benefits), so a match
+    // that exists only in keywords is weaker evidence than one in the text.
+    text: tokens.filter((t) => at(text, t)).length,
+  };
+}
+
+/**
+ * Minimum fraction of significant query tokens a hit must contain.
+ *
  *   Higher => fewer, tighter results. Risk: someone misses help that exists.
- *   Lower  => more results. Risk: the host model confidently cites something
- *             irrelevant as if Bay Navigator vouched for it.
- *   0      => disables the filter, restoring raw contract behaviour.
+ *   Lower  => more results. Risk: the host model cites something irrelevant
+ *             as if Bay Navigator vouched for it.
+ *   0      => disables the filter and the re-rank, restoring contract order.
  */
 export const RELEVANCE_RATIO = Number(process.env.CARL_RELEVANCE_RATIO ?? 0.5);
+
+/**
+ * Apply the precision floor and re-rank. Pure, so tests run it on fixtures.
+ *
+ * Sort keys, in order: more significant tokens matched; more of them in the
+ * title or body rather than only in keywords; the requested area
+ * itself before Bay-Area-wide and statewide entries; a significant token in the
+ * title; then the contract's own order. Keeping the contract order as the final
+ * tie-break means this only moves entries that are clearly better answers.
+ *
+ * @param {object[]} hits rows from searchCorpus, in contract order
+ * @param {string} query the raw query
+ * @param {{ratio?:number, area?:string|null}} opts area is a resolved label
+ */
+export function refine(hits, query, { ratio = RELEVANCE_RATIO, area = null } = {}) {
+  const wantArea = area ? area.toLowerCase() : null;
+  let scored = hits.map((h, i) => ({ h, i, o: tokenOverlap(query, h) }));
+  if (ratio > 0) {
+    // Strict floor, deliberately with no "weak but real" fallback: returning
+    // nothing routes the host model to guidance.noMatch(), which offers 2-1-1.
+    scored = scored.filter(
+      ({ o }) => o.total === 0 || o.matched >= Math.max(1, Math.ceil(o.total * ratio))
+    );
+    scored.sort(
+      (a, b) =>
+        b.o.matched - a.o.matched ||
+        b.o.text - a.o.text ||
+        localRank(b.h, wantArea) - localRank(a.h, wantArea) ||
+        Math.min(b.o.title, 1) - Math.min(a.o.title, 1) ||
+        a.i - b.i
+    );
+  } else if (wantArea) {
+    scored.sort((a, b) => localRank(b.h, wantArea) - localRank(a.h, wantArea) || a.i - b.i);
+  }
+  return scored.map(({ h }) => h);
+}
+
+/** 1 when a hit is scoped to the requested area itself, else 0. */
+function localRank(row, wantArea) {
+  if (!wantArea) return 0;
+  return String(row.area || '').toLowerCase() === wantArea ? 1 : 0;
+}
 
 // --- Area resolution -------------------------------------------------------
 //
@@ -287,10 +391,21 @@ export function resolveArea(input, db) {
   return null;
 }
 
-/** Does this record serve the requested area? */
-function servesArea(row, resolved) {
+/**
+ * Does this record serve the requested area?
+ *
+ * Ordinances carry a city and no area, so an empty area used to read as
+ * "serves everyone" and a Redwood City tenant ordinance answered a San Jose
+ * rent question. An ordinance serves only the area its city belongs to.
+ */
+function servesArea(row, resolved, db) {
+  const want = resolved.toLowerCase();
+  if (row.type === 'muni_code') {
+    const cityArea = db ? cityToArea(db).get(String(row.city || '').toLowerCase()) : null;
+    return String(cityArea || '').toLowerCase() === want;
+  }
   const area = String(row.area || '').toLowerCase();
-  return area === resolved.toLowerCase() || UNIVERSAL_AREAS.has(area);
+  return area === want || UNIVERSAL_AREAS.has(area);
 }
 
 /**
@@ -310,31 +425,16 @@ export async function search(query, opts = {}) {
   // statewide program from a county-scoped search.
   const resolvedArea = area ? resolveArea(area, db) : null;
 
-  // Over-fetch so post-filtering still has enough to fill a page.
-  const overFetch = type || ratio > 0 || resolvedArea ? Math.max(limit * 5, 40) : limit;
+  // Over-fetch so filtering and re-ranking have a real candidate pool. FTS over
+  // ~4,000 rows is cheap; a pool that is too small is what hides good answers.
+  // Type and area are applied after the query, so they get the deepest pool.
+  const overFetch = type || resolvedArea ? 500 : Math.max(limit * 8, 80);
   let hits = kp.searchCorpus(db, query, { ...rest, limit: overFetch });
+  // When the pool came back full, the true count may be higher than we saw.
+  const poolFull = hits.length >= overFetch;
   if (type) hits = hits.filter((h) => h.type === type);
-
-  if (resolvedArea) {
-    hits = hits.filter((h) => servesArea(h, resolvedArea));
-    // Local beats universal when both match, mirroring the website's boost.
-    const exact = hits.filter(
-      (h) => String(h.area || '').toLowerCase() === resolvedArea.toLowerCase()
-    );
-    const universal = hits.filter((h) => !exact.includes(h));
-    hits = [...exact, ...universal];
-  }
-
-  if (ratio > 0 && hits.length > 0) {
-    // Strict floor, deliberately with no "weak but real" fallback: returning
-    // nothing routes the host model to guidance.noMatch(), which tells it to
-    // stop and offer 2-1-1. Returning a bad match invites it to present an
-    // unrelated ordinance as if Bay Navigator vouched for it.
-    hits = hits.filter((h) => {
-      const { matched, total } = tokenOverlap(query, h);
-      return total === 0 || matched >= Math.max(1, Math.ceil(total * ratio));
-    });
-  }
+  if (resolvedArea) hits = hits.filter((h) => servesArea(h, resolvedArea, db));
+  hits = refine(hits, query, { ratio, area: resolvedArea });
 
   // Carry the true match count alongside the page.
   //
@@ -346,6 +446,8 @@ export async function search(query, opts = {}) {
   // concludes no help exists near them when it does.
   const page = hits.slice(0, limit);
   Object.defineProperty(page, 'totalMatches', { value: hits.length, enumerable: false });
+  Object.defineProperty(page, 'totalIsLowerBound', { value: poolFull, enumerable: false });
+  Object.defineProperty(page, 'resolvedArea', { value: resolvedArea, enumerable: false });
   return page;
 }
 
@@ -432,7 +534,7 @@ export async function listAll({ category, area, city, type, contains, max = 200 
     ` ORDER BY title`;
 
   let rows = db.prepare(sql).all(...params);
-  if (resolvedArea) rows = rows.filter((r) => servesArea(r, resolvedArea));
+  if (resolvedArea) rows = rows.filter((r) => servesArea(r, resolvedArea, db));
 
   // This tool exists BECAUSE silent truncation made a model report absence as
   // fact. It would be an embarrassing way to reintroduce the same defect, so

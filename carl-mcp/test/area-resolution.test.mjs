@@ -197,3 +197,15 @@ test('ordinances can be enumerated by city', async () => {
   const capped = await listAll({ type: 'muni_code', city: 'Oakland', max: 10 });
   assert.ok(capped.length <= 10, `max was ignored, got ${capped.length}`);
 });
+
+test('an area-scoped search excludes ordinances from other counties', async () => {
+  const hits = await search('rental', { area: 'San Jose', limit: 50 });
+  const foreign = hits.filter(
+    (h) => h.type === 'muni_code' && resolveArea(h.city, db) !== 'Santa Clara County'
+  );
+  assert.deepEqual(
+    foreign.map((h) => h.id),
+    [],
+    'ordinances from cities outside Santa Clara County leaked into a San Jose search'
+  );
+});
