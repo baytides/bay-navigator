@@ -978,16 +978,12 @@ const githubStats = {
   <script>
     // Fetch carbon stats from static JSON (updated daily via GitHub Actions)
     async function loadCarbonStats() {
-      // Try static file first (faster), fall back to API
+      // Static JSON, refreshed daily by GitHub Actions. Azure Static Web Apps
+      // reserves /api, so there is no API fallback to try.
       const STATIC_URL = '/data/carbon-stats.json';
-      const API_URL = '/api/carbon-stats';
 
       try {
-        // Try static JSON first, then API as fallback
-        let response = await fetch(STATIC_URL);
-        if (!response.ok) {
-          response = await fetch(API_URL);
-        }
+        const response = await fetch(STATIC_URL);
         if (!response.ok) throw new Error('Stats unavailable');
 
         const data = await response.json();
