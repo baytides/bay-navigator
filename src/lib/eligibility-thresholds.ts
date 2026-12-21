@@ -65,7 +65,7 @@ export const CARE_LIMITS: SizeTable = {
     'https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program',
   period: 'Jun 1 2026 to May 31 2027',
 };
-/** PG&E FERA: households of 3 or more, above the CARE limit and at or below 250% FPL. */
+/** PG&E FERA: any household size, above the CARE limit and at or below 250% FPL. */
 export const FERA_LIMITS: SizeTable = {
   byHousehold: {
     '1': 4508,
