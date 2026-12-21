@@ -118,15 +118,19 @@ chatbot can answer Bay Area questions grounded in this data.
 https://baynavigator.org/mcp
 ```
 
-**Local** (Claude Desktop, Claude Code, Cursor, Zed, VS Code):
+**Claude Code:**
 
 ```bash
-npx -y @baytides/carl-mcp
+claude mcp add --transport http carl https://baynavigator.org/mcp
 ```
 
-Nine read-only tools: `search_resources`, `list_all_matching`, `get_resource`,
+Step-by-step setup for Claude, ChatGPT, and other clients is in
+[`docs/carl-connect.md`](docs/carl-connect.md) and at https://baynavigator.org/chat.
+
+Eleven read-only tools: `search_resources`, `list_all_matching`, `get_resource`,
 `find_local_code`, `list_filters`, `transit_directions`, `get_local_conditions`,
-`get_bay_area_sports`, `get_emergency_help`. Everything returns source links so the
+`get_bay_area_sports`, `get_emergency_help`, and the `search` and `fetch` pair that
+ChatGPT deep research expects. Everything returns source links so the
 assistant can cite rather than paraphrase, and a no-match answer routes to 2-1-1 rather
 than inviting the model to invent a program.
 
@@ -227,7 +231,7 @@ Contributor setup docs reference this section:
 - `src/data/` - Program data organized by category (YAML files)
 - `src/components/` - Astro components (SmartAssistant, SearchBar, etc.)
 - `scripts/` - Build, sync, and scraping scripts (100+)
-- `carl-mcp/` - The Carl MCP server (also published as `@baytides/carl-mcp`)
+- `carl-mcp/` - The Carl MCP server
 - `azure-functions/` - Serverless backend on `baytides-integrity` (geocoding, transit alerts, traffic tiles, carbon stats, congress lookup, link checking) and `baynavigator-push` (push registration and sending)
 - `apps/` - Flutter mobile/desktop + Swift native iOS apps
 - `.github/workflows/` - Scheduled data syncs (alerts, weather, missing persons, open data, California codes, NPS parks, map tiles, civic data, carbon stats, and municipal codes) and the production deploy, which runs on every push to `main` and every 6 hours

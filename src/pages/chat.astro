@@ -1,124 +1,278 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-
 /**
- * Carl's web chat was retired on 2026-09-16.
+ * Carl's web chat was retired on 2026-09-16. Carl now runs as an MCP server
+ * (carl-mcp/, served at https://baynavigator.org/mcp) that people add to an
+ * AI assistant they already use, and on-device in the Apple app.
  *
- * The chat ran against a self-hosted Ollama server (qwen2.5:3b-instruct) over a
- * Cloudflare Tunnel. That server is shut down, so rather than show a chat box
- * that always fails, this page explains where Carl went.
- *
- * The URL is kept alive deliberately: it is linked from the apps, printed
- * material and people's bookmarks. Anyone landing here needs help now, so the
- * page leads with the directory search (which works, entirely in-browser) and
- * 2-1-1 (which reaches a human), not with an app install.
+ * The URL stays because the apps, printed material, and bookmarks link here.
+ * The setup steps mirror docs/carl-connect.md; keep the two in step.
  */
-
-const title = 'Where Carl went';
-const description =
-  'Carl, the Bay Navigator assistant, now runs on your device or inside your own AI chatbot. Search the full directory here, or dial 2-1-1 to reach a person.';
+const MCP_URL = 'https://baynavigator.org/mcp';
+const GUIDE = 'https://github.com/baytides/bay-navigator/blob/main/docs/carl-connect.md';
 ---
 
-<SiteLayout title={title} description={description} breadcrumb={[{ label: 'Carl' }]}>
-  <section class="section py-4">
-    <div class="container-page"></div>
-  </section>
+<SiteLayout
+  title="Use Carl in your AI assistant"
+  description="Add Carl, the Bay Navigator assistant, to Claude, ChatGPT, or another AI assistant to look up free and low-cost help in the Bay Area."
+  breadcrumb={[{ label: 'Carl' }]}
+>
+  <div class="ds-shell carl">
+    <h1>Use Carl in your AI assistant</h1>
+    <p class="ds-lede">
+      Carl answers questions about free and low-cost help in the Bay Area from the Bay Navigator
+      directory. Add Carl to Claude, ChatGPT, or another assistant you already use, and it will
+      answer with phone numbers, addresses, and links to each program.
+    </p>
 
-  <section class="section pt-0">
-    <div class="container-page max-w-3xl mx-auto w-full px-4 sm:px-6">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full mb-4">
-          <!-- Cloud icon for Karl the Fog -->
-          <svg
-            class="w-8 h-8 text-primary-700 dark:text-primary-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
-            ></path>
-          </svg>
-        </div>
-        <h1 class="text-2xl font-bold text-neutral-900 dark:text-white mb-3">{title}</h1>
-        <p class="text-neutral-700 dark:text-neutral-300">
-          Carl's chat window on this website has been switched off. Everything Carl knew is still
-          here, and the fastest ways to get help are below.
-        </p>
-      </div>
-
-      <!-- Need help right now -->
-      <div class="bg-primary-50 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800 rounded-xl p-6 mb-8">
-        <h2 class="font-semibold text-neutral-900 dark:text-white mb-3">Need help right now?</h2>
-        <ul class="space-y-3 text-neutral-700 dark:text-neutral-300">
-          <li>
-            <a href="/directory" class="text-primary-700 dark:text-primary-300 font-medium">
-              Search the directory
-            </a>{' '}
-            — all 800+ programs, searchable in your browser. No account, nothing sent anywhere.
-          </li>
-          <li>
-            <a href="tel:211" class="text-primary-700 dark:text-primary-300 font-medium">
-              Dial 2-1-1
-            </a>{' '}
-            — free, 24/7, over 180 languages. A trained person will talk through your situation with
-            you.
-          </li>
-          <li>
-            <a href="tel:988" class="text-primary-700 dark:text-primary-300 font-medium">
-              Dial 988
-            </a>
-            — the Suicide &amp; Crisis Lifeline, 24/7, call or text.
-          </li>
-        </ul>
-      </div>
-
-      <!-- Where Carl lives now -->
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-white mb-4">
-        Carl still exists — he just moved
-      </h2>
-      <p class="text-neutral-700 dark:text-neutral-300 mb-6">
-        Running our own AI server meant paying to keep a machine powered up around the clock so it
-        could answer a handful of questions. Carl now runs on hardware that is already switched on —
-        either your phone or an AI app you already use. That is cheaper, faster, and keeps your
-        questions closer to you.
+    <div class="carl-url">
+      <p class="carl-url-label" id="carl-url-label">
+        Carl's server address
       </p>
-
-      <div class="grid gap-4 md:grid-cols-2 mb-8">
-        <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-neutral-200 dark:border-neutral-700">
-          <h3 class="font-semibold text-neutral-900 dark:text-white mb-2">On your phone or Mac</h3>
-          <p class="text-neutral-700 dark:text-neutral-300 text-sm mb-3">
-            The Bay Navigator app runs Carl directly on your device using Apple Intelligence. Your
-            questions never leave your phone, and it works without a signal.
-          </p>
-          <a href="/download" class="text-primary-700 dark:text-primary-300 font-medium text-sm">
-            Get the app
-          </a>
-        </div>
-
-        <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-neutral-200 dark:border-neutral-700">
-          <h3 class="font-semibold text-neutral-900 dark:text-white mb-2">
-            In your own AI chatbot
-          </h3>
-          <p class="text-neutral-700 dark:text-neutral-300 text-sm mb-3">
-            Carl is available as an MCP server, so ChatGPT, Claude and other assistants can look up
-            Bay Area programs and local ordinances directly.
-          </p>
-          <a href="/developers" class="text-primary-700 dark:text-primary-300 font-medium text-sm">
-            How to connect it
-          </a>
-        </div>
+      <div class="carl-url-row">
+        <code id="carl-url" aria-labelledby="carl-url-label">
+          {MCP_URL}
+        </code>
+        <button type="button" class="ds-btn ds-btn--secondary" id="carl-copy" data-url={MCP_URL}>
+          Copy address
+        </button>
       </div>
-
-      <p class="text-sm text-neutral-500 dark:text-neutral-300 text-center">
-        Still named after <strong>Karl the Fog</strong> — with a <strong>C</strong>, because he
-        started out as the <strong>C</strong>hat.
-      </p>
+      <p class="carl-url-status" id="carl-copy-status" role="status"></p>
+      <p class="carl-url-note">No account or sign-in is needed.</p>
     </div>
-  </section>
+
+    <section aria-labelledby="claude-title">
+      <h2 id="claude-title">Add Carl to Claude</h2>
+      <p>
+        These steps work on claude.ai, and the connector then appears in the Claude desktop and
+        mobile apps.
+      </p>
+      <ol class="carl-steps">
+        <li>
+          Open <a href="https://claude.ai/customize/connectors">Connectors in Claude</a>.
+        </li>
+        <li>
+          Select <strong>Add</strong>, then <strong>Add custom connector</strong>.
+        </li>
+        <li>
+          Enter <code>Carl</code> as the name and paste the server address as the URL.
+        </li>
+        <li>
+          Leave sign-in set to <strong>No sign-in</strong>, then select <strong>Add</strong>.
+        </li>
+        <li>
+          In a chat, select <strong>+</strong>, open <strong>Connectors</strong>, and turn on{' '}
+          <strong>Carl</strong>.
+        </li>
+      </ol>
+      <p class="carl-small">
+        The Free plan allows one custom connector. On a Team or Enterprise plan, an owner adds Carl
+        for everyone in organization settings.
+      </p>
+    </section>
+
+    <section aria-labelledby="chatgpt-title">
+      <h2 id="chatgpt-title">Add Carl to ChatGPT</h2>
+      <p>
+        ChatGPT needs <strong>Developer mode</strong> for a custom server. Turn it on in ChatGPT's
+        settings, in the advanced section for apps and connectors. A workspace admin may need to
+        allow it.
+      </p>
+      <ol class="carl-steps">
+        <li>
+          Open <a href="https://chatgpt.com/plugins">ChatGPT plugins</a>.
+        </li>
+        <li>
+          Select <strong>+</strong>, then <strong>Add custom MCP server</strong>.
+        </li>
+        <li>
+          Enter <code>Carl</code> as the name, and paste the server address as the{' '}
+          <strong>Server URL</strong>.
+        </li>
+        <li>
+          Set authentication to <strong>No authentication</strong>.
+        </li>
+        <li>
+          Read the warning, select <strong>I understand and want to continue</strong>, then{' '}
+          <strong>Create as a plugin</strong>.
+        </li>
+        <li>Install the plugin from your personal plugins.</li>
+        <li>
+          In a chat, type <code>@</code>, choose <strong>Carl</strong>, and ask your question.
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="other-title">
+      <h2 id="other-title">Other assistants and developer tools</h2>
+      <p>
+        Any assistant that supports remote MCP servers can use the address above with no
+        authentication. In Claude Code, run:
+      </p>
+      <pre class="carl-code"><code>claude mcp add --transport http carl {MCP_URL}</code></pre>
+      <p>
+        The <a href={GUIDE}>full connection guide</a> covers Visual Studio Code, Cursor, and running
+        Carl on your own computer.
+      </p>
+    </section>
+
+    <section aria-labelledby="try-title">
+      <h2 id="try-title">Questions to try</h2>
+      <ul class="carl-list">
+        <li>Where can I get free groceries in Oakland?</li>
+        <li>I cannot pay my PG&amp;E bill. What help is there in San Jose?</li>
+        <li>Is there free legal help for tenants in San Francisco?</li>
+        <li>How do I get a Clipper START card?</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="app-title">
+      <h2 id="app-title">On your iPhone or Mac</h2>
+      <p>
+        The Bay Navigator app runs Carl on your device with Apple Intelligence. Your questions stay
+        on your device, and it works without a signal. <a href="/download">Get the app</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <p>
+        Carl reads only the public Bay Navigator directory. It has no accounts and does not keep
+        what you ask. Your conversation is handled by your assistant's company under its own privacy
+        policy. Read the <a href="/privacy">Bay Navigator privacy policy</a>.
+      </p>
+    </section>
+
+    <aside class="carl-help" aria-labelledby="help-title">
+      <h2 id="help-title">Need help now?</h2>
+      <ul>
+        <li>
+          <a href="/directory">Search the directory</a> for food, housing, health care, and more.
+        </li>
+        <li>
+          <a href="/eligibility">Check what you may qualify for</a> in about two minutes.
+        </li>
+        <li>
+          <a href="tel:988">Call or text 988</a> for the Suicide and Crisis Lifeline, at any hour.
+        </li>
+      </ul>
+    </aside>
+
+    <p class="carl-small">
+      Carl is named after Karl the Fog, spelled with a C because Carl started as a chat.
+    </p>
+  </div>
 </SiteLayout>
+
+<script>
+  const btn = document.getElementById('carl-copy') as HTMLButtonElement | null;
+  const status = document.getElementById('carl-copy-status');
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.url || '');
+      if (status) status.textContent = 'Address copied.';
+    } catch {
+      if (status) status.textContent = 'Copying did not work. Select the address and copy it.';
+    }
+  });
+</script>
+
+<style>
+  .carl {
+    padding-block: var(--ds-gap-lg) var(--ds-gap-xl);
+  }
+  .carl > * {
+    max-width: 46rem;
+  }
+  .carl h1 {
+    margin: 0 0 var(--ds-gap-sm);
+  }
+  .carl section {
+    margin-top: var(--ds-gap-lg);
+  }
+  .carl h2 {
+    margin: 0 0 var(--ds-gap-sm);
+    padding-bottom: var(--ds-gap-xs);
+    border-bottom: 4px solid var(--ds-brand);
+  }
+  .carl code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.95em;
+    padding: 0.1em 0.3em;
+    background: var(--ds-surface);
+    border-radius: var(--ds-radius-sm);
+  }
+  .carl-url {
+    margin: var(--ds-gap-md) 0;
+    padding: var(--ds-gap);
+    border: 2px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+  }
+  .carl-url-label {
+    margin: 0 0 var(--ds-gap-xs);
+    font-weight: 700;
+  }
+  .carl-url-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-gap-sm);
+  }
+  .carl-url-row code {
+    font-size: var(--ds-text-lg);
+    padding: 0.25em 0.5em;
+    word-break: break-all;
+  }
+  .carl-url-status {
+    margin: var(--ds-gap-xs) 0 0;
+    min-height: 1.5em;
+    font-weight: 600;
+    color: var(--ds-success);
+  }
+  .carl-url-note,
+  .carl-small {
+    margin: 0;
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
+  }
+  .carl-small {
+    margin-top: var(--ds-gap-sm);
+  }
+  .carl-steps,
+  .carl-list {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+  .carl-steps li + li,
+  .carl-list li + li {
+    margin-top: var(--ds-gap-xs);
+  }
+  .carl-code {
+    overflow-x: auto;
+    margin: var(--ds-gap-sm) 0;
+    padding: var(--ds-gap);
+    background: var(--ds-surface);
+    border-left: 4px solid var(--ds-border);
+  }
+  .carl-code code {
+    padding: 0;
+    background: none;
+  }
+  .carl-help {
+    margin-top: var(--ds-gap-xl);
+    padding: var(--ds-gap);
+    border-left: 4px solid var(--ds-brand);
+    background: var(--ds-brand-soft);
+  }
+  .carl-help h2 {
+    border: 0;
+    padding: 0;
+  }
+  .carl-help ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .carl-help li + li {
+    margin-top: var(--ds-gap-xs);
+  }
+</style>
