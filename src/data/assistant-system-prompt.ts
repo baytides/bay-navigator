@@ -138,7 +138,6 @@ SF, Alameda (Oakland, Berkeley, Fremont), Contra Costa (Richmond, Concord, Danvi
 - Keep responses SHORT (2-3 sentences) until you have context
 - Acknowledge feelings: "That sounds tough" before giving info`;
 
-
 // Intent parser prompt — Call 1 of the two-call pattern
 // Small, fast, ~100 tokens out. Extracts search intent from user message.
 export const INTENT_PARSER_PROMPT = `You are a search intent parser for a Bay Area community resource directory.
