@@ -58,6 +58,8 @@ interface Program {
   category: string;
   /** Finer-grained curated label, e.g. "Museums" inside recreation.yml. */
   subcategory?: string;
+  /** Source filename without .yml. */
+  categorySlug?: string;
   area: string;
   /** Human-readable multi-county coverage text; display only. */
   area_label?: string;
@@ -159,9 +161,11 @@ for (const file of programFiles) {
       // field that generate-api.cjs ignored — so the site and the API disagreed
       // about what a category was. That curation now lives in `subcategory`;
       // the broad category always comes from the filename, as it does in the API.
+      // Filter on the broad, file-derived category so the homepage tiles, the
+      // program pages, and the API all agree; the finer label is display only.
       allPrograms = [
         ...allPrograms,
-        ...programs.map((p) => ({ ...p, category: p.subcategory || fileCategory })),
+        ...programs.map((p) => ({ ...p, category: fileCategory, categorySlug: slug })),
       ];
     }
   }
@@ -175,249 +179,167 @@ allPrograms = allPrograms.filter((p) => !suppressedIds.has(p.id));
 // can see they lapsed. (Build-time filter; the site rebuilds daily via data sync.)
 allPrograms = allPrograms.filter((p) => !isExpiredHidden(p.expires));
 
-// Get unique categories
-const categories = [...new Set(allPrograms.map((p) => p.category))].sort();
+// Categories with counts, for the filter. `slug` lets ?category=legal and
+// ?category=Legal%20Services both resolve.
+const categoryCounts = new Map<string, { slug: string; count: number }>();
+for (const p of allPrograms) {
+  const entry = categoryCounts.get(p.category) || { slug: p.categorySlug || '', count: 0 };
+  entry.count++;
+  categoryCounts.set(p.category, entry);
+}
+const categories = [...categoryCounts.entries()]
+  .map(([name, v]) => ({ name, ...v }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const COUNTIES = [
+  ['alameda', 'Alameda'],
+  ['contra-costa', 'Contra Costa'],
+  ['marin', 'Marin'],
+  ['napa', 'Napa'],
+  ['san-francisco', 'San Francisco'],
+  ['san-mateo', 'San Mateo'],
+  ['santa-clara', 'Santa Clara'],
+  ['solano', 'Solano'],
+  ['sonoma', 'Sonoma'],
+];
 
 // Sort programs by name
 allPrograms.sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <SiteLayout
-  title="Directory"
-  description="Browse the full directory of free and low-cost programs across the San Francisco Bay Area."
-  breadcrumb={[{ label: 'Directory' }]}
+  title="Find programs"
+  description="Search free and low-cost programs across the nine San Francisco Bay Area counties."
+  breadcrumb={[{ label: 'Find programs' }]}
 >
-  <!-- Header -->
   <section class="dir-head">
-    <div class="ds-shell ds-stack">
-      <h1 data-i18n="directory.title">Program directory</h1>
+    <div class="ds-shell">
+      <h1 data-i18n="directory.title">Find programs</h1>
       <p class="ds-lede">
-        <span data-i18n="directory.browseAll">Browse all</span> {allPrograms.length}{' '}
+        {allPrograms.length}{' '}
         <span data-i18n="directory.programsAvailable">
           free and low-cost programs across the nine Bay Area counties.
         </span>
       </p>
       <div class="dir-search">
-        <SearchBar placeholder="Search programs..." />
-      </div>
-      <div>
-        <button
-          id="ai-toggle"
-          type="button"
-          role="switch"
-          aria-checked="false"
-          aria-label="Smart Search toggle"
-          class="ds-btn ds-btn--secondary"
-        >
-          <span>Smart Search</span>
-          <span class="dir-toggle-state" aria-hidden="true">
-            Off
-          </span>
-        </button>
+        <SearchBar placeholder="Search by need, program, or city" />
       </div>
     </div>
   </section>
 
-  <!-- Filters Section -->
-  <section class="bg-neutral-50 dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700 py-6">
-    <div class="container-page">
-      <div class="flex items-center justify-between md:hidden mb-4">
+  <div class="ds-shell dir-body">
+    <aside class="dir-filters" aria-labelledby="filters-heading">
+      <div class="dir-filters-bar">
+        <h2 id="filters-heading" class="dir-filters-title">
+          Filters
+        </h2>
         <button
           type="button"
           id="filters-toggle"
-          class="filters-toggle-btn"
+          class="dir-filters-toggle"
           aria-expanded="false"
           aria-controls="filters-panel"
         >
-          <span data-i18n="common.filter">Filter</span>
-          <span id="filters-count-badge" class="filters-count-badge hidden">
+          <span data-i18n="common.filter">Show filters</span>
+          <span id="filters-count-badge" class="dir-count-badge hidden">
             0
           </span>
         </button>
       </div>
 
       <div id="filters-panel" class="hidden md:block">
-        <!-- Filter Controls Row -->
-        <div class="flex flex-wrap items-center gap-4 mb-4">
-          <!-- Category Dropdown -->
-          <div class="flex items-center gap-2">
-            <label
-              for="category-select"
-              class="text-sm font-medium text-neutral-700 dark:text-neutral-300"
-              data-i18n="directory.category"
+        <fieldset class="dir-group">
+          <legend>County</legend>
+          <div id="county-filters" class="dir-options" role="group" aria-label="County">
+            <button
+              type="button"
+              class="county-filter-btn dir-option"
+              data-county="all"
+              aria-pressed="true"
             >
-              Category:
-            </label>
-            <select
-              id="category-select"
-              class="px-3 py-2 rounded-lg border border-neutral-400 dark:border-neutral-600 bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-            >
-              <option value="all" data-i18n="categories.all">
-                All Categories
-              </option>
-              {categories.map((cat) => (
-                <option value={cat}>{cat}</option>
-              ))}
-            </select>
+              All counties
+            </button>
+            {COUNTIES.map(([slug, name]) => (
+              <button
+                type="button"
+                class="county-filter-btn dir-option"
+                data-county={slug}
+                aria-pressed="false"
+              >
+                {name}
+              </button>
+            ))}
           </div>
+        </fieldset>
 
-          <!-- Verified Only Checkbox -->
-          <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              id="verified-only"
-              class="w-4 h-4 rounded border-neutral-400 dark:border-neutral-600 text-primary-700 focus:ring-primary-500 dark:bg-neutral-700"
-            />
-            <span
-              class="text-sm text-neutral-700 dark:text-neutral-300"
-              data-i18n="directory.authenticatedOnly"
-            >
-              Authenticated only
-            </span>
+        <div class="dir-group">
+          <label for="category-select" class="dir-label" data-i18n="directory.category">
+            Category
           </label>
-
-          <!-- Clear Filters Button -->
-          <button
-            type="button"
-            id="clear-filters"
-            class="hidden text-sm text-primary-700 dark:text-primary-300 hover:underline"
-            data-i18n="common.clearFilters"
-          >
-            Clear filters
-          </button>
+          <select id="category-select" class="ds-input dir-select">
+            <option value="all" data-i18n="categories.all">
+              All categories
+            </option>
+            {categories.map((cat) => (
+              <option value={cat.name} data-slug={cat.slug}>
+                {cat.name} ({cat.count})
+              </option>
+            ))}
+          </select>
         </div>
 
-        <div
-          id="active-filters"
-          class="hidden mt-3 flex flex-wrap items-center gap-2 text-sm"
-          aria-live="polite"
-        ></div>
-
-        <!-- Group Pills -->
-        <div>
-          <p
-            class="text-sm text-neutral-700 dark:text-neutral-300 mb-3"
-            data-i18n="directory.filterByGroup"
-          >
-            Filter by group:
-          </p>
-          <div class="flex flex-wrap gap-2" id="group-filters">
+        <fieldset class="dir-group">
+          <legend data-i18n="directory.filterByGroup">Who it is for</legend>
+          <div id="group-filters" class="dir-options" role="group" aria-label="Who it is for">
             {groupsData.groups.slice(0, 12).map((group) => (
               <button
                 type="button"
-                class="group-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-neutral-700 border border-neutral-200 dark:border-neutral-600 rounded-full text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-primary-50 dark:hover:bg-primary-900/30 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
+                class="group-filter-btn dir-option dir-option--check"
                 data-group={group.id}
               >
-                <span aria-hidden="true">{group.icon}</span>
                 {group.name}
               </button>
             ))}
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </fieldset>
 
-  <!-- Search Prompt (shown by default until user searches or filters) -->
-  <section id="search-prompt" class="section hidden">
-    <div class="container-page">
-      <div class="text-center py-12">
-        <svg
-          class="w-20 h-20 mx-auto text-primary-700 dark:text-primary-400 mb-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+        <div class="dir-group">
+          <label class="dir-check">
+            <input type="checkbox" id="verified-only" />
+            <span data-i18n="directory.authenticatedOnly">Official sources only</span>
+          </label>
+        </div>
+
+        <button
+          type="button"
+          id="clear-filters"
+          class="hidden dir-link-btn"
+          data-i18n="common.clearFilters"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.5"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          ></path>
-        </svg>
-        <h2 class="text-2xl font-semibold text-neutral-900 dark:text-white mb-3">
-          Search to find programs
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-6 max-w-md mx-auto">
-          Use the search bar above or select filters to browse our directory of {allPrograms.length}
-          programs and services.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            class="quick-category-btn inline-flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-900 dark:text-green-200 rounded-full hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors"
-            data-quick-category="Food"
-          >
-            🍎 Food
-          </button>
-          <button
-            type="button"
-            class="quick-category-btn inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-200 rounded-full hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
-            data-quick-category="Housing"
-          >
-            🏠 Housing
-          </button>
-          <button
-            type="button"
-            class="quick-category-btn inline-flex items-center gap-2 px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-900 dark:text-red-200 rounded-full hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors"
-            data-quick-category="Health"
-          >
-            ❤️ Health
-          </button>
-          <button
-            type="button"
-            class="quick-category-btn inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-            data-quick-category="Legal Services"
-          >
-            ⚖️ Legal
-          </button>
-          <button
-            type="button"
-            class="quick-category-btn inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-900 dark:text-indigo-200 rounded-full hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-colors"
-            data-quick-category="Education"
-          >
-            📚 Education
-          </button>
-        </div>
+          Clear filters
+        </button>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- Programs List -->
-  <section class="section" id="programs">
-    <div class="container-page">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <p id="results-count" class="text-neutral-700 dark:text-neutral-300">
+    <section class="dir-results" id="programs" aria-labelledby="results-count">
+      <div class="dir-toolbar">
+        <h2 id="results-count" class="dir-count" aria-live="polite">
           {allPrograms.length} programs found
-        </p>
-        <div class="flex items-center gap-4">
-          <!-- Items per page selector -->
-          <div class="flex items-center gap-2">
-            <label for="per-page" class="text-sm text-neutral-700 dark:text-neutral-200">
-              Show:
-            </label>
-            <select
-              id="per-page"
-              class="px-2 py-1.5 text-sm rounded-md border border-neutral-400 dark:border-neutral-600 bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-            >
-              <option value="12">12</option>
-              <option value="24">24</option>
-              <option value="48">48</option>
-              <option value="all">All</option>
-            </select>
-          </div>
+        </h2>
+        <div class="dir-controls">
           <div
             id="sort-toggle-container"
-            class="flex items-center gap-2"
+            class="dir-control"
             role="group"
             aria-label="Sort results"
           >
-            <span class="text-sm text-neutral-700 dark:text-neutral-200">Sort by:</span>
-            <div class="inline-flex rounded-md shadow-sm" role="radiogroup" aria-label="Sort order">
+            <span class="dir-control-label" id="sort-label">
+              Sort by
+            </span>
+            <div class="dir-segmented" role="radiogroup" aria-labelledby="sort-label">
               <button
                 id="sort-relevance"
                 type="button"
-                class="sort-toggle-btn sort-toggle-active px-3 py-1.5 text-sm font-medium rounded-l-md border border-neutral-400 dark:border-neutral-600 focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:z-10 transition-colors"
                 role="radio"
                 aria-checked="true"
                 data-sort="relevance"
@@ -427,113 +349,37 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
               <button
                 id="sort-alpha"
                 type="button"
-                class="sort-toggle-btn px-3 py-1.5 text-sm font-medium rounded-r-md border border-l-0 border-neutral-400 dark:border-neutral-600 focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:z-10 transition-colors"
                 role="radio"
                 aria-checked="false"
                 data-sort="alpha"
               >
-                A-Z
+                A to Z
               </button>
             </div>
+          </div>
+          <div class="dir-control">
+            <label for="per-page" class="dir-control-label">
+              Per page
+            </label>
+            <select id="per-page" class="ds-input dir-select dir-select--small">
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="all">All</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <!-- County Filter Pills -->
-      <div
-        id="county-filters"
-        class="flex flex-wrap gap-2 mb-6"
-        role="toolbar"
-        aria-label="Filter by county"
-      >
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-primary-600 bg-primary-600 text-white dark:bg-primary-500 dark:border-primary-500"
-          data-county="all"
-          aria-pressed="true"
-        >
-          All Counties
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="san-francisco"
-          aria-pressed="false"
-        >
-          San Francisco
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="alameda"
-          aria-pressed="false"
-        >
-          Alameda
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="contra-costa"
-          aria-pressed="false"
-        >
-          Contra Costa
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="san-mateo"
-          aria-pressed="false"
-        >
-          San Mateo
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="santa-clara"
-          aria-pressed="false"
-        >
-          Santa Clara
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="marin"
-          aria-pressed="false"
-        >
-          Marin
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="napa"
-          aria-pressed="false"
-        >
-          Napa
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="solano"
-          aria-pressed="false"
-        >
-          Solano
-        </button>
-        <button
-          type="button"
-          class="county-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700"
-          data-county="sonoma"
-          aria-pressed="false"
-        >
-          Sonoma
-        </button>
-      </div>
+      <div id="active-filters" class="hidden dir-chips" aria-live="polite"></div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="programs-grid">
+      <div id="programs-grid" class="dir-list">
         {allPrograms.map((program) => (
           <ProgramCard
             id={program.id}
             name={program.name}
             category={program.category}
+            subcategory={program.subcategory}
             area={program.area}
             description={program.description}
             whatTheyOffer={program.what_they_offer}
@@ -557,7 +403,6 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
             )}
             amenities={program.amenities}
             feeInfo={program.fee_info}
-            dataSource={program.data_source}
             counties={program.counties}
             impact={program.impact}
             latitude={program.latitude}
@@ -566,135 +411,368 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
         ))}
       </div>
 
-      <!-- Pagination Controls -->
-      <nav
-        id="pagination"
-        class="flex items-center justify-center gap-2 mt-8"
-        aria-label="Pagination"
-      >
-        <button
-          id="prev-page"
-          type="button"
-          class="px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-200 bg-white dark:bg-neutral-700 border border-neutral-400 dark:border-neutral-600 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          disabled
-        >
-          <span class="sr-only">Previous page</span>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            ></path>
+      <nav id="pagination" class="dir-pagination" aria-label="Pages">
+        <button id="prev-page" type="button" class="dir-page-step" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
           </svg>
+          Previous
         </button>
-
-        <div id="page-numbers" class="flex items-center gap-1">
-          <!-- Page numbers will be inserted here by JavaScript -->
-        </div>
-
-        <button
-          id="next-page"
-          type="button"
-          class="px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-200 bg-white dark:bg-neutral-700 border border-neutral-400 dark:border-neutral-600 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          <span class="sr-only">Next page</span>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            ></path>
+        <div id="page-numbers" class="dir-page-numbers"></div>
+        <button id="next-page" type="button" class="dir-page-step">
+          Next
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
           </svg>
         </button>
       </nav>
 
-      <!-- Empty state for filtered results -->
-      <div id="empty-state" class="hidden text-center py-12">
-        <svg
-          class="w-16 h-16 mx-auto text-neutral-500 dark:text-neutral-300 mb-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.5"
-            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          ></path>
-        </svg>
-        <h3
-          class="text-lg font-medium text-neutral-900 dark:text-white mb-2"
-          data-i18n="directory.noMatchingPrograms"
-        >
-          No programs match your filters
-        </h3>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4" data-i18n="directory.tryAdjusting">
-          Try adjusting your filters or search terms.
+      <div id="empty-state" class="hidden dir-empty">
+        <h3 data-i18n="directory.noMatchingPrograms">No programs match these filters</h3>
+        <p data-i18n="directory.tryAdjusting">
+          Remove a filter, choose a different county, or search for a broader need.
         </p>
         <button
           id="empty-state-clear"
           type="button"
-          class="btn-secondary text-sm"
+          class="ds-btn ds-btn--secondary"
           data-i18n="directory.clearAllFilters"
         >
           Clear all filters
         </button>
       </div>
 
-      {allPrograms.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-neutral-700 dark:text-neutral-300">No programs found. Check back soon!</p>
-        </div>
-      )}
-
-      <!-- Data Trust Notice -->
-      <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-700 text-center">
-        <p
-          class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"
-          data-i18n="directory.verifyNotice"
-        >
-          Programs change—always verify details with the official source before applying.
-        </p>
+      <p class="dir-notice">
+        <span data-i18n="directory.verifyNotice">
+          Programs change. Confirm details with the program before you apply.
+        </span>{' '}
         <a
-          href="https://github.com/baytides/baynavigator/issues/new?template=outdated-info.yml"
-          class="inline-flex items-center gap-1.5 text-sm text-primary-700 dark:text-primary-300 hover:underline"
+          href="https://github.com/baytides/bay-navigator/issues/new?template=outdated-info.yml"
+          data-i18n="directory.reportOutdated"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-            ></path>
-          </svg>
-          <span data-i18n="directory.reportOutdated">Report outdated info</span>
+          Report outdated information
         </a>
-      </div>
-    </div>
-  </section>
+      </p>
+    </section>
+  </div>
 
   <!-- WiFi QR Code Modal -->
   <WifiQRCode />
 
   <style>
     .dir-head {
-      background:
-        radial-gradient(100% 120% at 6% 0%, var(--ds-brand-soft) 0%, transparent 60%), var(--ds-bg);
-      padding-block: var(--ds-gap-xl) var(--ds-gap-lg);
+      background: var(--ds-surface);
+      border-bottom: 1px solid var(--ds-border-soft);
+      padding-block: var(--ds-gap-lg) var(--ds-gap-md);
     }
     .dir-head h1 {
       margin: 0;
     }
+    .dir-head .ds-lede {
+      margin: var(--ds-gap-xs) 0 var(--ds-gap);
+    }
     .dir-search {
       max-width: 44rem;
     }
-    .dir-toggle-state {
+    .dir-body {
+      display: grid;
+      gap: var(--ds-gap-lg);
+      padding-block: var(--ds-gap-lg) var(--ds-gap-xl);
+    }
+    .dir-filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-gap-sm);
+      padding-bottom: var(--ds-gap-xs);
+      border-bottom: 4px solid var(--ds-brand);
+    }
+    .dir-filters-title {
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-lg);
+      font-weight: 700;
+    }
+    .dir-filters-toggle,
+    .dir-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ds-gap-xs);
+      min-height: var(--ds-tap);
+      padding: 0 var(--ds-gap-sm);
+      border: 2px solid var(--ds-border);
+      border-radius: var(--ds-radius);
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dir-link-btn {
+      margin-top: var(--ds-gap);
+      width: 100%;
+      justify-content: center;
+    }
+    .dir-count-badge {
+      min-width: 1.5rem;
+      padding: 0 0.375rem;
+      border-radius: var(--ds-radius-pill);
+      background: var(--ds-brand);
+      color: var(--ds-text-on-brand);
       font-size: var(--ds-text-xs);
+      text-align: center;
+    }
+    .dir-group {
+      margin: 0;
+      padding: var(--ds-gap) 0;
+      border: 0;
+      border-bottom: 1px solid var(--ds-border-soft);
+      min-width: 0;
+    }
+    .dir-group legend,
+    .dir-label {
+      display: block;
+      padding: 0;
+      margin-bottom: var(--ds-gap-xs);
+      font-weight: 700;
+      color: var(--ds-text);
+    }
+    .dir-options {
+      display: flex;
+      flex-direction: column;
+    }
+    .dir-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--ds-gap-sm);
+      min-height: var(--ds-tap);
+      padding: 0 var(--ds-gap-xs);
+      border: 0;
+      border-radius: var(--ds-radius-sm);
+      background: transparent;
+      color: var(--ds-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dir-option::before {
+      content: '';
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--ds-border);
+      border-radius: 50%;
+      background: var(--ds-bg);
+    }
+    .dir-option--check::before {
+      border-radius: var(--ds-radius-sm);
+    }
+    .dir-option:hover {
+      background: var(--ds-surface);
+    }
+    .dir-option[aria-pressed='true'] {
+      font-weight: 700;
+    }
+    .dir-option[aria-pressed='true']::before {
+      border-color: var(--ds-brand);
+      background: var(--ds-brand);
+      box-shadow: inset 0 0 0 3px var(--ds-bg);
+    }
+    .dir-option--check[aria-pressed='true']::before {
+      box-shadow: none;
+      background:
+        center / 0.9rem no-repeat
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"),
+        var(--ds-brand);
+    }
+    .dir-select {
+      width: 100%;
+    }
+    .dir-select--small {
+      width: auto;
+      min-width: 5.5rem;
+    }
+    .dir-check {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-gap-sm);
+      min-height: var(--ds-tap);
+      cursor: pointer;
+    }
+    .dir-check input {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--ds-brand);
+    }
+    .dir-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-gap-sm) var(--ds-gap-md);
+      padding-bottom: var(--ds-gap-sm);
+    }
+    .dir-count {
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-text-lg);
+      font-weight: 700;
+    }
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-gap-sm) var(--ds-gap-md);
+    }
+    .dir-control {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-gap-xs);
+    }
+    .dir-control-label {
+      font-size: var(--ds-text-sm);
       color: var(--ds-text-muted);
-      font-weight: 500;
+    }
+    .dir-segmented {
+      display: inline-flex;
+      border: 2px solid var(--ds-border);
+      border-radius: var(--ds-radius);
+      overflow: hidden;
+    }
+    .dir-segmented button {
+      min-height: calc(var(--ds-tap) - 4px);
+      padding: 0 var(--ds-gap-sm);
+      border: 0;
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      font: inherit;
+      font-size: var(--ds-text-sm);
+      cursor: pointer;
+    }
+    .dir-segmented button + button {
+      border-left: 2px solid var(--ds-border);
+    }
+    .dir-segmented button[aria-checked='true'] {
+      background: var(--ds-brand);
+      color: var(--ds-text-on-brand);
+      font-weight: 700;
+    }
+    .dir-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-gap-xs);
+      padding-bottom: var(--ds-gap-sm);
+    }
+    .dir-chips:not(.hidden) {
+      display: flex;
+    }
+    .dir-chips :global(.dir-chip) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ds-gap-xs);
+      min-height: var(--ds-tap);
+      padding: 0 var(--ds-gap-sm);
+      border: 2px solid var(--ds-brand);
+      border-radius: var(--ds-radius);
+      background: var(--ds-brand-soft);
+      color: var(--ds-text);
+      font: inherit;
+      font-size: var(--ds-text-sm);
+      cursor: pointer;
+    }
+    .dir-chips :global(.dir-chip:hover) {
+      text-decoration: underline;
+    }
+    .dir-list :global(.pc--target) {
+      outline: 4px solid var(--ds-brand);
+      outline-offset: 4px;
+    }
+    .dir-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-gap-sm);
+      margin-top: var(--ds-gap-md);
+      padding-top: var(--ds-gap-md);
+      border-top: 1px solid var(--ds-border-soft);
+    }
+    .dir-pagination.hidden {
+      display: none;
+    }
+    .dir-page-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-gap-2xs);
+    }
+    .dir-page-step,
+    .dir-page-numbers :global(.dir-page-num) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: var(--ds-tap);
+      min-height: var(--ds-tap);
+      padding: 0 var(--ds-gap-sm);
+      border: 2px solid transparent;
+      border-radius: var(--ds-radius);
+      background: transparent;
+      color: var(--ds-brand);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+    .dir-page-step svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .dir-page-step:disabled {
+      visibility: hidden;
+    }
+    .dir-page-numbers :global(.dir-page-num[aria-current='page']) {
+      background: var(--ds-brand);
+      color: var(--ds-text-on-brand);
+      text-decoration: none;
+    }
+    .dir-page-numbers :global(.dir-ellipsis) {
+      padding: 0 var(--ds-gap-2xs);
+      color: var(--ds-text-muted);
+    }
+    .dir-empty {
+      padding: var(--ds-gap-lg) 0;
+      border-top: 1px solid var(--ds-border-soft);
+    }
+    .dir-empty h3 {
+      margin: 0 0 var(--ds-gap-xs);
+    }
+    @media (min-width: 48rem) {
+      .dir-body {
+        grid-template-columns: 16.5rem minmax(0, 1fr);
+        align-items: start;
+      }
+      .dir-filters {
+        position: sticky;
+        top: var(--ds-gap);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        padding-right: var(--ds-gap-2xs);
+      }
+      .dir-filters-toggle {
+        display: none;
+      }
+    }
+    .dir-notice {
+      margin-top: var(--ds-gap-lg);
+      font-size: var(--ds-text-sm);
+      color: var(--ds-text-muted);
     }
   </style>
 </SiteLayout>
@@ -738,7 +816,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
     let activeCounty = 'all';
     let verifiedOnly = false;
     let currentPage = pageParam ? parseInt(pageParam, 10) : 1;
-    let itemsPerPage = 12;
+    let itemsPerPage = 20;
     let hasActiveSearch = false; // Track if user has searched/filtered
 
     function updateCategoryUrl() {
@@ -766,20 +844,6 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       groupBtns.forEach((btn) => {
         btn.removeAttribute('data-active');
         btn.setAttribute('aria-pressed', 'false');
-        btn.classList.remove(
-          'bg-primary-100',
-          'dark:bg-primary-900/50',
-          'border-primary-400',
-          'dark:border-primary-600',
-          'text-primary-700',
-          'dark:text-primary-300'
-        );
-        btn.classList.add(
-          'bg-white',
-          'dark:bg-neutral-700',
-          'border-neutral-200',
-          'dark:border-neutral-600'
-        );
       });
       updateGroupUrl();
     }
@@ -810,9 +874,27 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
         });
       }
 
+      if (activeCounty !== 'all') {
+        const countyBtn = document.querySelector(
+          `.county-filter-btn[data-county="${activeCounty}"]`
+        );
+        filters.push({
+          label: `County: ${countyBtn?.textContent?.trim() || activeCounty}`,
+          clear: () => {
+            activeCounty = 'all';
+            document.querySelectorAll('.county-filter-btn').forEach((b) => {
+              b.setAttribute(
+                'aria-pressed',
+                (b as HTMLElement).dataset.county === 'all' ? 'true' : 'false'
+              );
+            });
+          },
+        });
+      }
+
       if (verifiedOnly) {
         filters.push({
-          label: 'Verified only',
+          label: 'Official sources only',
           clear: () => {
             verifiedOnly = false;
             if (verifiedCheckbox) verifiedCheckbox.checked = false;
@@ -835,8 +917,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       filters.forEach((filter) => {
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className =
-          'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700 focus:outline-hidden focus:ring-2 focus:ring-primary-500';
+        chip.className = 'dir-chip';
         chip.setAttribute('aria-label', `Remove filter ${filter.label}`);
 
         const label = document.createElement('span');
@@ -864,6 +945,8 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       const isHidden = filtersPanel.classList.contains('hidden');
       filtersPanel.classList.toggle('hidden', !isHidden);
       filtersToggle.setAttribute('aria-expanded', String(isHidden));
+      const toggleLabel = filtersToggle.querySelector('[data-i18n="common.filter"]');
+      if (toggleLabel) toggleLabel.textContent = isHidden ? 'Hide filters' : 'Show filters';
     });
 
     // Show/hide the search prompt vs results view
@@ -990,19 +1073,18 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = pageNum.toString();
-      btn.className =
-        pageNum === currentPage
-          ? 'px-3 py-1.5 text-sm font-medium text-white bg-primary-600 rounded-lg'
-          : 'px-3 py-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 bg-white dark:bg-neutral-700 border border-neutral-400 dark:border-neutral-600 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-600 transition-colors';
-      btn.setAttribute('aria-current', pageNum === currentPage ? 'page' : 'false');
+      btn.className = 'dir-page-num';
+      if (pageNum === currentPage) btn.setAttribute('aria-current', 'page');
+      btn.setAttribute('aria-label', `Page ${pageNum}`);
       btn.addEventListener('click', () => goToPage(pageNum));
       return btn;
     }
 
     function createEllipsis(): HTMLSpanElement {
       const span = document.createElement('span');
-      span.className = 'px-2 text-neutral-500';
-      span.textContent = '...';
+      span.className = 'dir-ellipsis';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = '…';
       return span;
     }
 
@@ -1046,7 +1128,10 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       }
 
       // Show/hide empty state
-      if (totalFiltered === 0 && (activeCategory !== 'all' || activeGroup || verifiedOnly)) {
+      if (
+        totalFiltered === 0 &&
+        (activeCategory !== 'all' || activeGroup || activeCounty !== 'all' || verifiedOnly)
+      ) {
         emptyState?.classList.remove('hidden');
         programsGrid?.classList.add('hidden');
         pagination?.classList.add('hidden');
@@ -1070,7 +1155,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       updatePagination();
 
       // Show/hide clear button
-      if (activeCategory !== 'all' || activeGroup || verifiedOnly) {
+      if (activeCategory !== 'all' || activeGroup || activeCounty !== 'all' || verifiedOnly) {
         clearBtn?.classList.remove('hidden');
       } else {
         clearBtn?.classList.add('hidden');
@@ -1133,40 +1218,12 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
           groupBtns.forEach((b) => {
             b.removeAttribute('data-active');
             b.setAttribute('aria-pressed', 'false');
-            b.classList.remove(
-              'bg-primary-100',
-              'dark:bg-primary-900/50',
-              'border-primary-400',
-              'dark:border-primary-600',
-              'text-primary-700',
-              'dark:text-primary-300'
-            );
-            b.classList.add(
-              'bg-white',
-              'dark:bg-neutral-700',
-              'border-neutral-200',
-              'dark:border-neutral-600'
-            );
           });
 
           // Select this one
           activeGroup = group;
           btn.setAttribute('data-active', 'true');
           btn.setAttribute('aria-pressed', 'true');
-          btn.classList.remove(
-            'bg-white',
-            'dark:bg-neutral-700',
-            'border-neutral-200',
-            'dark:border-neutral-600'
-          );
-          btn.classList.add(
-            'bg-primary-100',
-            'dark:bg-primary-900/50',
-            'border-primary-400',
-            'dark:border-primary-600',
-            'text-primary-700',
-            'dark:text-primary-300'
-          );
 
           updateGroupUrl();
         }
@@ -1179,21 +1236,6 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
 
     // County filter button click handler
     const countyBtns = document.querySelectorAll('.county-filter-btn');
-    const COUNTY_ACTIVE_CLASSES = [
-      'border-primary-600',
-      'bg-primary-600',
-      'text-white',
-      'dark:bg-primary-500',
-      'dark:border-primary-500',
-    ];
-    const COUNTY_INACTIVE_CLASSES = [
-      'border-neutral-300',
-      'dark:border-neutral-600',
-      'text-neutral-700',
-      'dark:text-neutral-300',
-      'hover:bg-neutral-100',
-      'dark:hover:bg-neutral-700',
-    ];
 
     countyBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1204,11 +1246,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
           const isActive = (b as HTMLElement).dataset.county === county;
           b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
           if (isActive) {
-            b.classList.remove(...COUNTY_INACTIVE_CLASSES);
-            b.classList.add(...COUNTY_ACTIVE_CLASSES);
           } else {
-            b.classList.remove(...COUNTY_ACTIVE_CLASSES);
-            b.classList.add(...COUNTY_INACTIVE_CLASSES);
           }
         });
 
@@ -1241,11 +1279,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
         const isAll = (b as HTMLElement).dataset.county === 'all';
         b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         if (isAll) {
-          b.classList.remove(...COUNTY_INACTIVE_CLASSES);
-          b.classList.add(...COUNTY_ACTIVE_CLASSES);
         } else {
-          b.classList.remove(...COUNTY_ACTIVE_CLASSES);
-          b.classList.add(...COUNTY_INACTIVE_CLASSES);
         }
       });
 
@@ -1277,7 +1311,9 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       const options = categorySelect?.options;
       if (options) {
         for (let i = 0; i < options.length; i++) {
-          if (options[i].value.toLowerCase() === categoryParam.toLowerCase()) {
+          const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const want = norm(categoryParam);
+          if (norm(options[i].value) === want || norm(options[i].dataset.slug || '') === want) {
             categorySelect.selectedIndex = i;
             activeCategory = options[i].value;
             break;
@@ -1292,20 +1328,6 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
       if (matchingBtn) {
         matchingBtn.setAttribute('data-active', 'true');
         matchingBtn.setAttribute('aria-pressed', 'true');
-        matchingBtn.classList.remove(
-          'bg-white',
-          'dark:bg-neutral-700',
-          'border-neutral-200',
-          'dark:border-neutral-600'
-        );
-        matchingBtn.classList.add(
-          'bg-primary-100',
-          'dark:bg-primary-900/50',
-          'border-primary-400',
-          'dark:border-primary-600',
-          'text-primary-700',
-          'dark:text-primary-300'
-        );
       }
     }
 
@@ -1342,9 +1364,9 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
           // Scroll to the card with highlight
           setTimeout(() => {
             targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            targetCard.classList.add('ring-2', 'ring-primary-500', 'ring-offset-2');
+            targetCard.classList.add('pc--target');
             setTimeout(() => {
-              targetCard.classList.remove('ring-2', 'ring-primary-500', 'ring-offset-2');
+              targetCard.classList.remove('pc--target');
             }, 3000);
           }, 100);
         }
@@ -1385,22 +1407,7 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
             .filter(Boolean);
           if (activeGroup && !cardGroups.includes(activeGroup)) {
             activeGroup = null;
-            groupBtns.forEach((btn) => {
-              btn.classList.remove(
-                'bg-primary-100',
-                'dark:bg-primary-900/50',
-                'border-primary-400',
-                'dark:border-primary-600',
-                'text-primary-700',
-                'dark:text-primary-300'
-              );
-              btn.classList.add(
-                'bg-white',
-                'dark:bg-neutral-700',
-                'border-neutral-200',
-                'dark:border-neutral-600'
-              );
-            });
+            groupBtns.forEach((btn) => {});
           }
 
           // Find which page the target card is on and navigate there
@@ -1421,9 +1428,9 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
             targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
             // Highlight the card temporarily
-            targetCard.classList.add('ring-2', 'ring-primary-500', 'ring-offset-2');
+            targetCard.classList.add('pc--target');
             setTimeout(() => {
-              targetCard.classList.remove('ring-2', 'ring-primary-500', 'ring-offset-2');
+              targetCard.classList.remove('pc--target');
             }, 3000);
           }, 100);
         }
@@ -1448,36 +1455,13 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
     const originalOrder: Element[] = Array.from(programsGrid?.children || []);
 
     function updateSortToggleUI() {
-      const activeClasses = [
-        'bg-primary-100',
-        'dark:bg-primary-900/50',
-        'text-primary-700',
-        'dark:text-primary-300',
-        'border-primary-400',
-        'dark:border-primary-600',
-      ];
-      const inactiveClasses = [
-        'bg-white',
-        'dark:bg-neutral-800',
-        'text-neutral-700',
-        'dark:text-neutral-300',
-      ];
-
       if (currentSort === 'relevance') {
-        sortRelevanceBtn?.classList.remove(...inactiveClasses);
-        sortRelevanceBtn?.classList.add(...activeClasses);
         sortRelevanceBtn?.setAttribute('aria-checked', 'true');
 
-        sortAlphaBtn?.classList.remove(...activeClasses);
-        sortAlphaBtn?.classList.add(...inactiveClasses);
         sortAlphaBtn?.setAttribute('aria-checked', 'false');
       } else {
-        sortAlphaBtn?.classList.remove(...inactiveClasses);
-        sortAlphaBtn?.classList.add(...activeClasses);
         sortAlphaBtn?.setAttribute('aria-checked', 'true');
 
-        sortRelevanceBtn?.classList.remove(...activeClasses);
-        sortRelevanceBtn?.classList.add(...inactiveClasses);
         sortRelevanceBtn?.setAttribute('aria-checked', 'false');
       }
     }
@@ -1581,22 +1565,3 @@ allPrograms.sort((a, b) => a.name.localeCompare(b.name));
     });
   });
 </script>
-
-<style>
-  @reference "../styles/global.css";
-  .sort-toggle-btn {
-    @apply bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100;
-  }
-
-  .sort-toggle-btn:hover {
-    @apply bg-neutral-50 dark:bg-neutral-700;
-  }
-
-  .sort-toggle-active {
-    @apply bg-primary-100 dark:bg-primary-900/50 text-primary-800 dark:text-primary-200 border-primary-400 dark:border-primary-600;
-  }
-
-  .sort-toggle-active:hover {
-    @apply bg-primary-200 dark:bg-primary-900/70;
-  }
-</style>
