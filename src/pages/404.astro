@@ -113,9 +113,21 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const photo = found.photoUrl
       ? `<img src="${esc(found.photoUrl)}" alt="Photo of ${esc(found.name)}" class="rounded-lg max-w-[220px] mb-4" />`
       : '';
+    // missingFrom is an object ({ city, county, state }); the city arrives in
+    // upper case from NCMEC. Interpolating the object printed "[object Object]".
+    const titleCase = (s: string) =>
+      String(s || '')
+        .toLowerCase()
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    const from = found.missingFrom || {};
+    const fromText =
+      typeof from === 'string'
+        ? from
+        : [titleCase(from.city), from.state].filter(Boolean).join(', ') +
+          (from.county ? ` (${from.county})` : '');
     const rows = [
       ['Missing since', found.missingDate],
-      ['Missing from', found.missingFrom],
+      ['Missing from', fromText],
       ['Age', found.age],
       ['Last seen wearing', found.lastSeenWearing],
     ]
