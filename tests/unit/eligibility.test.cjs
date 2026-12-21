@@ -108,3 +108,125 @@ test('children can get Medi-Cal when the parents earn too much', async () => {
   assert.ok(m, 'Medi-Cal shown');
   assert.match(m.reasons.join(' '), /children in your household may qualify/);
 });
+
+// ------------------------------------------------------------ household members
+
+const you = (age, extra = {}) => ({ relation: 'self', age, ...extra });
+const person = (relation, age, extra = {}) => ({ relation, age, ...extra });
+const household = (members, rest = {}) => ({
+  household: 1, // ignored: the member count wins
+  age: members[0].age,
+  members,
+  situations: [],
+  interests: [],
+  ...rest,
+});
+const expectIds = (ms, yes, no) => {
+  const got = ids(ms);
+  for (const id of yes) assert.ok(got.includes(id), `${id} should match`);
+  for (const id of no) assert.ok(!got.includes(id), `${id} should not match`);
+};
+
+test('couple with 3 kids under 18', async () => {
+  const { screen, fplMonthly, describeHousehold } = await load();
+  const members = [
+    you(36),
+    person('spouse', 35),
+    person('child', 2),
+    person('child', 7),
+    person('stepchild', 12),
+  ];
+  // Over the adult Medi-Cal limit (138%) and under the children's limit.
+  const income = Math.round(fplMonthly(5, 180));
+  const ms = screen(household(members, { income }));
+  expectIds(
+    ms,
+    ['wic', 'school-meals', 'medi-cal', 'youth-clipper', 'calfresh'],
+    ['general-assistance', 'medicare', 'senior-meals', 'ssi', 'senior-clipper', 'va-health']
+  );
+  assert.match(find(ms, 'medi-cal').reasons.join(' '), /children in your household may qualify/);
+  assert.match(find(ms, 'calfresh').reasons.join(' '), /household of 5 people/);
+  // CalWORKs has a much lower limit; at a lower income the children qualify the family.
+  expectIds(screen(household(members, { income: 2000 })), ['calworks'], ['general-assistance']);
+  expectIds(screen(household(members, { income })), [], ['calworks']);
+  assert.equal(describeHousehold(members), 'A couple with 3 children under 18 (ages 2, 7, and 12)');
+});
+
+test('single parent with an infant', async () => {
+  const { screen, describeHousehold } = await load();
+  const members = [you(24), person('child', 0)];
+  const ms = screen(household(members, { income: 1500 }));
+  expectIds(
+    ms,
+    ['wic', 'calworks', 'medi-cal', 'calfresh'],
+    ['school-meals', 'general-assistance', 'senior-meals', 'medicare']
+  );
+  assert.match(find(ms, 'calfresh').reasons.join(' '), /household of 2 people/);
+  assert.equal(
+    describeHousehold(members),
+    'A single parent with 1 child under 18 (under 1 year old)'
+  );
+});
+
+test('grandparent raising a grandchild', async () => {
+  const { screen, describeHousehold } = await load();
+  const members = [you(67), person('grandchild', 9)];
+  const ms = screen(household(members, { income: 1200 }));
+  expectIds(
+    ms,
+    [
+      'medicare',
+      'senior-meals',
+      'senior-clipper',
+      'ssi',
+      'school-meals',
+      'calworks',
+      'youth-clipper',
+    ],
+    ['wic', 'clipper-start', 'covered-ca', 'general-assistance']
+  );
+  assert.equal(describeHousehold(members), 'You and your grandchild (9)');
+});
+
+test('adult living with a parent over 65', async () => {
+  const { screen, describeHousehold } = await load();
+  const members = [you(40), person('parent', 72, { disability: true })];
+  const ms = screen(household(members, { income: 1200 }));
+  expectIds(
+    ms,
+    ['medicare', 'senior-meals', 'senior-clipper', 'ssi', 'ssdi', 'clipper-start'],
+    ['wic', 'school-meals', 'calworks', 'youth-clipper']
+  );
+  // Senior programs say who in the household they are for.
+  assert.match(find(ms, 'medicare').reasons.join(' '), /Someone in your household is 72/);
+  // The respondent's own age still drives applicant rules.
+  assert.ok(ids(ms).includes('clipper-start'), 'Clipper START uses the respondent age');
+  assert.equal(describeHousehold(members), 'You and your parent (72)');
+});
+
+test('a pregnant member', async () => {
+  const { screen, fplMonthly, describeFlags } = await load();
+  const members = [you(30), person('spouse', 28, { pregnant: true })];
+  // Over the adult limit (138% for 2), under 213% for 3 (the unborn child counts).
+  const income = Math.round(fplMonthly(2, 160));
+  const ms = screen(household(members, { income }));
+  expectIds(ms, ['wic', 'calfresh', 'medi-cal'], ['school-meals', 'youth-clipper', 'medicare']);
+  assert.match(find(ms, 'medi-cal').reasons.join(' '), /during pregnancy/);
+  // CalWORKs counts pregnancy, but this income is over its limit; check at low income.
+  expectIds(screen(household(members, { income: 800 })), ['calworks'], ['school-meals']);
+  assert.deepEqual(describeFlags(members), ['Your spouse or partner (28) is pregnant.']);
+});
+
+test('school meals need a child from 5 to 18', async () => {
+  const { screen } = await load();
+  const toddler = ids(screen(household([you(30), person('child', 3)], { income: 1000 })));
+  const teen = ids(screen(household([you(30), person('child', 15)], { income: 1000 })));
+  assert.ok(!toddler.includes('school-meals') && toddler.includes('wic'));
+  assert.ok(teen.includes('school-meals') && !teen.includes('wic'));
+});
+
+test('veteran flag on a member feeds the VA programs', async () => {
+  const { screen } = await load();
+  const ms = ids(screen(household([you(30), person('spouse', 45, { veteran: true })])));
+  assert.ok(ms.includes('va-health') && ms.includes('va-disability'));
+});
