@@ -90,3 +90,24 @@ test('a pinned program from another county is not shown', () => {
     'Second Harvest (Santa Clara) pinned into an Oakland search'
   );
 });
+
+test('no best-bet list repeats an id', () => {
+  const cfg = yaml.load(fs.readFileSync(path.join(ROOT, 'src/data/search-config.yml'), 'utf8'));
+  const repeats = Object.entries(cfg.best_bets || {})
+    .map(([q, raw]) => [q, Array.isArray(raw) ? raw : [raw]])
+    .filter(([, ids]) => new Set(ids).size !== ids.length)
+    .map(([q]) => q);
+  assert.deepStrictEqual(repeats, [], `best bets with repeated ids: ${repeats.join(', ')}`);
+});
+
+test('a repeated pin is shown once', async () => {
+  const core = await import(path.join(ROOT, 'src/lib/search-core.ts'));
+  const docs = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public/api/search-index.json'), 'utf8')
+  ).documents;
+  const id = docs.find((d) => d.id === 'pge-care') ? 'pge-care' : docs[0].id;
+  const dup = core.makeSearcher(docs, { best_bets: { pge: [id, id] } });
+  const ids = dup('pge', { limit: 10 }).results.map((r) => r.id);
+  assert.strictEqual(ids.filter((x) => x === id).length, 1, `results were: ${ids.join(', ')}`);
+  assert.strictEqual(new Set(ids).size, ids.length, 'search returned a duplicate result');
+});

@@ -395,7 +395,8 @@ export function makeSearcher<T extends ProgramLike>(
       deadBets.push(`${q} -> ${id}`);
       return false;
     });
-    if (live.length) bestBets.set(normalize(q), live);
+    // A repeated id would render the same card twice and cost a result slot.
+    if (live.length) bestBets.set(normalize(q), [...new Set(live)]);
   }
 
   const rewrites = new Map(
