@@ -43,6 +43,18 @@ const pkg = require('../package.json');
 export const SERVER_NAME = 'carl';
 export const SERVER_TITLE = 'Carl by Bay Navigator';
 export const SERVER_VERSION = pkg.version;
+
+/**
+ * Deploy id stamped by scripts/deploy-azure.sh, so the deploy can confirm the
+ * new build is the one answering. Absent in a checkout.
+ */
+const BUILD_ID = (() => {
+  try {
+    return require('./build-info.json').build || null;
+  } catch {
+    return null;
+  }
+})();
 export const WEBSITE_URL = 'https://baynavigator.org';
 export const SERVER_ICONS = [
   { src: `${WEBSITE_URL}/favicon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -778,6 +790,7 @@ export async function healthReport() {
     ok: true,
     name: SERVER_NAME,
     version: SERVER_VERSION,
+    build: BUILD_ID,
     records: types.reduce((sum, t) => sum + t.n, 0),
     byType: Object.fromEntries(types.map((t) => [t.type, t.n])),
     site: SITE_BASE,

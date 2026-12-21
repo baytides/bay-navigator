@@ -17,13 +17,10 @@ on:
       - '.github/workflows/deploy-carl-mcp.yml'
   workflow_dispatch:
 
-# id-token lets azure/login exchange a GitHub token for an Azure one, using the
-# same federated credential as deploy-azure-functions.yml (no environment, so
-# the token subject stays the main branch). The app
-# has basic publishing credentials disabled, so OIDC is the only way in.
+# Pull requests run only the test job, so the workflow grants read access and
+# the deploy job alone asks for id-token.
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: deploy-carl-mcp-${{ github.ref }}
@@ -58,6 +55,13 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # id-token lets azure/login exchange a GitHub token for an Azure one, using
+    # the same federated credential as deploy-azure-functions.yml (no
+    # environment, so the token subject stays the main branch). The app has
+    # basic publishing credentials disabled, so OIDC is the only way in.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v6
 
@@ -75,6 +79,6 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       # The script stages the bundle, deploys it, and waits until /health
-      # reports this commit's package version, so a stale build cannot pass.
+      # reports this deploy's build id, so a stale build cannot pass.
       - name: Deploy and verify
         run: CARL_SKIP_TESTS=1 bash carl-mcp/scripts/deploy-azure.sh
