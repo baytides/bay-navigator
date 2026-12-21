@@ -101,7 +101,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
               <h3 class="font-semibold text-neutral-900 dark:text-white mb-2">Part A (Hospital)</h3>
               <p class="text-neutral-700 dark:text-neutral-300">
                 Covers hospital stays, skilled nursing, hospice. Usually premium-free if you paid
-                Medicare taxes for 10+ years.
+                Medicare taxes for 10+ years. The 2027 inpatient deductible is $1,776.
               </p>
             </div>
 
@@ -111,8 +111,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                 Covers doctor visits, outpatient care, preventive services.
               </p>
               <ul class="space-y-1 text-sm text-neutral-700 dark:text-neutral-300">
-                <li>• Standard premium: $202.90/month (2026)</li>
-                <li>• Annual deductible: $283 (2026)</li>
+                <li>• Standard premium: $209.40/month (2027)</li>
+                <li>• Annual deductible: $292 (2027)</li>
                 <li>• Higher-income beneficiaries pay more (IRMAA surcharge)</li>
               </ul>
             </div>
@@ -140,50 +140,51 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-6 mt-6">
             <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">
-              IRMAA: Income-Related Premiums (2026)
+              IRMAA: Income-Related Premiums (2027)
+            </h3>
+            <p class="text-neutral-700 dark:text-neutral-300">
+              Higher-income beneficiaries pay more for Part B and Part D based on income from 2
+              years ago. In 2027, the Part B premium ranges from the standard $209.40/month up to
+              $711.80/month at the highest incomes. Social Security sends a letter if you owe more.
+              <a
+                href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-primary-700 dark:text-primary-300 hover:underline"
+              >
+                CMS 2027 premiums
+              </a>
+            </p>
+          </div>
+
+          <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-6 mt-6">
+            <h3 class="font-semibold text-neutral-900 dark:text-white mb-3">
+              Medicare Savings Programs (Help Paying Medicare Costs)
             </h3>
             <p class="text-neutral-700 dark:text-neutral-300 mb-3">
-              Higher-income beneficiaries pay more for Part B and Part D based on income from 2
-              years ago:
+              Medi-Cal can pay your Part B premium, and for QMB also your Medicare deductibles and
+              copays. Monthly income limits from April 2026 to March 2027:
             </p>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-neutral-700 dark:text-neutral-300">
-                <thead>
-                  <tr class="border-b border-neutral-200 dark:border-neutral-700">
-                    <th class="text-left py-2 font-medium">Individual Income</th>
-                    <th class="text-left py-2 font-medium">Joint Income</th>
-                    <th class="text-left py-2 font-medium">Part B Premium</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="border-b border-neutral-100 dark:border-neutral-700">
-                    <td class="py-2">$109,000 or less</td>
-                    <td class="py-2">$218,000 or less</td>
-                    <td class="py-2">$202.90</td>
-                  </tr>
-                  <tr class="border-b border-neutral-100 dark:border-neutral-700">
-                    <td class="py-2">$109,001–$137,000</td>
-                    <td class="py-2">$218,001–$274,000</td>
-                    <td class="py-2">$284.10</td>
-                  </tr>
-                  <tr class="border-b border-neutral-100 dark:border-neutral-700">
-                    <td class="py-2">$137,001–$171,000</td>
-                    <td class="py-2">$274,001–$342,000</td>
-                    <td class="py-2">$405.50</td>
-                  </tr>
-                  <tr class="border-b border-neutral-100 dark:border-neutral-700">
-                    <td class="py-2">$171,001–$205,000</td>
-                    <td class="py-2">$342,001–$410,000</td>
-                    <td class="py-2">$527.00</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2">Above $205,000</td>
-                    <td class="py-2">Above $410,000</td>
-                    <td class="py-2">$648.50–$689.90</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <ul class="space-y-1 text-sm text-neutral-700 dark:text-neutral-300">
+              <li>• QMB: $1,350 individual, $1,824 couple</li>
+              <li>• SLMB: $1,616 individual, $2,184 couple</li>
+              <li>• QI: $1,816 individual, $2,455 couple</li>
+              <li>
+                • Since January 1, 2026, assets can be no more than $130,000 for one person or
+                $195,000 for a couple. There was no asset test in 2024 and 2025.
+              </li>
+              <li>• Everyone in these programs also gets Extra Help with drug costs</li>
+            </ul>
+            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-3">
+              <a
+                href="https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/5MediCal/MSPLimits.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-primary-700 dark:text-primary-300 hover:underline"
+              >
+                Santa Clara County MSP chart
+              </a>
+            </p>
           </div>
 
           <div class="bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 p-4 rounded-r-lg mt-6">
@@ -212,7 +213,11 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
               <li>
                 • <strong>Age 70:</strong> Maximum benefit amount
               </li>
-              <li>• Average benefit: ~$1,976/month (2026)</li>
+              <li>• Average benefit: about $2,170/month in January 2027, after a 3.6% increase</li>
+              <li>
+                • If you work before full retirement age, $1 is withheld for every $2 you earn above
+                $25,560 in 2027
+              </li>
             </ul>
           </div>
 
@@ -248,13 +253,13 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4">
               <h3 class="font-semibold text-neutral-900 dark:text-white mb-2">AC Transit</h3>
               <p class="text-sm text-neutral-700 dark:text-neutral-300">
-                $1 fare for 65+ with Senior Clipper
+                Discounted senior fare with Senior Clipper (65+)
               </p>
             </div>
             <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4">
               <h3 class="font-semibold text-neutral-900 dark:text-white mb-2">VTA (San Jose)</h3>
               <p class="text-sm text-neutral-700 dark:text-neutral-300">
-                $1.25 single ride for 65+
+                Discounted senior fare with Senior Clipper (65+)
               </p>
             </div>
             <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4">
