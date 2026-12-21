@@ -192,9 +192,7 @@ export function getCorpus({ log = () => {}, ttlMs = CACHE_TTL_MS, force = false 
         cityAreaCache = null;
         // Every query on a handle is synchronous after its await, so nothing
         // is mid-read on the old handle by the time a timer fires.
-        previous
-          .then((old) => setTimeout(() => old.close?.(), 30_000).unref?.())
-          .catch(() => {});
+        previous.then((old) => setTimeout(() => old.close?.(), 30_000).unref?.()).catch(() => {});
       })
       .catch((err) => log(`background refresh failed, keeping the current corpus: ${err.message}`))
       .finally(() => {
@@ -451,6 +449,23 @@ function servesArea(row, resolved, db) {
 }
 
 /**
+ * An empty result for an area the corpus does not know.
+ *
+ * WHY NOT DROP THE FILTER: resolveArea returns null for anything outside the
+ * Bay Area or misspelled, and the old code then searched with no area at all.
+ * list_all_matching({ area: "Fresno" }) returned 100 Bay Area entries under a
+ * header that said "(area=Fresno)", and a host model reported them as Fresno
+ * programs. Saying "not covered" is the honest answer.
+ */
+function unresolved(area) {
+  const page = [];
+  Object.defineProperty(page, 'totalMatches', { value: 0, enumerable: false });
+  Object.defineProperty(page, 'totalIsLowerBound', { value: false, enumerable: false });
+  Object.defineProperty(page, 'unresolvedArea', { value: String(area), enumerable: false });
+  return page;
+}
+
+/**
  * Ranked search over the corpus. Ranking comes from the shared contract; the
  * precision floor above is applied afterwards.
  *
@@ -466,6 +481,7 @@ export async function search(query, opts = {}) {
   // contract, which matches it with strict equality and would drop every
   // statewide program from a county-scoped search.
   const resolvedArea = area ? resolveArea(area, db) : null;
+  if (area && !resolvedArea) return unresolved(area);
 
   // Over-fetch so filtering and re-ranking have a real candidate pool. FTS over
   // ~4,000 rows is cheap; a pool that is too small is what hides good answers.
@@ -547,6 +563,7 @@ export const __testing = { cacheIsFresh, corpusPath, stampPath, kp };
 export async function listAll({ category, area, city, type, contains, max = 200 } = {}) {
   const db = await getCorpus();
   const resolvedArea = area ? resolveArea(area, db) : null;
+  if (area && !resolvedArea) return unresolved(area);
 
   const clauses = [];
   const params = [];

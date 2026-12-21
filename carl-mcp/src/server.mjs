@@ -168,6 +168,12 @@ const pagePayload = (query, hits, bodyChars) => ({
 /** An absolute URL for citation, which ChatGPT requires to be non-empty. */
 const citeUrl = (row) => toEntry(row).pageUrl || row.url || WEBSITE_URL;
 
+/** Text for an area filter that names somewhere outside the corpus. */
+const areaNotCovered = (area) =>
+  `Bay Navigator does not cover "${area}". It lists programs in the nine San Francisco Bay ` +
+  `Area counties, plus statewide and national programs. list_filters shows every valid area. ` +
+  `These services can help:\n${FALLBACK_LINES}`;
+
 const ENTRY_TYPES = ['resource', 'muni_code', 'ca_code', 'museum_program', 'museum_venue'];
 
 export function createCarlServer({ log = () => {} } = {}) {
@@ -222,6 +228,9 @@ export function createCarlServer({ log = () => {} } = {}) {
     async ({ query, category, area, limit }) => {
       try {
         const hits = await search(query, { category, area, limit });
+        if (hits.unresolvedArea) {
+          return ok(areaNotCovered(hits.unresolvedArea), pagePayload(query, hits, 300));
+        }
         return ok(
           formatResults(hits, { query, bodyChars: 300, noMatch }),
           pagePayload(query, hits, 300)
@@ -333,6 +342,14 @@ export function createCarlServer({ log = () => {} } = {}) {
       }
       try {
         const rows = await listAll({ category, area, city, type, contains, max });
+        if (rows.unresolvedArea) {
+          return ok(areaNotCovered(rows.unresolvedArea), {
+            total: 0,
+            shown: 0,
+            complete: true,
+            results: [],
+          });
+        }
         const total = rows.totalMatches ?? rows.length;
         return ok(
           formatRoster(rows, {
