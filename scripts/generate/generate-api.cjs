@@ -194,6 +194,9 @@ const RESTRICTED_SOURCES = ['ThroughLine'];
 
 // Load all programs from YAML files
 const allPrograms = [];
+// Restricted-license entries stay off the API but are still listed on the
+// website, so the site's program count is the API total plus these.
+let restrictedListedOnSite = 0;
 // Filter out non-program files (metadata files that don't contain program arrays)
 const NON_PROGRAM_FILES = [
   'airports.yml',
@@ -245,6 +248,7 @@ categoryFiles.forEach((file) => {
 
     // Skip programs from restricted data sources (license doesn't allow redistribution)
     if (program.verified_by && RESTRICTED_SOURCES.includes(program.verified_by)) {
+      restrictedListedOnSite++;
       console.log(`      🔒 Excluding from API (restricted license): ${program.name}`);
       return;
     }
@@ -342,6 +346,7 @@ console.log(`\n✅ Generated ${allPrograms.length} individual program files`);
 const programsResponse = {
   total: allPrograms.length,
   count: allPrograms.length,
+  site_total: allPrograms.length + restrictedListedOnSite,
   offset: 0,
   programs: allPrograms,
 };

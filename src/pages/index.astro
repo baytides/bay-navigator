@@ -34,10 +34,16 @@ try {
   const apiPath = path.join(process.cwd(), 'public/api/programs.json');
   const payload = JSON.parse(fs.readFileSync(apiPath, 'utf-8')) as {
     total?: number;
+    site_total?: number;
     programs?: Array<{ category?: string }>;
   };
   const programs = payload.programs ?? [];
-  totalPrograms = typeof payload.total === 'number' ? payload.total : programs.length;
+  totalPrograms =
+    typeof payload.site_total === 'number'
+      ? payload.site_total
+      : typeof payload.total === 'number'
+        ? payload.total
+        : programs.length;
   for (const program of programs) {
     const slug = program.category || '';
     if (!slug) continue;
