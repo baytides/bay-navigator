@@ -133,3 +133,25 @@ test('program results link to the Bay Navigator page', async () => {
     'https://baynavigator.org/programs/alameda-food-bank'
   );
 });
+
+test('the ChatGPT plugin package matches this release', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async (p) => JSON.parse(await readFile(new URL(p, import.meta.url), 'utf8'));
+  const plugin = await read('../chatgpt-plugin/plugin.json');
+  const mcp = await read('../chatgpt-plugin/mcp.json');
+  assert.equal(plugin.version, SERVER_VERSION, 'bump chatgpt-plugin/plugin.json with package.json');
+  assert.equal(mcp.mcpServers.carl.url, 'https://baynavigator.org/mcp');
+  const { test_cases: cases } = plugin.extensions['com.openai'].review;
+  assert.equal(cases.positive.length, 5, 'OpenAI review requires exactly five positive cases');
+  assert.equal(cases.negative.length, 3, 'OpenAI review requires exactly three negative cases');
+  const names = new Set(tools.map((t) => t.name));
+  for (const c of cases.positive) {
+    for (const t of c.tools_triggered.split(',').map((s) => s.trim())) {
+      assert.ok(names.has(t), `test case names unknown tool ${t}`);
+    }
+  }
+  assert.ok(
+    plugin.extensions['com.openai'].interface.shortDescription.length <= 30,
+    'shortDescription is limited to 30 characters'
+  );
+});
