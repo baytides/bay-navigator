@@ -122,7 +122,9 @@ jobs:
           exit 1
 
       - name: Run Playwright tests
-        run: npx playwright test
+        # The accessibility projects run in the accessibility job below, so
+        # they are not repeated here.
+        run: npx playwright test --project=chromium --project=firefox --project=mobile --project=mobile-safari
 
       - name: Upload test results
         uses: actions/upload-artifact@v7
@@ -174,7 +176,7 @@ jobs:
           exit 1
 
       - name: Run accessibility tests
-        run: npx playwright test --project=accessibility
+        run: npx playwright test --project=accessibility --project=accessibility-mobile
 
       - name: Upload accessibility report
         uses: actions/upload-artifact@v7
