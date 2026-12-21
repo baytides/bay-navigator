@@ -225,7 +225,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">/programs.json</code>
@@ -280,7 +280,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">
@@ -308,7 +308,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">/categories.json</code>
@@ -346,7 +346,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">/groups.json</code>
@@ -385,7 +385,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">/areas.json</code>
@@ -404,7 +404,7 @@ try {
             <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
               <div class="p-4 border-b border-neutral-200 dark:border-neutral-700">
                 <div class="flex items-center gap-3">
-                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-mono rounded">
+                  <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs font-mono rounded">
                     GET
                   </span>
                   <code class="text-neutral-900 dark:text-white font-mono">/metadata.json</code>
@@ -452,16 +452,16 @@ try {
             Quick Start
           </h2>
           <div class="bg-neutral-900 dark:bg-neutral-950 rounded-lg p-4 font-mono text-sm overflow-x-auto">
-            <pre><code class="text-neutral-300"><span class="text-purple-400">// Fetch all programs</span>
-<span class="text-blue-400">const</span> response = <span class="text-blue-400">await</span> <span class="text-yellow-400">fetch</span>(<span class="text-green-400">'https://baynavigator.org/data/programs.json'</span>);
-<span class="text-blue-400">const</span> data = <span class="text-blue-400">await</span> response.<span class="text-yellow-400">json</span>();
+            <pre><code class="text-neutral-300"><span class="text-purple-300">// Fetch all programs</span>
+<span class="text-blue-300">const</span> response = <span class="text-blue-300">await</span> <span class="text-yellow-300">fetch</span>(<span class="text-green-300">'https://baynavigator.org/data/programs.json'</span>);
+<span class="text-blue-300">const</span> data = <span class="text-blue-300">await</span> response.<span class="text-yellow-300">json</span>();
 
-<span class="text-purple-400">// Filter by category</span>
-<span class="text-blue-400">const</span> foodPrograms = data.programs.<span class="text-yellow-400">filter</span>(p =&gt; p.category === <span class="text-green-400">'food'</span>);
+<span class="text-purple-300">// Filter by category</span>
+<span class="text-blue-300">const</span> foodPrograms = data.programs.<span class="text-yellow-300">filter</span>(p =&gt; p.category === <span class="text-green-300">'food'</span>);
 
-<span class="text-purple-400">// Filter by eligibility group</span>
-<span class="text-blue-400">const</span> seniorPrograms = data.programs.<span class="text-yellow-400">filter</span>(p =&gt;
-  p.groups.<span class="text-yellow-400">includes</span>(<span class="text-green-400">'seniors'</span>)
+<span class="text-purple-300">// Filter by eligibility group</span>
+<span class="text-blue-300">const</span> seniorPrograms = data.programs.<span class="text-yellow-300">filter</span>(p =&gt;
+  p.groups.<span class="text-yellow-300">includes</span>(<span class="text-green-300">'seniors'</span>)
 );</code></pre>
           </div>
         </div>
