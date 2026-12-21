@@ -233,7 +233,12 @@ export function stripKeywordTail(body, keywords) {
   const b = String(body || '');
   const kw = String(keywords || '').trim();
   if (!kw) return b;
-  const norm = (x) => x.replace(/\s*,\s*/g, ',').trim();
+  // Split and trim instead of /\s*,\s*/g, which can backtrack on long runs of spaces.
+  const norm = (x) =>
+    x
+      .split(',')
+      .map((t) => t.trim())
+      .join(',');
   const first = kw.split(',')[0].trim();
   const idx = first ? b.lastIndexOf(first) : -1;
   if (idx > 0 && norm(b.slice(idx)) === norm(kw)) return b.slice(0, idx).trimEnd();
