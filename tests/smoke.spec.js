@@ -178,7 +178,7 @@ test('eligibility page loads', async ({ page }) => {
 
   // Check page title
   const title = page.locator('h1');
-  await expect(title).toContainText('Find Programs You Qualify For');
+  await expect(title.first()).toContainText('Check what you may qualify for');
 });
 
 test('partnerships page loads', async ({ page }) => {
