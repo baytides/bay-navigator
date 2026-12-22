@@ -1219,34 +1219,60 @@
   link_text: Learn More
   verified_date: '2026-12-21'
 - id: microsoft-military-student-discount
-  name: Microsoft Store Military & Student Discounts
+  name: Microsoft Store Student Discount
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - college-students
+    - youth
+    - teachers
+    - families
+  keywords: Microsoft, student discount, education discount, college, K-12, teacher, faculty, parent, Surface, laptop, PC, Office 365 Education, Microsoft 365 Personal, 10% off
+  description: >-
+    Microsoft Store gives students from grade school through college, including home school students, their parents, and education faculty 10% off select Surface devices, PCs, and PC accessories. Students and teachers can also get Office 365 Education for free.
+  what_they_offer: |
+    - 10% off select Surface devices, PCs, and PC accessories
+    - Free Office 365 Education for students and teachers with an eligible school email
+    - 50% off Microsoft 365 Personal for eligible college students
+    - The 10% discount excludes Microsoft 365 and other Office software, Windows, Xbox consoles, games, and accessories, digital content, gift cards, and subscriptions
+  how_to_get_it: |
+    1. Go to the Microsoft Store education page
+    2. Sign in with your personal Microsoft account, not your school account, and check your eligibility; eligible shoppers are approved right away
+    3. Parents shopping for a student also use their own personal Microsoft account
+    4. Discounted prices appear as you shop and in your cart
+    5. For free Office 365 Education, sign up with your school email address
+  benefit: 10% off select Surface devices and PCs for students, faculty, and parents, plus free Office 365 Education
+  timeframe: Ongoing
+  link: https://www.microsoft.com/en-us/store/b/education
+  link_text: Shop Education
+  verified_date: '2026-12-21'
+- id: microsoft-military-discount
+  name: Microsoft Store Military Discount
   subcategory: Technology
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - college-students
-    - teachers
-  keywords: Microsoft, military discount, student discount, veteran, Surface, laptop, Xbox, Office 365, 10% off
+    - families
+  keywords: Microsoft, military discount, veteran, active duty, retired military, National Guard, Reserve, military family, Surface, laptop, PC, 10% off
   description: >-
-    Microsoft Store offers 10% off select products for active military, veterans, and students, plus free Office 365 for students with a school email.
+    Microsoft Store gives active, former, and retired military members and their families up to 10% off select products, including Surface devices, laptops, and tablets.
   what_they_offer: |
-    - 10% off select Surface devices, laptops, and tablets
-    - Free Office 365 Education for students at eligible schools
-    - Military Appreciation Edition Microsoft 365 (~30% off through exchanges)
-    - Excludes Xbox consoles, games, and gift cards
-    - Online only at Microsoft Store
+    - Up to 10% off select products, including Surface devices, laptops, and tablets
+    - Open to active, former, and retired military members, including the Reserve and National Guard, and their immediate families
+    - Delivery to APO and FPO addresses
+    - Cannot be combined with other offers
   how_to_get_it: |
-    1. Visit microsoft.com/en-us/store/b/military or /b/education
-    2. Sign in and verify status
-    3. Students: use school email for free Office 365
-    4. Military: verify through store account
-    5. Discounted prices shown automatically when signed in
-  benefit: 10% off select devices for students and military, plus free Office 365 Education for eligible students
+    1. Go to the Microsoft Store military page
+    2. Sign in with your personal Microsoft account and check your eligibility; eligible members are approved right away
+    3. Discounted prices appear as you shop and in your cart
+  benefit: Up to 10% off select Surface devices, laptops, and tablets for military members, veterans, and their families
   timeframe: Ongoing
-  link: https://www.microsoft.com/en-us/store/b/education
-  link_text: Shop Education
+  link: https://www.microsoft.com/en-us/store/b/military
+  link_text: Shop Military Discount
   verified_date: '2026-12-21'
 - id: amazon-prime-student
   name: Amazon Prime Student
