@@ -61,6 +61,27 @@
     "phone": {
       "type": "string"
     },
+    "phones": {
+      "type": "array",
+      "description": "Further phone numbers beyond `phone`, each with a short label such as \"Spanish\" or \"Pacifica office\".",
+      "items": {
+        "type": "object",
+        "required": ["number"],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "hours": {
+      "type": "string",
+      "description": "Service hours as the provider publishes them, for example \"Mon-Fri 9am-5pm\"."
+    },
     "email": {
       "type": "string",
       "format": "email"
@@ -129,9 +150,17 @@
       "type": "string",
       "description": "Finer-grained classification within the file's category, e.g. \"Museums\" inside recreation.yml. Optional. The broad category comes from the filename."
     },
+    "also_categories": {
+      "type": "array",
+      "description": "Categories the program also belongs to, beyond the one its file sets. Use category file names such as \"housing\" or \"food\".",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
     "area_label": {
       "type": "string",
-      "description": "Human-readable coverage text for records spanning several counties, e.g. \"Alameda & Contra Costa Counties\". Display only \u2014 `area` and `counties` remain the filterable fields."
+      "description": "Human-readable coverage text for records spanning several counties, e.g. \"Alameda & Contra Costa Counties\". Display only — `area` and `counties` remain the filterable fields."
     },
     "lifeEvents": {
       "not": {},

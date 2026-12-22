@@ -28,6 +28,16 @@ import {
   ensureCacheDir,
   fetchData,
 } from './sources.mjs';
+import { intentRank, inCategory, rewriteQuery } from './intent.mjs';
+
+export {
+  intentRank,
+  inCategory,
+  rowCategories,
+  isHousingQuery,
+  queryTopics,
+  rewriteQuery,
+} from './intent.mjs';
 
 const require = createRequire(import.meta.url);
 const kp = require('./vendor/knowledge-pack.cjs');
@@ -35,6 +45,57 @@ const BAY_AREA_CITIES = require('./vendor/bay-area-cities.json');
 
 export const CORPUS_FILE = 'corpus.sqlite';
 export const STAMP_FILE = 'corpus.stamp.json';
+
+/**
+ * Bumped whenever loadRecords() changes what a record carries. A cached corpus
+ * built by older code lacks the new fields, so a different version rebuilds.
+ */
+export const CORPUS_SCHEMA = 2;
+
+/**
+ * Program fields that the shared builder folds into one searchable body and
+ * otherwise drops. Carl keeps them apart in `meta`, so get_resource can return
+ * hours, the last-verified date, and secondary phones as their own fields, and
+ * show the description without the keyword list glued to its end.
+ *
+ * WHY HERE AND NOT IN THE BUILDER: the builder is the shared retrieval contract
+ * (vendored verbatim, mirrored in Swift). Adding display fields to `meta` after
+ * it runs changes nothing about ranking, so the contract stays byte-identical.
+ */
+export function enrichProgramMeta(records, programs) {
+  const byId = new Map(
+    (Array.isArray(programs?.programs) ? programs.programs : [])
+      .filter((p) => p && p.id)
+      .map((p) => [String(p.id), p])
+  );
+  const list = (v) => (Array.isArray(v) ? v.filter(Boolean).map(String) : []);
+  for (const r of records) {
+    const p = byId.get(r.id);
+    if (!p) continue;
+    const extra = {
+      summary: p.description || undefined,
+      description: p.fullDescription || undefined,
+      whatTheyOffer: p.whatTheyOffer || undefined,
+      howToGetIt: p.howToGetIt || undefined,
+      requirements: p.requirements || undefined,
+      hours: p.hours || undefined,
+      lastVerified: p.lastUpdated || undefined,
+      subcategory: p.subcategory || undefined,
+      groups: list(p.groups).length ? list(p.groups) : undefined,
+      // Every category the entry belongs to, primary first. `category` stays
+      // the filename-derived primary, so older clients see no change.
+      categories: [...new Set([p.category, ...list(p.categories)].filter(Boolean))],
+      phones: Array.isArray(p.phones)
+        ? p.phones
+            .filter((x) => x && x.number)
+            .map((x) => ({ label: String(x.label || ''), number: String(x.number) }))
+        : undefined,
+    };
+    if (extra.phones && extra.phones.length === 0) delete extra.phones;
+    for (const [k, v] of Object.entries(extra)) if (v !== undefined) r.meta[k] = v;
+  }
+  return records;
+}
 
 /**
  * Fetch every public source and normalize it through the shared loaders.
@@ -52,7 +113,7 @@ export async function loadRecords({ log = () => {} } = {}) {
 
   const records = [];
 
-  const programRecords = kp.loadPrograms(programs);
+  const programRecords = enrichProgramMeta(kp.loadPrograms(programs), programs);
   if (programRecords.length === 0) {
     throw new Error('programs.json returned no programs — refusing to build an empty corpus');
   }
@@ -93,6 +154,7 @@ function cacheIsFresh(ttlMs) {
   try {
     const stamp = JSON.parse(fs.readFileSync(stampPath(), 'utf8'));
     if (stamp.dataBase !== DATA_BASE) return false; // built against a different site
+    if (stamp.schema !== CORPUS_SCHEMA) return false; // built by older code
     if (!fs.existsSync(corpusPath())) return false;
     return Date.now() - stamp.builtAt < ttlMs;
   } catch {
@@ -120,7 +182,12 @@ async function buildAndCache({ log }) {
     fs.renameSync(tmp, corpusPath()); // atomic swap; concurrent readers stay valid
     fs.writeFileSync(
       stampPath(),
-      JSON.stringify({ builtAt: Date.now(), dataBase: DATA_BASE, records: records.length }),
+      JSON.stringify({
+        builtAt: Date.now(),
+        dataBase: DATA_BASE,
+        schema: CORPUS_SCHEMA,
+        records: records.length,
+      }),
       { mode: 0o600 }
     );
     log(`corpus cached at ${corpusPath()} (${records.length} records)`);
@@ -220,7 +287,11 @@ export const GENERIC_TERMS = new Set(
     'of on or our the to what where which who with you your need needs find help program ' +
     'programs service services assistance resource resources eligibility eligible qualify ' +
     'apply applying available ordinance ordinances code codes law laws rule rules allowed ' +
-    'city county area bay local'
+    'city county area bay local am im tonight today now asap please someone ' +
+    // Nearly every entry in a directory of free help says "free", so the word
+    // carried no evidence: "free dental" ranked museums with free days above
+    // dental clinics, and "free phone" ranked state parks.
+    'free cheap low cost costs affordable nocost'
   ).split(' ')
 );
 
@@ -233,15 +304,23 @@ export function stripKeywordTail(body, keywords) {
   const b = String(body || '');
   const kw = String(keywords || '').trim();
   if (!kw) return b;
-  // Split and trim instead of /\s*,\s*/g, which can backtrack on long runs of spaces.
+  // Compare with whitespace around commas removed. Split and trim instead of
+  // /\s*,\s*/g, which can backtrack on long runs of spaces.
   const norm = (x) =>
     x
       .split(',')
       .map((t) => t.trim())
       .join(',');
+  const want = norm(kw);
+  // Walk back through every place the first keyword appears. The old version
+  // tried only the LAST one, so a keyword list that repeats its first term
+  // ("Salesforce, ..., Salesforce Tower") was never found and the whole list
+  // stayed glued to the end of the description.
   const first = kw.split(',')[0].trim();
-  const idx = first ? b.lastIndexOf(first) : -1;
-  if (idx > 0 && norm(b.slice(idx)) === norm(kw)) return b.slice(0, idx).trimEnd();
+  if (!first) return b;
+  for (let idx = b.lastIndexOf(first); idx > 0; idx = b.lastIndexOf(first, idx - 1)) {
+    if (norm(b.slice(idx)) === want) return b.slice(0, idx).trimEnd();
+  }
   return b;
 }
 
@@ -311,41 +390,76 @@ export const RELEVANCE_RATIO = Number(process.env.CARL_RELEVANCE_RATIO ?? 0.5);
 /**
  * Apply the precision floor and re-rank. Pure, so tests run it on fixtures.
  *
- * Sort keys, in order: more significant tokens matched; more of them in the
- * title or body rather than only in keywords; the requested area
- * itself before Bay-Area-wide and statewide entries; a significant token in the
- * title; then the contract's own order. Keeping the contract order as the final
- * tie-break means this only moves entries that are clearly better answers.
+ * Sort keys, in order: off-topic entries last; more significant tokens matched; topic fit (entries in
+ * the categories the query is about first, leisure entries and unrequested
+ * ordinances last, see intent.mjs); more of the tokens in the title or body rather than only in
+ * keywords; the requested area itself before Bay-Area-wide and statewide
+ * entries; a significant token in the title; then the contract's own order.
+ * Keeping the contract order as the final tie-break means this only moves
+ * entries that are clearly better answers.
  *
  * @param {object[]} hits rows from searchCorpus, in contract order
  * @param {string} query the raw query
- * @param {{ratio?:number, area?:string|null}} opts area is a resolved label
+ * @param {{ratio?:number, area?:string|null, lawScoped?:boolean}} opts area is a
+ *   resolved label; lawScoped says the caller already restricted to law
  */
-export function refine(hits, query, { ratio = RELEVANCE_RATIO, area = null } = {}) {
+export function refine(
+  hits,
+  query,
+  { ratio = RELEVANCE_RATIO, area = null, city = null, lawScoped = false } = {}
+) {
   const wantArea = area ? area.toLowerCase() : null;
-  let scored = hits.map((h, i) => ({ h, i, o: tokenOverlap(query, h) }));
+  const wantCity = city ? city.toLowerCase() : null;
+  let scored = hits.map((h, i) => ({
+    h,
+    i,
+    o: tokenOverlap(query, h),
+    t: intentRank(h, query, { lawScoped }),
+  }));
   if (ratio > 0) {
     // Strict floor, deliberately with no "weak but real" fallback: returning
     // nothing routes the host model to guidance.noMatch(), which offers 2-1-1.
     scored = scored.filter(
       ({ o }) => o.total === 0 || o.matched >= Math.max(1, Math.ceil(o.total * ratio))
     );
+    // An off-topic entry sinks below every on-topic one, however many words it
+    // matched: Pets of the Homeless says both "emergency" and "shelter".
     scored.sort(
       (a, b) =>
+        (a.t < 0) - (b.t < 0) ||
         b.o.matched - a.o.matched ||
+        b.t - a.t ||
         b.o.text - a.o.text ||
-        localRank(b.h, wantArea) - localRank(a.h, wantArea) ||
+        localRank(b.h, wantArea, wantCity) - localRank(a.h, wantArea, wantCity) ||
         Math.min(b.o.title, 1) - Math.min(a.o.title, 1) ||
         a.i - b.i
     );
   } else if (wantArea) {
-    scored.sort((a, b) => localRank(b.h, wantArea) - localRank(a.h, wantArea) || a.i - b.i);
+    scored.sort(
+      (a, b) => localRank(b.h, wantArea, wantCity) - localRank(a.h, wantArea, wantCity) || a.i - b.i
+    );
   }
   return scored.map(({ h }) => h);
 }
 
-/** 1 when a hit is scoped to the requested area itself, else 0. */
-function localRank(row, wantArea) {
+/**
+ * 2 when a hit serves the requested city itself, 1 when it is scoped to the
+ * requested county, else 0.
+ *
+ * A county-wide agency that lists the cities it serves in its keywords counts
+ * as serving them. San Mateo County's eight Core Service Agencies each serve a
+ * set of cities, and a Daly City rent question should open with the Daly City
+ * agency, not the one in East Palo Alto.
+ */
+export function localRank(row, wantArea, wantCity = null) {
+  if (wantCity) {
+    if (String(row.city || '').toLowerCase() === wantCity) return 2;
+    const served = String(row.keywords || '')
+      .toLowerCase()
+      .split(',')
+      .map((k) => k.trim());
+    if (served.includes(wantCity)) return 2;
+  }
   if (!wantArea) return 0;
   return String(row.area || '').toLowerCase() === wantArea ? 1 : 0;
 }
@@ -446,15 +560,38 @@ export function resolveArea(input, db) {
 }
 
 /**
+ * The city an area filter names, or null when it names a county or region.
+ *
+ * WHY: an ordinance binds only inside its own city. A Daly City rent question
+ * used to return Redwood City ordinances, because the city resolved to San
+ * Mateo County and every ordinance in that county passed the area filter.
+ * When the person named a city, other cities' ordinances are never the answer.
+ *
+ * A name that is both a city and a county ("San Mateo", "Alameda") counts as
+ * the city here. Programs still resolve it to the county (see resolveArea), and
+ * no single city's ordinance applies county-wide either, so the narrower
+ * reading loses nothing a person could use.
+ */
+export function resolveCity(input) {
+  const norm = String(input || '')
+    .trim()
+    .toLowerCase();
+  if (!norm || /\bcounty$/.test(norm)) return null;
+  const hit = Object.keys(BAY_AREA_CITIES).find((c) => c.toLowerCase() === norm);
+  return hit || null;
+}
+
+/**
  * Does this record serve the requested area?
  *
  * Ordinances carry a city and no area, so an empty area used to read as
  * "serves everyone" and a Redwood City tenant ordinance answered a San Jose
  * rent question. An ordinance serves only the area its city belongs to.
  */
-function servesArea(row, resolved, db) {
+function servesArea(row, resolved, db, city = null) {
   const want = resolved.toLowerCase();
   if (row.type === 'muni_code') {
+    if (city) return String(row.city || '').toLowerCase() === city.toLowerCase();
     const cityArea = db ? cityToArea(db).get(String(row.city || '').toLowerCase()) : null;
     return String(cityArea || '').toLowerCase() === want;
   }
@@ -487,26 +624,35 @@ function unresolved(area) {
  * @param {{category?:string, area?:string, city?:string, limit?:number,
  *          type?:string, ratio?:number}} opts
  */
-export async function search(query, opts = {}) {
+export async function search(rawQuery, opts = {}) {
   const db = await getCorpus();
-  const { type, limit = 10, ratio = RELEVANCE_RATIO, area, ...rest } = opts;
+  // Colloquial phrasings in, directory wording out ("clean my record" becomes
+  // "expungement"). Both candidate selection and the re-rank see the rewrite.
+  const query = rewriteQuery(rawQuery);
+  const { type, limit = 10, ratio = RELEVANCE_RATIO, area, category, ...rest } = opts;
 
   // Area is resolved and post-filtered here rather than handed to the shared
   // contract, which matches it with strict equality and would drop every
   // statewide program from a county-scoped search.
   const resolvedArea = area ? resolveArea(area, db) : null;
   if (area && !resolvedArea) return unresolved(area);
+  const areaCity = area ? resolveCity(area) : null;
 
   // Over-fetch so filtering and re-ranking have a real candidate pool. FTS over
   // ~4,000 rows is cheap; a pool that is too small is what hides good answers.
-  // Type and area are applied after the query, so they get the deepest pool.
-  const overFetch = type || resolvedArea ? 500 : Math.max(limit * 8, 80);
+  // Type, area, and category are applied after the query, so they get the
+  // deepest pool. Category is ours rather than the contract's because an entry
+  // can belong to more than one (Haven Family House is community and housing),
+  // and the contract matches only the primary category column.
+  const overFetch = type || resolvedArea || category ? 500 : Math.max(limit * 8, 80);
   let hits = kp.searchCorpus(db, query, { ...rest, limit: overFetch });
   // When the pool came back full, the true count may be higher than we saw.
   const poolFull = hits.length >= overFetch;
   if (type) hits = hits.filter((h) => h.type === type);
-  if (resolvedArea) hits = hits.filter((h) => servesArea(h, resolvedArea, db));
-  hits = refine(hits, query, { ratio, area: resolvedArea });
+  if (category) hits = hits.filter((h) => inCategory(h, category));
+  if (resolvedArea) hits = hits.filter((h) => servesArea(h, resolvedArea, db, areaCity));
+  const lawScoped = type === 'muni_code' || type === 'ca_code';
+  hits = refine(hits, query, { ratio, area: resolvedArea, city: areaCity, lawScoped });
 
   // Carry the true match count alongside the page.
   //
@@ -578,13 +724,10 @@ export async function listAll({ category, area, city, type, contains, max = 200 
   const db = await getCorpus();
   const resolvedArea = area ? resolveArea(area, db) : null;
   if (area && !resolvedArea) return unresolved(area);
+  const areaCity = area ? resolveCity(area) : null;
 
   const clauses = [];
   const params = [];
-  if (category) {
-    clauses.push('LOWER(category) = ?');
-    params.push(String(category).toLowerCase());
-  }
   if (type) {
     clauses.push('type = ?');
     params.push(type);
@@ -606,8 +749,18 @@ export async function listAll({ category, area, city, type, contains, max = 200 
     (clauses.length ? ` WHERE ${clauses.join(' AND ')}` : '') +
     ` ORDER BY title`;
 
-  let rows = db.prepare(sql).all(...params);
-  if (resolvedArea) rows = rows.filter((r) => servesArea(r, resolvedArea, db));
+  let rows = db
+    .prepare(sql)
+    .all(...params)
+    .map((r) => {
+      try {
+        return { ...r, meta: r.meta ? JSON.parse(r.meta) : {} };
+      } catch {
+        return { ...r, meta: {} };
+      }
+    });
+  if (category) rows = rows.filter((r) => inCategory(r, category));
+  if (resolvedArea) rows = rows.filter((r) => servesArea(r, resolvedArea, db, areaCity));
 
   // This tool exists BECAUSE silent truncation made a model report absence as
   // fact. It would be an embarrassing way to reintroduce the same defect, so

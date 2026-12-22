@@ -1,0 +1,382 @@
+{
+  "checked": "2026-12-21",
+  "about": "How a person who is homeless or about to lose housing reaches emergency shelter or the county Coordinated Entry System, per county. Every number here was read on an official county or Continuum of Care page, listed in sources. Numbers a source left unconfirmed are not included.",
+  "counties": {
+    "Alameda County": {
+      "name": "Alameda County Coordinated Entry: 2-1-1 or a Housing Resource Center",
+      "summary": "Call 2-1-1, which refers people who are homeless to the right Housing Resource Center (HRC), or walk in to an HRC. HRC staff help solve the housing problem first, then assess for shelter and housing and add eligible people to the interim or permanent housing queue.",
+      "contacts": [
+        { "label": "2-1-1 (refers callers to the right Housing Resource Center)", "phone": "211" },
+        {
+          "label": "BACS Downtown Oakland HRC",
+          "phone": "510-658-9480",
+          "address": "629 Oakland Ave, Oakland",
+          "hours": "Mon and Fri 9am to 5pm; Tue to Thu 9am to 6pm; Sat 9am to 5pm"
+        },
+        {
+          "label": "BACS West Oakland HRC",
+          "phone": "510-567-4149",
+          "address": "912 Peralta St, Oakland",
+          "hours": "Mon and Fri 9am to 5pm; Tue to Thu 9am to 6pm"
+        },
+        {
+          "label": "BACS East Oakland HRC",
+          "phone": "510-903-8177",
+          "address": "9628 International Blvd, Oakland",
+          "hours": "Mon and Fri 9am to 5pm; Tue to Thu 9am to 6pm"
+        },
+        {
+          "label": "BACS North County HRC",
+          "phone": "510-495-0131",
+          "address": "2809 Telegraph Ave, Berkeley",
+          "hours": "Mon and Fri 9am to 5pm; Tue to Thu 9am to 6pm; Sat 9am to 5pm"
+        },
+        {
+          "label": "Building Futures Mid County HRC",
+          "phone": "510-686-2332",
+          "address": "555 Lewelling Blvd, San Leandro",
+          "hours": "Mon to Wed 9am to 3:30pm; Thu 11:30am to 6pm"
+        },
+        {
+          "label": "Abode Mid County HRC",
+          "phone": "510-371-0447",
+          "address": "22366 Fuller Ave, Hayward"
+        },
+        {
+          "label": "BACS East County HRC",
+          "phone": "510-250-2022",
+          "address": "3311 Pacific Ave, Livermore",
+          "hours": "Mon and Fri 9am to 5pm; Tue to Thu 9am to 6pm; Sat 9am to 5pm"
+        },
+        {
+          "label": "Building Futures Family Front Door",
+          "phone": "510-808-7410",
+          "address": "433 Hegenberger Rd #200, Oakland",
+          "hours": "Mon to Thu 9am to 5pm",
+          "for": "Families"
+        }
+      ],
+      "sources": [
+        "https://health.alamedacountyca.gov/unit/coordinated-entry/",
+        "https://health.alamedacountyca.gov/housing-resource-center-directory/"
+      ]
+    },
+    "Contra Costa County": {
+      "name": "Contra Costa Coordinated Entry: 2-1-1, CARE Centers, and CORE outreach",
+      "summary": "Call 2-1-1 (free, confidential, 24/7) or text HOPE to 20121. For street outreach, call 2-1-1 and press 3 to reach CORE, which refers people to most county-run shelters. CARE Centers offer walk-in help and connection to Coordinated Entry.",
+      "contacts": [
+        {
+          "label": "2-1-1 Coordinated Entry line",
+          "phone": "211",
+          "text": "Text HOPE to 20121",
+          "hours": "24/7"
+        },
+        {
+          "label": "CORE mobile outreach (shelter referrals)",
+          "phone": "211, then press 3",
+          "hours": "Not available 24/7"
+        },
+        {
+          "label": "CARE Center Richmond (GRIP)",
+          "address": "165 22nd Street, Richmond, CA 94801",
+          "hours": "Mon to Fri 9am to 3pm; Sat and Sun 8am to 2pm"
+        },
+        {
+          "label": "CARE Center Walnut Creek (Trinity Center)",
+          "address": "1888 Trinity Ave, Walnut Creek, CA 94596",
+          "hours": "Mon to Fri 8am to 4pm",
+          "for": "Adults"
+        },
+        { "label": "Bay Area Rescue Mission, single men", "phone": "510-215-4868" },
+        {
+          "label": "Bay Area Rescue Mission, women and women with children",
+          "phone": "510-215-4860"
+        },
+        { "label": "Calli House", "phone": "510-374-3134", "for": "Youth 18 to 24" },
+        { "label": "STAND! For Families (domestic violence shelter)", "phone": "888-215-5555" }
+      ],
+      "sources": [
+        "https://www.cchealth.org/services-and-programs/homeless-services/get-help",
+        "https://www.cchealth.org/services-and-programs/homeless-services/c-o-r-e-outreach"
+      ]
+    },
+    "Marin County": {
+      "name": "Marin County Coordinated Entry phone line",
+      "summary": "Call the Coordinated Entry line to make an appointment for an assessment. Single adults and families have separate numbers. People who have been homeless for less than two weeks are referred to St. Vincent de Paul. When the county opens its severe weather shelter, it posts the location and hours on its site.",
+      "contacts": [
+        { "label": "Coordinated Entry, single adults", "phone": "415-473-4663" },
+        { "label": "Coordinated Entry, families with children", "phone": "415-457-2115" },
+        {
+          "label": "St. Vincent de Paul helpdesk (homeless less than two weeks)",
+          "phone": "415-454-0366",
+          "address": "820 B St, San Rafael"
+        },
+        { "label": "Homeward Bound of Marin shelter team", "phone": "415-457-9651" },
+        { "label": "Severe weather shelter questions", "phone": "415-473-7937" }
+      ],
+      "sources": [
+        "https://hhs.marincounty.gov/services/access-homelessness-services",
+        "https://hhs.marincounty.gov/divisions/homelessness-and-coordinated-care/im-currently-experiencing-homelessness",
+        "https://hhs.marincounty.gov/SWES"
+      ]
+    },
+    "Napa County": {
+      "name": "Napa County: Abode Services and the South Napa Shelter",
+      "summary": "Call Abode Services for the South Napa Shelter, the day center, the winter shelter, and family shelter referrals. Abode outreach and the South Napa Shelter are Coordinated Entry access points.",
+      "contacts": [
+        {
+          "label": "Abode Services (shelter, day center, family shelter referrals)",
+          "phone": "707-271-7818"
+        },
+        {
+          "label": "South Napa Shelter and Day Center",
+          "address": "100 Hartle Court, Napa, CA 94559",
+          "hours": "Day Center Mon to Sat 8:30am to 3pm",
+          "for": "Adults 18 and older"
+        },
+        { "label": "NEWS domestic violence services and shelter", "phone": "707-255-6397" }
+      ],
+      "sources": [
+        "https://www.napacounty.gov/272/Homeless-Services",
+        "https://www.napacounty.gov/DocumentCenter/View/35994/Coordinated-Entry-System-Map"
+      ]
+    },
+    "San Francisco": {
+      "name": "San Francisco Coordinated Entry Access Points and the adult shelter waitlist",
+      "summary": "Go in person to the Access Point for your household type for an assessment. Single adults sign up for shelter through the adult shelter waitlist by phone. 311 has city information 24 hours a day.",
+      "contacts": [
+        {
+          "label": "Adult shelter waitlist",
+          "phone": "628-652-8000",
+          "hours": "Mon to Fri 9am to 5pm"
+        },
+        { "label": "311 city information", "phone": "311", "hours": "24 hours" },
+        {
+          "label": "Mission Action Adult Access Point",
+          "phone": "415-857-7762",
+          "address": "2645 Mission St, San Francisco, CA 94110",
+          "hours": "Mon to Fri 9am to 3:30pm",
+          "for": "Adults without minor children"
+        },
+        {
+          "label": "Episcopal Community Services Adult Access Point",
+          "phone": "628-626-1386",
+          "address": "123 10th St, San Francisco, CA 94103",
+          "hours": "Mon to Fri 9am to 12pm; Wed also 2pm to 4pm",
+          "for": "Adults without minor children"
+        },
+        {
+          "label": "Swords to Plowshares Access Point",
+          "phone": "415-727-8387",
+          "address": "1060 Howard St, San Francisco, CA 94103",
+          "hours": "Mon 9am to 4pm; Tue to Fri 8am to 4pm",
+          "for": "Veterans"
+        },
+        {
+          "label": "Central City Family Access Point (Compass Family Services)",
+          "phone": "415-644-0151",
+          "address": "37 Grove St, San Francisco, CA 94102",
+          "hours": "Mon and Wed to Fri 9am to 5pm; Tue 9am to 12pm",
+          "for": "Families with minor children"
+        },
+        {
+          "label": "Bayview Family Access Point",
+          "phone": "415-430-6320",
+          "address": "1641 La Salle Avenue, San Francisco, CA 94124",
+          "for": "Families with minor children"
+        },
+        {
+          "label": "Mission Family Access Point",
+          "phone": "415-972-1281",
+          "address": "2871 Mission St, San Francisco, CA 94110",
+          "for": "Families with minor children"
+        },
+        {
+          "label": "Larkin Street Youth Services Access Point",
+          "phone": "415-673-0911 ext. 456",
+          "address": "134 Golden Gate Ave, San Francisco",
+          "for": "Youth"
+        }
+      ],
+      "sources": [
+        "https://www.sf.gov/resource/2024/get-person-homelessness-help-san-francisco",
+        "https://www.sf.gov/sign-adult-shelter-san-francisco",
+        "https://www.sf.gov/location/larkin-street-youth-services"
+      ]
+    },
+    "San Mateo County": {
+      "name": "San Mateo County Core Service Agencies",
+      "summary": "Contact the Core Service Agency for your city. The eight agencies are the county's access points to Coordinated Entry and can refer people to shelter. They are open business hours only.",
+      "contacts": [
+        {
+          "label": "Coastside Hope",
+          "phone": "650-726-9071",
+          "address": "248 Main St, Suite 200, Half Moon Bay",
+          "for": "Half Moon Bay, El Granada, Montara, and Moss Beach"
+        },
+        {
+          "label": "Daly City Partnership",
+          "phone": "650-301-3300",
+          "address": "350 90th St, Daly City",
+          "hours": "Mon to Fri 9am to 5pm",
+          "for": "Daly City, Colma, and Broadmoor; shelter referrals for anyone in the county"
+        },
+        {
+          "label": "Fair Oaks Community Center",
+          "phone": "650-780-7500",
+          "address": "2600 Middlefield Rd, Redwood City",
+          "for": "Redwood City, North Fair Oaks, Atherton, Portola Valley, and Woodside"
+        },
+        {
+          "label": "Pacifica Resource Center",
+          "phone": "650-738-7470",
+          "address": "1809 Palmetto Ave, Pacifica",
+          "for": "Pacifica"
+        },
+        {
+          "label": "Puente de la Costa Sur",
+          "phone": "650-879-1691",
+          "address": "620 North St, Pescadero",
+          "for": "Pescadero, La Honda, Loma Mar, and San Gregorio"
+        },
+        {
+          "label": "Samaritan House (shelter referrals)",
+          "phone": "650-347-3648",
+          "address": "4031 Pacific Blvd, San Mateo",
+          "for": "Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos, and San Mateo"
+        },
+        {
+          "label": "Samaritan House South",
+          "phone": "650-294-4312",
+          "address": "2396 University Ave, East Palo Alto",
+          "for": "East Palo Alto and Menlo Park"
+        },
+        {
+          "label": "YMCA Community Resource Center",
+          "phone": "650-271-3850",
+          "address": "1486 Huntington Ave, #100, South San Francisco",
+          "for": "South San Francisco, San Bruno, and Brisbane"
+        }
+      ],
+      "cities": {
+        "Half Moon Bay": "Coastside Hope",
+        "El Granada": "Coastside Hope",
+        "Montara": "Coastside Hope",
+        "Moss Beach": "Coastside Hope",
+        "Daly City": "Daly City Partnership",
+        "Colma": "Daly City Partnership",
+        "Broadmoor": "Daly City Partnership",
+        "Redwood City": "Fair Oaks Community Center",
+        "North Fair Oaks": "Fair Oaks Community Center",
+        "Atherton": "Fair Oaks Community Center",
+        "Portola Valley": "Fair Oaks Community Center",
+        "Woodside": "Fair Oaks Community Center",
+        "Pacifica": "Pacifica Resource Center",
+        "Pescadero": "Puente de la Costa Sur",
+        "La Honda": "Puente de la Costa Sur",
+        "Loma Mar": "Puente de la Costa Sur",
+        "San Gregorio": "Puente de la Costa Sur",
+        "Belmont": "Samaritan House (shelter referrals)",
+        "Burlingame": "Samaritan House (shelter referrals)",
+        "Foster City": "Samaritan House (shelter referrals)",
+        "Hillsborough": "Samaritan House (shelter referrals)",
+        "Millbrae": "Samaritan House (shelter referrals)",
+        "San Carlos": "Samaritan House (shelter referrals)",
+        "San Mateo": "Samaritan House (shelter referrals)",
+        "East Palo Alto": "Samaritan House South",
+        "Menlo Park": "Samaritan House South",
+        "South San Francisco": "YMCA Community Resource Center",
+        "San Bruno": "YMCA Community Resource Center",
+        "Brisbane": "YMCA Community Resource Center"
+      },
+      "sources": [
+        "https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance",
+        "https://www.smcgov.org/hsa/center-homelessness",
+        "https://smcgov.org/media/158854/download?inline="
+      ]
+    },
+    "Santa Clara County": {
+      "name": "Santa Clara County Here4You hotline",
+      "summary": "Call Here4You for shelter. Staff match singles, couples, and families to emergency shelter and arrange transportation to it, and send people who need rent help to Homelessness Prevention.",
+      "contacts": [
+        {
+          "label": "Here4You shelter hotline",
+          "phone": "408-385-2400",
+          "hours": "7 days a week, 9am to 7pm"
+        },
+        {
+          "label": "Bill Wilson Center youth intake",
+          "phone": "408-243-0222",
+          "address": "693 South 2nd Street, San Jose (drop-in center)",
+          "for": "Youth"
+        },
+        {
+          "label": "Bill Wilson Center 24-hour crisis line",
+          "phone": "408-850-6125",
+          "hours": "24 hours",
+          "for": "Youth"
+        },
+        {
+          "label": "HomeFirst veterans shelter",
+          "phone": "408-510-7522",
+          "address": "2011 Little Orchard Street, San Jose",
+          "hours": "Check-in at 3:30pm",
+          "for": "Veterans"
+        }
+      ],
+      "sources": [
+        "https://osh.santaclaracounty.gov/get-assistance/temporary-and-emergency-shelter",
+        "https://osh.santaclaracounty.gov/shelter-and-housing-support/temporary-and-emergency-shelter/find-shelter-youth",
+        "https://osh.santaclaracounty.gov/shelter-and-housing-support/temporary-and-emergency-shelter/find-shelter-veterans"
+      ]
+    },
+    "Solano County": {
+      "name": "Resource Connect Solano (Coordinated Entry, run by Abode Services)",
+      "summary": "Call Resource Connect Solano or 2-1-1, email rcs@abode.org, or walk in at the Vallejo Housing Resource Center. Staff complete a Coordinated Entry assessment and connect people to shelter and services. The assessment does not guarantee an immediate placement.",
+      "contacts": [
+        { "label": "Resource Connect Solano", "phone": "707-346-5870", "email": "rcs@abode.org" },
+        { "label": "2-1-1 (also reaches Resource Connect Solano)", "phone": "211" },
+        {
+          "label": "Abode Housing Resource Center (walk-in)",
+          "address": "1840 Capitol Street, Vallejo, CA 94590",
+          "hours": "Tue to Thu 8:30am to 2:30pm"
+        },
+        { "label": "Abode outreach team", "phone": "707-346-5868" }
+      ],
+      "sources": [
+        "https://www.solanocounty.gov/homeless-response-system",
+        "https://www.housingfirstsolano.org/get-help-2/"
+      ]
+    },
+    "Sonoma County": {
+      "name": "Sonoma County shelters and Coordinated Entry Access Points",
+      "summary": "Sonoma County's Coordinated Entry is for permanent housing and is not an emergency response. For shelter tonight, apply to a shelter directly. Each shelter takes its own applications. 2-1-1 Sonoma also lists shelters, and texting a ZIP code to 898-211 works too.",
+      "contacts": [
+        {
+          "label": "Sam Jones Hall adult shelter applications (Catholic Charities Caritas Drop-In)",
+          "phone": "707-308-4684",
+          "address": "301 6th Street, Santa Rosa, CA 95401",
+          "hours": "In person Mon to Wed and Fri 6am to 5:30pm; Thu 6am to 12pm; Sat 8am to 4pm",
+          "for": "Adults"
+        },
+        {
+          "label": "Catholic Charities Family Center applications",
+          "phone": "707-542-5426",
+          "hours": "24/7",
+          "for": "Families"
+        },
+        { "label": "Nation's Finest veterans shelter", "phone": "707-548-3247", "for": "Veterans" },
+        { "label": "YWCA domestic violence hotline and Safe House", "phone": "707-546-1234" },
+        { "label": "2-1-1 Sonoma", "phone": "211", "text": "Text your ZIP code to 898-211" },
+        {
+          "label": "Coordinated Entry help line (trouble getting an assessment)",
+          "phone": "866-542-5480"
+        }
+      ],
+      "sources": [
+        "https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help",
+        "https://sonomacounty.gov/Main%20County%20Site/Health%20and%20Human%20Services/Health%20Services/Documents/Homelessness%20Services/Get%20Help/Sonoma-County-Emergency-Shelter-Intake-Information.pdf"
+      ]
+    }
+  }
+}

@@ -621,3 +621,300 @@
   verified_date: '2026-12-21'
   latitude: 37.7837957
   longitude: -122.4227932
+
+# San Mateo County Core Service Agencies. The county funds eight agencies that
+# give emergency rent and utility help, food, and shelter referrals, and that
+# serve as the access points to the county's Coordinated Entry System. Each one
+# serves specific cities. Sources: the county's Core Service Agencies page and
+# flyer (https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance,
+# flyer revised 2025-07-23) and each agency's own site. Where the county and the
+# agency list different hours, the agency's own page is used.
+- id: coastside-hope
+  name: Coastside Hope
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Half Moon Bay
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+    - seniors
+  keywords: Coastside Hope, Core Service Agency, shelter, rent help, homeless, emergency shelter referral, rental assistance, utility assistance, food pantry, Half Moon Bay, El Granada, Montara, Moss Beach, coastside, coordinated entry
+  description: >-
+    Coastside Hope is the San Mateo County Core Service Agency for the coast north of Pescadero. It serves Half Moon Bay, El Granada, Montara, and Moss Beach with emergency rent and utility help, shelter referrals, food, and case management.
+  what_they_offer: |
+    - Emergency financial help with rent and utilities
+    - Emergency shelter referrals and housing applications
+    - Food pantry, Senior Brown Bag, and hygiene supplies
+    - Crisis and case management
+    - Medi-Cal, Covered California, and CalFresh sign-ups
+    - Immigration support and citizenship classes
+    - Free tax preparation and Go Card transit help
+  how_to_get_it: |
+    1. Call 650-726-9071 or visit 248 Main Street, Suite 200, Half Moon Bay
+    2. Live in Half Moon Bay, El Granada, Montara, or Moss Beach
+    3. Meet with a case manager about rent, utilities, shelter, or food
+  phone: 650-726-9071
+  email: assistance@coastsidehope.org
+  address: 248 Main Street, Suite 200, Half Moon Bay, CA 94019
+  hours: Mon, Tue, Thu, and Fri 8:30am to 5pm; Wed 1pm to 5pm; closed for lunch 12pm to 1pm
+  cost: Free
+  benefit: Emergency rent and utility help, shelter referrals, and food for Half Moon Bay, El Granada, Montara, and Moss Beach
+  timeframe: Ongoing
+  link: https://coastsidehope.org/our-services/
+  link_text: Our Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: daly-city-partnership
+  name: Daly City Partnership
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Daly City
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+    - seniors
+  keywords: Daly City Partnership, Daly City Community Service Center, Core Service Agency, shelter, rent help, homeless, shelter referral, rental assistance, security deposit, utility assistance, food, Daly City, Colma, Broadmoor, coordinated entry
+  description: >-
+    Daly City Partnership is the San Mateo County Core Service Agency for Daly City, Colma, and Broadmoor. It gives emergency help with rent, utilities, and security deposits to residents of those communities, and shelter referrals and housing navigation to anyone in San Mateo County.
+  what_they_offer: |
+    - Emergency financial help with rent, utilities, security deposits, and car repairs (Daly City, Colma, and Broadmoor residents)
+    - Shelter referrals and housing navigation for any San Mateo County resident, with no documents needed to start
+    - Case management
+    - Walk-up groceries, a drop-in pantry, and home delivery for homebound seniors
+    - Clothing, household goods, and a diaper club
+    - Counseling and mental health support
+  how_to_get_it: |
+    1. For a shelter referral, walk in to 350 90th Street, Daly City, Monday through Friday, 9am to 5pm
+    2. For rent or utility help, pick up an application at 350 90th Street
+    3. Call 650-301-3300 with questions
+  phone: 650-301-3300
+  address: 350 90th Street, Daly City, CA
+  hours: Mon to Fri 9am to 5pm; walk-up food Mon to Wed 10:30am to 2pm; drop-in pantry at 725 Price Street Mon to Fri 11:30am to 1:30pm
+  cost: Free
+  benefit: Shelter referrals for anyone in San Mateo County, and emergency rent and utility help for Daly City, Colma, and Broadmoor
+  timeframe: Ongoing
+  link: https://www.dcpartnership.org/get-help/
+  link_text: Get Help
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: fair-oaks-community-center
+  name: Fair Oaks Community Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Redwood City
+  counties: [san-mateo]
+  impact: high
+  agency: City of Redwood City
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Fair Oaks Community Center, Core Service Agency, shelter, rent help, homeless, Homeless Help Desk, shelter referral, utility assistance, food, Redwood City, North Fair Oaks, Atherton, Portola Valley, Woodside, inclement weather shelter, coordinated entry
+  description: >-
+    Fair Oaks Community Center, run by the City of Redwood City, is the San Mateo County Core Service Agency for Redwood City, North Fair Oaks, Atherton, Portola Valley, and Woodside. It offers shelter referrals, a Homeless Help Desk, housing and utility help, food, and crisis support.
+  what_they_offer: |
+    - Shelter referrals and homeless assistance
+    - Homeless Help Desk with food and basic necessities, Monday through Friday, 1:15pm to 2:15pm
+    - Housing and utility assistance
+    - Food and Go Card transit help
+    - Crisis intervention and help applying for public benefits
+    - Information about cold-weather shelters the county opens between November 15 and April 15
+  how_to_get_it: |
+    1. Drop in at 2600 Middlefield Road, Redwood City, during service hours (first come, first served)
+    2. Call 650-780-7500 with questions
+    3. Services are in English and Spanish
+  phone: 650-780-7500
+  address: 2600 Middlefield Road, Redwood City, CA
+  hours: Mon and Wed 8am to 11am and 1pm to 4pm; Tue 8am to 11am; Thu 8am to 11am and 3pm to 4pm; Fri 8am to 11am and 1pm to 4pm; limited services the second Friday of each month
+  cost: Free
+  benefit: Shelter referrals, a daily Homeless Help Desk, and housing and utility help for Redwood City, North Fair Oaks, Atherton, Portola Valley, and Woodside
+  timeframe: Ongoing
+  link: https://www.redwoodcity.org/departments/parks-recreation-and-community-services/human-services
+  link_text: Human Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: pacifica-resource-center
+  name: Pacifica Resource Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Pacifica
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Pacifica Resource Center, Core Service Agency, shelter, rent help, homeless, rental assistance, mortgage assistance, utility assistance, safe parking, showers, food pantry, Pacifica, coordinated entry
+  description: >-
+    Pacifica Resource Center is the San Mateo County Core Service Agency for Pacifica. It helps Pacifica residents with rent, mortgage, and utility costs, shelter and housing, food, and a safe parking program for people living in vehicles.
+  what_they_offer: |
+    - Rent, mortgage, and utility assistance for Pacifica residents
+    - Shelter and housing assistance
+    - Pacifica Safe Parking Program
+    - Food pantry by appointment, and groceries and hot meals for unhoused people
+    - Showers access
+    - Case management, transportation help, and free tax services
+  how_to_get_it: |
+    1. Call 650-738-7470 or email info@pacresourcecenter.org
+    2. Visit 1809 Palmetto Avenue, Pacifica, during open hours
+  phone: 650-738-7470
+  email: info@pacresourcecenter.org
+  address: 1809 Palmetto Avenue, Pacifica, CA 94044
+  hours: Mon, Tue, and Thu 9am to 12:30pm and 1:30pm to 5pm; Wed 9am to 12:30pm and 1:30pm to 7pm; Fri 9am to 1pm; one Saturday a month
+  cost: Free
+  benefit: Rent, utility, shelter, food, and safe parking help for Pacifica residents
+  timeframe: Ongoing
+  link: https://www.pacresourcecenter.org/services/
+  link_text: Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: puente-core-services
+  name: Puente de la Costa Sur (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Pescadero
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Puente de la Costa Sur, Puente, Core Service Agency, shelter, rent help, homeless, financial assistance, food, Pescadero, La Honda, Loma Mar, San Gregorio, South Coast, farmworkers, coordinated entry
+  description: >-
+    Puente de la Costa Sur is the San Mateo County Core Service Agency for the South Coast. It serves Pescadero, La Honda, Loma Mar, and San Gregorio with food and financial assistance, case management, help with public benefits, and bilingual mental health care.
+  what_they_offer: |
+    - Food and financial assistance
+    - Case management and help applying for public benefits
+    - Health coverage enrollment and free tax preparation
+    - Bilingual mental health and wellness services at no cost
+    - Farmworker housing and tenant resources
+  how_to_get_it: |
+    1. Call 650-879-1691 or email outreach@mypuente.org
+    2. Visit the Pescadero office at 620 North Street, or the La Honda office at 8865 La Honda Road, Suite 4
+  phone: 650-879-1691
+  email: outreach@mypuente.org
+  address: 620 North Street, Pescadero, CA 94060
+  hours: Pescadero office Mon to Fri 8am to 5pm; closed for lunch 1pm to 1:30pm
+  cost: Free
+  benefit: Food and financial assistance, case management, and benefits help for Pescadero, La Honda, Loma Mar, and San Gregorio
+  timeframe: Ongoing
+  link: https://mypuente.org/programs/
+  link_text: Programs
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: samaritan-house-core-services
+  name: Samaritan House (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: San Mateo
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Samaritan House, Core Service Agency, shelter, rent help, homeless, coordinated entry, emergency shelter, rental assistance, utility assistance, Safe Harbor, Pacific Emergency Shelter, El Camino House, San Mateo, Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos
+  description: >-
+    Samaritan House is the San Mateo County Core Service Agency for Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos, and San Mateo. It runs the county's Coordinated Entry System for shelter referrals and operates the Safe Harbor, Pacific Emergency Shelter, and El Camino House shelters.
+  what_they_offer: |
+    - Shelter referrals through the countywide Coordinated Entry System
+    - Emergency rent and utility bill assistance to prevent homelessness
+    - Housing placement and stabilization
+    - Food pantry and a free dining room at 225 Tilton Avenue, Monday through Friday, 4:30pm to 5:30pm
+    - Case management and free medical and dental clinics
+  how_to_get_it: |
+    1. For a shelter referral, call 650-347-3648
+    2. For rent or utility help, apply at https://apply.samaritanhousesanmateo.org or call 650-347-3648
+    3. Visit the main office at 4031 Pacific Boulevard, San Mateo, or the Burlingame Annex at 1740 Marco Polo Way, Suite 9 (Monday through Friday, 1pm to 4:30pm)
+  phone: 650-347-3648
+  email: info@samaritanhousesanmateo.org
+  address: 4031 Pacific Boulevard, San Mateo, CA 94403
+  hours: Mon to Fri 9am to 5pm; closed 12pm to 1pm
+  cost: Free
+  benefit: Shelter referrals through Coordinated Entry, and emergency rent and utility help, for Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos, and San Mateo
+  timeframe: Ongoing
+  link: https://samaritanhousesanmateo.org/service/housing-shelter/
+  link_text: Housing and Shelter
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: samaritan-house-south
+  name: Samaritan House South (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: East Palo Alto
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Samaritan House South, Core Service Agency, shelter, rent help, homeless, coordinated entry, rental assistance, utility assistance, East Palo Alto, Menlo Park
+  description: >-
+    Samaritan House South is the San Mateo County Core Service Agency for East Palo Alto and Menlo Park. It offers emergency rent and utility help, shelter referrals through Coordinated Entry, case management, and food.
+  what_they_offer: |
+    - Emergency rent and utility assistance
+    - Shelter referrals through the countywide Coordinated Entry System
+    - Case management
+    - Food
+  how_to_get_it: |
+    1. Call 650-294-4312 or visit 2396 University Avenue, East Palo Alto
+    2. For a shelter referral, call Samaritan House client services at 650-347-3648
+  phone: 650-294-4312
+  address: 2396 University Avenue, East Palo Alto, CA 94303
+  phones:
+    - label: Shelter referrals and client services
+      number: 650-347-3648
+  hours: Mon to Fri 9am to 5pm; closed 12pm to 1pm
+  cost: Free
+  benefit: Emergency rent and utility help and shelter referrals for East Palo Alto and Menlo Park
+  timeframe: Ongoing
+  link: https://samaritanhousesanmateo.org/our-locations/
+  link_text: Locations
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: ymca-community-resource-center
+  name: YMCA Community Resource Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: South San Francisco
+  counties: [san-mateo]
+  impact: high
+  agency: YMCA of San Francisco
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: YMCA Community Resource Center, Core Service Agency, shelter, rent help, homeless, coordinated entry, emergency rental assistance, utility assistance, food, South San Francisco, San Bruno, Brisbane
+  description: >-
+    The YMCA Community Resource Center is the San Mateo County Core Service Agency for South San Francisco, San Bruno, and Brisbane. It gives emergency rent and utility help, places single adults and families in shelter through Coordinated Entry, and offers food and bilingual case management.
+  what_they_offer: |
+    - Emergency rental and utility assistance
+    - Shelter placement through the Coordinated Entry System for single adults and families
+    - Food programs and distributions
+    - Bilingual case management in English and Spanish
+    - Emergency car repair, diapers, transit benefits, benefits screening, and health plan enrollment
+  how_to_get_it: |
+    1. Call 650-271-3850 for an appointment, or drop in during drop-in hours
+    2. Visit 1486 Huntington Avenue, #100, South San Francisco
+    3. For emergency financial help, ask for an appointment with a case manager
+  phone: 650-271-3850
+  address: 1486 Huntington Avenue, #100, South San Francisco, CA 94080
+  phones:
+    - label: Mental health intake (Spanish, extension 6586)
+      number: 650-877-8642
+    - label: Food program
+      number: 415-812-7998
+  hours: Drop-in Mon 8am to 12pm, Tue and Thu 12pm to 4pm; by appointment Mon 12pm to 4pm, Tue and Thu 8am to 12pm, Wed and Fri 8am to 4pm
+  cost: Free
+  benefit: Emergency rent and utility help and shelter placement for South San Francisco, San Bruno, and Brisbane
+  timeframe: Ongoing
+  link: https://www.ymcasf.org/program/community-resource-center/
+  link_text: Community Resource Center
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'

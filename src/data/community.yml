@@ -468,6 +468,7 @@
   verified_date: '2026-12-21'
 - id: lifemoves-services
   name: LifeMoves Opportunity Services Center
+  also_categories: [housing]
   subcategory: Community Services
   area: Santa Clara County
   counties: [santa-clara]
@@ -504,6 +505,7 @@
   longitude: -122.1609011
 - id: haven-family-house
   name: Haven Family House (LifeMoves)
+  also_categories: [housing]
   subcategory: Community Services
   area: San Mateo County
   counties: [san-mateo]
@@ -524,7 +526,7 @@
     - Housing placement assistance
     - Family-focused environment
   how_to_get_it: |
-    1. Go through San Mateo County's Coordinated Entry System (dial 2-1-1 or text your ZIP code to 898211)
+    1. Go through San Mateo County's Coordinated Entry System by contacting the Core Service Agency for your city (the county's Coordinated Entry access points; Samaritan House is 650-347-3648)
     2. Complete intake assessment
     3. Demonstrate family homelessness
     4. Veteran families may be placed in the 9 units reserved for veterans
@@ -1490,6 +1492,7 @@
   verified_date: '2025-12-30'
 - id: sf-hsh
   name: SF Homelessness and Supportive Housing
+  also_categories: [housing]
   subcategory: Community Services
   area: San Francisco
   city: San Francisco

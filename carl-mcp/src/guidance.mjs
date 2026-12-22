@@ -97,8 +97,13 @@ export async function emergencyData() {
   };
 }
 
-/** Render emergencyData() as Markdown. */
-export function renderEmergency(d) {
+/** The line every emergency answer opens with. */
+export function renderEmergencyHead() {
+  return '# Emergency and crisis contacts\n\n**If someone is in immediate danger, call 911.**';
+}
+
+/** Render emergencyData() as Markdown. `head: false` leaves out the opening. */
+export function renderEmergency(d, { head = true } = {}) {
   const line = (h) => {
     const reach = [
       h.phone && `call ${h.phone}`,
@@ -122,11 +127,12 @@ export function renderEmergency(d) {
     list && list.length ? [`## ${title}`, ...list.map(line)].join('\n') : null;
 
   return [
-    '# Emergency and crisis contacts',
-    '**If someone is in immediate danger, call 911.**',
+    head ? renderEmergencyHead() : null,
     d.live ? null : 'The live contact list could not be loaded. These numbers are always valid.',
     section(d.live ? 'National hotlines' : 'Always available', d.national),
-    section('Bay Area crisis lines', d.bayArea),
+    // The feed's Bay Area list is domestic violence and safety lines. It was
+    // headed "Bay Area crisis lines", which read as mental health crisis teams.
+    section('Bay Area domestic violence and safety lines', d.bayArea),
     d.note ? `_${d.note}_` : null,
     d.live ? `_Source: ${d.source}, last updated ${d.updated || 'unknown'}._` : null,
   ]

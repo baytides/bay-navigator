@@ -34,6 +34,8 @@ const TYPE_LABEL = {
  * tail, and the bare impact rating.
  */
 export function readableBody(row) {
+  const structured = structuredBody(row);
+  if (structured) return structured;
   let text = String(row?.body || '');
   if (row?.type === 'resource') {
     text = stripKeywordTail(text, row.keywords).replace(/\s+(high|medium|low)\s*$/i, '');
@@ -47,6 +49,32 @@ export function readableBody(row) {
     kept.push(sentence);
   }
   return kept.join(' ').trim();
+}
+
+/**
+ * The description, what they offer, how to get it, and requirements, from the
+ * program's own fields rather than the search body. Null when the corpus was
+ * built from data that does not carry them, so readableBody falls back.
+ *
+ * WHY: the search body is every field run together with the keyword list on
+ * the end. Stripping the tail back off only works when the tail is found, and
+ * it was not always found, so get_resource ended some descriptions with a
+ * comma-separated keyword dump. Building from the fields has no tail to strip.
+ */
+function structuredBody(row) {
+  const m = row?.meta || {};
+  if (row?.type !== 'resource' || !(m.summary || m.description || m.whatTheyOffer)) return null;
+  const parts = [];
+  // `summary` is the one-line benefit; `description` usually repeats it.
+  const lead = m.description || m.summary;
+  if (lead) parts.push(String(lead).trim());
+  if (m.summary && m.description && !String(m.description).includes(String(m.summary).trim())) {
+    parts.unshift(String(m.summary).trim());
+  }
+  if (m.whatTheyOffer) parts.push(`What they offer:\n${String(m.whatTheyOffer).trim()}`);
+  if (m.howToGetIt) parts.push(`How to get it:\n${String(m.howToGetIt).trim()}`);
+  if (m.requirements) parts.push(`Requirements: ${String(m.requirements).trim()}`);
+  return parts.join('\n\n');
 }
 
 /** Trim text to a quotable excerpt without cutting mid-word. */
@@ -84,7 +112,13 @@ export function toEntry(row, { bodyChars = null } = {}) {
     city: row.city || undefined,
     summary: bodyChars ? excerpt(body, bodyChars) : undefined,
     text: bodyChars ? undefined : body,
+    categories:
+      Array.isArray(meta.categories) && meta.categories.length > 1 ? meta.categories : undefined,
+    subcategory: meta.subcategory || undefined,
     phone: meta.phone || undefined,
+    otherPhones: Array.isArray(meta.phones) && meta.phones.length ? meta.phones : undefined,
+    hours: meta.hours || undefined,
+    lastVerified: meta.lastVerified || undefined,
     email: meta.email || undefined,
     address: meta.address || undefined,
     agency: meta.agency || undefined,
@@ -111,6 +145,8 @@ export function formatHit(row, { bodyChars = 300 } = {}) {
 
   const contact = [
     e.phone && `Phone: ${e.phone}`,
+    ...(e.otherPhones || []).map((p) => `${p.label || 'Also'}: ${p.number}`),
+    e.hours && `Hours: ${e.hours}`,
     e.email && `Email: ${e.email}`,
     e.address && `Address: ${e.address}`,
     e.cost && `Cost: ${e.cost}`,
@@ -132,12 +168,22 @@ export function formatHit(row, { bodyChars = 300 } = {}) {
 export function formatDetail(row) {
   const e = toEntry(row);
   const lines = [`# ${e.title}`, ''];
+  const shown = {
+    ...e,
+    category: e.categories ? e.categories.join(', ') : e.category,
+    otherPhones: e.otherPhones
+      ? e.otherPhones.map((p) => (p.label ? `${p.label}: ${p.number}` : p.number)).join('; ')
+      : undefined,
+  };
   for (const [k, label] of [
     ['kind', 'Type'],
-    ['category', 'Category'],
+    ['category', e.categories ? 'Categories' : 'Category'],
+    ['subcategory', 'Subcategory'],
     ['area', 'Area'],
     ['city', 'City'],
     ['phone', 'Phone'],
+    ['otherPhones', 'Other phones'],
+    ['hours', 'Hours'],
     ['email', 'Email'],
     ['address', 'Address'],
     ['agency', 'Agency'],
@@ -145,8 +191,9 @@ export function formatDetail(row) {
     ['howToApply', 'How to apply'],
     ['sourceUrl', 'Source'],
     ['pageUrl', 'Bay Navigator page'],
+    ['lastVerified', 'Last verified'],
   ]) {
-    if (e[k]) lines.push(`**${label}:** ${e[k]}`);
+    if (shown[k]) lines.push(`**${label}:** ${shown[k]}`);
   }
   if (e.textIncomplete) {
     lines.push(
