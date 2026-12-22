@@ -44,12 +44,23 @@ export function parseCities(text) {
 export const render = (map) => `${JSON.stringify(map, null, 2)}\n`;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (!fs.existsSync(SOURCE)) {
+  // Read and write directly instead of checking existsSync first, so the file
+  // cannot change between the check and the use.
+  const readIfPresent = (file) => {
+    try {
+      return fs.readFileSync(file, 'utf8');
+    } catch (err) {
+      if (err.code === 'ENOENT') return null;
+      throw err;
+    }
+  };
+  const source = readIfPresent(SOURCE);
+  if (source === null) {
     console.error(`Source table not found at ${SOURCE} (are you outside the repo?)`);
     process.exit(1);
   }
-  const next = render(parseCities(fs.readFileSync(SOURCE, 'utf8')));
-  const before = fs.existsSync(VENDORED) ? fs.readFileSync(VENDORED, 'utf8') : null;
+  const next = render(parseCities(source));
+  const before = readIfPresent(VENDORED);
   fs.writeFileSync(VENDORED, next);
   console.log(
     before === next
