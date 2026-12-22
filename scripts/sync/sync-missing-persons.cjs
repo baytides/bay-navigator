@@ -4,7 +4,9 @@
  * Fetches missing children data from NCMEC (National Center for Missing & Exploited Children),
  * filters to Bay Area counties, and outputs JSON.
  *
- * Data source: NCMEC RSS feed (California) + NCMEC webservice for full details
+ * Data source: NCMEC RSS feed (California), the NCMEC childDetail JSON for the
+ * labelled image list, and the poster page for contact details and any photos
+ * the JSON leaves out.
  * Output: public/api/missing-persons.json
  *
  * Usage: node scripts/sync-missing-persons.cjs [--verbose]
@@ -25,6 +27,12 @@ const path = require('path');
 const crypto = require('crypto');
 const https = require('https');
 const { uploadToBlob } = require('../lib/azure-blob-upload.cjs');
+const {
+  buildCaseImages,
+  parsePosterImages,
+  parsePhotoMap,
+  photographUrl,
+} = require('../lib/ncmec-images.cjs');
 
 const VERBOSE = process.argv.includes('--verbose');
 
@@ -44,6 +52,9 @@ const CITIES_PATH = path.join(__dirname, '..', '..', 'src', 'data', 'cities.yml'
 const NCMEC_RSS_URL =
   'https://www.missingkids.org/missingkids/servlet/XmlServlet?act=rss&LanguageCountry=en_US&orgPrefix=NCMC&state=CA';
 const NCMEC_POSTER_BASE = 'https://www.missingkids.org/poster';
+const NCMEC_CHILD_DETAIL_URL =
+  'https://api.missingkids.org/missingkids/servlet/JSONDataServlet?action=childDetail&caseLang=en_US';
+const NCMEC_HEADERS = { 'User-Agent': 'BayNavigator/1.0 (missing-persons-sync)' };
 
 // Push notification config
 const PUSH_SEND_URL = 'https://baynavigator-push.azurewebsites.net/api/push-send';
@@ -209,6 +220,18 @@ function stripHtmlTags(str) {
   return str.trim();
 }
 
+/** Decode the few entities NCMEC's poster uses in text. `&amp;` goes last. */
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&#(\d+);/g, (_m, d) => String.fromCharCode(parseInt(d, 10)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 // ─── RSS Parsing ─────────────────────────────────────────────────────────────
 
 /**
@@ -326,7 +349,9 @@ async function fetchCaseDetails(ncmecId) {
     }
 
     const html = await resp.text();
-    return parsePosterPage(html);
+    const details = parsePosterPage(html);
+    details.posterImages = parsePosterImages(html);
+    return details;
   } catch (e) {
     log(`Case details error for ${ncmecId}: ${e.message}`);
     return null;
@@ -361,7 +386,10 @@ function parsePosterPage(html) {
       /class="poster-container"[^>]*>\s*<p\s+class="description"[^>]*>([\s\S]*?)<\/p>/i
     ) || uncommented.match(/(?:Circumstances|circumstances)[^>]*>[\s\S]*?<[^>]*>([\s\S]*?)<\//);
   if (circumstancesMatch) {
-    details.circumstances = stripHtmlTags(circumstancesMatch[1]).replace(/\s+/g, ' ').trim();
+    // The poster HTML-encodes apostrophes ("Sydney&#39;s"); store plain text.
+    details.circumstances = decodeHtmlEntities(stripHtmlTags(circumstancesMatch[1]))
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   // Contact info — NCMEC poster format: <p class="sheriff-info">Agency (ST) <a href="tel:..."></a><a href="tel:...">phone</a></p>
@@ -380,6 +408,78 @@ function extractFieldFromHtml(html, fieldName) {
   const regex = new RegExp(`${fieldName}[^>]*>[^<]*</[^>]+>\\s*<[^>]+>([^<]+)`, 'i');
   const match = html.match(regex);
   return match ? match[1].trim() : '';
+}
+
+/**
+ * Fetch NCMEC's structured record for one case. Returns its `childBean`, or
+ * null when the service is unavailable.
+ */
+async function fetchChildDetail(ncmecId) {
+  const match = String(ncmecId || '').match(/^(\w+)\/(\d+)\/(\d+)$/);
+  if (!match) return null;
+  const [, org, caseNum, seq] = match;
+  const url = `${NCMEC_CHILD_DETAIL_URL}&orgPrefix=${org}&caseNum=${caseNum}&seqNum=${seq}`;
+  try {
+    const resp = await fetch(url, { headers: NCMEC_HEADERS, signal: AbortSignal.timeout(15000) });
+    if (!resp.ok) {
+      log(`childDetail HTTP ${resp.status} for ${ncmecId}`);
+      return null;
+    }
+    const data = await resp.json();
+    return data?.status === 'success' && data.childBean ? data.childBean : null;
+  } catch (e) {
+    log(`childDetail error for ${ncmecId}: ${e.message}`);
+    return null;
+  }
+}
+
+/**
+ * md5 of each photoMap file, so poster images can be matched against them.
+ * A file that does not load maps to null and is left out of the gallery.
+ */
+async function fetchPhotoHashes(org, caseNum, photoMap) {
+  const hashes = {};
+  for (const { code } of parsePhotoMap(photoMap)) {
+    try {
+      const resp = await fetch(photographUrl(org, caseNum, code), {
+        headers: NCMEC_HEADERS,
+        signal: AbortSignal.timeout(20000),
+      });
+      const type = resp.headers.get('content-type') || '';
+      if (!resp.ok || !type.startsWith('image/')) {
+        hashes[code] = null;
+        continue;
+      }
+      const buf = Buffer.from(await resp.arrayBuffer());
+      hashes[code] = crypto.createHash('md5').update(buf).digest('hex');
+    } catch (e) {
+      log(`photo ${code} error for ${caseNum}: ${e.message}`);
+      hashes[code] = null;
+    }
+  }
+  return hashes;
+}
+
+/**
+ * The ordered image list for a case. Returns null when neither NCMEC source
+ * answered, so the caller can leave `images` unset and try again next sync.
+ */
+async function fetchCaseImages(item, details) {
+  const match = String(item.ncmecId || '').match(/^(\w+)\/(\d+)\/\d+$/);
+  if (!match) return [];
+  const [, org, caseNum] = match;
+  const childBean = await fetchChildDetail(item.ncmecId);
+  if (!childBean && !details?.posterImages?.length) return null;
+  const photoHashes = childBean ? await fetchPhotoHashes(org, caseNum, childBean.photoMap) : {};
+  return buildCaseImages({
+    name: item.name,
+    orgPrefix: org,
+    caseNumber: caseNum,
+    childBean,
+    photoHashes,
+    posterImages: details?.posterImages || [],
+    circumstances: details?.circumstances || childBean?.circumstance || '',
+  });
 }
 
 // ─── Push Notifications ──────────────────────────────────────────────────────
@@ -543,7 +643,12 @@ async function main() {
     const existing = existingData.cases?.find((c) => c.sourceId === item.ncmecId);
     // Cases scraped while the poster parser was out of date have no sex and no
     // circumstances. Re-fetch those once so the backfill happens on its own.
-    const needsBackfill = !isNew && existing && !existing.physical?.sex && !existing.circumstances;
+    // Cases synced before the image list existed have no `images`; fetch those
+    // once too.
+    const needsBackfill =
+      !isNew &&
+      existing &&
+      ((!existing.physical?.sex && !existing.circumstances) || !Array.isArray(existing.images));
 
     // Fetch detailed info from NCMEC poster page (new cases and backfills only)
     if (isNew || needsBackfill) {
@@ -565,6 +670,23 @@ async function main() {
         if (details.contactPhone) {
           caseObj.contact.phone = details.contactPhone;
         }
+      }
+
+      // Every image NCMEC publishes for the case, primary first. `photoUrl`
+      // stays as it was for readers that only know the single image.
+      const images = await fetchCaseImages(item, details);
+      if (images) {
+        caseObj.images = images;
+        if (!caseObj.photoUrl && images[0]) caseObj.photoUrl = images[0].url;
+      }
+
+      // A backfill whose poster fetch failed keeps what it already had.
+      if (!details && existing) {
+        caseObj.physical = existing.physical;
+        caseObj.dateOfBirth = existing.dateOfBirth;
+        caseObj.circumstances = existing.circumstances;
+        if (existing.contact?.agency) caseObj.contact.agency = existing.contact.agency;
+        if (existing.contact?.phone) caseObj.contact.phone = existing.contact.phone;
       }
 
       // Fallback: if no agency from NCMEC poster, use city-to-PD mapping
@@ -605,6 +727,7 @@ async function main() {
         caseObj.caseType = existing.caseType;
         caseObj.lastSeenWearing = existing.lastSeenWearing;
         caseObj.enrichedByLlm = existing.enrichedByLlm;
+        if (Array.isArray(existing.images)) caseObj.images = existing.images;
         if (existing.contact?.agency) {
           caseObj.contact.agency = existing.contact.agency;
         }
