@@ -890,7 +890,7 @@ export function describeHousehold(members: Member[], other = false): string {
     if (ages.length === 1) {
       phrases.push(memberLabel({ relation: rel, age: ages[0] }, other));
     } else {
-      const many = fixPronoun(NOUNS[rel][1], other);
+      const many = fixPronoun(nounsFor(rel)[1], other);
       const owned = rel === 'relative' || rel === 'unrelated' ? '' : your + ' ';
       phrases.push(`${owned}${ages.length} ${many} (${listJoin(ages.map(ageText))})`);
     }
@@ -898,14 +898,27 @@ export function describeHousehold(members: Member[], other = false): string {
   return listJoin(phrases);
 }
 
+/**
+ * A row can reach the summary before its relationship is chosen. Read it as
+ * "not related" rather than throwing on NOUNS[''] and leaving a stale check
+ * screen behind.
+ */
+const nounsFor = (rel: Relation): [string, string] =>
+  NOUNS[rel as Exclude<Relation, 'self'>] || NOUNS.unrelated;
+
 const fixPronoun = (s: string, other: boolean) => (other ? s.replace('to you', 'to them') : s);
 
 /** "your parent (72)", "a relative (30)", "a person not related to you (25)" */
 function memberLabel(m: Pick<Member, 'relation' | 'age'>, other: boolean): string {
   if (m.relation === 'self') return other ? 'this person' : 'you';
-  const one = fixPronoun(NOUNS[m.relation][0], other);
+  const known = m.relation in NOUNS;
+  const one = fixPronoun(nounsFor(m.relation)[0], other);
   const owner =
-    m.relation === 'relative' || m.relation === 'unrelated' ? 'a' : other ? 'their' : 'your';
+    !known || m.relation === 'relative' || m.relation === 'unrelated'
+      ? 'a'
+      : other
+        ? 'their'
+        : 'your';
   return `${owner} ${one} (${ageText(m.age)})`;
 }
 

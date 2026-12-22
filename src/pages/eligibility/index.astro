@@ -724,7 +724,21 @@ const guides = [
       show('check', false);
       return;
     }
-    const prev = history.pop();
+    // Going back to the check screen skips nextStep, so it skipped
+    // validation too: a relationship reset to "Choose one" reached the
+    // summary and threw. Check the step first, and send a changed count
+    // through the people step, as Continue does.
+    const prev = history[history.length - 1];
+    if (prev === 'check' && current !== 'check') {
+      if (!validate(current)) return;
+      if (current === 'household') {
+        returnToCheck = true;
+        show('members');
+        return;
+      }
+      returnToCheck = false;
+    }
+    history.pop();
     if (prev) show(prev, false);
   });
 
