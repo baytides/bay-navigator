@@ -454,7 +454,10 @@
   }
   .al-photo {
     overflow: hidden;
-    aspect-ratio: 3 / 4;
+    /* NCMEC images are 400 by 500. Shown whole, never cropped: the age
+       progressions carry NCMEC's mark in a corner, and its terms forbid
+       altering the images. */
+    aspect-ratio: 4 / 5;
     max-width: 18rem;
     border: 1px solid var(--ds-border-soft);
     border-radius: var(--ds-radius-sm);
@@ -467,7 +470,36 @@
   .al-photo img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+  }
+  .al-figure {
+    margin: 0;
+    max-width: 18rem;
+  }
+  .al-figure .al-photo {
+    max-width: none;
+  }
+  .al-figure figcaption {
+    margin-top: var(--ds-gap-2xs);
+    font-size: var(--ds-text-sm);
+    font-weight: 600;
+    color: var(--ds-text);
+  }
+  .al-gallery {
+    margin-top: var(--ds-gap-lg);
+  }
+  .al-gallery > p {
+    margin: var(--ds-gap-2xs) 0 0;
+    max-width: var(--ds-measure);
+  }
+  .al-gallery-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    max-width: 40rem;
+    gap: var(--ds-gap);
+    margin: var(--ds-gap) 0 0;
+    padding: 0;
+    list-style: none;
   }
   .al-photo .al-icon {
     width: 5rem;
