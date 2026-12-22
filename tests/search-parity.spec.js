@@ -35,10 +35,12 @@ async function homepageTop(page, query, n = 3) {
   await input.scrollIntoViewIfNeeded();
   await input.fill(query);
   await input.press('Enter');
-  const results = page.locator('#search-results-section');
-  await results.waitFor({ state: 'visible', timeout: 15000 });
-  await expect(results.locator('h3').first()).toBeVisible({ timeout: 15000 });
-  return (await results.locator('h3').allTextContents()).slice(0, n).map((s) => s.trim());
+  // The homepage form submits to the directory: one results page for both.
+  await page.waitForURL(/\/directory\?/, { timeout: 15000 });
+  await expect(page.locator('#results-count')).not.toHaveText('Searching', { timeout: 15000 });
+  return (await page.locator('article.pc:visible h3').allTextContents())
+    .slice(0, n)
+    .map((s) => s.trim());
 }
 
 async function directoryTop(page, query, n = 3) {

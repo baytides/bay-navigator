@@ -109,6 +109,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network only. /geo is the visitor's approximate location, which must not be
+  // stored or served stale after they change networks, and /mcp is Carl's
+  // live endpoint. Both are served by the Cloudflare Worker with no-store.
+  if (url.pathname === '/geo' || url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) {
+    return;
+  }
+
   // Handle map tiles and resources (PMTiles, vector tiles, map libraries)
   if (
     url.pathname.includes('.pmtiles') ||
@@ -180,6 +187,12 @@ async function networkFirstWithOfflineFallback(request) {
   } catch (error) {
     const cachedResponse = await caches.match(request);
     if (cachedResponse) return cachedResponse;
+
+    // Pages read their state (?q=, ?county=, ?category=) in the browser, so
+    // the cached /directory serves /directory?q=food. Without this, a search
+    // that was in the address bar showed the offline page instead.
+    const samePage = await caches.match(request, { ignoreSearch: true });
+    if (samePage) return samePage;
 
     const offlineResponse = await caches.match('/offline.html');
     if (offlineResponse) return offlineResponse;

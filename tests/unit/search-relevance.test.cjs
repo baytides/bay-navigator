@@ -63,6 +63,17 @@ const CASES = [
   { q: 'immigration lawyer', top: /Immigra|Law/ },
   { q: 'free museum', top: /Museum/ },
   { q: 'free pet food', top: /Pet|Humane|Animal|SPCA/ },
+  // Words that describe the kind of answer are not required to match.
+  { q: 'help paying rent', top: /Section 8|Housing|Tenant/, forbid: /Medicare/ },
+  { q: 'cash assistance', first: /CalWORKs/ },
+  // "PG&E" is one word to the people typing it.
+  { q: 'pge', first: /^PG&E/ },
+  { q: 'pg&e bill', top: /PG&E/ },
+  { q: 'at&t', first: /AT&T/ },
+  // A fuzzy match keeps the first letter: "glasses" is not "classes".
+  { q: 'glasses', first: /EyeCare/, forbid: /Adult|Education/ },
+  // What a program offers is searchable, not only its name and summary.
+  { q: 'memory care', top: /Veterans Homes/ },
 ];
 
 for (const c of CASES) {

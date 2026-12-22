@@ -18,6 +18,8 @@ compatibility_date = "2026-09-01"
 routes = [
   { pattern = "baynavigator.org/mcp", zone_name = "baynavigator.org" },
   { pattern = "baynavigator.org/mcp/*", zone_name = "baynavigator.org" },
+  # Approximate location for "Use my location" when the device has no fix.
+  { pattern = "baynavigator.org/geo", zone_name = "baynavigator.org" },
 ]
 
 [observability]

@@ -71,6 +71,8 @@ interface Props {
   longitude?: number;
   /** Finer label shown on the card, e.g. "Museums" inside Recreation. */
   subcategory?: string;
+  /** The file-derived category slug the directory filters on, e.g. "federal-benefits". */
+  categorySlug?: string;
 }
 
 const {
@@ -100,7 +102,30 @@ const {
   latitude,
   longitude,
   subcategory,
+  categorySlug = '',
 } = Astro.props;
+
+/**
+ * The data writes these as markdown-style lists ("- item" or "1. step").
+ * They rendered as one block of text with the dashes left in. Parse them into
+ * real lists, so screen readers announce the count and search can point at the
+ * one line that matched.
+ */
+function toList(text?: string): { ordered: boolean; items: string[] } | null {
+  if (!text) return null;
+  const lines = text
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const bullet = /^(?:[-*\u2022]|\d+[.)])\s+/;
+  if (lines.length < 2 && !bullet.test(lines[0] || '')) return null;
+  return {
+    ordered: lines.every((l) => /^\d+[.)]\s+/.test(l)),
+    items: lines.map((l) => l.replace(bullet, '')),
+  };
+}
+const offerList = toList(whatTheyOffer);
+const stepsList = toList(howToGetIt);
 
 // Keep in sync with RESTRICTED_SOURCES in scripts/generate/generate-api.cjs.
 // These programs are excluded from the public API for licence reasons, so no
@@ -165,6 +190,7 @@ const displayLocation = city || area;
 <article
   class="pc"
   data-category={category.toLowerCase()}
+  data-category-slug={categorySlug}
   data-area={area}
   data-city={city || ''}
   data-groups={groups.join(',')}
@@ -315,13 +341,45 @@ const displayLocation = city || area;
       {whatTheyOffer && (
         <details>
           <summary data-i18n="program.whatTheyOffer">What they offer</summary>
-          <div class="pc-more-body">{whatTheyOffer}</div>
+          {offerList ? (
+            offerList.ordered ? (
+              <ol class="pc-more-body">
+                {offerList.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ol>
+            ) : (
+              <ul class="pc-more-body">
+                {offerList.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            )
+          ) : (
+            <div class="pc-more-body pc-more-body--text">{whatTheyOffer}</div>
+          )}
         </details>
       )}
       {howToGetIt && (
         <details>
           <summary data-i18n="program.howToGetIt">How to get it</summary>
-          <div class="pc-more-body">{howToGetIt}</div>
+          {stepsList ? (
+            stepsList.ordered ? (
+              <ol class="pc-more-body">
+                {stepsList.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ol>
+            ) : (
+              <ul class="pc-more-body">
+                {stepsList.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            )
+          ) : (
+            <div class="pc-more-body pc-more-body--text">{howToGetIt}</div>
+          )}
         </details>
       )}
     </div>
@@ -516,10 +574,45 @@ const displayLocation = city || area;
   }
   .pc-more-body {
     margin: 0 0 var(--ds-gap-xs);
-    padding-left: var(--ds-gap);
+    padding-left: calc(var(--ds-gap) + 1.25rem);
     border-left: 4px solid var(--ds-border-soft);
-    white-space: pre-line;
     max-width: var(--ds-measure);
+  }
+  ul.pc-more-body {
+    list-style: disc;
+  }
+  ol.pc-more-body {
+    list-style: decimal;
+  }
+  .pc-more-body li + li {
+    margin-top: 0.25rem;
+  }
+  .pc-more-body--text {
+    padding-left: var(--ds-gap);
+    white-space: pre-line;
+  }
+
+  /* Search highlighting, added by the directory controller. A tint plus
+     weight, not colour alone, so the match reads without colour vision. */
+  .pc :global(mark.pc-mark) {
+    background: var(--ds-highlight, #fff2a8);
+    color: inherit;
+    font-weight: 700;
+    padding: 0 0.1em;
+    border-radius: 2px;
+  }
+  :global(.dark) .pc :global(mark.pc-mark) {
+    background: #5c4a00;
+    color: #fff;
+  }
+  .pc :global(.pc-why) {
+    margin: var(--ds-gap-xs) 0 0;
+    max-width: var(--ds-measure);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text);
+  }
+  .pc :global(.pc-why-label) {
+    font-weight: 700;
   }
   .pc-actions {
     display: flex;

@@ -87,8 +87,13 @@ export function resolveLocationInput(
   }
 
   // 3. Try direct county name match (user typed "Alameda County", etc.)
+  // "County" is optional on both sides: the table says "San Francisco" while
+  // "Use my location" writes "San Francisco County", and that mismatch sent
+  // everyone in San Francisco to an unfiltered directory.
+  const bare = (s: string) => s.toLowerCase().replace(/\s+county$/, '');
+  const wanted = bare(normalizedInput);
   for (const [name, slug] of Object.entries(COUNTY_NAME_TO_SLUG)) {
-    if (name.toLowerCase() === normalizedInput || slug === normalizedInput) {
+    if (bare(name) === wanted || slug === normalizedInput) {
       return { countySlug: slug, countyName: name };
     }
   }

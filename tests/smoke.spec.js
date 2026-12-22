@@ -83,28 +83,15 @@ test('home page loads', async ({ page }) => {
 test('homepage search shows results', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  // Search results container should not exist before searching
-  const searchResults = page.locator('#search-results-section');
-  await expect(searchResults).toHaveCount(0);
-
-  // Wait for search script to be initialized
-  await page.waitForTimeout(1000);
-
-  // Type in search box and press Enter
+  // The homepage form submits to the directory, which shows the results.
   const input = page.locator('#search-input');
   await input.fill('food');
   await input.press('Enter');
+  await page.waitForURL(/\/directory\?q=food/, { timeout: 15000 });
+  await expect(page.locator('#results-count')).toContainText('for “food”', { timeout: 15000 });
 
-  // Wait for search to complete
-  await page.waitForTimeout(1500);
-
-  // Verify section is rendered
-  await expect(page.locator('#search-results-section')).toBeVisible({ timeout: 5000 });
-
-  // Should show some result cards
-  const visibleCards = page.locator('#search-results-section a[href]');
-  const count = await visibleCards.count();
-  expect(count).toBeGreaterThan(0);
+  const visibleCards = page.locator('#programs-grid article.pc:visible');
+  expect(await visibleCards.count()).toBeGreaterThan(0);
 });
 
 test('directory page shows program cards', async ({ page }) => {

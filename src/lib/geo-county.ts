@@ -127,33 +127,107 @@ async function reverseCity(lat: number, lon: number, timeoutMs: number): Promise
   }
 }
 
-export async function detectCounty(opts: { timeoutMs?: number; url?: string } = {}) {
-  const { timeoutMs = 8000, url } = opts;
+/** The connection's approximate place, from the site's Cloudflare edge. */
+async function approximateLocation(): Promise<{
+  latitude: number;
+  longitude: number;
+  city: string | null;
+} | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const res = await fetch('/geo', { signal: controller.signal, cache: 'no-store' });
+    if (!res.ok) return null;
+    const j = await res.json();
+    if (typeof j?.latitude !== 'number' || typeof j?.longitude !== 'number') return null;
+    return { latitude: j.latitude, longitude: j.longitude, city: j.city || null };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function detectCounty(
+  opts: { timeoutMs?: number; url?: string; onPrompt?: () => void } = {}
+) {
+  const { timeoutMs = 6000, url, onPrompt } = opts;
   if (typeof navigator === 'undefined' || !navigator.geolocation) {
     return { ok: false as const, reason: 'unsupported' as const };
   }
 
-  const position = await new Promise<GeolocationPosition | null>((resolve) => {
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolve(p),
-      () => resolve(null),
-      { timeout: timeoutMs, maximumAge: 300000, enableHighAccuracy: false }
-    );
-  });
-  if (!position) return { ok: false as const, reason: 'denied' as const };
+  let state: PermissionState | undefined;
+  // A site the person already blocked never shows a prompt; say so at once.
+  // Where the browser will prompt, tell the caller, because desktop Chrome
+  // often shows that prompt as a small icon in the address bar.
+  try {
+    state = (await navigator.permissions?.query({ name: 'geolocation' }))?.state;
+    if (state === 'denied') return { ok: false as const, reason: 'denied' as const };
+    if (state === 'prompt') onPrompt?.();
+  } catch {
+    /* Permissions API missing (older Safari): fall through to the request. */
+  }
+
+  // The error code says what to tell the person: a refusal, a device that
+  // could not get a fix (Location Services off for the browser), or a slow fix.
+  // All three used to read "Your location was not shared".
+  //
+  // The browser's own timeout does not start until the prompt is answered, and
+  // a Mac with Location Services off for the browser can stall without calling
+  // back at all. Either left "Finding your location" on screen forever, so a
+  // wall-clock limit of our own ends the wait: 8 seconds for the fix plus 22
+  // to answer the prompt.
+  const fix = await new Promise<GeolocationPosition | GeolocationPositionError | { code: 3 }>(
+    (resolve) => {
+      // Already granted means no prompt to wait on, so fall back sooner.
+      const guard = setTimeout(
+        () => resolve({ code: 3 }),
+        timeoutMs + (state === 'granted' ? 1000 : 22000)
+      );
+      const done = (r: GeolocationPosition | GeolocationPositionError) => {
+        clearTimeout(guard);
+        resolve(r);
+      };
+      navigator.geolocation.getCurrentPosition(done, done, {
+        timeout: timeoutMs,
+        maximumAge: 300000,
+        enableHighAccuracy: false,
+      });
+    }
+  );
+  let latitude: number;
+  let longitude: number;
+  let approximate = false;
+  let approxCity: string | null = null;
+  if ('coords' in fix) {
+    latitude = fix.coords.latitude;
+    longitude = fix.coords.longitude;
+  } else {
+    // A refusal is respected. A device that granted access but produced no fix
+    // (Location Services off for the browser, no Wi-Fi to locate by) falls back
+    // to the approximate place of the connection, which the site's own
+    // Cloudflare edge already knows.
+    if (fix.code === 1) return { ok: false as const, reason: 'denied' as const };
+    const near = await approximateLocation();
+    if (!near) {
+      const reason = fix.code === 3 ? 'timeout' : 'unavailable';
+      return { ok: false as const, reason: reason as 'timeout' | 'unavailable' };
+    }
+    ({ latitude, longitude } = near);
+    approxCity = near.city;
+    approximate = true;
+  }
 
   const counties = await loadCounties(url);
   if (!counties) return { ok: false as const, reason: 'lookup-unavailable' as const };
 
-  const hit = countyForPoint(position.coords.latitude, position.coords.longitude, counties);
+  const hit = countyForPoint(latitude, longitude, counties);
   if (!hit) return { ok: false as const, reason: 'outside-bay-area' as const };
 
   // Only worth asking once we know the point is inside the Bay Area.
-  const city = await reverseCity(
-    position.coords.latitude,
-    position.coords.longitude,
-    Math.min(timeoutMs, 4000)
-  );
+  const city = approximate
+    ? approxCity
+    : await reverseCity(latitude, longitude, Math.min(timeoutMs, 4000));
 
-  return { ok: true as const, county: hit, city };
+  return { ok: true as const, county: hit, city, approximate };
 }

@@ -516,6 +516,6 @@ test.describe('Zero Results Handling', () => {
     });
 
     // And the user has to be told, rather than just shown a blank page.
-    await expect(page.locator('#results-count')).toContainText('0 programs found');
+    await expect(page.locator('#results-count')).toContainText('0 programs');
   });
 });

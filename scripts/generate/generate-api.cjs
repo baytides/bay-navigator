@@ -447,6 +447,19 @@ function generateSearchIndex(programs) {
     area: Array.isArray(program.areas) ? program.areas.join(', ') : program.areas || '',
     keywords: program.keywords || '',
     city: program.city || '',
+    // What the program offers, as plain words. Most listings name their actual
+    // services only here ("on-site medical and dental care"), so a search for
+    // "dental" could not find them while this text stayed out of the index.
+    services: [
+      program.subcategory,
+      program.fullDescription !== program.description ? program.fullDescription : '',
+      (program.whatTheyOffer || '').replace(/^\s*[-*\d.]+\s*/gm, ''),
+      (program.lifeEvents || []).join(' ').replace(/-/g, ' '),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim(),
     // Faceting fields. `counties` was previously absent from the index, so the
     // client-side path could not filter by county at all — "food alameda
     // county" was matched as free text and returned SF results first.

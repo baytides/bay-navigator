@@ -35,6 +35,8 @@ export interface ProgramLike {
   counties?: string[] | null;
   groups?: string[] | null;
   city?: string | null;
+  /** What the program offers, its subcategory, and the life events it serves. */
+  services?: string | null;
 }
 
 export interface SearchConfig {
@@ -59,9 +61,18 @@ export interface SearchResult<T extends ProgramLike> {
   total: number;
   /** best_bets entries pointing at programs that no longer exist. */
   deadBets: string[];
+  /** Stemmed query terms each result matched, for highlighting. */
+  matched: Record<string, string[]>;
 }
 
-export const FIELD_BOOST = { name: 4, keywords: 2.5, category: 2, description: 1, area: 1 };
+export const FIELD_BOOST = {
+  name: 4,
+  keywords: 2.5,
+  category: 2,
+  description: 1,
+  services: 0.8,
+  area: 1,
+};
 export const FUZZY = 0.2;
 export const MAX_RESULTS = 50;
 
@@ -213,7 +224,7 @@ const OFF_DOMAIN_FACTOR = 0.3;
 const INTENT_BOOST = 2.2;
 const GROUP_BOOST = 1.5;
 
-const STOP = new Set([
+export const STOP = new Set([
   'i',
   'me',
   'my',
@@ -273,14 +284,61 @@ const STOP = new Set([
 ]);
 
 /**
+ * Words that describe the kind of answer rather than the need. They still
+ * rank, but a program does not have to contain them. "help paying rent"
+ * previously required "paying", matched almost nothing, fell to the loose
+ * stage, and ranked Medicare Savings Programs second. "cash assistance"
+ * returned one result for the same reason.
+ */
+const SOFT = new Set([
+  'assistance',
+  'assist',
+  'support',
+  'service',
+  'services',
+  'program',
+  'programs',
+  'resource',
+  'resources',
+  'free',
+  'low',
+  'cost',
+  'cheap',
+  'affordable',
+  'pay',
+  'paying',
+  'afford',
+  'cover',
+  'aid',
+  'options',
+  'info',
+  'information',
+]);
+
+/**
  * "cant pay rent", "can't pay rent" and "CAN NOT PAY RENT" must resolve to one
  * key. This also strips the characters Fuse treated as query operators, where
  * a leading "!" turned a search into a 777-result negation.
  */
+/**
+ * "PG&E" and "AT&T" are single words to the people typing them. The default
+ * tokenizer split "PG&E" into "pg" and "e", so "pge" matched nothing and the
+ * PG&E programs ranked below EV rebates.
+ */
+const AMP_ACRONYM = /\b([a-z]{1,3})\s*&\s*([a-z]{1,3})\b/gi;
+
+export function tokenize(text: string): string[] {
+  return String(text || '')
+    .replace(AMP_ACRONYM, '$1$2')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
 export function normalize(q: string): string {
   return String(q || '')
     .toLowerCase()
     .replace(/[‘’']/g, '')
+    .replace(AMP_ACRONYM, '$1$2')
     .replace(/&/g, ' and ')
     .replace(/\bcan ?not\b/g, 'cant')
     .replace(/[^a-z0-9\s-]/g, ' ')
@@ -346,9 +404,10 @@ function processTerm(term: string): string | null {
 export function buildIndex<T extends ProgramLike>(programs: T[]): MiniSearch {
   const mini = new MiniSearch({
     idField: 'id',
-    fields: ['name', 'keywords', 'description', 'category', 'area'],
+    fields: ['name', 'keywords', 'description', 'category', 'services', 'area'],
     storeFields: ['id'],
     searchOptions: { boost: FIELD_BOOST, prefix: true, fuzzy: FUZZY },
+    tokenize,
     processTerm,
   });
 
@@ -359,6 +418,7 @@ export function buildIndex<T extends ProgramLike>(programs: T[]): MiniSearch {
       keywords: Array.isArray(p.keywords) ? p.keywords.join(' ') : p.keywords || '',
       description: [p.description, p.fullDescription].filter(Boolean).join(' '),
       category: p.category || '',
+      services: p.services || '',
       area: [(p.areas || []).join(' '), p.city || ''].join(' '),
     }))
   );
@@ -445,6 +505,7 @@ export function makeSearcher<T extends ProgramLike>(
       pinned: [],
       total: 0,
       deadBets,
+      matched: {},
     });
     if (!norm) return empty('empty');
 
@@ -492,7 +553,8 @@ export function makeSearcher<T extends ProgramLike>(
       }
     }
     const groups = GROUP_TERMS.filter((g) => g.re.test(norm)).map((g) => g.group);
-    const core = terms.join(' ');
+    const required = terms.filter((t) => !SOFT.has(t));
+    const core = (required.length ? required : terms).join(' ');
 
     // Does ANY document contain all of the user's actual words? Score
     // magnitude cannot answer this: "need a lawyer" scores 20 and is right,
@@ -521,15 +583,25 @@ export function makeSearcher<T extends ProgramLike>(
       { name: 'or-syn', gap: 0.3, o: { combineWith: 'OR' as const, prefix: true, fuzzy: FUZZY } },
     ];
 
-    let hits: Array<{ id: string; score: number }> = [];
+    // Fuzzy matching may fix a typo, but not turn one word into another.
+    // "glasses" was one edit from "classes", so adult schools ranked first.
+    // A fuzzy match must keep the query term's first letter.
+    const queryStems = new Set(
+      (required.length ? required : terms).concat(extra.flatMap((x) => x.split(' '))).map(stem)
+    );
+    const initials = new Set([...queryStems].map((t) => t[0]));
+    type Hit = { id: string; score: number; terms?: string[] };
+    const plausible = (h: Hit) => (h.terms || []).some((t) => initials.has(t[0]));
+
+    let hits: Hit[] = [];
     let stage = 'none';
     let gap = 0.3;
     // The first AND stage that matched anything, even if it was too few to
     // stop on. Those programs contain every word the person typed.
-    let strict: Array<{ id: string; score: number }> = [];
+    let strict: Hit[] = [];
     for (const s of stages) {
       const q = s.name === 'or-syn' ? [...terms, ...extra].join(' ') : core;
-      hits = mini.search(q, { boost: FIELD_BOOST, ...s.o }) as never;
+      hits = (mini.search(q, { boost: FIELD_BOOST, ...s.o }) as never as Hit[]).filter(plausible);
       stage = s.name;
       gap = s.gap;
       if (s.name !== 'or-syn' && !strict.length) strict = hits;
@@ -562,8 +634,8 @@ export function makeSearcher<T extends ProgramLike>(
           combineWith: 'OR',
           prefix: true,
           fuzzy: FUZZY,
-        }) as never as Array<{ id: string; score: number }>
-      ).filter((h) => !seen.has(h.id));
+        }) as never as Hit[]
+      ).filter((h) => !seen.has(h.id) && plausible(h));
       const relTop = related.length ? related[0].score : 1;
       for (const h of related) hits.push({ ...h, score: (h.score / relTop) * top * 0.5 });
     }
@@ -626,6 +698,9 @@ export function makeSearcher<T extends ProgramLike>(
     });
     const rest = kept.map((h) => h.id).filter((id) => !pinned.includes(id));
     const ordered = [...pinned, ...rest].slice(0, limit);
+    const termsById = new Map(hits.map((h) => [h.id, h.terms || []]));
+    const matched: Record<string, string[]> = {};
+    for (const id of ordered) matched[id] = termsById.get(id) || [];
 
     return {
       results: ordered.map((id) => byId.get(id)!).filter(Boolean),
@@ -638,6 +713,7 @@ export function makeSearcher<T extends ProgramLike>(
       pinned,
       total: ordered.length,
       deadBets,
+      matched,
     };
   };
 }
