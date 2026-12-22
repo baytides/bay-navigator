@@ -429,8 +429,10 @@ export function refine(
         (a.t < 0) - (b.t < 0) ||
         b.o.matched - a.o.matched ||
         b.t - a.t ||
-        b.o.text - a.o.text ||
+        // A program in the person's own city beats a regional one that says
+        // the words more often: Novato's senior lunch before a South Bay food bank.
         localRank(b.h, wantArea, wantCity) - localRank(a.h, wantArea, wantCity) ||
+        b.o.text - a.o.text ||
         Math.min(b.o.title, 1) - Math.min(a.o.title, 1) ||
         a.i - b.i
     );

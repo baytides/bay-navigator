@@ -671,3 +671,145 @@
   link: https://benefitscal.com/
   link_text: Apply for CalFresh
   verified_date: '2026-12-21'
+- id: margaret-todd-senior-lunch
+  name: Senior Lunch at Margaret Todd Senior Center (Novato)
+  area: Marin County
+  city: Novato
+  counties: [marin]
+  impact: medium
+  agency: Marin County Health and Human Services
+  groups:
+    - seniors
+  keywords: senior meals, senior lunch, congregate meals, older adults, 60 and older, Margaret Todd Senior Center, Novato, Marin County
+  description: >-
+    Adults 60 and older can eat lunch at the Margaret Todd Senior Center in Novato on Tuesdays and Thursdays through Marin County's nutrition program for older adults. There is no income requirement, and the $3 contribution is voluntary.
+  what_they_offer: |
+    - Hot lunch on Tuesdays and Thursdays
+  how_to_get_it: |
+    1. Reserve ahead by calling 415-473-4636
+    2. Go to 1560 Hill Road, Novato, at 12pm
+  phone: 415-473-4636
+  phones:
+    - label: Margaret Todd Senior Center
+      number: 415-899-8290
+  address: 1560 Hill Road, Novato, CA 94947
+  hours: Lunch Tue and Thu 12pm to 12:30pm
+  cost: $3 suggested contribution, not required
+  benefit: A hot lunch twice a week for adults 60 and older
+  timeframe: Ongoing
+  link: https://www.novato.gov/government/parks-recreation-community-services/margaret-todd-senior-center
+  link_text: Margaret Todd Senior Center
+  source_url: https://hhs.marincounty.gov/services/get-meals-home-or-community-nutrition-programs-older-adults/nutrition-programs-older-adults
+  verified_date: '2026-12-21'
+- id: marin-home-delivered-meals
+  name: Marin County Home-Delivered Meals for Older Adults
+  area: Marin County
+  counties: [marin]
+  impact: high
+  agency: Marin County Health and Human Services
+  groups:
+    - seniors
+    - disability
+  keywords: Meals on Wheels, home-delivered meals, senior meals, homebound, older adults, 60 and older, San Rafael, Novato, Mill Valley, Marin County
+  description: >-
+    Marin County delivers meals to adults 60 and older who are homebound or frail. There is no income requirement, and the $3.50 contribution per meal is voluntary. There may be a waitlist.
+  what_they_offer: |
+    - Meals delivered at home
+  how_to_get_it: |
+    1. Call 415-473-4636 and leave a message
+    2. A social worker calls back within one or two business days
+  phone: 415-473-4636
+  cost: $3.50 suggested contribution per meal, not required
+  benefit: Meals at home for older adults who cannot shop or cook
+  timeframe: Ongoing
+  link: https://hhs.marincounty.gov/services/get-meals-home-or-community-nutrition-programs-older-adults/nutrition-programs-older-adults
+  link_text: Nutrition programs for older adults
+  source_url: https://hhs.marincounty.gov/services/get-meals-home-or-community-nutrition-programs-older-adults/nutrition-programs-older-adults
+  verified_date: '2026-12-21'
+- id: svdp-marin-free-dining-room
+  name: St. Vincent de Paul Free Dining Room (San Rafael)
+  area: Marin County
+  city: San Rafael
+  counties: [marin]
+  impact: high
+  agency: St. Vincent de Paul Society of Marin County
+  groups:
+    - everyone
+    - unhoused
+  keywords: free meals, hot meals, dining room, breakfast, lunch, soup kitchen, St. Vincent de Paul, Vinnies, homeless, San Rafael, Marin County
+  description: >-
+    The St. Vincent de Paul Free Dining Room in San Rafael serves free breakfast and lunch every day of the year to anyone who is hungry. No money, ID, or proof of immigration status is needed.
+  what_they_offer: |
+    - Free breakfast and lunch, every day
+    - Takeout or dining in
+    - A housing help desk at the same address
+  how_to_get_it: |
+    1. Go to 820 B Street, San Rafael
+    2. Breakfast is 7am to 8am, and lunch is 11am to 1pm
+  phone: 415-454-3303
+  address: 820 B Street, San Rafael, CA 94901
+  hours: Every day; breakfast 7am to 8am; lunch 11am to 1pm
+  cost: Free
+  benefit: Two free meals a day, every day of the year
+  timeframe: Ongoing
+  link: https://www.vinnies.org/need-help/hungry/
+  link_text: Free Dining Room
+  source_url: https://www.vinnies.org/need-help/hungry/
+  verified_date: '2026-12-21'
+- id: ritter-center-full-basket
+  name: Ritter Center Full Basket Community Market
+  area: Marin County
+  city: San Rafael
+  counties: [marin]
+  impact: medium
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: free groceries, food pantry, community market, Ritter Center, homeless, San Rafael, Marin County
+  description: >-
+    Ritter Center's Full Basket Community Market lets Marin County residents who are homeless or living in poverty choose free groceries.
+  what_they_offer: |
+    - Free groceries, chosen by you
+  how_to_get_it: |
+    1. Call Client Services at 415-457-8182 to check eligibility and the current market address
+  phone: 415-457-8182
+  hours: Mon and Tue 9am to 12pm and 1pm to 3pm; Wed 9am to 3pm; Fri 9am to 12pm; closed Thu
+  cost: Free
+  benefit: Free groceries for people who are homeless or low income
+  timeframe: Ongoing
+  link: https://rittercenter.org/food-seasonal-programs/full-basket-community-market/
+  link_text: Full Basket Community Market
+  source_url: https://rittercenter.org/food-seasonal-programs/full-basket-community-market/
+  verified_date: '2026-12-21'
+- id: santa-clara-county-wic
+  name: Santa Clara County WIC
+  also_categories: [health]
+  area: Santa Clara County
+  counties: [santa-clara]
+  impact: high
+  agency: County of Santa Clara Public Health Department
+  groups:
+    - pregnant
+    - families
+    - income-eligible
+    - immigrants
+  keywords: WIC, Women Infants and Children, baby formula, breastfeeding, nutrition, pregnant, infants, toddlers, healthy food, San Jose, Sunnyvale, Milpitas, Gilroy, Santa Clara County
+  description: >-
+    The County of Santa Clara WIC program gives healthy food, nutrition help, and breastfeeding support to income-eligible pregnant people, new parents, infants, and children under 5. Immigration status does not affect eligibility.
+  what_they_offer: |
+    - Monthly benefits for healthy food
+    - Nutrition education and breastfeeding support
+  how_to_get_it: |
+    1. Call 408-792-5101 or text 888-413-2698, Mon to Fri 8am to 5pm
+    2. Bring ID for you and each child, proof of address, proof of income (a Medi-Cal card counts), and proof of pregnancy if you are pregnant
+    3. Offices include 500 Tully Rd and 1993 McKee Rd in San Jose, Sunnyvale, Milpitas, and Gilroy; the county is merging offices, so confirm the address when you call
+  phone: 408-792-5101
+  hours: Mon to Fri 8am to 5pm
+  cost: Free
+  benefit: Healthy food and support for pregnant people and young children
+  timeframe: Ongoing
+  link: https://publichealth.santaclaracounty.gov/programs-and-services/apply-receive-nutrition-information-breastfeeding-support-and-healthy-foods
+  link_text: Apply for WIC
+  source_url: https://publichealth.santaclaracounty.gov/programs-and-services/apply-receive-nutrition-information-breastfeeding-support-and-healthy-foods
+  verified_date: '2026-12-21'

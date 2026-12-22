@@ -905,3 +905,150 @@
   link: https://centerforce.org/
   link_text: Get Help
   verified_date: '2025-12-30'
+- id: alameda-public-defender-clean-slate
+  name: Alameda County Public Defender Clean Slate Program
+  area: Alameda County
+  counties: [alameda]
+  impact: high
+  groups:
+    - reentry
+    - income-eligible
+  keywords: clean slate, expungement, clean my record, criminal record, dismissal, record clearance, felony reduction, Prop 47, Prop 64, certificate of rehabilitation, early termination of probation, Oakland, Berkeley, Hayward, Alameda County
+  description: >-
+    The Alameda County Public Defender's Clean Slate Program helps people with Alameda County convictions clear or reduce their records. Most dismissals require that you have no pending cases and are not on probation or parole.
+  what_they_offer: |
+    - Conviction dismissals (expungement)
+    - Felony reductions and Prop 47 and Prop 64 relief
+    - Early termination of probation
+    - Certificates of rehabilitation
+    - Relief for survivors of trafficking
+  how_to_get_it: |
+    1. Come to a monthly walk-in clinic at 545 4th Street, Oakland; clinics start at 9am, and intake stops at 11am
+    2. Check the program page for the next clinic date
+    3. Or call 510-268-7400 and choose the Clean Slate option
+    4. Bring a letter to the court about the positive changes in your life
+  phone: 510-268-7400
+  phones:
+    - label: Public Defender main office
+      number: 510-272-6600
+  address: 545 4th Street, Oakland, CA
+  hours: Monthly walk-in clinics, 9am to 11am intake
+  cost: Free
+  benefit: Free help clearing an Alameda County record
+  timeframe: Monthly clinics
+  link: https://publicdefender.acgov.org/CleanSlate.page
+  link_text: Clean Slate
+  source_url: https://publicdefender.acgov.org/CleanSlate.page
+  verified_date: '2026-12-21'
+- id: alas-half-moon-bay
+  name: ALAS (Ayudando Latinos a Soñar)
+  also_categories: [community]
+  area: San Mateo County
+  city: Half Moon Bay
+  counties: [san-mateo]
+  impact: medium
+  groups:
+    - immigrants
+    - families
+  keywords: ALAS, immigration, undocumented, immigrant, farmworkers, Latino, free immigration consultation, Spanish, Half Moon Bay, Coastside, San Mateo County
+  description: >-
+    ALAS serves the Latino and farmworker community on the San Mateo County coast. The county's immigrant resource guide lists free immigration legal consultations at ALAS.
+  what_they_offer: |
+    - Free immigration legal consultations
+    - Community support for Latino and farmworker families
+  how_to_get_it: |
+    1. Call 650-560-8947 or email alas@alasdreams.com
+    2. The office is at 507 Purissima Street, Half Moon Bay
+  phone: 650-560-8947
+  email: alas@alasdreams.com
+  address: 507 Purissima Street, Half Moon Bay, CA 94019
+  cost: Free
+  benefit: Free immigration consultations on the coast
+  timeframe: Ongoing
+  link: https://www.alasdreams.com
+  link_text: ALAS
+  source_url: https://smcgov.org/media/153957/download?inline=
+  verified_date: '2026-12-21'
+- id: siren-immigration-legal
+  name: SIREN Immigration Legal Services (San Jose)
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: high
+  groups:
+    - immigrants
+    - income-eligible
+  keywords: SIREN, immigration lawyer, immigration legal help, free consultation, undocumented, immigrant, refugee, DACA, citizenship, San Jose, Santa Clara County
+  description: >-
+    SIREN gives low-income immigrants and refugees free immigration legal consultations at its South Bay office in San Jose. Services are by appointment only.
+  what_they_offer: |
+    - Free immigration legal consultations
+    - Help with immigration applications
+  how_to_get_it: |
+    1. Call 408-453-3003 to book a consultation; there are no walk-ins
+    2. Phone intake is Mon to Thu 9am to 5pm and Fri 9am to 12pm
+  phone: 408-453-3003
+  email: info@sirenimmigrantrights.org
+  address: 1769 Park Ave, Suite 200, San Jose, CA 95126
+  hours: Mon to Thu 9am to 5pm; phone intake Fri 9am to 12pm
+  cost: Free
+  benefit: Free immigration legal consultations
+  timeframe: Ongoing
+  link: https://sirenimmigrantrights.org/legal
+  link_text: Legal services
+  source_url: https://sirenimmigrantrights.org/legal
+  verified_date: '2026-12-21'
+- id: catholic-charities-scc-immigration
+  name: Catholic Charities of Santa Clara County Immigration Legal Services
+  area: Santa Clara County
+  counties: [santa-clara]
+  impact: medium
+  groups:
+    - immigrants
+    - income-eligible
+  keywords: immigration lawyer, immigration legal services, low cost, green card, citizenship, DACA, VAWA, U visa, family petition, Catholic Charities, San Jose, Gilroy, Morgan Hill, Santa Clara County
+  description: >-
+    Catholic Charities of Santa Clara County is a DOJ-recognized agency that helps low- and moderate-income residents with green cards, citizenship, family petitions, DACA, VAWA, and U visas. A consultation costs $50.
+  what_they_offer: |
+    - Help with green cards, citizenship, and family petitions
+    - DACA, VAWA, and U visa applications
+  how_to_get_it: |
+    1. Call 408-468-0100 and ask to join the consultation list
+    2. Gilroy, San Martin, and Morgan Hill residents can call 408-842-4808
+    3. You may be asked for last year's tax return and proof of income
+  phone: 408-468-0100
+  phones:
+    - label: Gilroy office
+      number: 408-842-4808
+  address: 2625 Zanker Road, Suite 201, San Jose, CA 95134
+  hours: Mon to Fri 9am to 5pm
+  cost: $50 consultation
+  benefit: Low-cost immigration legal help from a DOJ-recognized agency
+  timeframe: Ongoing
+  link: https://www.ccscc.org/immigration-legal-services
+  link_text: Immigration Legal Services
+  source_url: https://www.ccscc.org/immigration-legal-services
+  verified_date: '2026-12-21'
+- id: santa-clara-oir-legal-directory
+  name: Santa Clara County Immigration Legal Services Directory
+  area: Santa Clara County
+  counties: [santa-clara]
+  impact: medium
+  agency: County of Santa Clara Office of Immigrant Relations
+  groups:
+    - immigrants
+  keywords: immigration legal services, immigration lawyer, free consultation, asylum, DACA, removal defense, TPS, U visa, T visa, Office of Immigrant Relations, Law Foundation of Silicon Valley, Pars Equality Center, Asian Law Alliance, San Jose, Santa Clara County
+  description: >-
+    The County of Santa Clara Office of Immigrant Relations keeps a list of vetted free and low-cost immigration legal providers, sorted by need, such as asylum, DACA, removal defense, and green cards. The office does not give legal help itself.
+  what_they_offer: |
+    - A county list of immigration legal providers by type of case
+  how_to_get_it: |
+    1. Open the directory and choose your type of case
+    2. Providers listed for free consultations include Law Foundation of Silicon Valley (408-293-4790), Pars Equality Center (408-261-6405), and Asian Law Alliance (408-287-9710)
+  cost: Free directory
+  benefit: Find a vetted immigration legal provider for your case
+  timeframe: Ongoing
+  link: https://desj.santaclaracounty.gov/oir/legal-services
+  link_text: Immigration legal services
+  source_url: https://desj.santaclaracounty.gov/oir/legal-services/consultations
+  verified_date: '2026-12-21'

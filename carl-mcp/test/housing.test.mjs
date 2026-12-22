@@ -381,3 +381,86 @@ test('live: get_resource text has no trailing keyword list', async () => {
     readableBody(row).slice(-120)
   );
 });
+
+// ------------------------------------------------- second audit pass
+
+test('chapter boilerplate sinks in a law search unless definitions are asked for', () => {
+  const law = (title) => ({ type: 'muni_code', title, meta: {} });
+  for (const t of [
+    'Sec. 27.1. - PURPOSE:',
+    'Sec. 27.3. - SPECIFIC DEFINITIONS:',
+    '12.04.010 - Title.',
+  ]) {
+    assert.equal(intentRank(law(t), 'shelter rules', { lawScoped: true }), -1, t);
+  }
+  assert.equal(
+    intentRank(law('7.20.020 - Shelter and shelter maintenance requirements.'), 'shelter rules', {
+      lawScoped: true,
+    }),
+    0
+  );
+  assert.equal(
+    intentRank(law('Sec. 27.3. - SPECIFIC DEFINITIONS:'), 'definition of shelter', {
+      lawScoped: true,
+    }),
+    0
+  );
+});
+
+test('basic-needs words name a topic, and utility programs sink on them', () => {
+  assert.deepEqual(queryTopics('showers'), ['basics']);
+  assert.deepEqual(queryTopics('laundry'), ['basics']);
+  const battery = {
+    type: 'program',
+    category: 'utilities',
+    title: 'Battery Storage Rebate',
+    meta: {},
+  };
+  const dropIn = { type: 'program', category: 'community', title: 'Drop-In Center', meta: {} };
+  assert.equal(intentRank(battery, 'storage for belongings'), -1);
+  assert.equal(intentRank(dropIn, 'storage for belongings'), 1);
+  assert.equal(intentRank(battery, 'battery storage electric bill'), 1);
+});
+
+test('safe parking is a housing question', () => {
+  assert.ok(isHousingQuery('safe parking'));
+});
+
+test('a program only for youth ranks after general ones unless youth is named', () => {
+  const youth = {
+    type: 'program',
+    category: 'housing',
+    title: 'Youth Shelter',
+    meta: { groups: ['youth', 'unhoused'] },
+  };
+  const general = {
+    type: 'program',
+    category: 'housing',
+    title: 'Access Point',
+    meta: { groups: ['unhoused', 'income-eligible'] },
+  };
+  assert.ok(intentRank(general, 'I am homeless') > intentRank(youth, 'I am homeless'));
+  assert.equal(intentRank(youth, 'youth shelter'), 1);
+  assert.equal(intentRank(youth, 'shelter for teens'), 1);
+});
+
+test('detox keeps its own word when rewritten', () => {
+  assert.match(rewriteQuery('detox'), /^detox substance use treatment$/);
+});
+
+test('live: new county shelter entries open shelter searches outside San Mateo', async () => {
+  const cases = [
+    ['shelter', 'San Jose', 'santa-clara-here4you'],
+    ['emergency shelter', 'Santa Rosa', 'sam-jones-hall-shelter'],
+    ['homeless families', 'Vallejo', 'resource-connect-solano'],
+    ['safe parking', 'Mountain View', 'mountain-view-safe-parking'],
+    ['warming center', 'San Jose', 'san-jose-overnight-warming-locations'],
+    ['youth shelter', 'San Francisco', 'huckleberry-house'],
+  ];
+  for (const [q, area, id] of cases) {
+    const ids = (await search(q, { area, limit: 3 })).map((h) => h.id);
+    if (!ids.length) continue; // production data predates these entries
+    if (!(await getById(id))) continue;
+    assert.ok(ids.includes(id), `${q} @ ${area}: ${ids.join(', ')}`);
+  }
+});

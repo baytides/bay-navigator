@@ -21,7 +21,7 @@ export const TOPICS = [
   {
     name: 'housing',
     words:
-      /^(shelters?|homeless(ness)?|unhoused|unsheltered|rent|rents|rental|evict(ed|ion|ions)?|housing|tenants?|motel|encampment|landlord|apartment|warming)$/,
+      /^(shelters?|homeless(ness)?|unhoused|unsheltered|rent|rents|rental|evict(ed|ion|ions)?|housing|tenants?|motel|encampment|landlord|apartment|warming|parking)$/,
     categories: ['housing'],
   },
   {
@@ -65,7 +65,7 @@ export const TOPICS = [
   {
     name: 'childcare',
     words: /^(childcare|daycare|preschool|diapers?|infant|infants|baby|babies)$/,
-    categories: ['education', 'food', 'health'],
+    categories: ['education', 'food', 'health', 'community'],
   },
   {
     name: 'money',
@@ -76,6 +76,13 @@ export const TOPICS = [
     name: 'documents',
     words: /^(id|ids|identification|license|birth|certificate|documents?|passport)$/,
     categories: ['transportation', 'legal', 'benefits-offices'],
+  },
+  {
+    // Day-to-day needs of people without a home: drop-in centers answer these.
+    name: 'basics',
+    words:
+      /^(showers?|laundry|hygiene|restrooms?|bathrooms?|toilets?|charging|charger|charge|storage|lockers?|mail|belongings)$/,
+    categories: ['community', 'housing'],
   },
   {
     name: 'safety',
@@ -118,6 +125,36 @@ const OFF_TOPIC_FOR_HOUSING = [
 ];
 
 /**
+ * On a basic-needs query, utility programs sink: "storage for belongings"
+ * matched battery storage rebates, which share only the word.
+ */
+const OFF_TOPIC_FOR_BASICS = [
+  { category: 'utilities', unless: TOPICS.find((t) => t.name === 'utilities').words },
+];
+
+/**
+ * Ordinance sections that only frame a chapter: its purpose, its definitions,
+ * its title. They contain every word of the chapter's subject and answer
+ * nothing, so they sink unless the person asks what a term means.
+ */
+const BOILERPLATE_TITLE =
+  /^\s*(sec(tion)?\.?\s*)?[\d.\-a-z]*\s*[-:.]?\s*(purpose|intent|findings|(specific\s+|general\s+)?definitions|technical\s+terminology|(short\s+)?title|scope|applicability|severability|authority)\b/i;
+const DEFINITION_WORDS = /^(definitions?|defined|define|means?|meaning|purpose|intent)$/;
+
+/**
+ * Populations some programs serve exclusively, and the words that name them.
+ * Used only to order on-topic results; nothing is filtered out.
+ */
+const POPULATIONS = [
+  ['youth', /^(youth|young|teens?|teenagers?|kids?|minors?|children|child|tay|students?)$/],
+  ['veterans', /^(veterans?|vets?|military)$/],
+  ['seniors', /^(seniors?|senior|elders?|elderly|older|aging|retirees?|homebound)$/],
+];
+
+/** Groups that mean a program is open to the public at large. */
+const GENERAL_GROUPS = ['everyone', 'income-eligible', 'families'];
+
+/**
  * Words that mean the person is asking about a rule. Without one of these,
  * ordinance and state-law sections rank after programs in search_resources:
  * "help paying rent" in Daly City should not open with an ordinance's
@@ -135,7 +172,7 @@ const LAW_WORDS =
 const REWRITES = [
   [/\bclean(ing)?\s+(up\s+)?((my|a|your)\s+)?(criminal\s+)?record\b/gi, 'expungement'],
   [/\bcriminal\s+record\b/gi, 'expungement'],
-  [/\b(detox|rehab)\b/gi, 'substance use treatment'],
+  [/\b(detox|rehab)\b/gi, '$1 substance use treatment'],
   [/\bliving\s+in\s+(my|a)\s+(car|van|rv|vehicle)\b/gi, 'safe parking homeless'],
   [/\bnowhere\s+to\s+(sleep|stay|go)\b/gi, 'shelter homeless'],
   [/\bkicked\s+out\b/gi, 'eviction homeless'],
@@ -230,6 +267,13 @@ export function inCategory(row, category) {
 export function intentRank(row, query, { lawScoped = false } = {}) {
   const isLaw = row?.type === 'muni_code' || row?.type === 'ca_code';
   if (isLaw && !lawScoped && !isLawQuery(query)) return -1;
+  if (
+    isLaw &&
+    BOILERPLATE_TITLE.test(String(row?.title || '')) &&
+    !tokens(query).some((w) => wordIs(DEFINITION_WORDS, w))
+  ) {
+    return -1;
+  }
   const topics = queryTopics(query);
   if (topics.length === 0) return 0;
 
@@ -248,8 +292,22 @@ export function intentRank(row, query, { lawScoped = false } = {}) {
       if (cats.includes(category) && !named(unless)) return -1;
     }
   }
+  if (topics.includes('basics') && !topics.includes('utilities')) {
+    for (const { category, unless } of OFF_TOPIC_FOR_BASICS) {
+      if (cats.includes(category) && !named(unless)) return -1;
+    }
+  }
   const wanted = new Set(
     TOPICS.filter((x) => topics.includes(x.name)).flatMap((x) => x.categories)
   );
-  return cats.some((c) => wanted.has(c)) ? 1 : 0;
+  if (!cats.some((c) => wanted.has(c))) return 0;
+  // A program only for one population ranks after the general ones unless the
+  // person names that population: "I am homeless" in Hayward opens with the
+  // county's access points, not a shelter for ages 18 to 24.
+  const groups = Array.isArray(row?.meta?.groups) ? row.meta.groups : [];
+  const general = groups.some((g) => GENERAL_GROUPS.includes(g));
+  for (const [group, re] of POPULATIONS) {
+    if (!general && groups.includes(group) && !named(re)) return 0.5;
+  }
+  return 1;
 }
