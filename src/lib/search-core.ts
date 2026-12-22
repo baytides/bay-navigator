@@ -224,7 +224,7 @@ const OFF_DOMAIN_FACTOR = 0.3;
 const INTENT_BOOST = 2.2;
 const GROUP_BOOST = 1.5;
 
-const STOP = new Set([
+export const STOP = new Set([
   'i',
   'me',
   'my',

@@ -15,6 +15,7 @@
 import { getSearcher } from '@/lib/search-client';
 import { resolveLocationInput } from '@/lib/location';
 import { stem, tokenize, type SearchConfig } from '@/lib/search-core';
+import { CRISIS_QUERY, mergeCrisisResults } from '@/lib/crisis-search';
 
 declare global {
   interface Window {
@@ -254,22 +255,24 @@ async function render({ focusHeading = false } = {}) {
     heading.textContent = 'Searching';
     const searcher = await getSearcher('/data/search-index.json', searchConfig, cityToCounty);
     if (id !== runId) return;
-    // Crisis wording ("i want to kill myself") shares no words with the
-    // programs that answer it, so it matched a grist mill and a national
-    // monument under the 988 banner. Search for the answer instead.
+    // A flagged search keeps the person's own need and adds crisis lines. See
+    // src/lib/crisis-search.ts for why neither search alone is enough.
     const crisisType = window.SearchCrisis?.checkForCrisis(state.q) || null;
-    const query =
-      crisisType === 'mental-health'
-        ? 'suicide crisis'
-        : crisisType === 'emergency'
-          ? 'crisis line'
-          : state.q;
-    const out = searcher(query, {
-      limit: cards.length,
-      county: county !== 'all' ? county : undefined,
-    });
-    ranked = out.results.map((r) => r.id).filter((x) => byId.has(x));
+    const opts = { limit: cards.length, county: county !== 'all' ? county : undefined };
+    const out = searcher(state.q, opts);
+    let ids = out.results.map((r) => r.id);
     matched = out.matched;
+    if (crisisType) {
+      const help = searcher(CRISIS_QUERY[crisisType], opts);
+      ids = mergeCrisisResults(
+        state.q,
+        crisisType,
+        { ids, matched: out.matched },
+        help.results.map((r) => r.id)
+      );
+      matched = { ...help.matched, ...out.matched };
+    }
+    ranked = ids.filter((x) => byId.has(x));
     lowConfidence = !crisisType && out.lowConfidence && ranked.length > 0;
     if (county === 'all' && out.counties.length === 1) queryCounty = out.counties[0];
     if (state.sort === 'alpha') {
