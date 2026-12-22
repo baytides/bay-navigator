@@ -99,6 +99,10 @@ const CALLS = [
   ['list_filters', {}],
   ['transit_directions', { destination: 'SFO', origin: 'Oakland' }],
   ['get_emergency_help', {}],
+  ['get_emergency_help', { area: 'Daly City' }],
+  ['get_emergency_help', { area: 'Fresno' }],
+  ['search_resources', { query: 'I need a shelter tonight', area: 'Redwood City' }],
+  ['get_resource', { id: 'haven-family-house' }],
 ];
 
 for (const [name, args] of CALLS) {

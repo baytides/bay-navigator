@@ -421,17 +421,18 @@
     - Case management services
     - Connection to healthcare, benefits, and other services
   how_to_get_it: |
-    1. Each county runs its own Coordinated Entry system with its own access points
-    2. In many counties, call 2-1-1 to find your local access point
-    3. In San Francisco, call 3-1-1 or visit an HSH Access Point; in Santa Clara County, contact an access point such as the HomeFirst Homeless Helpline (408-510-7600)
-    4. Complete the coordinated entry assessment
-    5. Get matched with available housing resources and work with a case manager
+    1. Each county runs its own Coordinated Entry system; contact the access point for your county
+    2. Alameda: a Housing Resource Center (Oakland 510-658-9480); Contra Costa: dial 2-1-1 or a CARE Center; Marin: 415-473-4663 (families 415-457-2115)
+    3. Napa: Abode Services 707-271-7818; San Francisco: an HSH Access Point or 311; San Mateo: the Core Service Agency for your city
+    4. Santa Clara: Here4You 408-385-2400; Solano: Resource Connect Solano 707-346-5870; Sonoma: the Coordinated Entry help line 866-542-5480
+    5. Complete the assessment, then work with a case manager on the housing you are matched to
   phone: '211'
   benefit: Centralized access to homeless services, shelter, and housing resources
   timeframe: Ongoing
-  link: https://211bayarea.org/
-  link_text: Call 2-1-1
-  verified_date: '2026-09-14'
+  link: https://www.hud.gov/program_offices/comm_planning/coc
+  link_text: About Continuums of Care
+  source_url: https://www.hud.gov/program_offices/comm_planning/coc
+  verified_date: '2026-12-21'
 - id: sf-hsh-housing
   name: SF HSH - Housing & Shelter Services
   area: San Francisco
@@ -621,3 +622,908 @@
   verified_date: '2026-12-21'
   latitude: 37.7837957
   longitude: -122.4227932
+
+# San Mateo County Core Service Agencies. The county funds eight agencies that
+# give emergency rent and utility help, food, and shelter referrals, and that
+# serve as the access points to the county's Coordinated Entry System. Each one
+# serves specific cities. Sources: the county's Core Service Agencies page and
+# flyer (https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance,
+# flyer revised 2025-07-23) and each agency's own site. Where the county and the
+# agency list different hours, the agency's own page is used.
+- id: coastside-hope
+  name: Coastside Hope
+  also_categories: [community, food, legal]
+  area: San Mateo County
+  city: Half Moon Bay
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+    - seniors
+    - immigrants
+  keywords: Coastside Hope, Core Service Agency, shelter, rent help, homeless, emergency shelter referral, rental assistance, utility assistance, food pantry, Half Moon Bay, El Granada, Montara, Moss Beach, coastside, coordinated entry, immigration, undocumented, immigrant, citizenship classes, DOJ accredited
+  description: >-
+    Coastside Hope is the San Mateo County Core Service Agency for the coast north of Pescadero. It serves Half Moon Bay, El Granada, Montara, and Moss Beach with emergency rent and utility help, shelter referrals, food, and case management.
+  what_they_offer: |
+    - DOJ-accredited immigration help, help with forms, and free citizenship classes in English and Spanish
+    - Emergency financial help with rent and utilities
+    - Emergency shelter referrals and housing applications
+    - Food pantry, Senior Brown Bag, and hygiene supplies
+    - Crisis and case management
+    - Medi-Cal, Covered California, and CalFresh sign-ups
+    - Immigration support and citizenship classes
+    - Free tax preparation and Go Card transit help
+  how_to_get_it: |
+    1. Call 650-726-9071 or visit 248 Main Street, Suite 200, Half Moon Bay
+    2. Live in Half Moon Bay, El Granada, Montara, or Moss Beach
+    3. Meet with a case manager about rent, utilities, shelter, or food
+  phone: 650-726-9071
+  email: assistance@coastsidehope.org
+  address: 248 Main Street, Suite 200, Half Moon Bay, CA 94019
+  hours: Mon, Tue, Thu, and Fri 8:30am to 5pm; Wed 1pm to 5pm; closed for lunch 12pm to 1pm
+  cost: Free
+  benefit: Emergency rent and utility help, shelter referrals, and food for Half Moon Bay, El Granada, Montara, and Moss Beach
+  timeframe: Ongoing
+  link: https://coastsidehope.org/our-services/
+  link_text: Our Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: daly-city-partnership
+  name: Daly City Partnership
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Daly City
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+    - seniors
+  keywords: Daly City Partnership, Daly City Community Service Center, Core Service Agency, shelter, rent help, homeless, shelter referral, rental assistance, security deposit, utility assistance, food, Daly City, Colma, Broadmoor, coordinated entry
+  description: >-
+    Daly City Partnership is the San Mateo County Core Service Agency for Daly City, Colma, and Broadmoor. It gives emergency help with rent, utilities, and security deposits to residents of those communities, and shelter referrals and housing navigation to anyone in San Mateo County.
+  what_they_offer: |
+    - Emergency financial help with rent, utilities, security deposits, and car repairs (Daly City, Colma, and Broadmoor residents)
+    - Shelter referrals and housing navigation for any San Mateo County resident, with no documents needed to start
+    - Case management
+    - Walk-up groceries, a drop-in pantry, and home delivery for homebound seniors
+    - Clothing, household goods, and a diaper club
+    - Counseling and mental health support
+  how_to_get_it: |
+    1. For a shelter referral, walk in to 350 90th Street, Daly City, Monday through Friday, 9am to 5pm
+    2. For rent or utility help, pick up an application at 350 90th Street
+    3. Call 650-301-3300 with questions
+  phone: 650-301-3300
+  address: 350 90th Street, Daly City, CA
+  hours: Mon to Fri 9am to 5pm; walk-up food Mon to Wed 10:30am to 2pm; drop-in pantry at 725 Price Street Mon to Fri 11:30am to 1:30pm
+  cost: Free
+  benefit: Shelter referrals for anyone in San Mateo County, and emergency rent and utility help for Daly City, Colma, and Broadmoor
+  timeframe: Ongoing
+  link: https://www.dcpartnership.org/get-help/
+  link_text: Get Help
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: fair-oaks-community-center
+  name: Fair Oaks Community Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Redwood City
+  counties: [san-mateo]
+  impact: high
+  agency: City of Redwood City
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Fair Oaks Community Center, Core Service Agency, shelter, rent help, homeless, Homeless Help Desk, shelter referral, utility assistance, food, Redwood City, North Fair Oaks, Atherton, Portola Valley, Woodside, inclement weather shelter, coordinated entry
+  description: >-
+    Fair Oaks Community Center, run by the City of Redwood City, is the San Mateo County Core Service Agency for Redwood City, North Fair Oaks, Atherton, Portola Valley, and Woodside. It offers shelter referrals, a Homeless Help Desk, housing and utility help, food, and crisis support.
+  what_they_offer: |
+    - Shelter referrals and homeless assistance
+    - Homeless Help Desk with food and basic necessities, Monday through Friday, 1:15pm to 2:15pm
+    - Housing and utility assistance
+    - Food and Go Card transit help
+    - Crisis intervention and help applying for public benefits
+    - Information about cold-weather shelters the county opens between November 15 and April 15
+  how_to_get_it: |
+    1. Drop in at 2600 Middlefield Road, Redwood City, during service hours (first come, first served)
+    2. Call 650-780-7500 with questions
+    3. Services are in English and Spanish
+  phone: 650-780-7500
+  address: 2600 Middlefield Road, Redwood City, CA
+  hours: Mon and Wed 8am to 11am and 1pm to 4pm; Tue 8am to 11am; Thu 8am to 11am and 3pm to 4pm; Fri 8am to 11am and 1pm to 4pm; limited services the second Friday of each month
+  cost: Free
+  benefit: Shelter referrals, a daily Homeless Help Desk, and housing and utility help for Redwood City, North Fair Oaks, Atherton, Portola Valley, and Woodside
+  timeframe: Ongoing
+  link: https://www.redwoodcity.org/departments/parks-recreation-and-community-services/human-services
+  link_text: Human Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: pacifica-resource-center
+  name: Pacifica Resource Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Pacifica
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Pacifica Resource Center, Core Service Agency, shelter, rent help, homeless, rental assistance, mortgage assistance, utility assistance, safe parking, showers, food pantry, Pacifica, coordinated entry
+  description: >-
+    Pacifica Resource Center is the San Mateo County Core Service Agency for Pacifica. It helps Pacifica residents with rent, mortgage, and utility costs, shelter and housing, food, and a safe parking program for people living in vehicles.
+  what_they_offer: |
+    - Rent, mortgage, and utility assistance for Pacifica residents
+    - Shelter and housing assistance
+    - Pacifica Safe Parking Program
+    - Food pantry by appointment, and groceries and hot meals for unhoused people
+    - Showers access
+    - Case management, transportation help, and free tax services
+  how_to_get_it: |
+    1. Call 650-738-7470 or email info@pacresourcecenter.org
+    2. Visit 1809 Palmetto Avenue, Pacifica, during open hours
+  phone: 650-738-7470
+  email: info@pacresourcecenter.org
+  address: 1809 Palmetto Avenue, Pacifica, CA 94044
+  hours: Mon, Tue, and Thu 9am to 12:30pm and 1:30pm to 5pm; Wed 9am to 12:30pm and 1:30pm to 7pm; Fri 9am to 1pm; one Saturday a month
+  cost: Free
+  benefit: Rent, utility, shelter, food, and safe parking help for Pacifica residents
+  timeframe: Ongoing
+  link: https://www.pacresourcecenter.org/services/
+  link_text: Services
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: puente-core-services
+  name: Puente de la Costa Sur (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: Pescadero
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Puente de la Costa Sur, Puente, Core Service Agency, shelter, rent help, homeless, financial assistance, food, Pescadero, La Honda, Loma Mar, San Gregorio, South Coast, farmworkers, coordinated entry
+  description: >-
+    Puente de la Costa Sur is the San Mateo County Core Service Agency for the South Coast. It serves Pescadero, La Honda, Loma Mar, and San Gregorio with food and financial assistance, case management, help with public benefits, and bilingual mental health care.
+  what_they_offer: |
+    - Food and financial assistance
+    - Case management and help applying for public benefits
+    - Health coverage enrollment and free tax preparation
+    - Bilingual mental health and wellness services at no cost
+    - Farmworker housing and tenant resources
+  how_to_get_it: |
+    1. Call 650-879-1691 or email outreach@mypuente.org
+    2. Visit the Pescadero office at 620 North Street, or the La Honda office at 8865 La Honda Road, Suite 4
+  phone: 650-879-1691
+  email: outreach@mypuente.org
+  address: 620 North Street, Pescadero, CA 94060
+  hours: Pescadero office Mon to Fri 8am to 5pm; closed for lunch 1pm to 1:30pm
+  cost: Free
+  benefit: Food and financial assistance, case management, and benefits help for Pescadero, La Honda, Loma Mar, and San Gregorio
+  timeframe: Ongoing
+  link: https://mypuente.org/programs/
+  link_text: Programs
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: samaritan-house-core-services
+  name: Samaritan House (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: San Mateo
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Samaritan House, Core Service Agency, shelter, rent help, homeless, coordinated entry, emergency shelter, rental assistance, utility assistance, Safe Harbor, Pacific Emergency Shelter, El Camino House, San Mateo, Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos
+  description: >-
+    Samaritan House is the San Mateo County Core Service Agency for Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos, and San Mateo. It runs the county's Coordinated Entry System for shelter referrals and operates the Safe Harbor, Pacific Emergency Shelter, and El Camino House shelters.
+  what_they_offer: |
+    - Shelter referrals through the countywide Coordinated Entry System
+    - Emergency rent and utility bill assistance to prevent homelessness
+    - Housing placement and stabilization
+    - Food pantry and a free dining room at 225 Tilton Avenue, Monday through Friday, 4:30pm to 5:30pm
+    - Case management and free medical and dental clinics
+  how_to_get_it: |
+    1. For a shelter referral, call 650-347-3648
+    2. For rent or utility help, apply at https://apply.samaritanhousesanmateo.org or call 650-347-3648
+    3. Visit the main office at 4031 Pacific Boulevard, San Mateo, or the Burlingame Annex at 1740 Marco Polo Way, Suite 9 (Monday through Friday, 1pm to 4:30pm)
+  phone: 650-347-3648
+  email: info@samaritanhousesanmateo.org
+  address: 4031 Pacific Boulevard, San Mateo, CA 94403
+  hours: Mon to Fri 9am to 5pm; closed 12pm to 1pm
+  cost: Free
+  benefit: Shelter referrals through Coordinated Entry, and emergency rent and utility help, for Belmont, Burlingame, Foster City, Hillsborough, Millbrae, San Carlos, and San Mateo
+  timeframe: Ongoing
+  link: https://samaritanhousesanmateo.org/service/housing-shelter/
+  link_text: Housing and Shelter
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: samaritan-house-south
+  name: Samaritan House South (Core Service Agency)
+  also_categories: [community, food]
+  area: San Mateo County
+  city: East Palo Alto
+  counties: [san-mateo]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Samaritan House South, Core Service Agency, shelter, rent help, homeless, coordinated entry, rental assistance, utility assistance, East Palo Alto, Menlo Park
+  description: >-
+    Samaritan House South is the San Mateo County Core Service Agency for East Palo Alto and Menlo Park. It offers emergency rent and utility help, shelter referrals through Coordinated Entry, case management, and food.
+  what_they_offer: |
+    - Emergency rent and utility assistance
+    - Shelter referrals through the countywide Coordinated Entry System
+    - Case management
+    - Food
+  how_to_get_it: |
+    1. Call 650-294-4312 or visit 2396 University Avenue, East Palo Alto
+    2. For a shelter referral, call Samaritan House client services at 650-347-3648
+  phone: 650-294-4312
+  address: 2396 University Avenue, East Palo Alto, CA 94303
+  phones:
+    - label: Shelter referrals and client services
+      number: 650-347-3648
+  hours: Mon to Fri 9am to 5pm; closed 12pm to 1pm
+  cost: Free
+  benefit: Emergency rent and utility help and shelter referrals for East Palo Alto and Menlo Park
+  timeframe: Ongoing
+  link: https://samaritanhousesanmateo.org/our-locations/
+  link_text: Locations
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+- id: ymca-community-resource-center
+  name: YMCA Community Resource Center
+  also_categories: [community, food]
+  area: San Mateo County
+  city: South San Francisco
+  counties: [san-mateo]
+  impact: high
+  agency: YMCA of San Francisco
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: YMCA Community Resource Center, Core Service Agency, shelter, rent help, homeless, coordinated entry, emergency rental assistance, utility assistance, food, South San Francisco, San Bruno, Brisbane
+  description: >-
+    The YMCA Community Resource Center is the San Mateo County Core Service Agency for South San Francisco, San Bruno, and Brisbane. It gives emergency rent and utility help, places single adults and families in shelter through Coordinated Entry, and offers food and bilingual case management.
+  what_they_offer: |
+    - Emergency rental and utility assistance
+    - Shelter placement through the Coordinated Entry System for single adults and families
+    - Food programs and distributions
+    - Bilingual case management in English and Spanish
+    - Emergency car repair, diapers, transit benefits, benefits screening, and health plan enrollment
+  how_to_get_it: |
+    1. Call 650-271-3850 for an appointment, or drop in during drop-in hours
+    2. Visit 1486 Huntington Avenue, #100, South San Francisco
+    3. For emergency financial help, ask for an appointment with a case manager
+  phone: 650-271-3850
+  address: 1486 Huntington Avenue, #100, South San Francisco, CA 94080
+  phones:
+    - label: Mental health intake (Spanish, extension 6586)
+      number: 650-877-8642
+    - label: Food program
+      number: 415-812-7998
+  hours: Drop-in Mon 8am to 12pm, Tue and Thu 12pm to 4pm; by appointment Mon 12pm to 4pm, Tue and Thu 8am to 12pm, Wed and Fri 8am to 4pm
+  cost: Free
+  benefit: Emergency rent and utility help and shelter placement for South San Francisco, San Bruno, and Brisbane
+  timeframe: Ongoing
+  link: https://www.ymcasf.org/program/community-resource-center/
+  link_text: Community Resource Center
+  source_url: https://www.smcgov.org/hsa/core-service-agencies-emergency-safety-net-assistance
+  verified_date: '2026-12-21'
+
+# County shelter access points and specialized shelters, added 2026-12-21 from
+# a directory gap audit. Every entry comes from a county, city, or provider page
+# named in source_url. None comes from a 211 directory.
+- id: alameda-county-housing-resource-centers
+  name: Alameda County Housing Resource Centers
+  also_categories: [community]
+  area: Alameda County
+  counties: [alameda]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+  keywords: Housing Resource Center, HRC, coordinated entry, shelter, homeless, unhoused, crisis assessment, BACS, Building Futures, Abode, Oakland, Berkeley, San Leandro, Hayward, Livermore, Alameda County
+  description: >-
+    Housing Resource Centers are Alameda County's walk-in access points to Coordinated Entry. Staff assess people who are homeless or about to lose housing and link them to shelter, problem solving, and housing programs. Each center serves one region of the county.
+  what_they_offer: |
+    - Crisis assessment and entry into Coordinated Entry
+    - Referrals to shelter and other temporary housing
+    - Problem solving to keep or find housing
+    - A separate front door for families with children
+  how_to_get_it: |
+    1. Walk in to the center for your area during its hours
+    2. Oakland: BACS Downtown (629 Oakland Ave, 510-658-9480), BACS West Oakland (912 Peralta St, 510-567-4149), or BACS East Oakland (9628 International Blvd, 510-903-8177)
+    3. North County: BACS, 2809 Telegraph Ave, Berkeley, 510-495-0131
+    4. Mid County: Building Futures, 555 Lewelling Blvd, San Leandro, 510-686-2332, or Abode, 22366 Fuller Ave, Hayward, 510-371-0447
+    5. East County: BACS, 3311 Pacific Ave, Livermore, 510-250-2022
+    6. Families with children: Building Futures Family Front Door, 433 Hegenberger Rd #200, Oakland, 510-808-7410
+    7. When the centers are closed, dial 2-1-1
+  phone: 510-658-9480
+  phones:
+    - label: BACS West Oakland
+      number: 510-567-4149
+    - label: BACS East Oakland
+      number: 510-903-8177
+    - label: BACS North County (Berkeley)
+      number: 510-495-0131
+    - label: Building Futures Mid County (San Leandro)
+      number: 510-686-2332
+    - label: Abode Mid County (Hayward)
+      number: 510-371-0447
+    - label: BACS East County (Livermore)
+      number: 510-250-2022
+    - label: Building Futures Family Front Door
+      number: 510-808-7410
+  hours: BACS centers Mon and Fri 9am to 5pm, Tue to Thu 9am to 6pm (Downtown Oakland, Berkeley, and Livermore also Sat 9am to 5pm); Family Front Door Mon to Thu 9am to 5pm
+  cost: Free
+  benefit: Walk-in entry to shelter and housing help anywhere in Alameda County
+  timeframe: Ongoing
+  link: https://health.alamedacountyca.gov/housing-resource-center-directory/
+  link_text: Housing Resource Center directory
+  source_url: https://health.alamedacountyca.gov/housing-resource-center-directory/
+  verified_date: '2026-12-21'
+- id: covenant-house-oakland
+  name: Covenant House California, Oakland
+  also_categories: [community]
+  area: Alameda County
+  city: Oakland
+  counties: [alameda]
+  impact: high
+  groups:
+    - youth
+    - unhoused
+    - foster-youth
+  keywords: Covenant House, youth shelter, young adult shelter, TAY, transition age youth, homeless youth, trafficking, Safe Haven, Oakland, Berkeley, Hayward, Alameda County
+  description: >-
+    Covenant House California runs a 24-hour crisis shelter in Oakland for young people ages 18 to 24 who are homeless, at risk of homelessness, or leaving trafficking. It serves all of Alameda County and is also a county Housing Resource Center for transition age youth.
+  what_they_offer: |
+    - Crisis shelter open 24 hours a day
+    - Transitional housing and rapid rehousing
+    - Wellness Center drop-in
+    - Housing Resource Center assessment for ages 18 to 24
+  how_to_get_it: |
+    1. Go to 200 Harrison Street, Oakland, or call 510-379-1010, any time
+    2. For a Coordinated Entry assessment, drop in Mon to Thu 12:30pm to 4pm
+    3. In south county, the youth access point is at 27211 Tyrrell Ave, Hayward (510-295-4030, Mon, Thu, and Fri 12:30pm to 4pm)
+  phone: 510-379-1010
+  phones:
+    - label: Hayward youth access point
+      number: 510-295-4030
+  address: 200 Harrison Street, Oakland, CA 94607
+  hours: Shelter 24/7; youth Housing Resource Center Mon to Thu 12:30pm to 4pm
+  cost: Free
+  benefit: Shelter and housing help for ages 18 to 24
+  timeframe: Ongoing
+  link: https://www.covenanthouse.org/homeless-shelters/oakland-california
+  link_text: Covenant House Oakland
+  source_url: https://www.covenanthouse.org/homeless-shelters/oakland-california
+  verified_date: '2026-12-21'
+- id: huckleberry-house
+  name: Huckleberry House Youth Crisis Shelter
+  also_categories: [safety]
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: high
+  groups:
+    - youth
+    - unhoused
+  keywords: Huckleberry House, Huckleberry Youth Programs, youth shelter, teen shelter, runaway, minors, crisis shelter, teen hotline, San Francisco
+  description: >-
+    Huckleberry House is a 24-hour crisis shelter in San Francisco for minors ages 12 to 17. It can also house 18-year-olds who are still in high school or a GED program.
+  what_they_offer: |
+    - Emergency shelter for minors
+    - Crisis intervention and counseling
+    - Family mediation
+    - A 24-hour teen hotline
+  how_to_get_it: |
+    1. Call the teen hotline at 415-621-2929, any time (TTY 1-800-735-2929)
+    2. Or go to 1292 Page Street at Lyon, San Francisco
+  phone: 415-621-2929
+  address: 1292 Page Street, San Francisco, CA 94117
+  hours: 24/7
+  cost: Free
+  benefit: Safe shelter for teens who cannot stay at home
+  timeframe: Ongoing
+  link: https://www.huckleberryyouth.org/crisis-shelter/
+  link_text: Crisis shelter
+  source_url: https://www.huckleberryyouth.org/crisis-shelter/
+  verified_date: '2026-12-21'
+- id: larkin-street-access-point
+  name: Larkin Street Youth Services Access Point
+  also_categories: [community]
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: high
+  groups:
+    - youth
+    - unhoused
+  keywords: Larkin Street, youth shelter, young adult shelter, TAY, transition age youth, access point, coordinated entry, homeless youth, ID help, San Francisco
+  description: >-
+    Larkin Street Youth Services runs San Francisco's Coordinated Entry access point for young people ages 18 to 24 who are homeless or at risk. People ages 25 to 27 who used San Francisco youth services before can also get help.
+  what_they_offer: |
+    - Youth shelter referrals
+    - Housing eligibility assessment and move-in help
+    - Help getting an ID and a Social Security card
+  how_to_get_it: |
+    1. Drop in at 134 Golden Gate Ave, Mon to Fri 10am to 12pm
+    2. Or call 415-673-0911 ext. 456 for an appointment between 1pm and 4pm
+  phone: 415-673-0911
+  email: TayNavigation@Larkinstreetyouth.org
+  address: 134 Golden Gate Ave, San Francisco, CA 94102
+  hours: Mon to Fri 9am to 5pm; drop-in 10am to 12pm; appointments 1pm to 4pm
+  cost: Free
+  benefit: Shelter and housing help for ages 18 to 24
+  timeframe: Ongoing
+  link: https://www.sf.gov/location/larkin-street-youth-services
+  link_text: Larkin Street on SF.gov
+  source_url: https://www.sf.gov/location/larkin-street-youth-services
+  verified_date: '2026-12-21'
+- id: santa-clara-here4you
+  name: Santa Clara County Here4You Shelter Hotline
+  also_categories: [community]
+  area: Santa Clara County
+  counties: [santa-clara]
+  impact: high
+  groups:
+    - unhoused
+    - income-eligible
+    - families
+    - veterans
+  keywords: Here4You, shelter hotline, emergency shelter, homeless, unhoused, coordinated entry, San Jose, Santa Clara, Sunnyvale, Mountain View, Palo Alto, Gilroy, Santa Clara County
+  description: >-
+    Here4You is Santa Clara County's hotline for anyone who needs shelter. Staff look for an open bed and connect callers to shelter, youth programs, and veteran programs across the county.
+  what_they_offer: |
+    - Placement in open shelter beds
+    - Referrals for families, youth, and veterans
+    - Connection to Coordinated Entry
+  how_to_get_it: |
+    1. Call 408-385-2400, seven days a week, 9am to 7pm
+    2. Youth can call the Bill Wilson Center 24-hour crisis line at 408-850-6125
+    3. Veterans can call the HomeFirst veterans shelter at 408-510-7522 (2011 Little Orchard Street, San Jose; check-in at 3:30pm)
+  phone: 408-385-2400
+  phones:
+    - label: Bill Wilson Center youth crisis line (24 hours)
+      number: 408-850-6125
+    - label: HomeFirst veterans shelter
+      number: 408-510-7522
+  hours: 7 days a week, 9am to 7pm
+  cost: Free
+  benefit: One number for shelter anywhere in Santa Clara County
+  timeframe: Ongoing
+  link: https://osh.santaclaracounty.gov/get-assistance/temporary-and-emergency-shelter
+  link_text: Temporary and emergency shelter
+  source_url: https://osh.santaclaracounty.gov/get-assistance/temporary-and-emergency-shelter
+  verified_date: '2026-12-21'
+- id: bill-wilson-center
+  name: Bill Wilson Center Youth Shelter and Drop-In
+  also_categories: [community]
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: high
+  groups:
+    - youth
+    - unhoused
+    - foster-youth
+  keywords: Bill Wilson Center, youth shelter, teen shelter, runaway, homeless youth, drop-in center, crisis line, San Jose, Santa Clara, Santa Clara County
+  description: >-
+    Bill Wilson Center serves young people in Santa Clara County who are homeless or cannot stay at home. It runs youth shelter intake, a drop-in center in San Jose, and a 24-hour crisis line.
+  what_they_offer: |
+    - Youth shelter intake
+    - Drop-in center
+    - 24-hour crisis line
+  how_to_get_it: |
+    1. Call youth intake at 408-243-0222
+    2. Or go to the drop-in center at 693 South 2nd Street, San Jose
+    3. In a crisis, call 408-850-6125, any time
+  phone: 408-243-0222
+  phones:
+    - label: 24-hour crisis line
+      number: 408-850-6125
+  address: 693 South 2nd Street, San Jose, CA
+  cost: Free
+  benefit: Shelter and support for young people in Santa Clara County
+  timeframe: Ongoing
+  link: https://osh.santaclaracounty.gov/shelter-and-housing-support/temporary-and-emergency-shelter/find-shelter-youth
+  link_text: Find shelter for youth
+  source_url: https://osh.santaclaracounty.gov/shelter-and-housing-support/temporary-and-emergency-shelter/find-shelter-youth
+  verified_date: '2026-12-21'
+- id: san-jose-overnight-warming-locations
+  name: San Jose Overnight Warming Locations
+  also_categories: [community]
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: high
+  groups:
+    - unhoused
+  keywords: warming center, warming location, cold weather shelter, winter shelter, overnight shelter, OWL, HomeFirst, pets allowed, San Jose
+  description: >-
+    The City of San Jose and HomeFirst open Overnight Warming Locations every winter night for unhoused residents. For winter 2026 to 2027, the location is Roosevelt Community Center. Pets are allowed, and beds are by referral.
+  what_they_offer: |
+    - A warm place to sleep every night in winter
+    - Pets allowed
+  how_to_get_it: |
+    1. Call 408-539-2105 or email OWLReferrals@HomeFirstServices.org for a referral
+    2. Outreach workers and shelter staff can also refer you
+  phone: 408-539-2105
+  email: OWLReferrals@HomeFirstServices.org
+  hours: Every night from December 1 through the end of April
+  cost: Free
+  benefit: Overnight shelter from the cold, with pets allowed
+  timeframe: December through April
+  link: https://www.sanjoseca.gov/your-government/departments-offices/housing/homelessness-response/homeless-families-individuals
+  link_text: City of San Jose homeless services
+  source_url: https://www.sanjoseca.gov/your-government/departments-offices/housing/homelessness-response/homeless-families-individuals
+  verified_date: '2026-12-21'
+- id: mountain-view-safe-parking
+  name: Mountain View Safe Parking Program
+  also_categories: [community]
+  area: Santa Clara County
+  city: Mountain View
+  counties: [santa-clara]
+  impact: high
+  agency: City of Mountain View
+  groups:
+    - unhoused
+    - families
+    - seniors
+    - disability
+  keywords: safe parking, living in my car, living in a vehicle, RV parking, vehicle dwellers, car camping, MOVE Mountain View, homeless, Mountain View
+  description: >-
+    The City of Mountain View runs free safe parking lots for people who live in their vehicles, operated by MOVE Mountain View. Priority goes to families with students in Mountain View schools, people who live or work in Mountain View, seniors 55 and older, and people with disabilities.
+  what_they_offer: |
+    - A safe, legal place to park overnight, and 24 hours a day at the city lots
+    - Restrooms and case management
+    - Help toward stable housing
+  how_to_get_it: |
+    1. Call MOVE Mountain View at 650-861-0181 or email movemvemail@gmail.com
+    2. Do not drive up to a lot: spaces are by referral only
+  phone: 650-861-0181
+  email: movemvemail@gmail.com
+  hours: City lots open 24 hours; St. Timothy's 7pm to 7am; Lord's Grace 6pm to 8am
+  cost: Free
+  benefit: A safe place to park and sleep in your vehicle
+  timeframe: Ongoing
+  link: https://www.mountainview.gov/our-city/departments/city-manager-s-office/human-services/homelessness/safe-parking
+  link_text: Safe parking
+  source_url: https://www.mountainview.gov/our-city/departments/city-manager-s-office/human-services/homelessness/safe-parking
+  verified_date: '2026-12-21'
+- id: san-jose-safe-parking
+  name: San Jose Supportive Parking for RVs
+  also_categories: [community]
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: medium
+  groups:
+    - unhoused
+  keywords: safe parking, supportive parking, RV parking, living in my RV, vehicle dwellers, homeless, San Jose
+  description: >-
+    The City of San Jose runs two supportive parking sites for people living in RVs, at the Santa Teresa light rail station and on Berryessa Road. Sites offer case management, housing help, and two meals a day. Intake is through the city's outreach teams, not by walk-up.
+  what_they_offer: |
+    - A safe place to park an RV, with one commuter car if space allows
+    - Case management and housing help
+    - Two meals a day
+  how_to_get_it: |
+    1. Ask a city outreach worker for a referral; there is no walk-up or self-referral
+    2. Santa Teresa requires RV registration, insurance, and an operable vehicle; Berryessa does not
+  cost: Free
+  benefit: A safe place to park an RV, with case management
+  timeframe: Ongoing
+  link: https://www.sanjoseca.gov/your-government/departments-offices/housing/homelessness-response/supportive-parking
+  link_text: Supportive parking
+  source_url: https://www.sanjoseca.gov/your-government/departments-offices/housing/homelessness-response/supportive-parking
+  verified_date: '2026-12-21'
+- id: sam-jones-hall-shelter
+  name: Sam Jones Hall Adult Shelter (Catholic Charities)
+  also_categories: [community]
+  area: Sonoma County
+  city: Santa Rosa
+  counties: [sonoma]
+  impact: high
+  agency: Catholic Charities of the Diocese of Santa Rosa
+  groups:
+    - unhoused
+  keywords: Sam Jones Hall, emergency shelter, adult shelter, homeless shelter, Catholic Charities, Caritas Center, Santa Rosa, Sonoma County
+  description: >-
+    Sam Jones Hall is Catholic Charities' emergency shelter for single adults in Santa Rosa. Beds go to people on a first-come, first-served waitlist, and applications are taken in person at the Caritas Center Drop-In.
+  what_they_offer: |
+    - Emergency shelter for single adults
+    - Meals and case management
+  how_to_get_it: |
+    1. Apply in person at the Caritas Center Drop-In, 301 6th Street, Santa Rosa
+    2. Apply Mon to Wed and Fri 6am to 5:30pm, Thu 6am to 12pm, or Sat 8am to 4pm
+    3. Call 707-308-4684 with questions
+  phone: 707-308-4684
+  address: 301 6th Street, Santa Rosa, CA 95401
+  hours: Applications Mon to Wed and Fri 6am to 5:30pm; Thu 6am to 12pm; Sat 8am to 4pm
+  cost: Free
+  benefit: Emergency shelter for single adults in Sonoma County
+  timeframe: Ongoing
+  link: https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help
+  link_text: Sonoma County homelessness services
+  source_url: https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help
+  verified_date: '2026-12-21'
+- id: catholic-charities-family-center-santa-rosa
+  name: Catholic Charities Family Center (Santa Rosa)
+  area: Sonoma County
+  city: Santa Rosa
+  counties: [sonoma]
+  impact: high
+  agency: Catholic Charities of the Diocese of Santa Rosa
+  groups:
+    - unhoused
+    - families
+    - pregnant
+  keywords: family shelter, homeless families, emergency shelter, Catholic Charities, pregnant, Santa Rosa, Sonoma County
+  description: >-
+    The Catholic Charities Family Center is an emergency shelter in Santa Rosa for families with children and for expectant parents in the third trimester.
+  what_they_offer: |
+    - Emergency shelter for families
+    - Case management and help finding housing
+  how_to_get_it: |
+    1. Call 707-542-5426 to apply, any time
+    2. Intake appointments are Mon to Fri 8:30am to 7pm, or on weekends by appointment
+  phone: 707-542-5426
+  hours: Phone applications 24/7; intake Mon to Fri 8:30am to 7pm
+  cost: Free
+  benefit: Emergency shelter for families in Sonoma County
+  timeframe: Ongoing
+  link: https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help
+  link_text: Sonoma County homelessness services
+  source_url: https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help
+  verified_date: '2026-12-21'
+- id: redwood-gospel-mission
+  name: Redwood Gospel Mission and The Rose
+  area: Sonoma County
+  city: Santa Rosa
+  counties: [sonoma]
+  impact: medium
+  groups:
+    - unhoused
+    - families
+  keywords: Redwood Gospel Mission, The Rose, emergency shelter, women and children shelter, faith-based shelter, Santa Rosa, Sonoma County
+  description: >-
+    Redwood Gospel Mission runs a shelter for single adults in Santa Rosa, and The Rose shelters women with children (boys up to age 11). Stays are 30 days. Guests must attend Bible study twice a day and stay free of drugs and alcohol.
+  what_they_offer: |
+    - Emergency shelter for single adults
+    - Shelter for women with children at The Rose
+    - Meals
+  requirements: Twice-daily Bible study and no drugs or alcohol
+  how_to_get_it: |
+    1. Apply at 101 6th Street, Santa Rosa
+    2. Apply Mon to Fri at 11am, or Sat and Sun at 1pm
+    3. Call 707-542-4817 with questions
+  phone: 707-542-4817
+  address: 101 6th Street, Santa Rosa, CA
+  hours: Apply Mon to Fri 11am; Sat and Sun 1pm
+  cost: Free
+  benefit: Shelter for adults and for women with children
+  timeframe: 30-day stays
+  link: https://sonomacounty.gov/health-and-human-services/health-services/divisions/homelessness-services/get-help
+  link_text: Sonoma County homelessness services
+  source_url: https://sonomacounty.gov/Main%20County%20Site/Health%20and%20Human%20Services/Health%20Services/Documents/Homelessness%20Services/Get%20Help/Sonoma%20County%20Emergency%20Shelter%20intake%20information.pdf
+  verified_date: '2026-12-21'
+- id: resource-connect-solano
+  name: Resource Connect Solano
+  also_categories: [community]
+  area: Solano County
+  counties: [solano]
+  impact: high
+  agency: Abode Services
+  groups:
+    - unhoused
+    - families
+    - survivors
+  keywords: Resource Connect Solano, coordinated entry, homeless, shelter, family shelter, Abode, Housing Resource Center, Vallejo, Fairfield, Vacaville, Benicia, Suisun City, Dixon, Rio Vista, Solano County
+  description: >-
+    Resource Connect Solano is Solano County's Coordinated Entry system, run by Abode Services. It helps individuals and families who are homeless or fleeing domestic violence or trafficking get assessed and referred to shelter and housing.
+  what_they_offer: |
+    - Coordinated Entry assessment
+    - Problem solving and referrals to shelter
+    - Street outreach
+  how_to_get_it: |
+    1. Call 707-346-5870 or email rcs@abode.org
+    2. Or walk in to the Abode Housing Resource Center, 1840 Capitol Street, Vallejo, Tue to Thu 8:30am to 2:30pm
+    3. Dialing 2-1-1 also reaches Resource Connect Solano
+  phone: 707-346-5870
+  phones:
+    - label: Abode outreach team
+      number: 707-346-5868
+  email: rcs@abode.org
+  address: 1840 Capitol Street, Vallejo, CA 94590
+  hours: Walk-in Tue to Thu 8:30am to 2:30pm
+  cost: Free
+  benefit: Entry to shelter and housing help anywhere in Solano County
+  timeframe: Ongoing
+  link: https://www.resourceconnectsolano.org
+  link_text: Resource Connect Solano
+  source_url: https://www.solanocounty.gov/homeless-response-system
+  verified_date: '2026-12-21'
+- id: napa-abode-south-napa-shelter
+  name: South Napa Shelter and Day Center (Abode Services)
+  also_categories: [community]
+  area: Napa County
+  city: Napa
+  counties: [napa]
+  impact: high
+  agency: Abode Services
+  groups:
+    - unhoused
+    - families
+  keywords: South Napa Shelter, Abode, emergency shelter, day center, family shelter, motel voucher, homeless, coordinated entry, Napa, American Canyon, Calistoga, St. Helena, Yountville, Napa County
+  description: >-
+    Abode Services runs Napa County's shelters and Coordinated Entry. The South Napa Shelter serves adults 18 and older, and its day center is open to people who are unhoused. Abode also refers families to family shelter.
+  what_they_offer: |
+    - Emergency shelter for adults
+    - Day center services
+    - Referrals to family shelter
+  how_to_get_it: |
+    1. Call Abode Services at 707-271-7818
+    2. Or go to the day center at 100 Hartle Court, Napa, Mon to Sat 8:30am to 3pm
+  phone: 707-271-7818
+  address: 100 Hartle Court, Napa, CA 94559
+  hours: Day center Mon to Sat 8:30am to 3pm
+  cost: Free
+  benefit: Shelter and Coordinated Entry for Napa County
+  timeframe: Ongoing
+  link: https://www.napacounty.gov/272/Homeless-Services
+  link_text: Napa County homeless services
+  source_url: https://www.napacounty.gov/272/Homeless-Services
+  verified_date: '2026-12-21'
+- id: marin-coordinated-entry
+  name: Marin County Coordinated Entry
+  also_categories: [community]
+  area: Marin County
+  counties: [marin]
+  impact: high
+  groups:
+    - unhoused
+    - families
+  keywords: coordinated entry, homeless, shelter, Homeward Bound, family shelter, severe weather shelter, San Rafael, Novato, Mill Valley, Sausalito, Marin City, Marin County
+  description: >-
+    Marin County's Coordinated Entry line connects people who are homeless to shelter and housing. There are separate lines for single adults and for families with children.
+  what_they_offer: |
+    - Coordinated Entry assessment by phone
+    - Referrals to Homeward Bound of Marin shelters
+    - Severe weather shelter information
+  how_to_get_it: |
+    1. Single adults call 415-473-4663
+    2. Families with children call 415-457-2115
+    3. People homeless for less than two weeks can go to the St. Vincent de Paul help desk, 820 B Street, San Rafael (415-454-0366)
+    4. For severe weather shelter, call 415-473-7937
+  phone: 415-473-4663
+  phones:
+    - label: Families with children
+      number: 415-457-2115
+    - label: Homeward Bound of Marin shelter team
+      number: 415-457-9651
+    - label: St. Vincent de Paul help desk
+      number: 415-454-0366
+    - label: Severe weather shelter
+      number: 415-473-7937
+  cost: Free
+  benefit: One line for shelter and housing help in Marin County
+  timeframe: Ongoing
+  link: https://hhs.marincounty.gov/services/access-homelessness-services
+  link_text: Access homelessness services
+  source_url: https://hhs.marincounty.gov/services/access-homelessness-services
+  verified_date: '2026-12-21'
+- id: contra-costa-care-centers
+  name: Contra Costa CARE Centers and Coordinated Entry
+  also_categories: [community]
+  area: Contra Costa County
+  counties: [contra-costa]
+  impact: high
+  groups:
+    - unhoused
+    - families
+    - youth
+  keywords: CARE Center, coordinated entry, CORE outreach, homeless, shelter, Bay Area Rescue Mission, Calli House, GRIP, Trinity Center, Richmond, Walnut Creek, Concord, Antioch, Pittsburg, Contra Costa County
+  description: >-
+    Contra Costa County's Coordinated Entry runs through CARE Centers, CORE mobile outreach, and a phone line reached by dialing 2-1-1. CARE Centers are walk-in sites where people who are homeless can get basic services and a housing assessment.
+  what_they_offer: |
+    - Walk-in CARE Centers with basic needs and Coordinated Entry assessment
+    - CORE mobile outreach with shelter referrals
+    - Shelter for single men, and for women and children, at Bay Area Rescue Mission
+    - Calli House shelter for youth ages 18 to 24
+  how_to_get_it: |
+    1. Dial 2-1-1 or text HOPE to 20121, 24/7; press 3 for CORE outreach
+    2. Walk in to CARE Center Richmond (GRIP), 165 22nd Street, Mon to Fri 9am to 3pm and Sat and Sun 8am to 2pm
+    3. Or CARE Center Walnut Creek (Trinity Center), 1888 Trinity Ave, Mon to Fri 8am to 4pm (adults)
+    4. Bay Area Rescue Mission: men 510-215-4868; women and children 510-215-4860
+    5. Youth 18 to 24: Calli House, 510-374-3134
+  phone: '211'
+  phones:
+    - label: Bay Area Rescue Mission, single men
+      number: 510-215-4868
+    - label: Bay Area Rescue Mission, women and children
+      number: 510-215-4860
+    - label: Calli House youth shelter
+      number: 510-374-3134
+  hours: CARE Center Richmond Mon to Fri 9am to 3pm, Sat and Sun 8am to 2pm; Walnut Creek Mon to Fri 8am to 4pm
+  cost: Free
+  benefit: Walk-in and phone entry to shelter in Contra Costa County
+  timeframe: Ongoing
+  link: https://www.cchealth.org/services-and-programs/homeless-services/get-help
+  link_text: Contra Costa homeless services
+  source_url: https://www.cchealth.org/services-and-programs/homeless-services/get-help
+  verified_date: '2026-12-21'
+- id: shelter-inc-rental-assistance
+  name: SHELTER, Inc. Rental and Deposit Assistance
+  area: Contra Costa County
+  counties: [contra-costa]
+  impact: high
+  groups:
+    - income-eligible
+    - families
+    - veterans
+    - reentry
+  keywords: SHELTER Inc, rent help, rental assistance, emergency rent, eviction prevention, homelessness prevention, security deposit, move-in costs, utility help, Concord, Walnut Creek, Antioch, Pittsburg, Richmond, Contra Costa County
+  description: >-
+    SHELTER, Inc. helps Contra Costa County renters and homeowners who are at risk of losing their housing. It may give one-time help with rent, a mortgage, or utilities, and help with deposits and move-in costs for people looking for housing. It is the City of Concord's homelessness prevention partner.
+  what_they_offer: |
+    - One-time help with rent, mortgage, or utilities
+    - Security deposits and move-in costs
+    - Separate programs for veterans and for people returning from incarceration
+  how_to_get_it: |
+    1. Apply online through the Apply for Rental Assistance link on the program page (you create an account)
+    2. Call 925-335-0698 with questions
+    3. Veterans call 925-957-7592; re-entry housing is 925-791-9869
+  phone: 925-335-0698
+  phones:
+    - label: Veterans
+      number: 925-957-7592
+    - label: Re-entry housing
+      number: 925-791-9869
+  cost: Free
+  benefit: One-time help to keep your housing
+  timeframe: While funds last
+  link: https://shelterinc.org/get-help/rental-deposit-assistance/
+  link_text: Rental and deposit assistance
+  source_url: https://shelterinc.org/get-help/rental-deposit-assistance/
+  verified_date: '2026-12-21'
+- id: concord-housing-community-services
+  name: City of Concord Housing and Community Services
+  also_categories: [legal]
+  area: Contra Costa County
+  city: Concord
+  counties: [contra-costa]
+  impact: medium
+  agency: City of Concord
+  groups:
+    - everyone
+  keywords: Concord rent program, tenant protection, rent cap, just cause eviction, eviction help, tenant rights, landlord, rent help referral, Concord
+  description: >-
+    The City of Concord's Housing and Community Services Division runs the city's Residential Tenant Protection Program, which caps rent increases and requires just cause for evictions. It refers renters facing eviction to free mediation and to rent help partners.
+  what_they_offer: |
+    - Information on Concord's rent cap and just-cause eviction rules
+    - Referrals to ECHO Housing for free tenant and landlord mediation
+    - Referrals to SHELTER, Inc. for help paying rent
+  how_to_get_it: |
+    1. Call 925-671-5070 or email concordrentprogram@cityofconcord.org
+  phone: 925-671-5070
+  email: concordrentprogram@cityofconcord.org
+  cost: Free
+  benefit: Help with Concord's tenant protection rules and rent help referrals
+  timeframe: Ongoing
+  link: https://www.cityofconcord.org/309/Housing-Community-Services
+  link_text: Housing and Community Services
+  source_url: https://www.cityofconcord.org/309/Housing-Community-Services
+  verified_date: '2026-12-21'

@@ -2,29 +2,52 @@
 # Store and retail discounts for seniors, military, first responders, teachers, and more
 
 - id: kohls-community-discounts
-  name: Kohl's Senior & Military Discounts
+  name: Kohl's Senior Discount
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - seniors
-    - veterans
-  keywords: Kohl's, senior discount, military discount, veteran, 60+, Wednesday, Monday, retail, department store, 15% off
+  keywords: Kohl's, senior discount, age-specific coupon, 60+, Wednesday, retail, department store, 15% off
   description: >-
-    Kohl's offers 15% off in-store purchases for seniors (60+) every Wednesday and for military/veterans every Monday with valid verification.
+    Kohl's gives customers 60 and older 15% off qualifying purchases in its stores every Wednesday.
   what_they_offer: |
-    - 15% off qualifying in-store purchases for seniors 60+ every Wednesday
-    - 15% off qualifying in-store purchases for military every Monday
-    - Military discount covers active duty, veterans, retirees, and their immediate family
-    - In store only (not valid online); some items excluded
-    - Cannot be combined with other percent-off coupons, including the other age or military discount
+    - 15% off qualifying in-store purchases every Wednesday for customers 60 and older
+    - Limit one per customer
+    - In store only
+    - Cannot be combined with other percent-off coupons; gift cards, Sephora at Kohl's, and other coupon-ineligible brands are excluded
   how_to_get_it: |
-    1. Seniors: Visit a Kohl's store on Wednesday and bring ID showing you are 60 or older
-    2. Military: Visit a Kohl's store on Monday with a military ID, a state ID showing veteran status, or a DD 214
-    3. Tell the cashier you qualify before checking out
-  benefit: 15% off in-store purchases (Wednesdays for 60+, Mondays for military)
-  timeframe: Wednesdays (seniors), Mondays (military)
+    1. Visit a Kohl's store on a Wednesday
+    2. Bring identification that shows your age
+    3. Ask the cashier for the senior discount before you pay
+  benefit: 15% off in-store purchases every Wednesday for customers 60 and older
+  timeframe: Wednesdays
   link: https://www.kohls.com/faq/article/101
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: kohls-military-discount
+  name: Kohl's Military Discount
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - veterans
+    - families
+  keywords: Kohl's, military discount, servicemember discount, veteran, active duty, retiree, military family, Monday, retail, department store, 15% off
+  description: >-
+    Kohl's gives active military members, veterans, retirees, and their immediate families 15% off qualifying purchases in its stores every Monday.
+  what_they_offer: |
+    - 15% off qualifying in-store purchases every Monday
+    - Open to active military members, veterans, retirees, and their immediate families
+    - In store only
+    - Cannot be combined with other percent-off coupons, including the senior discount; gift cards, Sephora at Kohl's, and other coupon-ineligible brands are excluded
+  how_to_get_it: |
+    1. Visit a Kohl's store on a Monday
+    2. Bring a military ID card, a state ID that shows veteran status, or a DD 214
+    3. Ask the cashier for the military discount before you pay
+  benefit: 15% off in-store purchases every Monday for military members, veterans, and their families
+  timeframe: Mondays
+  link: https://www.kohls.com/faq/article/2926
   link_text: Learn More
   verified_date: '2026-12-21'
 - id: ross-senior-discount
@@ -286,31 +309,100 @@
   link_text: Learn More
   verified_date: '2026-12-21'
 - id: ll-bean-military
-  name: L.L. Bean Military & First Responder Discount
+  name: L.L.Bean Military Discount
+  subcategory: Community Services
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - first-responders
-  keywords: L.L. Bean, military discount, veteran, first responder, 10% off, outdoor gear, clothing
+    - families
+  keywords: L.L.Bean, LL Bean, military discount, veteran, active duty, reservist, retired military, military family, 10% off, outdoor gear, clothing, SheerID
   description: >-
-    L.L. Bean offers 10% off select merchandise to military personnel, veterans, their families, and first responders after verifying through SheerID.
+    L.L.Bean gives active, veteran, retired, and reserve U.S. Armed Forces members and their household family members 10% off their order.
   what_they_offer: |
-    - 10% off select merchandise
-    - Military: active duty, veterans, retirees, reservists, and household family members; each code works for five orders
-    - First responders: police, firefighters, EMTs, and search and rescue; each code is for one-time use
-    - Use online, by phone, or at L.L. Bean retail and outlet stores
-    - Excludes many outside brands (see offer terms)
+    - 10% off your order
+    - Each code works five times
+    - Up to three codes every 30 days
   how_to_get_it: |
-    1. Go to the L.L. Bean Military or First Responder discount page
-    2. Verify your eligibility through SheerID to get a promo code
-    3. Enter the code at online checkout, give it to a phone representative, or show the email at a store
-    4. You can get up to 3 verification codes every 30 days
-  benefit: 10% off select merchandise for military, veterans, families, and first responders
+    1. Open the L.L.Bean military discount page
+    2. Verify your status through SheerID; you may need to upload documents
+    3. Enter the code at checkout
+  benefit: '10% off L.L.Bean for military families'
   timeframe: Ongoing
-  link: https://www.llbean.com/llb/shop/517432
-  link_text: Learn More
+  link: https://www.llbean.com/llb/shop/517432?page=military-discount
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: ll-bean-first-responder-discount
+  name: L.L.Bean First Responder Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: L.L.Bean, LL Bean, first responder discount, EMT, firefighter, police, search and rescue, 10% off, outdoor gear, clothing, SheerID
+  description: >-
+    L.L.Bean gives working EMTs, firefighters, police officers, and search and rescue workers 10% off their order.
+  what_they_offer: |
+    - 10% off your order
+    - Each code works once
+    - Up to three codes every 30 days
+  how_to_get_it: |
+    1. Open the L.L.Bean first responder discount page
+    2. Verify through SheerID with an ID card, a pay stub from the last 90 days, or a letter of service
+    3. Enter the code at checkout
+  benefit: '10% off L.L.Bean for first responders'
+  timeframe: Ongoing
+  link: https://www.llbean.com/llb/shop/518852
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: ll-bean-medical-discount
+  name: L.L.Bean Medical Professional Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: L.L.Bean, LL Bean, medical professional discount, nurse discount, doctor, healthcare worker, 10% off, outdoor gear, clothing, SheerID
+  description: >-
+    L.L.Bean gives currently licensed U.S. medical professionals 10% off their order.
+  what_they_offer: |
+    - 10% off your order
+    - Each code works once per verification
+  how_to_get_it: |
+    1. Open the L.L.Bean medical professional discount page
+    2. Verify your license through SheerID
+    3. Enter the code at checkout
+  benefit: '10% off L.L.Bean for licensed medical professionals'
+  timeframe: Ongoing
+  link: https://www.llbean.com/llb/shop/518112
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: ll-bean-teacher-student-discount
+  name: L.L.Bean Teacher and College Student Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - teachers
+    - college-students
+  keywords: L.L.Bean, LL Bean, teacher discount, student discount, college students, educator, 10% off, outdoor gear, clothing, SheerID
+  description: >-
+    L.L.Bean gives current teachers and college students 10% off their order.
+  what_they_offer: |
+    - 10% off your order
+    - Each code works once per verification
+  how_to_get_it: |
+    1. Open the L.L.Bean teacher and student discount page
+    2. Verify through SheerID with school documents
+    3. Enter the code at checkout
+  benefit: '10% off L.L.Bean for teachers and college students'
+  timeframe: Ongoing
+  link: https://www.llbean.com/llb/shop/517433
+  link_text: Get Discount
   verified_date: '2026-12-21'
 - id: michaels-teacher-discount
   name: Michaels Teacher Discount
@@ -743,38 +835,105 @@
   link_text: Join Free
   verified_date: '2026-12-21'
 - id: verizon-discounts
-  name: Verizon Community Discounts
+  name: Verizon Military Discount
   subcategory: Technology
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - first-responders
-    - teachers
-    - everyone
-  keywords: >-
-    Verizon, military discount, veteran, first responder, teacher, nurse, firefighter, police, EMT, cell phone, wireless plan, ID.me, healthcare worker
+    - families
+  keywords: Verizon, military discount, veteran, active duty, retired military, National Guard, Reserve, Gold Star family, phone plan, 10% off, Fios, ID.me
   description: >-
-    Verizon offers ongoing monthly discounts on wireless plans for military, veterans, first responders, teachers, and nurses, plus 25% off select accessories online.
+    Verizon takes 10% off the mobile plan for U.S. active duty members, retirees, veterans, current and former Guard and Reserve members, and Gold Star families.
   what_they_offer: |
-    - 10% off per eligible line on the Simplicity plan
-    - $10/month off (1 line) or $25/month off (2 lines) on select Unlimited plans
-    - 25% off select accessories online (10% in Verizon stores for first responders)
-    - Available for new and existing customers
-    - Eligible groups: military/veterans, first responders, teachers, nurses
+    - 10% off select mobile plans on personal lines
+    - Fios home internet offers for military households
+    - 25% off select accessories online
+    - Only one group discount (military, first responder, teacher, nurse, or student) can be on an account
   how_to_get_it: |
-    1. Visit the discount page for your group on verizon.com
-    2. Verify status through ID.me (you must be the account owner or manager)
-    3. Military: active duty, veterans, retirees, current/former Guard and Reserve, Gold Star families
-    4. First responders: active, retired, or volunteer firefighters and EMTs; state/local law enforcement (federal not eligible)
-    5. Teachers and nurses: register through Verizon's discount registration page
-    6. First responder discounts must be renewed every year; only one discount type per account
-  benefit: 10% off per line or up to $25/month off plans, plus 25% off accessories online
+    1. Open the Verizon military page and verify your status through ID.me
+    2. Choose an eligible plan
+    3. The discount shows at checkout and on your bill within one to two billing cycles
+  benefit: '10% off Verizon mobile plans for military, veterans, and Gold Star families'
   timeframe: Ongoing
-  link: https://www.verizon.com/support/how-to-use-discount-registration/
-  link_text: Register for Discount
-  verified_date: '2026-09-14'
+  link: https://www.verizon.com/military/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: verizon-first-responder-discount
+  name: Verizon First Responder Discount
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: Verizon, first responder discount, police, firefighter, EMS, volunteer firefighter, phone plan, 10% off, Fios, ID.me
+  description: >-
+    Verizon takes 10% off the mobile plan for active and retired firefighters, police, and EMS workers, including volunteers, and for families of those killed in the line of duty.
+  what_they_offer: |
+    - 10% off select mobile plans on personal lines
+    - Fios home internet offers
+    - 25% off select accessories online
+    - Only one group discount (military, first responder, teacher, nurse, or student) can be on an account
+  how_to_get_it: |
+    1. Open the Verizon first responder page and verify your status through ID.me
+    2. Choose an eligible plan
+    3. The discount shows at checkout and on your bill within one to two billing cycles
+  benefit: '10% off Verizon mobile plans for first responders'
+  timeframe: Ongoing
+  link: https://www.verizon.com/featured/first-responders/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: verizon-teacher-discount
+  name: Verizon Teacher Discount
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - teachers
+  keywords: Verizon, teacher discount, educator, K-12, professor, phone plan, 10% off, Fios, ID.me
+  description: >-
+    Verizon takes 10% off the mobile plan for certified or licensed K-12 and college teachers who are currently employed.
+  what_they_offer: |
+    - 10% off select mobile plans on personal lines
+    - Fios home internet offers
+    - Only one group discount (military, first responder, teacher, nurse, or student) can be on an account
+  how_to_get_it: |
+    1. Open the Verizon teacher page and verify your status through ID.me; some states also ask for a teaching certificate
+    2. Choose an eligible plan
+    3. Verizon asks you to verify again from time to time
+  benefit: '10% off Verizon mobile plans for teachers'
+  timeframe: Ongoing
+  link: https://www.verizon.com/featured/teachers/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: verizon-student-discount
+  name: Verizon Student Discount
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - college-students
+  keywords: Verizon, student discount, college students, university, online students, phone plan, 10% off, Fios, ID.me
+  description: >-
+    Verizon takes 10% off select Unlimited plans for college students enrolled at an accredited school, including online students, who own the account.
+  what_they_offer: |
+    - 10% off select Unlimited plans
+    - Fios home internet offers
+    - Only one group discount (military, first responder, teacher, nurse, or student) can be on an account
+    - The student must be the account owner; spouses and children cannot be added to the discount
+  how_to_get_it: |
+    1. Open the Verizon student page and verify your enrollment through ID.me
+    2. Choose an eligible Unlimited plan
+    3. Verify again every 12 months
+  benefit: '10% off Verizon Unlimited plans for college students'
+  timeframe: Ongoing
+  link: https://www.verizon.com/featured/students/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
 - id: tmobile-first-responders
   name: T-Mobile First Responders Discount
   subcategory: Technology
@@ -858,46 +1017,126 @@
   link_text: Shop Education
   verified_date: '2026-12-21'
 - id: att-discounts
-  name: AT&T Community & Employee Discounts
+  name: 'AT&T Military Discount'
   subcategory: Technology
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - first-responders
-    - teachers
-    - college-students
-    - seniors
-    - everyone
-  keywords: >-
-    AT&T, military discount, veteran, first responder, teacher, nurse, physician, student, senior, 55+, Signature Savings, Appreciation Savings, employee discount, 20% off, cell phone, wireless plan, ID.me
+    - families
+  keywords: AT&T, military discount, veteran, military family, Appreciation Savings, phone plan, unlimited plan, wireless
   description: >-
-    AT&T offers up to 20% off its most popular unlimited plans for military, veterans, teachers, retired first responders, nurses, and physicians, and a similar discount for students, union members, and employees of qualifying companies. A 55+ plan is also available.
+    AT&T Appreciation Savings takes up to 20% off unlimited lines for military members, veterans, and their families.
   what_they_offer: |
-    **AT&T Appreciation Savings:**
-    - Military, veterans, teachers, retired first responders, and their families
-    - Licensed nurses and physicians
-    - 20% off Premium 2.0, 15% off Extra 2.0, 10% off Value 2.0 plan lines
-
-    **AT&T Signature Savings:**
-    - Employees of qualifying companies
-    - Students
-    - Union members
-    - Same 20%/15%/10% off on eligible unlimited plans
-
-    **55+ Plans:**
-    - Special pricing for customers 55 and older
+    - 20% off Premium 2.0, 15% off Extra 2.0, and 10% off Value 2.0 unlimited lines
+    - Credits appear within three bills
+    - Requires an eligible unlimited plan
   how_to_get_it: |
-    1. Appreciation discounts: Visit att.com/offers/discount-program/appreciation and provide proof of eligibility
-    2. Signature/employee and student discounts: Visit att.com/verification/signaturehub
-    3. 55+: Visit att.com or an AT&T store to sign up for age-verified plans
-    4. Appreciation and Signature discounts cannot be combined
-    5. Credits appear within 3 bills
-  benefit: Up to 20% off unlimited plans for heroes, educators, health care workers, employees, and students
+    1. Open the AT&T military discount page
+    2. Provide proof of military status
+    3. Choose an eligible unlimited plan
+  benefit: 'Up to 20% off AT&T unlimited lines for military families'
   timeframe: Ongoing
-  link: https://www.att.com/offers/discount-program/appreciation/
-  link_text: View Discounts
+  link: https://www.att.com/offers/discount-program/military-discount/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: att-teacher-discount
+  name: 'AT&T Teacher Discount'
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - teachers
+  keywords: AT&T, teacher discount, educator, Appreciation Savings, phone plan, unlimited plan, wireless
+  description: >-
+    AT&T Appreciation Savings takes up to 20% off unlimited lines for teachers and their families.
+  what_they_offer: |
+    - 20% off Premium 2.0, 15% off Extra 2.0, and 10% off Value 2.0 unlimited lines
+    - Requires an eligible unlimited plan
+  how_to_get_it: |
+    1. Open the AT&T teacher discount page
+    2. Provide proof that you are a teacher
+    3. Choose an eligible unlimited plan
+  benefit: 'Up to 20% off AT&T unlimited lines for teachers'
+  timeframe: Ongoing
+  link: https://www.att.com/offers/discount-program/teacher/
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: att-first-responder-family-discount
+  name: 'AT&T First Responder Family Discount'
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+    - families
+  keywords: AT&T, first responder discount, FirstNet, family lines, police, firefighter, nurse, physician, phone plan, unlimited plan
+  description: >-
+    AT&T takes up to 20% off unlimited lines for family members of first responders, nurses, and physicians who pay for their own FirstNet service.
+  what_they_offer: |
+    - 20% off Premium 2.0, 15% off Extra 2.0, and 10% off Value 2.0 unlimited lines
+    - For families of verified FirstNet Subscriber Paid Users
+    - Retired first responders qualify through AT&T Appreciation Savings instead
+    - Credits appear within three bills
+  how_to_get_it: |
+    1. The first responder signs up for and verifies FirstNet service
+    2. Open the AT&T first responder page and add family lines
+    3. Choose an eligible unlimited plan
+  benefit: 'Up to 20% off AT&T unlimited lines for first responder families'
+  timeframe: Ongoing
+  link: https://www.att.com/offers/discount-program/first-responders/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: att-signature-savings-student
+  name: 'AT&T Signature Savings for Students and Employees'
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - college-students
+  keywords: AT&T, student discount, Signature Savings, employee discount, union member, phone plan, unlimited plan, wireless
+  description: >-
+    AT&T Signature Savings takes up to 20% off unlimited lines for students, employees of participating organizations, and union members.
+  what_they_offer: |
+    - 20% off Premium 2.0, 15% off Extra 2.0, and 10% off Value 2.0 unlimited lines
+    - Open to students, employees of select organizations, and union members
+    - Credits appear within three bills
+  how_to_get_it: |
+    1. Open the AT&T Signature Savings page
+    2. Search for your school, employer, or union and provide proof of eligibility
+    3. Choose an eligible unlimited plan
+  benefit: 'Up to 20% off AT&T unlimited lines for students and employees'
+  timeframe: Ongoing
+  link: https://www.att.com/verification/signaturehub/
+  link_text: Check Eligibility
+  verified_date: '2026-12-21'
+- id: att-55-plus-plan
+  name: 'AT&T 55+ Wireless Plan'
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - seniors
+  keywords: AT&T, senior discount, 55+, senior phone plan, older adults, wireless, AT&T Fiber, Internet Air
+  description: >-
+    AT&T offers a discounted wireless plan to account owners 55 and older who also have AT&T Fiber or AT&T Internet Air.
+  what_they_offer: |
+    - A discounted unlimited plan for up to 10 phones
+    - 10 GB of hotspot data
+    - Tablets and watches need separate plans
+  how_to_get_it: |
+    1. The account owner must be 55 or older
+    2. Have AT&T Fiber or AT&T Internet Air and set up AutoPay and paperless billing
+    3. Confirm your age by email or upload proof within 14 days
+  benefit: 'Discounted AT&T wireless plan for customers 55 and older'
+  timeframe: Ongoing
+  link: https://www.att.com/support/article/wireless/KM1374311/
+  link_text: Learn More
   verified_date: '2026-12-21'
 - id: att-firstnet
   name: FirstNet by AT&T
@@ -1042,39 +1281,109 @@
   link_text: Verify Status
   verified_date: '2026-12-21'
 - id: nike-community-discounts
-  name: Nike Community Discounts
+  name: Nike First Responder and Medical Professional Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: Nike, first responder discount, nurse discount, medical professional, police, firefighter, EMT, 10% off, shoes, athletic wear, SheerID
+  description: >-
+    Nike gives U.S. first responders and medical professionals, including nurses, 10% off most items on Nike.com and the Nike App.
+  what_they_offer: |
+    - 10% off most items
+    - A new single-use code every 7 days
+    - Codes are single use, expire two weeks after they are issued, and cover the first $500 of a purchase. They exclude Nike By You, gift cards, and select launch products
+    - Online and in the Nike App only, not in stores
+  how_to_get_it: |
+    1. Sign in to your Nike Member account
+    2. Open the first responder discount page and verify your status through SheerID
+    3. Enter the code at checkout
+  benefit: '10% off Nike for first responders and medical professionals'
+  timeframe: Ongoing
+  link: https://www.nike.com/help/a/first-responder-discount
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: nike-military-discount
+  name: Nike Military Discount
   subcategory: Community Services
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - first-responders
-    - teachers
-    - college-students
-  keywords: >-
-    Nike, military discount, student discount, teacher discount, first responder, nurse, 10% off, shoes, athletic, SheerID
+    - families
+  keywords: Nike, military discount, veteran, active duty, reservist, retired military, military spouse, 10% off, shoes, athletic wear
   description: >-
-    Nike offers 10% off for students, military members, first responders, medical professionals, and teachers on Nike.com and in the Nike App.
+    Nike gives active, reserve, veteran, and retired U.S. military members, and the spouses and dependents of active personnel, 10% off most items online and in U.S. Nike stores.
   what_they_offer: |
-    - 10% off most items on Nike.com and Nike App (applies to first $500 of a purchase)
-    - First responders and medical professionals can get a new single-use code every 7 days
-    - Codes expire two weeks after they're issued
-    - Excludes Nike By You, gift cards, select Launch/SNKRS products, and Apple products
-    - Free Nike Membership required
+    - 10% off most items
+    - Works online, in the Nike App, and in U.S. Nike stores with a military ID; not valid at Nike Company Stores
+    - A new single-use code every 7 days online
+    - Codes are single use, expire two weeks after they are issued, and cover the first $500 of a purchase. They exclude Nike By You, gift cards, and select launch products
   how_to_get_it: |
-    1. Sign in or join as a free Nike Member
-    2. Go to Nike's help page for your group and verify status through SheerID
-    3. Eligible: students, military, first responders (EMTs, firefighters, law enforcement), medical professionals, teachers
-    4. Receive a 10% off promo code after verification
-    5. Use the code on Nike.com or in the Nike App (not valid in Nike stores for first responder/medical codes)
-  benefit: Single-use 10% off promo code for verified community members
+    1. Online: sign in to your Nike Member account and complete the military verification form
+    2. Enter the code at checkout
+    3. In a U.S. Nike store: show your military ID at the register
+  benefit: '10% off Nike for military members, veterans, and their families'
   timeframe: Ongoing
-  link: https://www.nike.com/help/a/first-responder-discount
-  link_text: Verify Status
+  link: https://www.nike.com/help/a/military-discount
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: nike-teacher-discount
+  name: Nike Teacher Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - teachers
+  keywords: Nike, teacher discount, educator, faculty, school administrator, professor, 10% off, shoes, athletic wear, SheerID
+  description: >-
+    Nike gives teachers, faculty, and administrators at accredited U.S. K-12 schools and universities 10% off most items on Nike.com and the Nike App.
+  what_they_offer: |
+    - 10% off most items
+    - A new single-use code every 7 days
+    - Codes are single use, expire two weeks after they are issued, and cover the first $500 of a purchase. They exclude Nike By You, gift cards, and select launch products
+    - Online and in the Nike App only
+  how_to_get_it: |
+    1. Sign in to your Nike Member account
+    2. Open the teacher discount page and verify through SheerID with your school email, or upload a dated ID or pay stub
+    3. Enter the code at checkout
+  benefit: '10% off Nike for teachers and school staff'
+  timeframe: Ongoing
+  link: https://www.nike.com/help/a/teacher-discount
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: nike-student-discount
+  name: Nike Student Discount
+  subcategory: Community Services
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - college-students
+    - youth
+  keywords: Nike, student discount, college students, high school students, university, 10% off, shoes, athletic wear, SheerID
+  description: >-
+    Nike gives U.S. high school, college, and university students 16 and older 10% off most items on Nike.com and the Nike App.
+  what_they_offer: |
+    - 10% off most items for students 16 and older
+    - A new single-use code every 7 days
+    - Codes are single use, expire two weeks after they are issued, and cover the first $500 of a purchase. They exclude Nike By You, gift cards, and select launch products
+    - Online and in the Nike App only
+  how_to_get_it: |
+    1. Sign in to your Nike Member account
+    2. Open the student discount page and verify through SheerID
+    3. Enter the code at checkout
+  benefit: '10% off Nike for students 16 and older'
+  timeframe: Ongoing
+  link: https://www.nike.com/help/a/student-discount
+  link_text: Get Discount
   verified_date: '2026-12-21'
 - id: under-armour-community-discount
-  name: Under Armour Military & First Responder Discount
+  name: Under Armour Military, First Responder, and Teacher Discount
   subcategory: Community Services
   area: Nationwide
   counties: [all]
@@ -1219,34 +1528,60 @@
   link_text: Learn More
   verified_date: '2026-12-21'
 - id: microsoft-military-student-discount
-  name: Microsoft Store Military & Student Discounts
+  name: Microsoft Store Student Discount
+  subcategory: Technology
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - college-students
+    - youth
+    - teachers
+    - families
+  keywords: Microsoft, student discount, education discount, college, K-12, teacher, faculty, parent, Surface, laptop, PC, Office 365 Education, Microsoft 365 Personal, 10% off
+  description: >-
+    Microsoft Store gives students from grade school through college, including home school students, their parents, and education faculty 10% off select Surface devices, PCs, and PC accessories. Students and teachers can also get Office 365 Education for free.
+  what_they_offer: |
+    - 10% off select Surface devices, PCs, and PC accessories
+    - Free Office 365 Education for students and teachers with an eligible school email
+    - 50% off Microsoft 365 Personal for eligible college students
+    - The 10% discount excludes Microsoft 365 and other Office software, Windows, Xbox consoles, games, and accessories, digital content, gift cards, and subscriptions
+  how_to_get_it: |
+    1. Go to the Microsoft Store education page
+    2. Sign in with your personal Microsoft account, not your school account, and check your eligibility; eligible shoppers are approved right away
+    3. Parents shopping for a student also use their own personal Microsoft account
+    4. Discounted prices appear as you shop and in your cart
+    5. For free Office 365 Education, sign up with your school email address
+  benefit: 10% off select Surface devices and PCs for students, faculty, and parents, plus free Office 365 Education
+  timeframe: Ongoing
+  link: https://www.microsoft.com/en-us/store/b/education
+  link_text: Shop Education
+  verified_date: '2026-12-21'
+- id: microsoft-military-discount
+  name: Microsoft Store Military Discount
   subcategory: Technology
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - college-students
-    - teachers
-  keywords: Microsoft, military discount, student discount, veteran, Surface, laptop, Xbox, Office 365, 10% off
+    - families
+  keywords: Microsoft, military discount, veteran, active duty, retired military, National Guard, Reserve, military family, Surface, laptop, PC, 10% off
   description: >-
-    Microsoft Store offers 10% off select products for active military, veterans, and students, plus free Office 365 for students with a school email.
+    Microsoft Store gives active, former, and retired military members and their families up to 10% off select products, including Surface devices, laptops, and tablets.
   what_they_offer: |
-    - 10% off select Surface devices, laptops, and tablets
-    - Free Office 365 Education for students at eligible schools
-    - Military Appreciation Edition Microsoft 365 (~30% off through exchanges)
-    - Excludes Xbox consoles, games, and gift cards
-    - Online only at Microsoft Store
+    - Up to 10% off select products, including Surface devices, laptops, and tablets
+    - Open to active, former, and retired military members, including the Reserve and National Guard, and their immediate families
+    - Delivery to APO and FPO addresses
+    - Cannot be combined with other offers
   how_to_get_it: |
-    1. Visit microsoft.com/en-us/store/b/military or /b/education
-    2. Sign in and verify status
-    3. Students: use school email for free Office 365
-    4. Military: verify through store account
-    5. Discounted prices shown automatically when signed in
-  benefit: 10% off select devices for students and military, plus free Office 365 Education for eligible students
+    1. Go to the Microsoft Store military page
+    2. Sign in with your personal Microsoft account and check your eligibility; eligible members are approved right away
+    3. Discounted prices appear as you shop and in your cart
+  benefit: Up to 10% off select Surface devices, laptops, and tablets for military members, veterans, and their families
   timeframe: Ongoing
-  link: https://www.microsoft.com/en-us/store/b/education
-  link_text: Shop Education
+  link: https://www.microsoft.com/en-us/store/b/military
+  link_text: Shop Military Discount
   verified_date: '2026-12-21'
 - id: amazon-prime-student
   name: Amazon Prime Student
@@ -1256,6 +1591,7 @@
   impact: medium
   groups:
     - college-students
+    - youth
   keywords: Amazon Prime, student discount, Prime Student, college, university, 50% off, free shipping, Prime Video, 18-24
   description: >-
     Amazon Prime Student (now Prime for Young Adults) offers 50% off Prime membership for college students and young adults ages 18-24, with a 6-month free trial.
@@ -1307,33 +1643,54 @@
   link_text: Get Benefits
   verified_date: '2026-12-21'
 - id: dish-network-military
-  name: DISH Network Military & First Responder Discount
+  name: DISH Military Offer
   subcategory: Utilities
-  area: Bay Area
+  area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - veterans
-    - first-responders
-  keywords: DISH, satellite TV, military discount, veteran, first responder, Stars and Stripes, Hopper DVR, DISH Anywhere
+  keywords: DISH, DISH Network, military discount, veteran, satellite TV, TV service, Stars and Stripes
   description: >-
-    DISH Network offers a special bonus for military members, veterans, and first responders, including the Stars & Stripes channel pack at no cost, a free On Demand movie rental each month, and a 2-year TV price guarantee.
+    DISH gives military members bonus TV programming, a free monthly movie rental, a receiver upgrade, and a two-year price guarantee when they sign up.
   what_they_offer: |
-    - Stars & Stripes channel pack at no cost ($240 value over 2 years)
-    - Channels include American Heroes Channel, Smithsonian Channel, and more
-    - First On Demand movie rental each month free
-    - 2-year TV price guarantee starting at $94.99/mo (America's Top 120 with Hopper 3 DVR)
-    - Stream live and recorded TV on mobile devices with DISH Anywhere (compatible Hopper required)
+    - A free Stars and Stripes programming pack for two years
+    - Your first On Demand movie rental free each month
+    - A Hopper receiver upgrade
+    - A two-year TV price guarantee
+    - Restrictions apply
   how_to_get_it: |
-    1. Call DISH at 1-844-846-6758 or visit dish.com/offers/military-offer (first responders: dish.com/offers/first-responder-offer)
-    2. Verify your military, veteran, or first responder status
-    3. Credit qualification and eAutoPay required
-    4. 2-year commitment required ($20/mo early termination fee if canceled early)
-    5. Taxes, fees, and equipment for additional TVs cost extra
-  benefit: Free Stars & Stripes pack + monthly free movie rental + 2-year price guarantee for military and first responders
-  timeframe: Ongoing (offer terms and end dates are updated periodically)
+    1. Open the DISH military offer page
+    2. Call or sign up online and ask for the military offer
+  benefit: Free bonus programming and a two-year price guarantee on DISH for military members
+  timeframe: Ongoing
   link: https://www.dish.com/offers/military-offer/
-  link_text: Get Military Offer
+  link_text: See Offer
+  verified_date: '2026-12-21'
+- id: dish-first-responder-offer
+  name: DISH First Responder Offer
+  subcategory: Utilities
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: DISH, DISH Network, first responder discount, police, firefighter, EMT, satellite TV, TV service
+  description: >-
+    DISH gives first responders bonus TV programming, a free monthly movie rental, a receiver upgrade, and a two-year price guarantee when they sign up.
+  what_they_offer: |
+    - A free Stars and Stripes programming pack for two years
+    - Your first On Demand movie rental free each month
+    - A Hopper receiver upgrade
+    - A two-year TV price guarantee
+    - Restrictions apply
+  how_to_get_it: |
+    1. Open the DISH first responder offer page
+    2. Call or sign up online and ask for the first responder offer
+  benefit: Free bonus programming and a two-year price guarantee on DISH for first responders
+  timeframe: Ongoing
+  link: https://www.dish.com/offers/first-responder-offer/
+  link_text: See Offer
   verified_date: '2026-12-21'
 - id: teacher-id-me-discounts
   name: ID.me Teacher Discounts
@@ -1365,42 +1722,30 @@
   link_text: Verify Status
   verified_date: '2026-12-21'
 - id: amazon-prime
-  name: Amazon Prime
+  name: Amazon Prime Access
   subcategory: Technology
   area: Nationwide
   counties: [all]
   impact: high
   groups:
-    - college-students
-    - youth
     - income-eligible
-  keywords: >-
-    Amazon, Prime Student, Prime Access, young adult, student discount, EBT, SNAP, Medicaid, free shipping, Prime Video, college, university, 50% off, streaming, 18-24
+  keywords: Amazon, Prime Access, discounted Prime, EBT, SNAP, Medicaid, SSI, TANF, low income, free shipping, Prime Video
   description: >-
-    Amazon offers discounted Prime memberships for students, young adults (18-24), and qualifying government assistance recipients, with rates starting at $6.99/month.
+    Amazon Prime Access costs $6.99 a month, about half the regular price, for people who receive SNAP, Medicaid, SSI, TANF, or other qualifying assistance, or who verify their income.
   what_they_offer: |
-    **Prime Student & Young Adult ($7.49/month):**
-    - For college students or ages 18-24
-    - 6-month free trial for new student members
-    - Free 2-day shipping on eligible items
-    - Prime Video, Amazon Music, Prime Reading included
-
-    **Prime Access ($6.99/month):**
-    - For recipients of qualifying government assistance or income-verified customers
-    - SNAP/EBT, Medicaid, SSI, TANF, and other programs qualify
-    - 30-day free trial for new members
-    - Same full Prime benefits
-    - Eligibility must be re-verified periodically
+    - Full Prime membership for $6.99 a month instead of $14.99
+    - A 30-day free trial for new members
+    - Qualifying programs include SNAP and EBT, Medicaid, SSI, TANF, the National School Lunch Program, and Direct Express
+    - Customers can also qualify by verifying their income
+    - Cancel any time
   how_to_get_it: |
-    1. Visit amazon.com/amazonprime and choose your plan
-    2. Prime Student: Verify with .edu email or enrollment documents
-    3. Young Adult (18-24): Verify age through ID verification
-    4. Prime Access: Verify EBT card, government assistance, or household income
-    5. All discounted plans include full Prime benefits
-  benefit: $6.99-$7.49/month Prime membership (about 50% off $14.99) for students, young adults, or government assistance recipients
-  timeframe: Ongoing (verify eligibility annually)
-  link: https://www.amazon.com/amazonprime
-  link_text: Choose Your Plan
+    1. Open the Prime Access page
+    2. Verify your government assistance or income
+    3. Start the free trial
+  benefit: Amazon Prime for $6.99 a month for people who receive government assistance
+  timeframe: Ongoing
+  link: https://www.amazon.com/primeaccess
+  link_text: Check Eligibility
   verified_date: '2026-12-21'
 - id: spotify-student
   name: Spotify Premium Student

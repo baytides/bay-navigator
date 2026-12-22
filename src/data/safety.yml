@@ -3,6 +3,7 @@
 
 - id: la-casa-madres
   name: La Casa de las Madres
+  also_categories: [housing]
   area: San Francisco
   counties: [san-francisco]
   impact: medium
@@ -70,6 +71,7 @@
   verified_date: '2026-12-21'
 - id: safe-place-oakland
   name: A Safe Place
+  also_categories: [housing]
   area: Alameda County
   counties: [alameda]
   impact: medium
@@ -102,6 +104,7 @@
   verified_date: '2026-12-21'
 - id: building-futures-alameda
   name: Building Futures
+  also_categories: [housing]
   area: Alameda County
   counties: [alameda]
   impact: medium
@@ -169,6 +172,7 @@
   verified_date: '2026-12-21'
 - id: cora-san-mateo
   name: CORA (Community Overcoming Relationship Abuse)
+  also_categories: [housing]
   area: San Mateo County
   counties: [san-mateo]
   impact: medium
@@ -203,6 +207,7 @@
   verified_date: '2026-12-21'
 - id: next-door-santa-clara
   name: Next Door Solutions
+  also_categories: [housing]
   area: Santa Clara County
   counties: [santa-clara]
   impact: medium
@@ -271,6 +276,7 @@
   verified_date: '2026-12-21'
 - id: asian-womens-shelter
   name: Asian Women's Shelter
+  also_categories: [housing]
   area: Bay Area
   counties: [all]
   impact: medium
@@ -403,4 +409,35 @@
   timeframe: 24/7
   link: https://www.loveisrespect.org/
   link_text: Get Support
+  verified_date: '2026-12-21'
+- id: napa-news-dv
+  name: NEWS Domestic Violence and Sexual Abuse Services (Napa)
+  also_categories: [housing]
+  area: Napa County
+  counties: [napa]
+  impact: high
+  groups:
+    - survivors
+    - families
+    - youth
+    - lgbtq
+  keywords: NEWS, domestic violence, sexual abuse, sexual assault, safe house, shelter, crisis line, advocacy, restraining order, Napa, American Canyon, Calistoga, St. Helena, Napa County
+  description: >-
+    NEWS serves survivors of domestic violence and sexual abuse in Napa County, including children, teens, and LGBTQ+ people. All services are free and confidential.
+  what_they_offer: |
+    - 24-hour crisis line
+    - A confidential Safe House
+    - Advocacy and help with housing
+    - Counseling and youth services
+  how_to_get_it: |
+    1. Call the 24-hour crisis line at 707-255-6397
+    2. Outside Napa County, call the National Domestic Violence Hotline at 1-800-799-7233
+  phone: 707-255-6397
+  hours: Crisis line 24/7
+  cost: Free
+  benefit: Confidential shelter and support for survivors in Napa County
+  timeframe: Ongoing
+  link: https://www.napanews.org
+  link_text: NEWS
+  source_url: https://www.napanews.org
   verified_date: '2026-12-21'

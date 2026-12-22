@@ -283,6 +283,15 @@ categoryFiles.forEach((file) => {
       // generator ignored, so it never reached anyone. See
       // scripts/migrate/normalize-program-schema.cjs.
       subcategory: program.subcategory || null,
+      // Every category the program belongs to, primary first. A shelter run
+      // by a community agency lives in community.yml but is also housing;
+      // `also_categories` in the YAML says so without moving the record.
+      categories: [
+        ...new Set([
+          categoryId,
+          ...(Array.isArray(program.also_categories) ? program.also_categories : []),
+        ]),
+      ],
       description: program.benefit || program.description || '',
       fullDescription: program.description || null,
       whatTheyOffer: program.what_they_offer || null,
@@ -299,6 +308,14 @@ categoryFiles.forEach((file) => {
       website: program.link || program.website || '',
       cost: program.cost || null,
       phone: program.phone || null,
+      // Further numbers, each with a label ("Spanish", "Pacifica office").
+      phones: Array.isArray(program.phones)
+        ? program.phones
+            .filter((p) => p && p.number)
+            .map((p) => ({ label: p.label || '', number: String(p.number) }))
+        : [],
+      // Service hours as the provider publishes them.
+      hours: program.hours || null,
       email: program.email || null,
       address: program.address || null,
       requirements: program.requirements || null,

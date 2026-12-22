@@ -1,0 +1,165 @@
+{
+  "checked": "2026-12-21",
+  "about": "Each Bay Area county's own mental health crisis line and mobile crisis team, read on the county's official site. 988 works everywhere. Where two county pages disagreed, the current crisis page is used.",
+  "counties": {
+    "Alameda County": {
+      "name": "Alameda County Mobile Crisis Team and CATT",
+      "contacts": [
+        {
+          "label": "Mobile Crisis Team",
+          "phone": "510-891-5600",
+          "hours": "Mon to Fri 8am to 6pm"
+        },
+        {
+          "label": "Community Assessment and Transport Team (CATT), an EMT and a clinician",
+          "phone": "911",
+          "hours": "24/7; on nights and weekends 988 can also send CATT"
+        }
+      ],
+      "note": "The county says it cannot guarantee a response without police.",
+      "sources": [
+        "https://health.alamedacountyca.gov/program/mobile-crisis-teams/",
+        "https://health.alamedacountyca.gov/program/988-crisis-and-suicide-prevention-hotline/"
+      ]
+    },
+    "Contra Costa County": {
+      "name": "Contra Costa A3 Miles Hall Crisis Call Center",
+      "contacts": [
+        {
+          "label": "A3 Miles Hall Crisis Call Center (phone help or an in-person team)",
+          "phone": "844-844-5544",
+          "hours": "24/7"
+        },
+        {
+          "label": "988, or text HOPE to 20121",
+          "phone": "988",
+          "text": "Text HOPE to 20121"
+        }
+      ],
+      "sources": [
+        "https://www.cchealth.org/get-care/a3-crisis-response",
+        "https://www.cchealth.org/get-care/a3-crisis-response/a3-miles-hall-crisis-call-center"
+      ]
+    },
+    "Marin County": {
+      "name": "Marin County Mobile Crisis Response Team",
+      "contacts": [
+        {
+          "label": "Mobile Crisis Response Team",
+          "phone": "415-473-6392",
+          "hours": "24/7"
+        },
+        {
+          "label": "Crisis Stabilization Unit",
+          "phone": "415-473-6666",
+          "hours": "24/7"
+        }
+      ],
+      "sources": ["https://hhs.marincounty.gov/services/get-crisis-support-now"]
+    },
+    "Napa County": {
+      "name": "Napa County crisis hotline and Mobile Response Team",
+      "contacts": [
+        {
+          "label": "24-hour crisis hotline",
+          "phone": "707-253-4711",
+          "hours": "24/7"
+        },
+        {
+          "label": "Mobile Response Team (counselors may come to you)",
+          "phone": "707-299-2111",
+          "hours": "24/7"
+        }
+      ],
+      "note": "The mobile team may respond with police.",
+      "sources": [
+        "https://www.napacounty.gov/306/Mental-Health-Crisis-Services",
+        "https://www.napacounty.gov/3300/Mental-Health-Services-Mobile-Response-T"
+      ]
+    },
+    "San Francisco": {
+      "name": "San Francisco Comprehensive Crisis Services",
+      "contacts": [
+        {
+          "label": "Comprehensive Crisis Services",
+          "phone": "628-217-7000",
+          "hours": "24/7"
+        }
+      ],
+      "sources": ["https://www.sf.gov/information--get-help-mental-health-or-substance-use"]
+    },
+    "San Mateo County": {
+      "name": "San Mateo County Crisis Line and Mobile Crisis Response Team",
+      "contacts": [
+        {
+          "label": "Crisis Line and Mobile Crisis Response Team (comes in person, all ages, any insurance or immigration status)",
+          "phone": "650-579-0350",
+          "hours": "24/7"
+        },
+        {
+          "label": "988 call, text, or chat",
+          "phone": "988",
+          "text": "Text 988"
+        }
+      ],
+      "sources": [
+        "https://www.smchealth.org/division/divisions/behavioral-health-recovery-services/programs-and-services/crisis-services/crisis-hotline/"
+      ]
+    },
+    "Santa Clara County": {
+      "name": "Santa Clara County crisis call center (answers 988 locally)",
+      "contacts": [
+        {
+          "label": "988, answered by the county for local 408, 650, and 669 numbers",
+          "phone": "988",
+          "hours": "24/7"
+        },
+        {
+          "label": "Crisis line from outside the county",
+          "phone": "800-704-0900",
+          "hours": "24/7"
+        }
+      ],
+      "note": "The call center can send TRUST or the Mobile Crisis Response Team for adults, both 24/7, or the Mobile Response and Stabilization team for ages 4 to 20.",
+      "sources": [
+        "https://bhsd.santaclaracounty.gov/get-help-now/get-mobile-response",
+        "https://bhsd.santaclaracounty.gov/get-help-now"
+      ]
+    },
+    "Solano County": {
+      "name": "Solano County Mobile Crisis",
+      "contacts": [
+        {
+          "label": "Mobile Crisis (Pacific Clinics)",
+          "phone": "707-806-0866",
+          "hours": "24/7"
+        }
+      ],
+      "note": "911 routes to this team, and 988 can hand callers over to it.",
+      "sources": [
+        "https://www.solanocounty.gov/government/health-social-services-hss/behavioral-health/crisis-services-involuntary-treatment"
+      ]
+    },
+    "Sonoma County": {
+      "name": "Sonoma County Mobile Support Team",
+      "contacts": [
+        {
+          "label": "Mobile Support Team (responds in person countywide)",
+          "phone": "800-746-8181",
+          "hours": "24/7"
+        },
+        {
+          "label": "Crisis Stabilization Unit",
+          "phone": "707-565-4970",
+          "hours": "24/7"
+        }
+      ],
+      "note": "988 calls from Sonoma County are answered locally.",
+      "sources": [
+        "https://sonomacounty.gov/health-and-human-services/health-services/divisions/behavioral-health/services/crisis-services/mobile-crisis-services",
+        "https://sonomacounty.gov/health-and-human-services/health-services/divisions/behavioral-health/resource-map/crisis-support",
+        "https://sonomacounty.gov/health-and-human-services/health-services/divisions/behavioral-health/services/crisis-services/988-suicide-and-crisis-lifeline"
+      ]
+    }
+  }
+}

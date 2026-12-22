@@ -74,9 +74,11 @@ const GUIDE = 'https://github.com/baytides/bay-navigator/blob/main/docs/carl-con
     <section aria-labelledby="chatgpt-title">
       <h2 id="chatgpt-title">Add Carl to ChatGPT</h2>
       <p>
-        ChatGPT needs <strong>Developer mode</strong> for a custom server. Turn it on in ChatGPT's
-        settings, in the advanced section for apps and connectors. A workspace admin may need to
-        allow it.
+        ChatGPT adds custom servers as plugins on the web, not in the mobile apps. OpenAI documents
+        this for Business, Enterprise, and Edu workspaces. In a Business workspace, an admin or
+        owner may need to create the plugin, or turn on the{' '}
+        <strong>Create plugins with MCPs</strong>
+        permission in workspace settings.
       </p>
       <ol class="carl-steps">
         <li>
@@ -86,8 +88,8 @@ const GUIDE = 'https://github.com/baytides/bay-navigator/blob/main/docs/carl-con
           Select <strong>+</strong>, then <strong>Add custom MCP server</strong>.
         </li>
         <li>
-          Enter <code>Carl</code> as the name, and paste the server address as the{' '}
-          <strong>Server URL</strong>.
+          Enter <code>Carl</code> as the name. Under <strong>Connection</strong>, paste the server
+          address as the <strong>Server URL</strong>.
         </li>
         <li>
           Set authentication to <strong>No authentication</strong>.
@@ -98,7 +100,8 @@ const GUIDE = 'https://github.com/baytides/bay-navigator/blob/main/docs/carl-con
         </li>
         <li>Install the plugin from your personal plugins.</li>
         <li>
-          In a chat, type <code>@</code>, choose <strong>Carl</strong>, and ask your question.
+          Start a new chat, type <code>@</code>, choose <strong>Carl</strong>, and ask your
+          question. The choice applies to one message, so choose Carl again for each follow-up.
         </li>
       </ol>
     </section>

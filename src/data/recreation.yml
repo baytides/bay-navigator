@@ -318,7 +318,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - seniors
     - families
     - disability
@@ -1282,7 +1281,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - seniors
     - veterans
     - disability
@@ -2525,7 +2523,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - seniors
     - veterans
     - families
@@ -2599,7 +2596,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - veterans
     - families
     - everyone
@@ -3657,7 +3653,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - veterans
     - youth
     - families
@@ -4270,7 +4265,6 @@
   impact: medium
   groups:
     - income-eligible
-    - college-students
     - veterans
     - families
     - everyone
@@ -4333,3 +4327,1127 @@
   verified_by: Recreation.gov
   verified_date: '2026-12-21'
   recgov_facility_id: AP22417
+- id: sf-giants-student-tickets
+  name: SF Giants Student Tickets
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - college-students
+    - youth
+  keywords: San Francisco Giants, Giants, baseball, Oracle Park, student discount, student tickets, MLB, XNow, $10 tickets
+  description: >-
+    The San Francisco Giants sell discounted tickets to Bay Area students who verify their status online, with seats from $10 at most Friday night games.
+  what_they_offer: |
+    - Tickets from $10, plus taxes and fees, at most Friday night games
+    - Up to 40% off tickets to all other home games
+    - Student status is verified online through XNow
+  how_to_get_it: |
+    1. Open the Giants student tickets page and select the student offer
+    2. Verify your student status online through XNow
+    3. Choose a game and buy your tickets
+  address: '24 Willie Mays Plaza, San Francisco, CA 94107'
+  benefit: 'Tickets from $10 and up to 40% off Giants home games for students'
+  timeframe: Baseball season
+  link: https://www.mlb.com/giants/tickets/specials/students
+  link_text: Get Student Tickets
+  verified_date: '2026-12-21'
+- id: sf-giants-educator-tickets
+  name: SF Giants Educator Tickets
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - teachers
+  keywords: San Francisco Giants, Giants, baseball, Oracle Park, teacher discount, educator discount, professor, school staff, MLB, XNow
+  description: >-
+    The San Francisco Giants sell discounted tickets to teachers, professors, administrators, and staff at U.S. schools and colleges for select home games.
+  what_they_offer: |
+    - Up to 40% off tickets to select home games, with seats from $10 plus taxes and fees
+    - Open to full-time and part-time teachers, professors, administrators, and staff at preschools, K-12 schools, colleges, and community colleges
+    - Status is verified online through XNow
+  how_to_get_it: |
+    1. Open the Giants educator tickets page and select the educator offer
+    2. Verify your employment online through XNow
+    3. Choose a game and buy your tickets
+  address: '24 Willie Mays Plaza, San Francisco, CA 94107'
+  benefit: 'Up to 40% off select Giants home games for educators and school staff'
+  timeframe: Baseball season
+  link: https://www.mlb.com/giants/tickets/specials/educators
+  link_text: Get Educator Tickets
+  verified_date: '2026-12-21'
+- id: sf-giants-healthcare-worker-tickets
+  name: SF Giants Healthcare Worker Tickets
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - first-responders
+  keywords: San Francisco Giants, Giants, baseball, Oracle Park, healthcare worker discount, nurse discount, doctor, EMT, paramedic, MLB, XNow
+  description: >-
+    The San Francisco Giants sell discounted tickets to doctors, nurses, EMTs, paramedics, therapists, and other employees of U.S. healthcare organizations for select home games.
+  what_they_offer: |
+    - Up to 40% off tickets to select home games, with seats from $10 plus taxes and fees
+    - Open to doctors, nurses, physician assistants, EMTs, paramedics, therapists, veterinarians, and employees of U.S. healthcare organizations
+    - Status is verified online through XNow
+  how_to_get_it: |
+    1. Open the Giants healthcare worker tickets page and select the offer
+    2. Verify your employment online through XNow
+    3. Choose a game and buy your tickets
+  address: '24 Willie Mays Plaza, San Francisco, CA 94107'
+  benefit: 'Up to 40% off select Giants home games for healthcare workers'
+  timeframe: Baseball season
+  link: https://www.mlb.com/giants/tickets/specials/healthcare-workers
+  link_text: Get Healthcare Worker Tickets
+  verified_date: '2026-12-21'
+- id: sf-giants-senior-tickets
+  name: SF Giants Senior Tickets
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - seniors
+  keywords: San Francisco Giants, Giants, baseball, Oracle Park, senior discount, 60+, afternoon games, day games, MLB, XNow
+  description: >-
+    The San Francisco Giants sell discounted tickets to afternoon home games for fans 60 and older.
+  what_they_offer: |
+    - Up to 40% off tickets to afternoon home games, with seats from $10 plus taxes and fees
+    - Open to fans 60 and older
+    - Age is verified online through XNow
+  how_to_get_it: |
+    1. Open the Giants senior tickets page and select the senior offer
+    2. Verify your age online through XNow
+    3. Choose an afternoon game and buy your tickets
+  address: '24 Willie Mays Plaza, San Francisco, CA 94107'
+  benefit: 'Up to 40% off Giants afternoon home games for fans 60 and older'
+  timeframe: Baseball season
+  link: https://www.mlb.com/giants/tickets/specials/seniors
+  link_text: Get Senior Tickets
+  verified_date: '2026-12-21'
+- id: warriors-dub-nation-deals
+  name: Warriors Dub Nation Deals
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - everyone
+  keywords: Golden State Warriors, Warriors, basketball, NBA, Chase Center, cheap tickets, $30 tickets, text deals, Dub Nation Deals
+  description: >-
+    The Golden State Warriors text $30 upper-level tickets, with fees included, for select home games to anyone who signs up for Dub Nation Deals.
+  what_they_offer: |
+    - $30 upper-level tickets, fees included, for select home games
+    - Offers arrive by text message before each eligible game
+    - Up to four tickets per game, first come, first served
+  how_to_get_it: |
+    1. Text DUBNATIONDEALS to 415-300-2313 and complete the sign-up
+    2. Watch for a text with a purchase link before select games
+    3. Buy up to four tickets from the link before they sell out
+  phone: 888-479-4667
+  address: '1 Warriors Way, San Francisco, CA 94158'
+  benefit: '$30 upper-level Warriors tickets, fees included, by text'
+  timeframe: Basketball season
+  link: https://www.nba.com/warriors/tickets/dub-nation-deals
+  link_text: Sign Up for Deals
+  verified_date: '2026-12-21'
+- id: sj-sharks-military-discount
+  name: San Jose Sharks Military and Service Discount
+  subcategory: Sports
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: medium
+  groups:
+    - veterans
+    - first-responders
+    - teachers
+  keywords: San Jose Sharks, Sharks, hockey, NHL, SAP Center, military discount, veteran, first responder, healthcare worker, educator, government employee, GovX
+  description: >-
+    The San Jose Sharks offer discounted tickets to almost all home games for current and former military, first responders, healthcare workers, educators, and government employees.
+  what_they_offer: |
+    - Discounted tickets to almost all Sharks home games
+    - Open to current and former military, first responders, healthcare workers, educators, and government employees
+    - Status is verified online through GovX
+  how_to_get_it: |
+    1. Open the Sharks military discounts page and select Buy Now
+    2. Verify your status through GovX
+    3. Choose a game and buy your tickets
+  address: '525 W. Santa Clara St., San Jose, CA 95113'
+  benefit: 'Discounted Sharks tickets for military, first responders, healthcare workers, and educators'
+  timeframe: Hockey season
+  link: https://www.nhl.com/sharks/tickets/military-discounts
+  link_text: Get Discount
+  verified_date: '2026-12-21'
+- id: sj-sharks-college-rush
+  name: San Jose Sharks College Rush
+  subcategory: Sports
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - college-students
+  keywords: San Jose Sharks, Sharks, hockey, NHL, SAP Center, college rush, student tickets, student discount, .edu
+  description: >-
+    The San Jose Sharks text discounted College Rush tickets before home games to college students who sign up with a .edu email address.
+  what_they_offer: |
+    - Discounted College Rush tickets released before each home game
+    - Up to two tickets per .edu email address
+  how_to_get_it: |
+    1. Sign up for College Rush text alerts on the Sharks page
+    2. Buy with your .edu email address when an offer arrives
+    3. Arrive at SAP Center with your guest, since tickets cannot be transferred
+  address: '525 W. Santa Clara St., San Jose, CA 95113'
+  benefit: Discounted Sharks tickets for college students
+  timeframe: Hockey season
+  link: https://www.nhl.com/sharks/tickets/college-rush
+  link_text: Sign Up
+  verified_date: '2026-12-21'
+- id: cal-free-admission-sports
+  name: Cal Athletics Free Admission Sports
+  subcategory: Sports
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - everyone
+  keywords: Cal Bears, UC Berkeley, college sports, free admission, free games, tennis, track and field, rowing, swimming, volleyball, gymnastics, water polo, lacrosse, field hockey
+  description: >-
+    Cal Athletics lets anyone attend home events in many of its sports for free, including tennis, track and field, rowing, swimming and diving, and women's water polo.
+  what_they_offer: |
+    - Free admission to home events in beach volleyball, cross country, field hockey, golf, men's gymnastics, lacrosse, rowing, swimming and diving, tennis, track and field, and women's water polo
+    - Soccer also appears on the free list, but some soccer matches are ticketed, so check the event listing first
+  how_to_get_it: |
+    1. Find a home event on the Cal Athletics schedule
+    2. Check that the sport is on the free admission list
+    3. Attend the event; no ticket is needed for free admission sports
+  phone: 1-800-462-3277
+  benefit: Free admission to Cal home events in many sports
+  timeframe: Ongoing
+  link: https://calbears.com/sports/2018/1/4/olympic-sports-free-admission-sports
+  link_text: See Free Sports
+  verified_date: '2026-12-21'
+- id: cal-rugby-tickets
+  name: Cal Rugby Ticket Discounts
+  subcategory: Sports
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - veterans
+    - seniors
+    - youth
+    - families
+  keywords: Cal Bears, UC Berkeley, rugby, Witter Rugby Field, military free, veteran free, senior discount, youth tickets, college sports
+  description: >-
+    Cal Rugby lets current military members and veterans into home matches at Witter Rugby Field for free and sells $8 tickets to seniors and youth.
+  what_they_offer: |
+    - Free admission for current military members and veterans
+    - $8 tickets for seniors 65 and older and youth from 24 months through 12th grade
+    - Adult tickets are $18
+  how_to_get_it: |
+    1. Open the Cal Rugby tickets page
+    2. Select Buy Tickets and choose a home match
+    3. Choose the military, senior, or youth ticket type
+  phone: 1-800-462-3277
+  benefit: 'Free Cal Rugby matches for military and veterans, $8 for seniors and youth'
+  timeframe: Rugby season
+  link: https://calbears.com/sports/2024/7/31/cal-rugby-tickets
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: cal-baseball-senior-youth-tickets
+  name: Cal Baseball Senior and Youth Tickets
+  subcategory: Sports
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - seniors
+    - youth
+    - families
+  keywords: Cal Bears, UC Berkeley, baseball, senior discount, youth tickets, kids tickets, college sports, flexbook
+  description: >-
+    Cal Baseball sells $13 general admission tickets to seniors and youth, compared with $18 for adults.
+  what_they_offer: |
+    - $13 general admission for seniors 65 and older and youth from 24 months through 12th grade
+    - A 20-ticket Flexbook costs $109 for seniors or youth
+    - Adult general admission is $18
+  how_to_get_it: |
+    1. Buy single-game tickets online through the Cal Baseball tickets page
+    2. Or buy at the box office, which opens 90 minutes before the first pitch
+    3. Cash, Visa, MasterCard, and American Express are accepted; Apple Pay is not
+  phone: 1-800-462-3277
+  benefit: $13 Cal Baseball tickets for seniors and youth
+  timeframe: Baseball season
+  link: https://calbears.com/sports/2013/4/17/cal-golden-bears-baseball-tickets
+  link_text: Get Tickets
+  verified_date: '2026-12-21'
+- id: cal-bearscare-tickets
+  name: Cal BearsCare Community Tickets
+  subcategory: Sports
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - nonprofits
+  keywords: Cal Bears, UC Berkeley, BearsCare, free tickets, nonprofit tickets, community tickets, football, basketball
+  description: >-
+    Cal Athletics gives free football and basketball tickets to Bay Area 501(c)(3) nonprofits to share with the people they serve.
+  what_they_offer: |
+    - Free football and basketball tickets for Bay Area 501(c)(3) nonprofits
+    - Tickets are for the nonprofit's own community and cannot be resold or used for fundraising
+  how_to_get_it: |
+    1. Fill out the request form for the sport and game on the BearsCare page
+    2. Submit one request per organization per game
+    3. Watch for an email saying whether the request was selected
+  benefit: Free Cal football and basketball tickets for Bay Area nonprofits
+  timeframe: Ongoing
+  link: https://calbears.com/sports/2026/9/8/golden-bear-community-ticket
+  link_text: Request Tickets
+  verified_date: '2026-12-21'
+- id: stanford-cardinal-kids-club
+  name: Stanford Cardinal Kids Club
+  subcategory: Sports
+  area: Santa Clara County
+  city: Stanford
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - youth
+    - families
+  keywords: Stanford Cardinal, Stanford Athletics, kids club, free kids tickets, college sports, football, basketball, family
+  description: >-
+    The Cardinal Kids Club gives children in 8th grade and under free general admission to ticketed regular-season Stanford Athletics events for a $49 yearly membership.
+  what_they_offer: |
+    - Free general admission to ticketed regular-season Stanford Athletics events for members in 8th grade and under
+    - Membership costs $49 for the school year
+    - An optional $100 Adult Companion Pass adds free or reduced tickets for up to two adults
+  how_to_get_it: |
+    1. Buy the membership through the Cardinal Kids Club page
+    2. Sign in to the buying account when claiming opens for a game
+    3. Select the Cardinal Kids Club offer and choose seats
+  benefit: Free Stanford games for kids for a $49 yearly membership
+  timeframe: School year
+  link: https://gostanford.com/cardinal-kids-club
+  link_text: Join the Club
+  verified_date: '2026-12-21'
+- id: santa-clara-buckys-kids-club
+  name: "Santa Clara Broncos Bucky's Kids Club"
+  subcategory: Sports
+  area: Santa Clara County
+  city: Santa Clara
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - youth
+    - families
+  keywords: Santa Clara Broncos, Santa Clara University, kids club, free kids tickets, college sports, basketball, soccer, family
+  description: >-
+    Bucky's Kids Club gets children in 8th grade or younger into all ticketed Santa Clara Broncos home games for a $50 membership.
+  what_they_offer: |
+    - Admission to all ticketed Santa Clara home games
+    - Membership costs $50 and includes a credential, a bag, a rally towel, and a monthly newsletter
+    - Excludes NCAA postseason games and men's basketball games against Saint Mary's
+  how_to_get_it: |
+    1. Register through the Bucky's Kids Club page
+    2. Bring the membership credential to the ticket booth at each game
+  phone: 408-554-4660
+  benefit: All Santa Clara home games for kids for a $50 membership
+  timeframe: August through May
+  link: https://santaclarabroncos.com/sports/2023/5/10/buckyskidsclub.aspx
+  link_text: Join the Club
+  verified_date: '2026-12-21'
+- id: usf-dons-kids-club
+  name: USF Dons Kids Club
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - youth
+    - families
+  keywords: USF Dons, University of San Francisco, kids club, free kids tickets, college sports, basketball, family
+  description: >-
+    The USF Dons Kids Club gives children 14 and under free general admission to all University of San Francisco sporting events for $25 a year.
+  what_they_offer: |
+    - Free general admission seating to all USF sporting events
+    - Membership costs $25 a year and includes a card and a t-shirt
+    - Seating for members may be limited when a game sells out
+  how_to_get_it: |
+    1. Join through the Dons Kids Club page
+    2. Or contact the USF Ticket Office
+  phone: 415-422-2873
+  benefit: Free USF games for kids for $25 a year
+  timeframe: Ongoing
+  link: https://usfdons.com/sports/2014/11/6/Inside%20Athletics_KidsClub
+  link_text: Join the Club
+  verified_date: '2026-12-21'
+- id: sf-state-gators-tickets
+  name: SF State Gators Free Baseball and Discount Tickets
+  subcategory: Sports
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+    - seniors
+    - youth
+  keywords: SF State, San Francisco State, Gators, college sports, free baseball, Maloney Field, senior discount, kids tickets
+  description: >-
+    SF State Athletics charges no admission for regular-season baseball and sells half-price tickets to seniors and children at its ticketed events.
+  what_they_offer: |
+    - Free admission to regular-season baseball at Maloney Field
+    - $7.50 tickets for seniors 65 and older and children 5 to 11 at ticketed events, compared with $15 general admission
+    - Children under 5 do not need a ticket
+  how_to_get_it: |
+    1. For baseball, attend a regular-season home game
+    2. For ticketed events, buy tickets through the SF State Gators ticket page
+    3. Arrange group rates at least 72 hours before the event
+  benefit: Free SF State baseball and $7.50 tickets for seniors and children
+  timeframe: Ongoing
+  link: https://sfstategators.com/sports/2022/3/7/hometown-ticketing.aspx
+  link_text: Learn More
+  verified_date: '2026-12-21'
+
+- id: sf-symphony-student-rush
+  name: SF Symphony Student Rush
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - college-students
+  keywords: San Francisco Symphony, SF Symphony, Davies Symphony Hall, classical music, concert, student rush, student tickets, $25 tickets, college students
+  description: >-
+    The San Francisco Symphony sells $25 tickets to select concerts at Davies Symphony Hall to full-time college students who register for Student Rush.
+  what_they_offer: |
+    - $25 tickets to select concerts
+    - Registered students receive emails listing the concerts that have Student Rush seats
+    - Seats depend on availability and are not offered at every concert
+  how_to_get_it: |
+    1. Create an account on the SF Symphony website with your .edu email address
+    2. Complete the Student Rush registration form with a photo of your student ID and proof of full-time enrollment
+    3. After approval, watch for emails listing eligible concerts and buy your tickets
+  phone: 415-864-6000
+  address: '201 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: $25 SF Symphony tickets for full-time college students
+  timeframe: Ongoing
+  link: https://www.sfsymphony.org/Calendar/Purchasing-Options/Student
+  link_text: Register for Student Rush
+  verified_date: '2026-12-21'
+- id: sf-symphony-teacher-rush
+  name: SF Symphony Teacher Rush
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - teachers
+  keywords: San Francisco Symphony, SF Symphony, Davies Symphony Hall, classical music, concert, teacher rush, teacher discount, educator, $25 tickets
+  description: >-
+    The San Francisco Symphony sells $25 tickets to select concerts at Davies Symphony Hall to teachers who register for Teacher Rush.
+  what_they_offer: |
+    - $25 tickets to select concerts at Davies Symphony Hall
+    - Registered teachers receive emails listing eligible concerts
+    - Registration lasts two school years, then you can register again
+  how_to_get_it: |
+    1. Create an account on the SF Symphony website with your school email address
+    2. Complete the Teacher Rush registration form with a photo of your teacher ID
+    3. After the confirmation email, watch for emails listing eligible concerts and buy your tickets
+  phone: 415-864-6000
+  address: '201 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: $25 SF Symphony tickets for teachers
+  timeframe: Ongoing
+  link: https://www.sfsymphony.org/Calendar/Purchasing-Options/Teacher
+  link_text: Register for Teacher Rush
+  verified_date: '2026-12-21'
+- id: sf-symphony-community-tickets
+  name: SF Symphony Community Ticket Program
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - nonprofits
+  keywords: San Francisco Symphony, SF Symphony, free tickets, community tickets, nonprofit tickets, classical music, concert
+  description: >-
+    The San Francisco Symphony gives free concert tickets to Bay Area nonprofits to share with the people they serve.
+  what_they_offer: |
+    - Free Symphony tickets for Bay Area nonprofits and the people they serve
+    - Veterans can also get discounted tickets through Vet Tix, which the same page links to
+  how_to_get_it: |
+    1. A nonprofit fills out the Organization Request Form on the Community Tickets page
+    2. The nonprofit shares the tickets it receives with its clients
+  address: '201 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: Free SF Symphony tickets for Bay Area nonprofits
+  timeframe: Ongoing
+  link: https://www.sfsymphony.org/Community-Volunteer/Community-Tickets
+  link_text: Request Tickets
+  verified_date: '2026-12-21'
+- id: sf-opera-student-teacher-series
+  name: SF Opera Student and Teacher Series
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - college-students
+    - teachers
+  keywords: San Francisco Opera, SF Opera, War Memorial Opera House, opera, student subscription, teacher subscription, half price, 50% off
+  description: >-
+    San Francisco Opera sells season subscriptions at half price to full-time students and to instructors at accredited schools.
+  what_they_offer: |
+    - 50% off individual ticket prices on a Full, Half, or Design Your Own series
+    - Open to full-time students taking 9 or more credits, instructors at accredited institutions, and Music Teachers' Association members
+    - Subscriptions only; San Francisco Opera does not discount single tickets for students
+    - Facility fees of $2 to $3 per ticket are not discounted
+  how_to_get_it: |
+    1. Call the Box Office at 415-864-3330, visit in person, or mail an order
+    2. Students show a dated class schedule and a student ID or registration card
+    3. Teachers show a current school ID or MTA ID and a recent paystub
+    4. Phone orders must send proof within seven days
+  phone: 415-864-3330
+  address: '301 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: Half-price SF Opera subscriptions for students and teachers
+  timeframe: Opera season
+  link: https://www.sfopera.com/buy-tickets/student-and-teacher-series/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: sf-opera-rush-tickets
+  name: SF Opera Rush Tickets
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+  keywords: San Francisco Opera, SF Opera, War Memorial Opera House, opera, rush tickets, cheap tickets, discount tickets
+  description: >-
+    San Francisco Opera sells rush tickets for select performances the day before each show to anyone who registers for rush alerts.
+  what_they_offer: |
+    - Orchestra seats for $65, Dress Circle for $50, and Balcony for $35
+    - Rush sales run from 11 a.m. to midnight the day before the performance
+    - Select performances only, while the rush allotment lasts
+  how_to_get_it: |
+    1. Sign in or create an account on the Rush Tickets page and register for alerts
+    2. Watch for the email that says rush tickets are open
+    3. Buy before midnight the day before the performance
+  phone: 415-864-3330
+  address: '301 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: SF Opera seats from $35 the day before select performances
+  timeframe: Opera season
+  link: https://www.sfopera.com/buy-tickets/rush-tickets/
+  link_text: Register for Rush
+  verified_date: '2026-12-21'
+- id: sf-ballet-standing-room
+  name: SF Ballet Standing Room Tickets
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+  keywords: San Francisco Ballet, SF Ballet, War Memorial Opera House, ballet, dance, standing room, $10 tickets, cheap tickets
+  description: >-
+    San Francisco Ballet sells $10 standing-room tickets at the back of the main floor and balcony on the day of each performance.
+  what_they_offer: |
+    - $10 standing-room tickets on the day of the performance
+    - Standing places are at the rear of the main floor and the balcony
+    - Cash is preferred
+  how_to_get_it: |
+    1. Go to the Box Office on the day of the performance
+    2. Or call 415-865-2000
+  phone: 415-865-2000
+  address: '301 Van Ness Avenue, San Francisco, CA 94102'
+  benefit: $10 standing-room SF Ballet tickets
+  timeframe: Ballet season
+  link: https://www.sfballet.org/venue/faq/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: act-student-rush
+  name: A.C.T. Student Rush
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - college-students
+    - youth
+  keywords: American Conservatory Theater, A.C.T., ACT, theater, theatre, Toni Rembe Theater, Strand Theater, student rush, $15 tickets, student tickets
+  description: >-
+    American Conservatory Theater sells $15 rush tickets to students at the box office before each performance.
+  what_they_offer: |
+    - $15 student rush tickets, up to 20 per performance at the Toni Rembe Theater and up to 10 at the Strand Theater
+    - After those sell out, rush tickets are 50% off full price
+    - One ticket per person
+  how_to_get_it: |
+    1. Go to the box office starting two hours before the performance
+    2. Show your student ID
+    3. Buy one ticket in person
+  phone: 415-749-2228
+  address: '415 Geary Street, San Francisco, CA 94102'
+  benefit: $15 A.C.T. rush tickets for students
+  timeframe: Theater season
+  link: https://www.act-sf.org/community/for-students
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: act-student-educator-subscriptions
+  name: A.C.T. Student and Educator Subscriptions
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - college-students
+    - teachers
+  keywords: American Conservatory Theater, A.C.T., ACT, theater, theatre, subscription, half price, student, educator, teacher
+  description: >-
+    American Conservatory Theater sells full-season subscriptions at half price to students and educators.
+  what_they_offer: |
+    - Half-price full-season subscriptions, from $12.50 per play
+    - Up to two subscriptions per student or educator ID
+    - Saturday evening performances are excluded
+  how_to_get_it: |
+    1. Order online through the A.C.T. subscriber benefits page
+    2. Or call 415-749-2228
+    3. Have your student or educator ID ready
+  phone: 415-749-2228
+  address: '415 Geary Street, San Francisco, CA 94102'
+  benefit: Half-price A.C.T. subscriptions for students and educators
+  timeframe: Theater season
+  link: https://www.act-sf.org/community/for-students
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: act-bold-access
+  name: A.C.T. Bold Access $25 Tickets and Community Partners
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - everyone
+    - nonprofits
+  keywords: American Conservatory Theater, A.C.T., ACT, theater, theatre, $25 tickets, Bold Access, cheap tickets, free tickets, community partners, nonprofit
+  description: >-
+    American Conservatory Theater sells $25 tickets for every show, and its Community Partners Program gives free tickets to members of partner organizations.
+  what_they_offer: |
+    - $25 tickets for all shows, first come, first served
+    - Free tickets for members of organizations in the Community Partners Program
+  how_to_get_it: |
+    1. When buying online, look for $25 seats in the seating map legend
+    2. Organizations can email education@act-sf.org to become a community partner
+  phone: 415-749-2228
+  address: '415 Geary Street, San Francisco, CA 94102'
+  benefit: '$25 A.C.T. tickets for every show, plus free tickets through partner groups'
+  timeframe: Theater season
+  link: https://www.act-sf.org/about-us/bold-access-initiative
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: cal-performances-ucb-students
+  name: Cal Performances UC Berkeley Student Tickets
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - college-students
+  keywords: Cal Performances, UC Berkeley, Zellerbach Hall, concerts, dance, theater, music, student discount, half price, Golden Bear Circle, Flex Pass
+  description: >-
+    Cal Performances gives current UC Berkeley students 50% off any seat at every event, plus $10 Golden Bear Circle seats and a $15-per-ticket Flex Pass.
+  what_they_offer: |
+    - 50% off one single ticket per event, any seat, with no order fee
+    - $10 Golden Bear Circle premium seats for more than 40 performances each season, up to two per performance
+    - Student Flex Pass: 4, 6, or 8 performances at $15 per ticket
+  how_to_get_it: |
+    1. Buy online after signing in through CalNet, or at the Zellerbach Hall Ticket Office with your student ID
+    2. For Golden Bear Circle, join the Email Club and mark yourself as a UC Berkeley student to get on-sale alerts
+    3. Bring your UC Berkeley ID to the door
+  phone: 510-642-9988
+  address: '101 Zellerbach Hall, Berkeley, CA 94720'
+  benefit: Half-price Cal Performances tickets and $10 seats for UC Berkeley students
+  timeframe: Performance season
+  link: https://calperformances.org/community/ucb-students/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: cal-performances-discounts
+  name: 'Cal Performances Senior, Student, and Rush Discounts'
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - seniors
+    - college-students
+    - youth
+    - everyone
+  keywords: Cal Performances, UC Berkeley, Zellerbach Hall, concerts, dance, theater, music, senior discount, student discount, rush tickets
+  description: >-
+    Cal Performances takes $5 off single tickets for seniors 65 and older, high school and college students, and children, and sells rush tickets from $15 at select performances.
+  what_they_offer: |
+    - $5 off single tickets for seniors 65 and older
+    - $5 off single tickets for high school and college students and children
+    - Rush tickets at select performances, as low as $15 for UC Berkeley students, $20 for seniors, and $25 for everyone else, cash only
+  how_to_get_it: |
+    1. Ask for the senior or student discount when buying online or at the Ticket Office, and bring ID to the door
+    2. For rush, call 510-642-9988 and use the rush hotline, which announces rush three hours before the show
+    3. Buy rush tickets with cash at the venue box office starting one hour before the performance
+  phone: 510-642-9988
+  address: '101 Zellerbach Hall, Berkeley, CA 94720'
+  benefit: '$5 off for seniors and students, and rush tickets from $15'
+  timeframe: Performance season
+  link: https://calperformances.org/buy/discounts/
+  link_text: See Discounts
+  verified_date: '2026-12-21'
+- id: oakland-symphony-student-child-tickets
+  name: "Oakland Symphony Student and Children's Tickets"
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Oakland
+  counties: [alameda]
+  impact: low
+  groups:
+    - college-students
+    - youth
+    - families
+  keywords: Oakland Symphony, Paramount Theatre, classical music, concert, student tickets, $15 tickets, free kids tickets, children
+  description: >-
+    Oakland Symphony sells $15 tickets to students 15 and older and gives children 5 to 14 a free ticket with each adult ticket.
+  what_they_offer: |
+    - $15 tickets for students 15 and older and college students with a valid ID
+    - A free ticket for a child 5 to 14 with each adult ticket of any price
+    - Both offers are sold by phone only
+  how_to_get_it: |
+    1. Call the Box Office at 510-444-0802, Monday through Friday, 10 a.m. to 4 p.m.
+    2. Ask for student or children's tickets
+  phone: 510-444-0802
+  address: '2025 Broadway, Oakland, CA 94612'
+  benefit: "$15 student tickets and free children's tickets at Oakland Symphony"
+  timeframe: Concert season
+  link: https://www.oaklandsymphony.org/tickets/ticket-policies/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: oakland-symphony-hall-pass
+  name: Oakland Symphony Hall Pass
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Oakland
+  counties: [alameda]
+  impact: low
+  groups:
+    - nonprofits
+    - income-eligible
+  keywords: Oakland Symphony, Paramount Theatre, Hall Pass, free tickets, community tickets, nonprofit, low income, classical music
+  description: >-
+    Oakland Symphony's Hall Pass program gives free concert tickets to community organizations that serve low-income residents and historically marginalized groups.
+  what_they_offer: |
+    - Free concert tickets, sent to organizations as access codes
+    - Organizations can also plan a group concert night
+  how_to_get_it: |
+    1. An organization requests access codes through the Hall Pass page
+    2. The organization shares the codes with the people it serves
+  address: '2025 Broadway, Oakland, CA 94612'
+  benefit: Free Oakland Symphony tickets through community organizations
+  timeframe: Concert season
+  link: https://www.oaklandsymphony.org/hall-pass/
+  link_text: Request Tickets
+  verified_date: '2026-12-21'
+- id: theatreworks-military-discount
+  name: TheatreWorks Silicon Valley Military Discount
+  subcategory: Performing Arts
+  area: Santa Clara County
+  city: Mountain View
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - veterans
+    - families
+  keywords: TheatreWorks Silicon Valley, TheatreWorks, theater, theatre, Mountain View, Palo Alto, military discount, military family
+  description: >-
+    TheatreWorks Silicon Valley takes 25% off regular single ticket prices for military personnel and their immediate families.
+  what_they_offer: |
+    - 25% off regular single ticket prices
+    - Open to military personnel and their immediate families
+    - Tickets are held at the Will Call window
+  how_to_get_it: |
+    1. Call 1-877-662-8978
+    2. Tell the box office you are military personnel or family
+  phone: 1-877-662-8978
+  benefit: '25% off TheatreWorks tickets for military families'
+  timeframe: Theater season
+  link: https://theatreworks.org/information/plan-your-visit/ways-to-save/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: symphony-san-jose-soundcheck
+  name: Symphony San Jose SoundCheck Pass
+  subcategory: Performing Arts
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - youth
+    - college-students
+  keywords: Symphony San Jose, California Theatre, classical music, concert, SoundCheck, youth pass, young adults, students, $25 pass
+  description: >-
+    Symphony San Jose sells a $25 SoundCheck Pass to people 5 to 25 that covers eight Saturday night concerts.
+  what_they_offer: |
+    - A $25 pass for eight Saturday night concerts for anyone 5 to 25
+    - Each pass holder can bring one companion of any age for $25 per concert
+    - Excludes Nutcracker, Star Wars, Sleeping Beauty, and My Very First Ballet performances
+  how_to_get_it: |
+    1. Buy online, by phone at 408-286-2600 option 1, or in person at 325 S. 1st Street, San Jose
+    2. Bring ID and your receipt to the California Theatre ticket window to collect each concert ticket
+  phone: 408-286-2600
+  address: '325 S. 1st Street, San Jose, CA 95113'
+  benefit: Eight Symphony San Jose concerts for $25 for ages 5 to 25
+  timeframe: Concert season
+  link: https://www.symphonysanjose.org/community-education/our-programs/soundcheck/
+  link_text: Get a Pass
+  verified_date: '2026-12-21'
+- id: symphony-san-jose-family-offer
+  name: Symphony San Jose Half-Price Youth Tickets
+  subcategory: Performing Arts
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - families
+    - youth
+  keywords: Symphony San Jose, California Theatre, classical music, concert, family discount, kids tickets, half price
+  description: >-
+    Symphony San Jose sells half-price single tickets for guests 17 and under who come with an adult.
+  what_they_offer: |
+    - Half-price single tickets for guests 17 and under who attend with an adult
+    - Not available in Price Zone 1 or at Nutcracker performances
+  how_to_get_it: |
+    1. Call the Ticket Office at 408-286-2600
+    2. Ask for the Family-Friendly Offer
+  phone: 408-286-2600
+  benefit: Half-price Symphony San Jose tickets for youth 17 and under
+  timeframe: Concert season
+  link: https://www.symphonysanjose.org/attend/tickets-subscriptions/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: opera-san-jose-student-tickets
+  name: Opera San José Student Tickets
+  subcategory: Performing Arts
+  area: Santa Clara County
+  city: San Jose
+  counties: [santa-clara]
+  impact: low
+  groups:
+    - college-students
+    - youth
+  keywords: Opera San Jose, Opera San José, California Theatre, opera, student tickets, $10 tickets, student rush
+  description: >-
+    Opera San José sells $10 student tickets 90 minutes before each performance when seats are available.
+  what_they_offer: |
+    - $10 student tickets
+    - Sold 90 minutes before the performance, depending on available seats
+  how_to_get_it: |
+    1. Go to the box office 90 minutes before the performance
+    2. Ask for a student ticket
+  phone: 408-437-4450
+  benefit: $10 Opera San José tickets for students
+  timeframe: Opera season
+  link: https://www.operasj.org/faq
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: aurora-theatre-pay-what-you-can-rush
+  name: Aurora Theatre Pay-What-You-Can and Rush Tickets
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - everyone
+    - income-eligible
+  keywords: Aurora Theatre, Berkeley, theater, theatre, pay what you can, PWYC, rush tickets, $20 tickets, cheap tickets
+  description: >-
+    Aurora Theatre Company in Berkeley sells pay-what-you-can tickets for previews and the first weekend after opening, and $20 rush tickets for other performances.
+  what_they_offer: |
+    - Pay what you can at all previews and the Friday and Saturday after opening night
+    - $20 rush tickets
+    - Both are subject to availability
+  how_to_get_it: |
+    1. Go to the box office starting one hour before curtain
+    2. Ask for a pay-what-you-can or rush ticket
+  phone: 510-843-4822
+  benefit: Pay-what-you-can previews and $20 rush tickets at Aurora Theatre
+  timeframe: Theater season
+  link: https://www.auroratheatre.org/discounts
+  link_text: See Discounts
+  verified_date: '2026-12-21'
+- id: aurora-theatre-student-under-35
+  name: Aurora Theatre Student and 35 and Under Tickets
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - college-students
+    - youth
+  keywords: Aurora Theatre, Berkeley, theater, theatre, student tickets, high school students, 35 and under, young adults, half price
+  description: >-
+    Aurora Theatre Company sells $15 tickets to college students, $10 tickets to high school students, and half-price tickets to anyone 35 and under.
+  what_they_offer: |
+    - $15 tickets for full-time college students with code STUDENT
+    - $10 tickets for high school students with code HSSTUDENT
+    - Half-price single tickets or subscriptions for anyone 35 and under with code 35UNDER
+    - Discounts cannot be combined
+  how_to_get_it: |
+    1. Enter the code when buying online
+    2. Show your ID at the door
+    3. For a subscription, send a copy of your ID with the order form or to boxoffice@auroratheatre.org
+  phone: 510-843-4822
+  benefit: $10 to $15 student tickets and half price for 35 and under
+  timeframe: Theater season
+  link: https://www.auroratheatre.org/discounts
+  link_text: See Discounts
+  verified_date: '2026-12-21'
+- id: aurora-theatre-military-teacher
+  name: Aurora Theatre Military and Teacher Discounts
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - veterans
+    - teachers
+  keywords: Aurora Theatre, Berkeley, theater, theatre, military discount, veteran, teacher discount, educator, Blue Star
+  description: >-
+    Aurora Theatre Company takes 20% off regular tickets for active and retired U.S. military and 20% off subscriptions for full-time teachers.
+  what_they_offer: |
+    - 20% off regular-price tickets for active and retired U.S. military personnel, two tickets per military ID, with code BLUESTAR
+    - 20% off subscriptions for current full-time teachers at accredited institutions
+  how_to_get_it: |
+    1. Military: use code BLUESTAR online, by phone, or in person
+    2. Teachers: send a copy of your teacher ID with the subscription order form or to boxoffice@auroratheatre.org
+  phone: 510-843-4822
+  benefit: '20% off Aurora Theatre for military and teachers'
+  timeframe: Theater season
+  link: https://www.auroratheatre.org/discounts
+  link_text: See Discounts
+  verified_date: '2026-12-21'
+- id: shotgun-players-discounts
+  name: Shotgun Players Pay-What-You-Can and Community Tickets
+  subcategory: Performing Arts
+  area: Alameda County
+  city: Berkeley
+  counties: [alameda]
+  impact: low
+  groups:
+    - everyone
+    - income-eligible
+    - youth
+    - lgbtq
+  keywords: Shotgun Players, Ashby Stage, Berkeley, theater, theatre, pay what you can, community ticket, $15 tickets, 25 and under, usher, free ticket, trans
+  description: >-
+    Shotgun Players at the Ashby Stage in Berkeley offers pay-what-you-can previews, $25 community tickets, $15 tickets for anyone 25 and under, and free tickets for trans people of color and volunteer ushers.
+  what_they_offer: |
+    - Pay what you can at every preview
+    - $25 Community Ticket for anyone who finds the regular price a barrier, two per order
+    - $15 tickets for anyone 25 and under with code MADTIX, 10 per performance
+    - A free ticket for anyone who identifies as a trans person of color, with code TPOC4FREE
+    - A free ticket for volunteers who usher that night's show
+  how_to_get_it: |
+    1. Buy online and enter the code or select the Community Ticket
+    2. Bring ID for the 25 and under ticket
+    3. To usher, email the box office to sign up
+  phone: 510-841-6500
+  address: '1901 Ashby Avenue, Berkeley, CA 94703'
+  benefit: 'Pay-what-you-can previews, $15 and $25 tickets, and free tickets at Shotgun Players'
+  timeframe: Theater season
+  link: https://shotgunplayers.org/box-office/
+  link_text: See Ticket Options
+  verified_date: '2026-12-21'
+- id: stern-grove-festival
+  name: Stern Grove Festival Free Concerts
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: medium
+  groups:
+    - everyone
+    - families
+  keywords: Stern Grove Festival, Stern Grove, free concerts, summer concerts, outdoor music, ticket lottery, San Francisco
+  description: >-
+    The Stern Grove Festival holds free summer concerts in Sigmund Stern Grove, with tickets given out by online lottery.
+  what_they_offer: |
+    - Free admission to summer concerts
+    - Each concert has its own online ticket lottery
+    - Tickets can be transferred by forwarding the PDF with its QR code
+  how_to_get_it: |
+    1. Enter the online lottery for each concert you want to attend
+    2. Bring your ticket; everyone 3 and older needs one
+    3. If you do not win, try the Community Box Offices the week before the concert
+  address: '19th Avenue and Sloat Boulevard, San Francisco, CA 94132'
+  benefit: Free summer concerts in Stern Grove
+  timeframe: Summer
+  link: https://www.sterngrove.org/faq
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: stern-grove-community-box-offices
+  name: Stern Grove Festival Community Box Offices
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+  keywords: Stern Grove Festival, Stern Grove, free concerts, community box office, free tickets, in person, San Francisco
+  description: >-
+    The Stern Grove Festival gives out 1,500 free tickets per concert in person at Community Box Offices around San Francisco for people who did not win the online lottery.
+  what_they_offer: |
+    - 1,500 free tickets per concert, given out in person
+    - Up to two tickets per person per concert, first come, first served
+  how_to_get_it: |
+    1. Check the Community Box Offices page for locations and dates
+    2. Go to a location on its distribution day, the week before the concert
+  benefit: Free Stern Grove concert tickets given out in person
+  timeframe: Summer
+  link: https://www.sterngrove.org/community-box-offices
+  link_text: Find a Box Office
+  verified_date: '2026-12-21'
+- id: ybca-free-reduced-admission
+  name: YBCA Free and Reduced Gallery Admission
+  subcategory: Museums
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+    - income-eligible
+    - youth
+    - veterans
+    - college-students
+    - seniors
+    - caregivers
+  keywords: Yerba Buena Center for the Arts, YBCA, art galleries, free Wednesdays, Museums for All, EBT, Medi-Cal, free admission, military, student, senior, caregiver
+  description: >-
+    Yerba Buena Center for the Arts opens its galleries free to everyone on Wednesdays and free every day to Medi-Cal and EBT card holders, youth, military, and caregivers.
+  what_they_offer: |
+    - Free gallery admission for everyone every Wednesday, 11 a.m. to 8 p.m.
+    - Free admission for Medi-Cal and EBT card holders
+    - Free admission for youth 17 and under, military personnel, and one caregiver with a visitor who has accessibility needs
+    - $5 admission for students and seniors; general admission is $10
+    - Films, performances, and events are ticketed separately
+  how_to_get_it: |
+    1. Visit the galleries on a Wednesday for free admission
+    2. On other days, show your benefits card or ID at the ticketing desk
+  phone: 415-978-2700
+  address: '701 Mission Street, San Francisco, CA 94103'
+  benefit: 'Free YBCA galleries on Wednesdays and every day for EBT, Medi-Cal, youth, and military'
+  timeframe: Ongoing
+  link: https://ybca.org/visit/
+  link_text: Plan Visit
+  verified_date: '2026-12-21'
+- id: sf-playhouse-rush
+  name: SF Playhouse Rush Tickets
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - everyone
+  keywords: San Francisco Playhouse, SF Playhouse, theater, theatre, rush tickets, $20 tickets, cheap tickets, Union Square
+  description: >-
+    San Francisco Playhouse sells $20 cash rush tickets at the box office before every performance.
+  what_they_offer: |
+    - $20 rush tickets for all performances
+    - Cash only, subject to availability
+    - The box office chooses the seats
+  how_to_get_it: |
+    1. Go to the box office starting 30 minutes before the performance
+    2. Say RUSH and pay in cash
+  phone: 415-677-9596
+  address: '450 Post Street, San Francisco, CA 94102'
+  benefit: $20 SF Playhouse rush tickets
+  timeframe: Theater season
+  link: https://sfplayhouse.org/groups-discounts/
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: sf-playhouse-rising-star
+  name: SF Playhouse Rising Star Program
+  subcategory: Performing Arts
+  area: San Francisco
+  city: San Francisco
+  counties: [san-francisco]
+  impact: low
+  groups:
+    - youth
+    - teachers
+  keywords: San Francisco Playhouse, SF Playhouse, theater, theatre, Rising Star, high school, free tickets, school groups, field trip
+  description: >-
+    San Francisco Playhouse gives free tickets to four shows each season to high school groups from participating Bay Area schools, with lesson plans and a cast talkback.
+  what_they_offer: |
+    - Free tickets to four current-season shows for high school students
+    - Lesson plans and a talkback with the cast
+    - Schools send groups of 10 to 50 students; space is limited
+  how_to_get_it: |
+    1. A teacher or school applies through the form on the Rising Star page
+    2. Or email risingstars@sfplayhouse.org
+  address: '450 Post Street, San Francisco, CA 94102'
+  benefit: Free SF Playhouse tickets for high school groups
+  timeframe: School year
+  link: https://www.sfplayhouse.org/sfph/rising-star-program/
+  link_text: Apply
+  verified_date: '2026-12-21'
+- id: philharmonia-baroque-under-30
+  name: Philharmonia Baroque $20 Tickets for Under 30
+  subcategory: Performing Arts
+  area: Bay Area
+  counties: [san-francisco, alameda]
+  impact: low
+  groups:
+    - youth
+    - college-students
+  keywords: Philharmonia Baroque Orchestra, Philharmonia Baroque, classical music, baroque, concert, under 30, student tickets, $20 tickets, San Francisco, Berkeley
+  description: >-
+    Philharmonia Baroque Orchestra and Chorale sells $20 tickets to its main concert series to students and anyone under 30 at its San Francisco and Berkeley performances.
+  what_they_offer: |
+    - $20 tickets to the main concert series for students and anyone under 30
+    - San Francisco and Berkeley performances only
+    - Cannot be combined with other discounts
+  how_to_get_it: |
+    1. Choose a San Francisco or Berkeley concert
+    2. Select Young Person's Pricing on the seat map when buying
+  benefit: $20 Philharmonia Baroque tickets for under 30
+  timeframe: Concert season
+  link: https://philharmonia.org/20-dollar-tickets-for-under-30s/
+  link_text: Learn More
+  verified_date: '2026-12-21'

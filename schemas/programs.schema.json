@@ -127,6 +127,27 @@
           "type": ["string", "null"],
           "description": "Contact phone number"
         },
+        "phones": {
+          "type": "array",
+          "description": "Further phone numbers, each with a label",
+          "items": {
+            "type": "object",
+            "required": ["number"],
+            "properties": {
+              "label": { "type": "string" },
+              "number": { "type": "string" }
+            }
+          }
+        },
+        "hours": {
+          "type": ["string", "null"],
+          "description": "Service hours as the provider publishes them"
+        },
+        "categories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Every category the program belongs to, primary first"
+        },
         "email": {
           "type": ["string", "null"],
           "format": "email",

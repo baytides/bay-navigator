@@ -32,10 +32,17 @@ import {
   excerpt,
   readableBody,
 } from './format.mjs';
-import { noMatch, emergencyData, renderEmergency, HUMAN_FALLBACK } from './guidance.mjs';
+import {
+  noMatch,
+  emergencyData,
+  renderEmergency,
+  renderEmergencyHead,
+  HUMAN_FALLBACK,
+} from './guidance.mjs';
 import { transitData, transitDirections } from './transit.mjs';
 import { conditionsData, renderConditions, sportsData, renderSports } from './conditions.mjs';
 import { DATA_BASE, SITE_BASE } from './sources.mjs';
+import { localHelp, renderLocalHelp } from './local-help.mjs';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json');
@@ -68,8 +75,8 @@ export const SERVER_ICONS = [
 export const INSTRUCTIONS = `Carl searches Bay Navigator, a public directory of free and low-cost programs \
 in the San Francisco Bay Area, plus California law and city ordinances. Use search_resources first for \
 any Bay Area help question, with area set to the city or county. Use get_resource before explaining \
-how to apply. Use find_local_code with a city for local rules. Use get_emergency_help if someone may be \
-unsafe. Cite source links. When nothing matches, say so and suggest 2-1-1.
+how to apply. Use find_local_code with a city for local rules. Use get_emergency_help, with the city, if someone may be \
+unsafe or has nowhere to sleep tonight. Cite source links. When nothing matches, say so and suggest 2-1-1.
 
 Programs close and phone numbers change, so answers should come from these tools rather than memory. \
 Many people asking are in a hard moment: be warm and plain, and lead with the concrete next step, such \
@@ -101,7 +108,12 @@ const entrySchema = z
     city: z.string().optional(),
     summary: z.string().optional(),
     text: z.string().optional(),
+    categories: z.array(z.string()).optional(),
+    subcategory: z.string().optional(),
     phone: z.string().optional(),
+    otherPhones: z.array(z.object({ label: z.string(), number: z.string() })).optional(),
+    hours: z.string().optional(),
+    lastVerified: z.string().optional(),
     email: z.string().optional(),
     address: z.string().optional(),
     agency: z.string().optional(),
@@ -264,8 +276,9 @@ export function createCarlServer({ log = () => {} } = {}) {
       title: 'Get full resource details',
       description:
         'Returns the complete record for one entry, using the id from a search_resources, ' +
-        'list_all_matching, or find_local_code result: full description, eligibility, how to ' +
-        'apply, phone, email, address, cost, source link, and Bay Navigator page link.',
+        'list_all_matching, or find_local_code result: full description, what the program offers, ' +
+        'how to get it, eligibility, phone and any other phone numbers, hours, email, address, ' +
+        'cost, the date Bay Navigator last verified it, source link, and Bay Navigator page link.',
       inputSchema: {
         id: z
           .string()
@@ -664,16 +677,34 @@ export function createCarlServer({ log = () => {} } = {}) {
   );
 
   // -------------------------------------------------------------- emergency
+  const helpContact = z
+    .object({
+      label: z.string(),
+      phone: z.string().optional(),
+      text: z.string().optional(),
+      email: z.string().optional(),
+      address: z.string().optional(),
+      hours: z.string().optional(),
+      for: z.string().optional(),
+    })
+    .loose();
   server.registerTool(
     'get_emergency_help',
     {
-      title: 'Get crisis and emergency contacts',
+      title: 'Get crisis, emergency, and shelter contacts',
       description:
-        "Returns Bay Navigator's verified list of crisis and emergency contacts: the 988 Suicide " +
-        'and Crisis Lifeline, domestic violence and safety hotlines, LGBTQ+ youth lines, and Bay ' +
-        'Area county crisis teams, with phone, text, and chat options. Relevant when someone ' +
-        'mentions self-harm, abuse, or being unsafe. Always returns at least 911, 988, and 2-1-1.',
-      inputSchema: {},
+        "Returns Bay Navigator's verified crisis and emergency contacts: 911, the 988 Suicide and " +
+        'Crisis Lifeline, 2-1-1, national hotlines, Bay Area domestic violence and safety lines, ' +
+        "and each county's own mental health crisis team. Given a city or county, it also returns " +
+        "that county's emergency shelter and Coordinated Entry access point, with phone numbers, " +
+        'addresses, and hours, and in San Mateo County the agency for that city. Relevant when ' +
+        'someone mentions self-harm, abuse, being unsafe, or having nowhere to sleep tonight.',
+      inputSchema: {
+        area: shortText(
+          'A city ("Daly City") or county ("San Mateo County"). Adds that county\'s shelter access ' +
+            "point and crisis team. Omit for every county's crisis team."
+        ),
+      },
       outputSchema: {
         live: z.boolean(),
         national: z.array(contactSchema),
@@ -681,12 +712,44 @@ export function createCarlServer({ log = () => {} } = {}) {
         note: z.string().nullable(),
         updated: z.string().nullable(),
         source: z.string().optional(),
+        place: z.string().nullable(),
+        county: z.string().nullable(),
+        covered: z.boolean().nullable(),
+        countyCrisis: z.array(
+          z
+            .object({
+              county: z.string(),
+              name: z.string(),
+              contacts: z.array(helpContact),
+              note: z.string().optional(),
+              sources: z.array(z.string()),
+            })
+            .loose()
+        ),
+        housingHelp: z
+          .object({
+            name: z.string(),
+            summary: z.string(),
+            forCity: z.object({ city: z.string(), agency: z.string() }).optional(),
+            contacts: z.array(helpContact),
+            sources: z.array(z.string()),
+            checked: z.string(),
+          })
+          .nullable(),
       },
-      annotations: { title: 'Get crisis and emergency contacts', ...READ_ONLY },
+      annotations: { title: 'Get crisis, emergency, and shelter contacts', ...READ_ONLY },
     },
-    async () => {
+    async ({ area } = {}) => {
       const d = await emergencyData();
-      return ok(renderEmergency(d), d);
+      const local = localHelp(area);
+      const localData = { ...local };
+      delete localData.checked;
+      const localText = renderLocalHelp(local);
+      // Shelter first when a place is named: that is the question being asked.
+      const text = local.housingHelp
+        ? [renderEmergencyHead(), localText, renderEmergency(d, { head: false })].join('\n\n')
+        : [renderEmergency(d), localText].filter(Boolean).join('\n\n');
+      return ok(text, { ...d, ...localData });
     }
   );
 
