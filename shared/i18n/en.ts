@@ -24,7 +24,7 @@ export const ui: TranslationData = {
     apply: 'Apply',
     clear: 'Clear',
     clearFilters: 'Clear filters',
-    filter: 'Filter',
+    filter: 'Show filters',
     sort: 'Sort',
     share: 'Share',
     print: 'Print',
@@ -153,20 +153,20 @@ export const ui: TranslationData = {
     backToAllPrograms: 'Back to All Programs',
   },
   directory: {
-    title: 'Program Directory',
+    title: 'Find programs',
     browseAll: 'Browse all',
-    programsAvailable: 'programs and services available in the Bay Area.',
-    category: 'Category:',
-    authenticatedOnly: 'Authenticated only',
-    filterByGroup: 'Filter by group:',
-    noMatchingPrograms: 'No programs match your filters',
-    tryAdjusting: 'Try adjusting your filters or search terms.',
+    programsAvailable: 'free and low-cost programs across the nine Bay Area counties.',
+    category: 'Category',
+    authenticatedOnly: 'Official sources only',
+    filterByGroup: 'Who it is for',
+    noMatchingPrograms: 'No programs match these filters',
+    tryAdjusting: 'Remove a filter, choose a different county, or search for a broader need.',
     clearAllFilters: 'Clear all filters',
-    verifyNotice: 'Programs change—always verify details with the official source before applying.',
-    reportOutdated: 'Report outdated info',
+    verifyNotice: 'Programs change. Confirm details with the program before you apply.',
+    reportOutdated: 'Report outdated information',
   },
   categories: {
-    all: 'All Categories',
+    all: 'All categories',
     food: 'Food',
     health: 'Health',
     housing: 'Housing',
@@ -372,9 +372,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free 24/7 helpline (call or text 2-1-1)\n- Referrals to food assistance programs\n- Housing and shelter resources\n- Legal help connections\n- Health care navigation\n- Utility assistance referrals',
     how_to_get_it:
-      '1. Call or text 2-1-1 from any phone\n2. Or search online at 211bayarea.org\n3. Speak with trained specialist\n4. Describe your needs\n5. Receive personalized referrals\n6. Follow up on resources provided',
+      '1. Call or text 2-1-1 from any phone\n2. Speak with a trained specialist\n3. Describe your needs\n4. Receive personalized referrals\n5. Follow up on the resources provided',
     timeframe: 'Ongoing',
-    link_text: 'Visit Program',
+    link_text: 'Call 2-1-1',
   },
   'czi-community-space': {
     name: 'CZI Community Space',
@@ -412,12 +412,12 @@ export const programs: ProgramTranslations = {
   'google-community-space': {
     name: 'Google Community Space',
     description:
-      'Google Community Space offers free event space in San Francisco to member Bay Area nonprofits and local city and county government departments. It is now located at Hills Plaza (courtyard entrance, Suite 140).',
+      'Google Community Space offers free event space in San Francisco to member Bay Area nonprofits and local city and county government departments. The space is temporarily closed to prepare for a move to a new home, and new bookings are paused.',
     what_they_offer:
       '- Free event space: Main Room for up to 48 people plus a 12-person workshop room\n- Screens, handheld and lapel microphones included\n- Free membership for approved organizations\n- Google-hosted programming for members (when available)\n- One event per business quarter\n- No kitchen on site (catering allowed)',
     how_to_get_it:
       '1. Must be a registered 501(c)(3) in good standing or a local city/county government department in the 9 Bay Area counties\n2. Apply for membership on the Google Community Space website (nonprofits are verified through Benevity)\n3. Once accepted, log in to the Member Portal to request a date\n4. Book up to 90 days in advance, Monday-Friday 9am-5pm\n5. Upload a certificate of insurance (COI) and submit a guest list for each event\n6. Schedule space (max once per quarter)',
-    timeframe: 'Ongoing (Mon-Fri, 9am-5pm)',
+    timeframe: 'Temporarily closed for relocation; new bookings are paused',
     link_text: 'Apply for Access',
   },
   'ohana-floor-salesforce': {
@@ -537,7 +537,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Interim shelter for 23 families\n- Dedicated veteran family capacity (9 families)\n- Supportive services included\n- Case management\n- Housing placement assistance\n- Family-focused environment',
     how_to_get_it:
-      "1. Go through San Mateo County's Coordinated Entry System (dial 2-1-1 or text your ZIP code to 898211)\n2. Complete intake assessment\n3. Demonstrate family homelessness\n4. Veteran families may be placed in the 9 units reserved for veterans\n5. Accept shelter placement if available\n6. Work with case manager on housing plan",
+      "1. Go through San Mateo County's Coordinated Entry System by contacting the Core Service Agency for your city (the county's Coordinated Entry access points; Samaritan House is 650-347-3648)\n2. Complete intake assessment\n3. Demonstrate family homelessness\n4. Veteran families may be placed in the 9 units reserved for veterans\n5. Accept shelter placement if available\n6. Work with case manager on housing plan",
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
@@ -687,7 +687,7 @@ export const programs: ProgramTranslations = {
   'family-connections-donations': {
     name: 'Peninsula Family Connections Donations',
     description:
-      'Peninsula Family Connections provides free early childhood education, family support, and mental health services for families with young children, with program sites in East Palo Alto and Redwood City. You can support its work with donations; contact them to ask whether item donations are currently accepted.',
+      'Peninsula Family Connections provides free early childhood education, family support, and mental health services for families with young children, with program sites in Daly City, East Palo Alto, and Redwood City. You can support its work with donations; contact them to ask whether item donations are currently accepted.',
     what_they_offer:
       '- Online and mailed monetary donations\n- Stock gifts and bequests\n- Volunteer opportunities (classroom help, tutoring, site upkeep)\n- Contact to ask about current item donation needs\n- Supports free early learning classes for children birth to 5\n- Supports family support and mental health services',
     how_to_get_it:
@@ -729,37 +729,26 @@ export const programs: ProgramTranslations = {
     link_text: 'Donate',
   },
   'parca-thrift-shop': {
-    name: 'PARCA Thrift Shop',
+    name: 'PARCA Item Donations',
     description:
-      'PARCA Thrift Shop accepts donations and operates a thrift store with proceeds supporting programs for adults with developmental disabilities in San Mateo County.',
+      'PARCA supports people with developmental disabilities and their families. Through a partnership with Savers, donations of clothing and household items dropped off at participating Savers stores raise money for PARCA programs.',
     what_they_offer:
-      '- Accept clothing donations\n- Accept housewares and furniture\n- Accept collectibles\n- Pickup available for large items\n- Affordable thrift shopping\n- Proceeds support adults with disabilities',
+      '- Accepts clothing, shoes, and accessories\n- Accepts small household items, linens, toys, and books\n- Drop-off at participating Savers stores, including Redwood City\n- No furniture, mattresses, or large appliances\n- Proceeds support PARCA programs',
     how_to_get_it:
-      '1. Visit PARCA Thrift Shop\n2. Donate gently used items\n3. Schedule pickup for large items\n4. Or shop for affordable goods\n5. Support disability programs\n6. Get donation receipt',
+      '1. Check the accepted items list on the PARCA Donate Items page\n2. Choose a participating Savers store from that page\n3. The Redwood City store is at 875 Main St, (650) 364-5545\n4. Drop off items at the Savers donation center\n5. Call PARCA at (650) 312-0730 with questions',
     timeframe: 'Ongoing',
     link_text: 'Donate',
   },
   'peninsula-humane-society-donations': {
     name: 'Peninsula Humane Society & SPCA Donations',
     description:
-      'Peninsula Humane Society & SPCA accepts donations of pet supplies and household goods to support their animal rescue, care, and adoption programs in San Mateo County.',
+      'Peninsula Humane Society & SPCA accepts shelter supplies at its Burlingame shelter. Its former Pick of the Litter thrift store is now run by partner Treasure Paws Thrift, which accepts clothing and housewares.',
     what_they_offer:
-      '- Accept pet supply donations\n- Accept animal care items\n- Accept household goods for resale\n- Proceeds support animal rescue\n- Support adoption programs\n- Items help sheltered animals',
+      '- Accepts animal-related items at the shelter\n- Clothing and housewares accepted by Treasure Paws Thrift\n- Treasure Paws gives 10% of gross sales to PHS/SPCA\n- Proceeds support animal rescue and adoption programs',
     how_to_get_it:
-      '1. Check donation wish list\n2. Gather pet supplies or goods\n3. Drop off at shelter location\n4. Or visit thrift store\n5. Support animal welfare\n6. Consider adopting a pet',
+      '1. Drop off animal-related items at 1450 Rollins Road, Burlingame\n2. Bring clothing and housewares to Treasure Paws, 1127 Chula Vista Ave., Burlingame\n3. Do not leave thrift items at either animal shelter\n4. Call 650-340-7022 with questions',
     timeframe: 'Ongoing',
     link_text: 'Donate',
-  },
-  'pick-of-the-litter': {
-    name: 'Pick of the Litter Books',
-    description:
-      'Pick of the Litter Books is a used bookstore accepting book donations with all proceeds supporting Peninsula Humane Society & SPCA animal welfare programs.',
-    what_they_offer:
-      '- Accept used book donations\n- Accept CDs and DVDs\n- Accept vinyl records\n- Affordable used book shopping\n- Proceeds support animal welfare\n- Benefits PHS-SPCA programs',
-    how_to_get_it:
-      '1. Gather books, CDs, DVDs, or records\n2. Visit Pick of the Litter store\n3. Donate during store hours\n4. Or shop for affordable books\n5. Support animal rescue programs\n6. Find great reading deals',
-    timeframe: 'Ongoing',
-    link_text: 'Donate Books',
   },
   'puente-de-la-costa-sur': {
     name: 'Puente de la Costa Sur',
@@ -777,9 +766,9 @@ export const programs: ProgramTranslations = {
     description:
       'St. Francis Center in Redwood City accepts donations of clothing and household items to support their programs serving low-income families in the Redwood City area.',
     what_they_offer:
-      '- Accept clothing and shoes\n- Accept bedding and housewares\n- Accept furniture and appliances\n- Pickup available for large items\n- Serves Redwood City families\n- Items distributed to those in need',
+      '- Accepts new or gently used clothing\n- Accepts food\n- Accepts essential household items\n- Wish list published online\n- Items support local families in need',
     how_to_get_it:
-      '1. Visit St. Francis Center\n2. Bring gently used items\n3. Schedule pickup for large items\n4. Donations help local families\n5. Check hours before visiting\n6. Get donation receipt',
+      '1. Drop off Monday through Friday, 9am to 1:30pm\n2. Go to 151 Buckingham Avenue, Redwood City\n3. Call (650) 365-7829 before bringing large donations\n4. Check the online wish list for current needs',
     timeframe: 'Ongoing',
     link_text: 'Donate',
   },
@@ -790,18 +779,18 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Accept clothing and furniture\n- Accept housewares and appliances\n- Pickup available for large items\n- Multiple thrift store locations\n- Affordable shopping\n- Proceeds support homeless services',
     how_to_get_it:
-      '1. Find nearest SVdP location\n2. Donate gently used items\n3. Schedule pickup for large items\n4. Or shop at thrift stores\n5. Support homeless assistance\n6. Get donation receipt',
+      '1. Donate at the South San Francisco store, 344 Grand Ave., Monday through Saturday, 11am to 4pm\n2. Or donate at the San Mateo store, 40 North B St., Monday through Saturday, 10am to 5pm\n3. The Menlo Park location does not accept donations\n4. Call 650-373-0622 about large items',
     timeframe: 'Ongoing',
     link_text: 'Schedule Pickup',
   },
   'samaritan-house-donations': {
-    name: 'Samaritan House Thrift Stores',
+    name: 'Samaritan House Goods Donations',
     description:
-      'Samaritan House operates thrift stores throughout San Mateo County, with proceeds supporting their free food, health, and housing programs for low-income residents.',
+      "Samaritan House provides food, health, housing, and other services to low-income residents of San Mateo County. It accepts donations of goods such as toiletries and children's clothing by appointment.",
     what_they_offer:
-      '- Accept clothing donations\n- Accept housewares and furniture\n- Accept electronics\n- Accept sporting goods\n- Affordable thrift shopping\n- Proceeds support community programs',
+      "- Accepts toiletries\n- Accepts children's clothing\n- Accepts other items; ask first\n- Goods drives and vehicle donations\n- Donations support community programs",
     how_to_get_it:
-      '1. Find nearest Samaritan House location\n2. Donate gently used items\n3. Or shop at thrift stores\n4. Support food and housing programs\n5. Check hours before visiting\n6. Get donation receipt',
+      '1. Visit the Samaritan House donate page\n2. Contact Samaritan House to set up a drop-off appointment\n3. The main office is at 4031 Pacific Boulevard, San Mateo\n4. Call (650) 347-3648 with questions',
     timeframe: 'Ongoing',
     link_text: 'Donate',
   },
@@ -841,22 +830,22 @@ export const programs: ProgramTranslations = {
   'ucpa-golden-gate': {
     name: 'United Cerebral Palsy Association of the Golden Gate',
     description:
-      'United Cerebral Palsy Association of the Golden Gate accepts donations of household items and vehicles, with proceeds supporting services for people with developmental disabilities.',
+      'United Cerebral Palsy of the Golden Gate accepts donations of clothing and household items, with free scheduled pickup. Proceeds support people with cerebral palsy and other special needs.',
     what_they_offer:
-      '- Accept clothing and housewares\n- Accept furniture and electronics\n- Accept vehicle donations\n- Free pickup available\n- Proceeds support disability services\n- Items help Bay Area residents',
+      '- Accepts clothing and household items\n- Accepts small unupholstered furniture and working electronics\n- Free home pickup\n- No upholstered furniture or large appliances\n- Tax deduction receipt at pickup',
     how_to_get_it:
-      '1. Contact UCPA Golden Gate\n2. Schedule free pickup\n3. Donate household items or vehicles\n4. Pickup arranged at your convenience\n5. Support disability programs\n6. Get donation receipt for taxes',
+      '1. Check the accepted items list\n2. Schedule a free pickup online or call (855) 228-1190\n3. Label bags or boxes and leave them outside on pickup day\n4. Keep the tax receipt from the driver',
     timeframe: 'Ongoing',
     link_text: 'Schedule Pickup',
   },
   'exploratorium-teacher-free': {
     name: 'Exploratorium Free Teacher Admission',
     description:
-      'The Exploratorium offers free admission to K-12 teachers, allowing educators to explore exhibits and develop ideas for classroom activities.',
+      'The Exploratorium offers free admission to California public school PreK-12 teachers. Teachers apply with a form, and those who qualify receive one nontransferable general admission voucher.',
     what_they_offer:
-      '- Free general admission for K-12 teachers\n- Access to all museum exhibits\n- Teacher professional development programs\n- Free After Dark admission (Thursdays)\n- Curriculum resources and ideas',
+      '- Free general admission voucher for California public school PreK-12 teachers\n- $10 discount for public school PreK-12 teachers from outside California\n- Classroom resources for educators\n- Professional learning programs',
     how_to_get_it:
-      '1. Visit the Exploratorium with valid teacher ID\n2. Show school-issued ID or pay stub\n3. Register at admissions desk\n4. Receive free entry to museum\n5. Access available year-round',
+      '1. Visit the Exploratorium reduced rates page\n2. Complete the teacher free admission form\n3. Receive your voucher if you qualify\n4. Bring your teacher ID to the museum',
     timeframe: 'Ongoing',
     link_text: 'Plan Visit',
   },
@@ -876,9 +865,9 @@ export const programs: ProgramTranslations = {
     description:
       "San Francisco's Department of Homelessness and Supportive Housing (HSH) coordinates the city's response to homelessness, providing shelter, housing, and supportive services.",
     what_they_offer:
-      '- Emergency shelter access\n- Navigation centers with services\n- Permanent supportive housing\n- Rapid rehousing assistance\n- Street outreach teams\n- Connection to services',
+      '- Adult emergency shelter reservations\n- Family shelter through family Access Points\n- Access Points for housing and homeless services\n- Permanent supportive housing\n- Rapid rehousing assistance\n- Street outreach teams',
     how_to_get_it:
-      '1. Call SF Homeless Outreach Team at 415-734-4233\n2. Or call 311 for shelter information\n3. Connect with street outreach if unsheltered\n4. Complete intake at navigation center\n5. Receive housing and service referrals',
+      '1. Adults: join the shelter waitlist online or call 628-652-8000, Monday through Friday, 9am to 5pm\n2. Families with children: visit a family Access Point\n3. Visit an Access Point for housing and homeless services\n4. Call 628-652-7700 for general information',
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
@@ -911,27 +900,27 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Housing assistance and placement\n- Education support and tutoring\n- Employment training and job placement\n- Life skills development\n- Mental health services\n- Financial coaching\n- Ongoing case management',
     how_to_get_it:
-      '1. Contact Beyond Emancipation\n2. Must be current or former foster youth ages 16-24\n3. Must have connection to Alameda County\n4. Complete intake assessment\n5. Develop personalized success plan\n6. Access comprehensive services',
+      '1. Contact Beyond Emancipation\n2. Must be current or former foster youth ages 18-26\n3. Must have connection to Alameda County\n4. Complete intake assessment\n5. Develop personalized success plan\n6. Access comprehensive services',
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
   'first-place-for-youth': {
     name: 'First Place for Youth',
     description:
-      'First Place for Youth helps foster youth ages 18-24 build the skills they need to successfully transition to adulthood through housing, education, and employment programs.',
+      'First Place for Youth helps foster youth ages 18-25 build the skills they need to successfully transition to adulthood through housing, education, and employment programs.',
     what_they_offer:
       '- Transitional housing placement\n- Education coaching and support\n- Employment training and placement\n- Life skills workshops\n- Financial literacy education\n- Mental health resources\n- Long-term case management',
     how_to_get_it:
-      '1. Contact First Place for Youth\n2. Must be current or former foster youth ages 18-24\n3. Complete application and interview\n4. Participate in intake assessment\n5. Access housing and comprehensive services',
+      '1. Contact First Place for Youth\n2. Must be current or former foster youth ages 18-25\n3. Complete application and interview\n4. Participate in intake assessment\n5. Access housing and comprehensive services',
     timeframe: 'Ongoing',
     link_text: 'Apply Now',
   },
   'chafee-grant': {
     name: 'Chafee Grant for Foster Youth',
     description:
-      'The Chafee Grant provides up to $5,000 per year for current and former foster youth to pay for career and technical training or college expenses.',
+      'The Chafee Grant provides up to $5,000 per year (up to $4,500 for 2026-27) for current and former foster youth to pay for career and technical training or college expenses.',
     what_they_offer:
-      '- Up to $5,000 per academic year\n- Covers tuition, fees, books, supplies\n- Can cover living expenses\n- Available through age 26\n- For vocational training or college\n- Does not have to be repaid',
+      '- Up to $5,000 per academic year ($4,500 for 2026-27)\n- Covers tuition, fees, books, supplies\n- Can cover living expenses\n- Available until your 26th birthday as of July 1 of the award year\n- For vocational training or college\n- Does not have to be repaid',
     how_to_get_it:
       '1. Must be current or former foster youth\n2. Must be age 16-26\n3. Complete FAFSA or CA Dream Act application\n4. Check box for foster youth status\n5. Enroll in eligible school or training program\n6. Grant automatically considered',
     timeframe: 'Academic year',
@@ -960,35 +949,89 @@ export const programs: ProgramTranslations = {
     link_text: 'Get Support',
   },
   'ywca-silicon-valley': {
-    name: 'YWCA Silicon Valley',
+    name: 'YWCA Golden Gate Silicon Valley',
     description:
-      'YWCA Silicon Valley provides support services including emergency shelter, transitional housing, counseling, and advocacy for individuals and families in Santa Clara County.',
+      'YWCA Golden Gate Silicon Valley supports survivors of domestic violence, sexual assault, and human trafficking with a 24/7 support line, counseling, housing programs, and advocacy. It also offers childcare and economic opportunity programs.',
     what_they_offer:
-      "- Emergency shelter\n- Transitional housing\n- Counseling services\n- Legal advocacy\n- Support groups\n- Children's programs\n- Economic empowerment\n- Community education",
+      '- 24/7 bilingual support line (English and Spanish)\n- Healing and justice services for survivors\n- Housing programs for survivors\n- Licensed childcare\n- Economic opportunity programs\n- Violence prevention education',
     how_to_get_it:
-      '1. Call San Jose: 408-295-4011\n2. Or Sunnyvale: 408-749-0793\n3. Speak with intake coordinator\n4. Complete assessment\n5. Access shelter and services\n6. Receive ongoing support',
+      '1. Call the 24/7 support line at 800-572-2782\n2. Speak with a trained advocate\n3. Ask about crisis counseling and housing programs\n4. For the main office in San Jose, call 408-295-4011',
     timeframe: 'Ongoing',
     link_text: 'Get Support',
   },
   'headspace-teachers-free': {
     name: 'Headspace for Educators',
     description:
-      'Headspace offers free access to K-12 teachers in the US, providing meditation, sleep, and mindfulness exercises to support educator well-being.',
+      'Headspace offers free access to K-12 educators and school staff in the US, providing meditation, sleep, and mindfulness exercises to support educator well-being.',
     what_they_offer:
-      '- Free Headspace subscription for K-12 teachers\n- Guided meditations\n- Sleep sounds and exercises\n- Stress and anxiety tools\n- Focus music and exercises\n- Normally $69.99/year value',
+      '- Free Headspace subscription for K-12 educators and school staff\n- Guided meditations\n- Sleep sounds and exercises\n- Stress and anxiety tools\n- Focus music and exercises\n- Normally $69.99/year value',
     how_to_get_it:
-      '1. Visit headspace.com/educators\n2. Verify K-12 teacher status through SheerID\n3. Create free Headspace account\n4. Access full premium content\n5. Must be actively employed K-12 educator in US',
+      '1. Visit headspace.com/educators\n2. Select your school location\n3. Complete sign-up and verification\n4. Access the content with your Headspace account',
     timeframe: 'Ongoing',
     link_text: 'Get Free Access',
+  },
+  'caritas-center-drop-in': {
+    name: 'Caritas Center Drop-In (Catholic Charities)',
+    description:
+      'The Caritas Center Drop-In in Santa Rosa gives people who are homeless free showers, laundry, restrooms, mail, and phone use. It is also where adults apply for Sam Jones Hall shelter.',
+    what_they_offer:
+      '- Free showers and laundry\n- Restrooms\n- Mail service and phone use\n- Referrals and shelter sign-up',
+    how_to_get_it:
+      '1. Walk in to 301 6th Street (at Morgan), Santa Rosa\n2. Call 707-308-4684 to check hours, which change during the year',
+    timeframe: 'Ongoing',
+    link_text: 'Sonoma County homelessness services',
+  },
+  'bayview-drop-in-center': {
+    name: 'Bayview Drop-In Center',
+    description:
+      'The Bayview Drop-In Center serves people who are homeless or at risk. Showers, laundry, and lockers are open 24 hours a day, two people at a time.',
+    what_they_offer:
+      '- Showers, laundry, and lockers, 24/7\n- Mail service on weekdays\n- Chairs overnight, 5:30pm to 7am\n- To-go breakfast and dinner',
+    how_to_get_it:
+      '1. Walk in to 2111 Jennings St, San Francisco\n2. Call 415-671-1100 with questions',
+    timeframe: 'Ongoing',
+    link_text: 'Bayview Drop-In on SF.gov',
+  },
+  'svdp-alameda-community-center': {
+    name: 'St. Vincent de Paul of Alameda County Community Center',
+    description:
+      "The St. Vincent de Paul Community Center in Oakland offers free showers, laundry, clothing, mail, and food boxes. Its Women's Children's Room gives families diapers, formula, clothing, and other baby supplies.",
+    what_they_offer:
+      "- Free showers and laundry at the Women's and Men's Centers\n- Diapers, formula, and baby supplies in the Women's Children's Room\n- Clothing closet and to-go food boxes\n- Mail room, help desk referrals, and a computer lab\n- DMV ID and birth certificate fee waivers when available",
+    how_to_get_it:
+      '1. Walk in to 2272 San Pablo Ave, Oakland, Tue to Sat\n2. Call 510-638-7600 with questions',
+    timeframe: 'Ongoing',
+    link_text: 'Community Center',
+  },
+  'oakland-town-care-cafe': {
+    name: 'Town Care Cafe (Oakland MACRO)',
+    description:
+      "Town Care Cafe is a free weekly pop-up run by the Oakland Fire Department's MACRO team in Frank Ogawa Plaza. Anyone can stop by to charge a phone, get hygiene and harm reduction supplies, and get help finding services.",
+    what_they_offer:
+      '- Phone charging stations\n- Coffee and water\n- Hygiene and harm reduction supplies\n- Help finding services',
+    how_to_get_it:
+      '1. Go to Frank Ogawa Plaza, downtown Oakland, on Thursdays 8am to 1pm\n2. Email macro@oaklandca.gov with questions',
+    timeframe: 'Weekly',
+    link_text: 'Town Care Cafe',
+  },
+  'alameda-county-diaper-program': {
+    name: 'Alameda County Diaper Bank Program',
+    description:
+      "Alameda County's Diaper Bank Program, run by SupplyBank.org, gives families with young children free diapers and wipes every month. Families get them through more than 50 partner sites, such as family resource centers, libraries, WIC centers, clinics, and hospitals.",
+    what_they_offer: '- Free diapers and wipes every month',
+    how_to_get_it:
+      '1. Ask at your WIC center, family resource center, clinic, or library whether it hands out county diapers\n2. Or call SupplyBank.org at 510-569-5862 to find a partner site',
+    timeframe: 'Monthly',
+    link_text: 'Diaper program',
   },
   'calvet-college-fee-waiver': {
     name: 'CalVet College Fee Waiver',
     description:
       'The CalVet College Fee Waiver waives enrollment fees and tuition at California public universities (UC, CSU, and Community Colleges) for eligible dependents of disabled or deceased veterans.',
     what_they_offer:
-      '- Full waiver of enrollment fees at UC, CSU, and Community Colleges\n- Full waiver of state tuition at public universities\n- Covers undergraduate and graduate programs\n- No limit on number of eligible dependents per veteran\n- Renewable each academic year\n- Includes children, spouses, and registered domestic partners',
+      '- Waiver of mandatory systemwide tuition and fees at UC, CSU, and Community Colleges\n- Books, housing, and parking are not covered\n- Spouses and children of veterans who are totally disabled or whose death was service-connected (Plan A)\n- Children of veterans with any service-connected disability rating, subject to a student income limit (Plan B)\n- Dependents of certain California National Guard members (Plan C)\n- Medal of Honor recipients and their children (Plan D)',
     how_to_get_it:
-      '1. Veteran must have service-connected disability rating of 0% or higher\n2. Or veteran must have died of service-connected cause\n3. Or veteran must have died during active duty\n4. Dependent submits application through CalVet\n5. Provide DD214, disability rating letter, and proof of relationship\n6. Submit fee waiver certification to school financial aid office',
+      '1. Check which plan applies to your family\n2. Plan B students must meet the annual income limit ($22,941 for the 2026-27 academic year)\n3. Contact your County Veterans Service Office for help with the application\n4. Provide the veteran service and disability records and proof of relationship\n5. Submit the application to the campus you attend',
     timeframe: 'Academic year (renewable)',
     link_text: 'Apply Now',
   },
@@ -997,7 +1040,7 @@ export const programs: ProgramTranslations = {
     description:
       'The ACT offers fee waivers for students from low-income families, removing financial barriers to college entrance testing.',
     what_they_offer:
-      '- Two free ACT tests (with or without writing)\n- Free access to official ACT Self-Paced Course (Kaplan prep)\n- Send scores to up to 20 colleges for free\n- Ability to request college application fee waivers\n- Waived fees for late registration, standby testing, and test date changes',
+      '- Two free ACT tests (with or without writing)\n- Free access to official ACT Self-Paced Course (Kaplan prep)\n- Send scores to your high school and up to six colleges for free\n- Ability to request college application fee waivers\n- Waived fees for late registration, standby testing, and test date changes',
     how_to_get_it:
       '1. Must be in 11th or 12th grade\n2. Must meet income eligibility guidelines\n3. Talk to your high school counselor about eligibility\n4. Counselor will provide fee waiver form\n5. Use fee waiver code when registering for ACT\n6. Present fee waiver at test center',
     timeframe: 'Ongoing',
@@ -1041,7 +1084,7 @@ export const programs: ProgramTranslations = {
     description:
       'The College Board offers SAT fee waivers for low-income 11th and 12th grade students, covering test fees and providing additional benefits.',
     what_they_offer:
-      '- Two free SAT tests (with or without Essay)\n- Unlimited score reports to colleges\n- Waived college application fees at many participating schools\n- Free CSS Profile for financial aid applications\n- Waived fees for late registration, standby testing, and changes\n- Access to Khan Academy Official SAT Practice (free for all)',
+      '- Two free SAT tests\n- Unlimited score reports to colleges\n- Waived college application fees at many participating schools\n- Free CSS Profile for financial aid applications\n- No late registration or cancellation fees for free tests\n- Access to Khan Academy Official SAT Practice (free for all)',
     how_to_get_it:
       '1. Must be in 11th or 12th grade\n2. Must meet income eligibility guidelines (similar to free/reduced lunch)\n3. Request fee waiver from your school counselor\n4. Counselor provides fee waiver card/code\n5. Use when registering for SAT online\n6. Present at test center if requested',
     timeframe: 'Ongoing',
@@ -1052,7 +1095,7 @@ export const programs: ProgramTranslations = {
     description:
       'Cal Grants are free money from the state of California to help eligible students pay for college tuition and fees at California colleges and universities.',
     what_they_offer:
-      '- Cal Grant A: Covers systemwide tuition at UC and CSU, and part of tuition at private colleges (2025-26 maximums for new students were $14,934 at UC, $6,450 at CSU, and $9,358 at private nonprofit colleges)\n- Cal Grant B: Access award for living costs ($1,648, or up to $6,000 for student parents and foster youth), plus tuition help at four-year schools\n- Cal Grant C: Help with tuition, books, and supplies for career and technical training\n- Amount depends on award type and the kind of school you attend\n- Available for up to 4 years of full-time attendance\n- No repayment required (not a loan)',
+      '- Cal Grant A: Covers systemwide tuition at UC and CSU, and part of tuition at private colleges (2026-27 maximums for new students are $15,588 at UC, $6,838 at CSU, and $9,358 at private nonprofit colleges)\n- Cal Grant B: Access award for living costs ($1,648, or up to $6,000 for student parents and foster youth), plus tuition help at four-year schools\n- Cal Grant C: Help with tuition, books, and supplies for career and technical training\n- Amount depends on award type and the kind of school you attend\n- Available for up to 4 years of full-time attendance\n- No repayment required (not a loan)',
     how_to_get_it:
       '1. Complete the FAFSA or California Dream Act Application by the March 2 priority deadline (September 2 for community college students)\n2. Make sure a verified Cal Grant GPA is on file (most high schools and colleges submit it for you)\n3. Must be a California resident\n4. Must attend a Cal Grant eligible California college or career school\n5. Must meet income and asset ceilings\n6. No separate Cal Grant application is required',
     timeframe: 'Annual (apply by March 2; September 2 for community college students)',
@@ -1120,7 +1163,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- GED and high school diploma programs\n- ESL (English as a Second Language) classes\n- Free ESL for OUSD parents through the Family Literacy Program\n- Healthcare training (Phlebotomy Technician, Clinical Medical Assistant, EKG Technician, Medical Billing & Coding) in partnership with CALRegional\n- Classes at multiple Oakland locations',
     how_to_get_it:
-      '1. Attend a general student registration session (held before each term; Winter term registration begins in October)\n2. Complete registration and assessment at the OACE testing center\n3. Enroll in appropriate classes\n4. Office hours Monday-Thursday, 9am-4pm; call with questions',
+      '1. Attend a general student registration session (held before each term; registration for the Spring 2027 term opens in February)\n2. Complete registration and assessment at the OACE testing center\n3. Enroll in appropriate classes\n4. Office hours Monday-Thursday, 9am-4pm; call with questions',
     timeframe: 'Ongoing (term-based registration)',
     link_text: 'Register Now',
   },
@@ -1399,24 +1442,14 @@ export const programs: ProgramTranslations = {
     timeframe: 'Ongoing',
     link_text: 'Learn More',
   },
-  'federal-federal-emergency-covid-19-funeral-assistance': {
-    name: 'FEMA: Covid-19 Funeral Assistance',
-    description:
-      'Financial assistance for burial and funeral costs for someone who died of COVID-19. To be eligible, you were not reimbursed for funeral or burial expenses by any organization or agency.',
-    what_they_offer:
-      'Federal Emergency Management Agency (FEMA) offers support to people during natural disasters and national emergencies, including housing and funeral assistance.',
-    how_to_get_it:
-      "Eligibility requirements:\n- The deceased's death was COVID-19 related\n- The deceased died in the U.S.\n- The deceased died after May 20th, 2020\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.",
-    link_text: 'Official Website',
-  },
   'federal-social-security-retirement-benefits-for-child': {
     name: 'Social Security: Retirement Benefits for Children',
     description:
-      'Replacement income for underaged children of qualified retirees and families receiving retirement benefits. You only need one application to apply for all disability benefits offered by SSA.',
+      'Replacement income for underaged children of qualified retirees and families receiving retirement benefits.',
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is under 18 years\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child or spouse of a person who is receiving retirement or disability benefits\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is 17 or younger, 18-19 and in K-12 school full time, or any age with a disability that began at age 21 or younger\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child of a person who is receiving retirement or disability benefits\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-supplemental-security-income-ssi-for-child': {
@@ -1426,7 +1459,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is under 18 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is under 18 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-centers-for-medicare-with-disability': {
@@ -1435,7 +1468,7 @@ export const programs: ProgramTranslations = {
       'A health insurance program for Americans aged 65 and older, and for people with disabilities.',
     what_they_offer: 'Administers Medicare, Medicaid, and the Health Insurance Exchanges.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 65 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is 65 or older, or has a qualifying disability, End-Stage Renal Disease, or ALS\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veteran-s-pension-with-disability': {
@@ -1445,7 +1478,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 65 years\n- The applicant has a disability or impairment\n- The applicant has limited income and resources\n- The applicant served in the active military\n- The applicant’s service status is: honorable, general or other than dishonorable discharge\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant meets at least one of the following: is 65 or older, has a permanent and total disability, is a nursing home patient because of a disability, or receives Social Security disability or SSI benefits\n- The applicant has limited income and net worth\n- The applicant served during a wartime period\n- The applicant’s discharge was not dishonorable\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veteran-readiness-and-employment-vr-e': {
@@ -1455,17 +1488,17 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The applicant has a disability or impairment\n- The applicant served in the active military\n- The applicant's service status is: active-duty service member or honorable, general or other than dishonorable discharge\n- The applicant’s disability was caused or made worse by their active-duty military service\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The applicant did not receive a dishonorable discharge - The applicant has a VA service-connected disability rating of at least 10% - Active-duty service members need a pre-discharge (memorandum) rating of at least 20%, or a severe injury or illness\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-combat-related-special-compensation-crsc': {
     name: 'DOD: Combat-related Special Compensation (crsc)',
     description:
-      'Pays added benefits to retirees with at least 20 years of service and who receive VA compensation for combat-related disabilities.',
+      'Tax-free monthly pay for military retirees with combat-related disabilities who waive part of their retired pay for VA compensation.',
     what_they_offer:
-      'Provides support for qualified spouses, children, and other family members of deceased service members.',
+      'Restores retired pay that is offset by VA compensation for combat-related disabilities.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant has a disability or impairment\n- The applicant served in the active military\n- The applicant’s service status is: retired from the service\n- The applicant’s disability was caused or made worse by their active-duty military service\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is entitled to military retired pay\n- The applicant has a VA disability rating of at least 10%\n- The applicant’s VA compensation is deducted from retired pay\n- The disability is combat-related\n- File a CRSC application with your branch of service\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-ticket-to-work-program': {
@@ -1475,7 +1508,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is between 18-64 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is between 18-64 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant receives Social Security disability benefits\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-supplemental-security-income-ssi': {
@@ -1485,7 +1518,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is 65 or older, or is blind or has a disability\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-social-security-disability-insurance-for-child-wit': {
@@ -1495,7 +1528,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 18 years\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is at least 18 years\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability that began at age 21 or younger\n- The applicant is the child of a person who is receiving disability benefits\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-social-security-disability-insurance': {
@@ -1525,7 +1558,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Helps current and former civilian employees and members of the uniformed services prepare for their retirement with the Thrift Savings Plan (TSP).',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant worked and paid Social Security taxes\n- The applicant is over 60 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant served in the active military\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is a federal civilian employee or a member of the uniformed services, including the Ready Reserve\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-retirement-benefits-for-parents': {
@@ -1534,7 +1567,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant’s marital status is unmarried or divorced\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The applicant is the spouse or ex-spouse of a person who receives retirement or disability benefits - The applicant is caring for that person’s child who is 15 or younger or has a disability - The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-centers-for-medicare-savings-programs-msp': {
@@ -1543,7 +1576,7 @@ export const programs: ProgramTranslations = {
       'Get help paying Medicare insurance, like deductibles, coinsurance, and copayments.',
     what_they_offer: 'Administers Medicare, Medicaid, and the Health Insurance Exchanges.',
     how_to_get_it:
-      'Eligibility requirements:\n-  The applicant is at least 65 years\n- The applicant has a disability or impairment\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant has Medicare Part A\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veteran-s-pension': {
@@ -1553,7 +1586,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 65 years\n- The applicant has limited income and resources\n- The applicant served in the active military\n- The applicant’s service status is: honorable, general or other than dishonorable discharge\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant meets at least one of the following: is 65 or older, has a permanent and total disability, is a nursing home patient because of a disability, or receives Social Security disability or SSI benefits\n- The applicant has limited income and net worth\n- The applicant served during a wartime period\n- The applicant’s discharge was not dishonorable\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-supplemental-security-income-ssi-for-adults': {
@@ -1563,17 +1596,16 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 65 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is 65 or older, or is blind or has a disability\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-retirement-benefits': {
     name: 'Social Security: Retirement Benefits',
-    description:
-      'Replacement income for qualified retirees and their families.&nbsp;You only need one application to apply for all disability benefits offered by SSA.',
+    description: 'Replacement income for qualified retirees and their families.',
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant worked and paid Social Security taxes\n- The applicant is at least 62 years\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant worked and paid Social Security taxes for at least 10 years\n- The applicant is at least 62 years\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-coal-miner-worker-s-compensation': {
@@ -1583,7 +1615,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Promotes and improves the welfare, working conditions, opportunities, benefits and rights of wage earners, job seekers, and retirees of the United States.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n- The applicant worked in the coal mining industry and suffer from black lung disease\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant worked in the coal mining industry\n- The applicant is totally disabled by black lung disease from coal mine work\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-coal-miner-worker-s-compensation-for-surviving-spo': {
@@ -1603,7 +1635,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves\n- One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation\n- The applicant’s relationship to the deceased is: spouse, child, parent, or other family member\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The deceased was a veteran or reservist who is eligible for burial in a VA national cemetery - The applicant is the next of kin, another family member, or a close friend\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veterans-burial-allowance': {
@@ -1612,7 +1644,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased died within the last two years\n- The deceased served in the active military\n- The deceased's service status is: honorable, general or other than dishonorable discharge\n- One of the following applies to the deceased: died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation\n- The applicant's relationship to the deceased is: spouse, child, parent, or other family member\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The applicant paid burial costs that will not be reimbursed - The deceased did not receive a dishonorable discharge - The death is connected to service or VA: a service-connected disability, VA care or travel to it, a pending claim, or VA compensation or pension - If the death was not service-connected, file within 2 years after burial (some exceptions apply)\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-survivors-pension-for-spouse': {
@@ -1632,7 +1664,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased served in the active military\n- The deceased's service status is: honorable, general or other than dishonorable discharge\n- The applicant is under 18 years\n- The applicant's marital status is unmarried\n- The applicant's relationship to the deceased is: child\n\nVisit the official website or call for more information.",
+      'Eligibility requirements:\n- The deceased served during a wartime period\n- The deceased’s discharge was not dishonorable\n- The applicant became unable to care for themself because of a disability before age 18\n- The applicant’s marital status is unmarried\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veterans-medallions': {
@@ -1642,7 +1674,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased served in the active military\n- The deceased's service status is: active-duty service member, honorable, general or other than dishonorable discharge, or a member of the National Guard/Reserves\n- The deceased is buried in a grave with a privately purchased headstone or an unmarked grave\n- The applicant's relationship to the deceased is: spouse, child, parent, or other family member\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The deceased served in the military and was discharged under honorable conditions, or died on active duty - The deceased is buried in a private cemetery with a permanent, privately purchased headstone - The applicant is a family member, personal representative, cemetery or funeral home, or Veterans Service Organization\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-veterans-headstone-and-grave-marker': {
@@ -1652,7 +1684,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased served in the active military\n- The deceased's service status is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves\n- The deceased is buried in a grave with a privately purchased headstone or an unmarked grave\n- The applicant's relationship to the deceased is: spouse, child, parent, or other family member\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The deceased was a veteran without a dishonorable discharge, or a service member who died on active duty - The deceased is buried in an unmarked grave, or died on or after November 1, 1990 and has a privately purchased headstone - Spouses and dependents buried in national, state, or military cemeteries may also be eligible\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-life-insurance-for-survivors-of-veterans': {
@@ -1671,7 +1703,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge\n- One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, or died while receiving/eligible for VA compensation\n- The applicant’s relationship to the deceased is: child, parent, or spouse\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The deceased served in the active military - One of the following applies to the deceased: died on active duty or in training, died from a service-connected illness or injury, or was rated totally disabled for a certain period before death - The applicant is a surviving spouse, a child (under 18, or under 23 in school), or a parent\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-civilian-health-and-medical-program-of-the-va-cham': {
@@ -1681,7 +1713,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge\n- One of the following applies to the deceased: died while on active duty or died as a result of a service-related disability/illness\n- The applicant's marital status is: unmarried or widowed\n- The applicant’s relationship to the deceased is: child or spouse\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The veteran is rated permanently and totally disabled, or died from a service-connected disability, or was rated permanently and totally disabled at death - The applicant is the spouse, surviving spouse, or dependent child of that veteran - The applicant is not eligible for TRICARE - Some survivors of line-of-duty deaths may also qualify\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-burial-benefits': {
@@ -1731,7 +1763,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant’s marital status is unmarried or widowed\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The deceased worked and paid Social Security taxes - The applicant’s marital status is unmarried or widowed - The applicant is a US citizen or an eligible non-citizen - The applicant is caring for the deceased worker’s child who is 15 or younger or has a disability\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-annuity-for-military-surviving-spouses': {
@@ -1740,17 +1772,16 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides support for qualified spouses, children, and other family members of deceased service members.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased died before 1978\n- The deceased served in the active military\n- The service status of the deceased is: retired from the service\n- The applicant’s relationship to the deceased is: spouse\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The deceased was a retired member of the uniformed services\n- The applicant was married to the deceased at the time of death and has not remarried\n- The applicant does not qualify for another military survivor annuity\n- The deceased retired before September 21, 1972 and died before March 21, 1974, or was a reservist eligible for retired pay at age 60 who died before October 1, 1978\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-education-benefits-gi-bill-for-survivors': {
     name: 'VA: Education Benefits (gi Bill) for Survivors',
-    description:
-      'VA education benefits or job training for dependents and survivors of a veteran. You must have a high school or GED diploma to be eligible.',
+    description: 'VA education benefits or job training for dependents and survivors of a veteran.',
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge\n- One of the following applies to the deceased: died while on active duty or died as a result of a service-related disability/illness\n- The applicant’s relationship to the deceased is: spouse or child\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The veteran or service member died, is missing in action or captured, or is permanently and totally disabled because of service - The applicant is the spouse or child of that person\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-survivors-benefits-for-child-with-disabilities': {
@@ -1760,7 +1791,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is under 18 years\n- The applicant's marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.",
+      "Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is any age with a disability that began at age 21 or younger\n- The applicant's marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.",
     link_text: 'Official Website',
   },
   'federal-social-security-survivors-benefits-for-spouse-with-disabilities': {
@@ -1776,11 +1807,11 @@ export const programs: ProgramTranslations = {
   'federal-department-of-public-safety-officers-educational-assistance-prog': {
     name: "DOJ: Public Safety Officers' Educational Assistance Program",
     description:
-      'Financial assistance for higher education to spouses and children of police, fire, and emergency public safety officers killed in the line of duty.',
+      'Financial assistance for higher education to spouses and children of police, fire, and emergency public safety officers who were killed, or permanently and totally disabled, in the line of duty.',
     what_they_offer:
       'Offers financial and educational support to help families of fallen public safety officers.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased was a public safety officer who died in the line of duty\n- The applicant’s relationship to the deceased is: spouse or child\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The officer died, or was permanently and totally disabled by a catastrophic injury, in the line of duty\n- The applicant’s relationship to the officer is: spouse or child\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-public-safety-officers-death-benefits': {
@@ -1800,7 +1831,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves\n- The applicant's relationship to the deceased is: spouse, child, parent, or other family member\n\nVisit the official website or call for more information.",
+      'Eligibility requirements: - The deceased was a veteran or reservist with qualifying service - The applicant is the next of kin or a close friend\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-home-loan-program-for-survivors': {
@@ -1809,7 +1840,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member or honorable, general or other than dishonorable discharge\n- One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, Died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation\n- The applicant’s marital status is\n- The applicant’s relationship to the deceased is: spouse\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The applicant is the spouse of a veteran who is missing in action or a prisoner of war, or - The applicant is the surviving spouse of a veteran who died in service or from a service-connected disability and has not remarried (remarriage at 57 or older, or before December 16, 2003, may not disqualify), or - The applicant is the surviving spouse of a veteran who was totally disabled, in certain situations\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-survivors-benefits-for-child': {
@@ -1819,7 +1850,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      "Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is under 18 years\n- The applicant's marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.",
+      'Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is 17 or younger, or 18-19 and in K-12 school full time\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-survivor-benefit-plan': {
@@ -1829,7 +1860,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides support for qualified spouses, children, and other family members of deceased service members.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member, retired from the service, or member of the National Guard/Reserves\n- One of the following applies to the deceased: died while on active duty or died while on inactive-duty service training\n- The applicant’s relationship to the deceased is: spouse or child\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The deceased was an active-duty service member, a military retiree, or a member of the National Guard or Reserves - Retirees must have elected coverage at retirement and paid premiums - Survivors of members who died on active duty or in inactive-duty training may also be covered - The applicant’s relationship to the deceased is: spouse or child\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-burial-in-va-national-cemetery': {
@@ -1839,7 +1870,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: active-duty service member, honorable, general or other than dishonorable discharge, or member of the National Guard/Reserves\n- One of the following applies to the deceased: died while on active duty, died as a result of a service-related disability/illness, died while receiving/traveling to VA care, or died while receiving/eligible for VA compensation\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - Veterans without a dishonorable discharge, and service members who died on active duty or in training - Spouses, surviving spouses, and dependents of eligible veterans and service members - Certain National Guard and Reserve members\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-internal-revenue-tax-advantaged-retirement-plans-information': {
@@ -1848,7 +1879,7 @@ export const programs: ProgramTranslations = {
       'Learn about tax-advantaged retirement plans and how to manage retirement savings during changes in your life.',
     what_they_offer: 'Administers and enforces U.S. federal tax laws.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 62 years\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- Information is available to anyone\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-internal-revenue-tax-relief-programs-for-people-with-disabilities': {
@@ -1867,7 +1898,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is under 18 years\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child or spouse of a person who is receiving retirement or disability benefits\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is 17 or younger, 18-19 and in K-12 school full time, or any age with a disability that began at age 21 or younger\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child of a person who is receiving disability benefits\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-social-security-disability-insurance-for-parents': {
@@ -1877,7 +1908,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant’s marital status is unmarried or divorced\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is caring for the child of someone who died, is retired, or has a disability, and the child has a disability or is under 16 years\n\nVisit the official website or call for more information.',
+      'Eligibility requirements: - The applicant is the spouse or ex-spouse of a person who receives disability benefits - The applicant is caring for that person’s child who is 15 or younger or has a disability - The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-social-security-disability-insurance-for-spouse': {
@@ -1887,27 +1918,26 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      "Eligibility requirements:\n- The applicant is at least 62 years\n- The applicant's marital status is married\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child or spouse of a person who is receiving retirement or disability benefits\n\nVisit the official website or call for more information.",
+      'Eligibility requirements:\n- The applicant is the spouse or ex-spouse of a person who receives disability benefits\n- The applicant is at least 62, or is caring for that person’s child who is 15 or younger or has a disability\n- The marriage lasted at least 1 year (10 years for an ex-spouse)\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-retirement-benefits-for-spouse': {
     name: 'Social Security: Retirement Benefits for Spouses',
-    description:
-      'A replacement income for spouses of qualified retirees. You only need one application to apply for all disability benefits offered by SSA.',
+    description: 'A replacement income for spouses of qualified retirees.',
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 62 years\n- The applicant’s marital status is married\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child or spouse of a person who is receiving retirement or disability benefits\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is the spouse or ex-spouse of a person who receives retirement or disability benefits\n- The applicant is at least 62, or is caring for that person’s child who is 15 or younger or has a disability\n- The marriage lasted at least 1 year (10 years for an ex-spouse)\n- The applicant is a US citizen or an eligible non-citizen\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-retirement-benefits-for-child-with-disabilities': {
     name: 'Social Security: Retirement Benefits for Children with Disabilities',
     description:
-      'A replacement income for adult children with disabilities of qualified retirees and families receiving retirement benefits. You only need one application to apply for all disability benefits offered by SSA.',
+      'A replacement income for adult children with disabilities of qualified retirees and families receiving retirement benefits.',
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is under 18 years\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is any age with a disability that began at age 21 or younger\n- The applicant’s marital status is unmarried\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant is the child of a person who is receiving retirement benefits\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-public-safety-officers-disability-benefits': {
@@ -1917,7 +1947,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Offers financial and educational support to help families of fallen public safety officers.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant has a disability or impairment\n- The applicant is unable to work for a year or more because of a disability\n- You are a public safety officer who was catastrophically injured in the line of duty\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- You are a public safety officer who was catastrophically injured in the line of duty\n- The injury left you permanently and totally disabled\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-centers-for-medicare-with-retirement': {
@@ -1932,11 +1962,11 @@ export const programs: ProgramTranslations = {
   'federal-department-of-concurrent-retirement-and-disability-payments-crdp': {
     name: 'DOD: Concurrent Retirement And Disability Payments (crdp)',
     description:
-      'Offsets military retired pay due for VA disability compensation. Eligibility is automatic. No application is needed.',
+      'Restores military retired pay that is reduced because of VA disability compensation. Eligibility is automatic. No application is needed.',
     what_they_offer:
-      'Provides support for qualified spouses, children, and other family members of deceased service members.',
+      'Lets eligible retirees receive both military retired pay and VA disability compensation.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant’s date of birth is 60 years or older\n- The applicant has a disability or impairment\n- The deceased served in the active military\n- The applicant’s service status is: retired from the service or member of the National Guard or Reserves\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant receives military retired pay\n- The applicant has a VA disability rating of at least 50%\n- Disability (Chapter 61) retirees need at least 20 years of service\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-death-gratuity': {
@@ -1965,7 +1995,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant is at least 65 years old\n- The applicant has a disability or impairment\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant has Medicare\n- The applicant has limited income and resources\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-department-of-housing-improvement-program': {
@@ -1975,7 +2005,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'The Bureau of Indian Affairs enhances the quality of life and protects and improves the trust assets of American Indians, Indian tribes, and Alaska Natives.',
     how_to_get_it:
-      'Eligibility requirements:\n- The applicant has limited income and resources\n- The applicant is a member of an American Indian Tribe or an Alaska Native\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The applicant is a member of a federally recognized American Indian Tribe or an Alaska Native\n- The applicant’s annual income is 150% or less of the federal poverty guidelines\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-veterans-affairs-survivors-pension-for-child': {
@@ -1985,7 +2015,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Provides a wide range of benefits in support of veterans, service members, and their families.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased served in the active military\n- The service status of the deceased is: honorable, general or other than dishonorable discharge\n- The applicant is under 18 years\n- The applicant’s marital status is unmarried\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The deceased served during a wartime period\n- The deceased’s discharge was not dishonorable\n- The applicant is under 18, or under 23 and attending a VA-approved school\n- The applicant’s marital status is unmarried\n- The applicant’s relationship to the deceased is: child\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-survivors-benefits-for-parents': {
@@ -1994,7 +2024,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Administers Social Security, as well as disability insurance, and other benefits.',
     how_to_get_it:
-      'Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is at least 62 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: parent\n\nVisit the official website or call for more information.',
+      'Eligibility requirements:\n- The deceased worked and paid Social Security taxes\n- The applicant is at least 62 years\n- The applicant is a US citizen or an eligible non-citizen\n- The applicant’s relationship to the deceased is: parent\n- The applicant was financially supported by the deceased\n\nVisit the official website or call for more information.',
     link_text: 'Official Website',
   },
   'federal-social-security-survivors-benefits-for-spouse': {
@@ -2089,7 +2119,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Competitive fixed interest rates\n- Low or no down payment options\n- Disaster protection (fire, earthquake, flood)\n- Rehabilitation and home improvement loans\n- Farm and manufactured home loans\n- No prepayment penalties\n- Sellers may assist with closing costs',
     how_to_get_it:
-      '1. Must be an eligible California veteran\n2. Must purchase property in California\n3. Apply online at CalVet Home Loans website\n4. Get pre-qualified before house hunting\n5. Complete application with CalVet-approved lender\n6. Provide DD214, income verification, and credit check',
+      '1. Must be an eligible veteran: at least 90 days of active duty (excluding training), a discharge under honorable conditions, and no current CalVet loan\n2. Must purchase property in California\n3. Apply online at CalVet Home Loans website\n4. Get pre-qualified before house hunting\n5. Complete application with CalVet-approved lender\n6. Provide DD214, income verification, and credit check',
     timeframe: 'Ongoing',
     link_text: 'Apply Now',
   },
@@ -2098,10 +2128,10 @@ export const programs: ProgramTranslations = {
     description:
       "California offers one of the nation's most valuable property tax exemptions for disabled veterans. The exemption can eliminate thousands in annual property taxes based on disability rating and income level.",
     what_they_offer:
-      '- Full or partial property tax exemption\n- Basic exemption up to $161,083 (2024) for 100% disabled\n- Low-income exemption up to $241,627 (2024) for qualifying veterans\n- Applies to primary residence only\n- Unmarried surviving spouses may also qualify\n- Annual savings can be thousands of dollars',
+      '- Full or partial property tax exemption\n- Basic exemption up to $180,671 (2026) and $185,889 (2027) for 100% disabled\n- Low-income exemption up to $271,009 (2026) and $278,836 (2027) for qualifying veterans\n- Applies to primary residence only\n- Unmarried surviving spouses may also qualify\n- Annual savings can be thousands of dollars',
     how_to_get_it:
-      "1. Must have service-connected disability from VA\n2. Must be California resident\n3. Property must be primary residence\n4. File claim with County Assessor's Office\n5. Provide VA disability rating letter and DD214\n6. Renew annually with county",
-    timeframe: 'Annual (file by February 15 for full year)',
+      "1. Must have service-connected disability from VA\n2. Must be California resident\n3. Property must be primary residence\n4. File claim with County Assessor's Office\n5. Provide VA disability rating letter and DD214\n6. The basic exemption does not require annual filing. Claim the low-income exemption each year between January 1 and February 15, with household income of $81,131 or less for 2026 ($83,474 for 2027).",
+    timeframe: 'Ongoing (low-income claims are filed annually by February 15)',
     link_text: 'Learn More',
   },
   'ca-military-retirement-tax-exclusion': {
@@ -2109,10 +2139,10 @@ export const programs: ProgramTranslations = {
     description:
       'Starting in 2025, California veterans receiving military retirement pay can exclude up to $20,000 annually from state income taxes. Surviving spouses receiving Survivor Benefit Plan payments also qualify for this new tax break.',
     what_they_offer:
-      '- Exclude up to $20,000 military retirement pay from state taxes\n- Survivor Benefit Plan payments also eligible\n- Available to military retirees of all ages\n- Surviving spouses qualify independently\n- Reduces California state income tax liability',
+      '- Exclude up to $20,000 military retirement pay from state taxes\n- Survivor Benefit Plan payments also eligible\n- Available to military retirees of all ages\n- Surviving spouses qualify independently\n- Reduces California state income tax liability\n- Federal adjusted gross income limit of $125,000 (individual) or $250,000 (surviving spouse or joint return)',
     how_to_get_it:
-      '1. Must receive military retirement pay or SBP payments\n2. Must file California state income tax return\n3. Claim exclusion on California tax return (Form 540)\n4. Follow FTB instructions for military retirement exclusion\n5. Keep documentation of military retirement income',
-    timeframe: 'Tax year 2025 and beyond',
+      '1. Must receive military retirement pay or SBP payments and be within the income limit\n2. Must file California state income tax return\n3. Claim exclusion on California tax return (Form 540)\n4. Follow FTB instructions for military retirement exclusion\n5. Keep documentation of military retirement income',
+    timeframe: 'Tax years 2025 through 2029',
     link_text: 'California FTB',
   },
   calable: {
@@ -2120,9 +2150,9 @@ export const programs: ProgramTranslations = {
     description:
       "CalABLE is California's tax-advantaged savings program for people with disabilities, allowing them to save money without affecting eligibility for public benefits like SSI and Medi-Cal.",
     what_they_offer:
-      "- Tax-advantaged savings account (529A ABLE account)\n- Save up to $18,000 per year (2024 limit)\n- Account balances up to $100,000 don't affect SSI eligibility\n- Funds can be used for qualified disability expenses\n- Multiple investment options available\n- No California state income tax on earnings",
+      "- Tax-advantaged savings account (529A ABLE account)\n- Save up to $20,000 per year (2026 limit)\n- Account balances up to $100,000 don't affect SSI eligibility\n- Funds can be used for qualified disability expenses\n- Multiple investment options available\n- No California state income tax on earnings",
     how_to_get_it:
-      '1. Must have qualifying disability that began before age 26\n2. Visit calable.ca.gov to open an account\n3. Complete online enrollment\n4. Choose investment options\n5. Start saving with as little as $25\n6. Manage account online',
+      '1. Must have qualifying disability that began before age 46\n2. Visit calable.ca.gov to open an account\n3. Complete online enrollment\n4. Choose investment options\n5. Start saving with as little as $25\n6. Manage account online',
     timeframe: 'Ongoing',
     link_text: 'Learn More',
   },
@@ -2157,7 +2187,7 @@ export const programs: ProgramTranslations = {
     how_to_get_it:
       '1. Check the Tax Ez page for current locations and hours (main site: 2625 Zanker Road, San Jose)\n2. Make an appointment online or by emailing Taxez@ccscc.org\n3. Gather photo ID, Social Security cards or ITIN letters, and income documents\n4. Attend your appointment',
     timeframe:
-      'Seasonal; check website for current hours (limited off-season hours at the San Jose site)',
+      'Seasonal; the 2027 season runs from late January to mid-April (booking opens January 1, 2027)',
     link_text: 'Learn More',
   },
   'csu-east-bay-vita': {
@@ -2175,9 +2205,9 @@ export const programs: ProgramTranslations = {
   'irs-vita-locator': {
     name: 'IRS VITA Site Locator',
     description:
-      'The IRS VITA (Volunteer Income Tax Assistance) program offers free tax help to people who generally make $69,000 or less, persons with disabilities, and limited English speakers.',
+      'The IRS VITA (Volunteer Income Tax Assistance) program offers free tax help to people who generally make $70,244 or less, persons with disabilities, and limited English speakers.',
     what_they_offer:
-      '- Free tax preparation and e-filing\n- Help with EITC, Child Tax Credit, and other credits\n- Service for income generally $69,000 or less\n- Assistance in multiple languages\n- IRS-certified volunteers\n- Available at community centers, libraries, schools',
+      '- Free tax preparation and e-filing\n- Help with EITC, Child Tax Credit, and other credits\n- Service for income generally $70,244 or less\n- Assistance in multiple languages\n- IRS-certified volunteers\n- Available at community centers, libraries, schools',
     how_to_get_it:
       '1. Use the IRS VITA locator tool to find a site\n2. Check site requirements (appointment vs. walk-in)\n3. Bring required documents (ID, Social Security cards, W-2s, 1099s)\n4. Meet with a volunteer preparer\n5. Review, sign, and file your return',
     timeframe: 'January-April (varies by site)',
@@ -2302,7 +2332,7 @@ export const programs: ProgramTranslations = {
     how_to_get_it:
       '1. Create a MyFTB account at ftb.ca.gov (you must have filed a California return in 1 of the last 5 years)\n2. Check the CalFile qualifications for the tax year you are filing\n3. Gather W-2s, 1099s, and other tax documents\n4. Log in and complete your return online\n5. Review and submit electronically\n6. Receive refund via direct deposit or check',
     timeframe:
-      'Opens each January; file by April 15 (automatic extension to file until October 15; payment still due April 15)',
+      'Opens each January (January 19 in 2027); file by April 15 (automatic extension to file until October 15; payment still due April 15)',
     link_text: 'File Free',
   },
   caleitc: {
@@ -2310,11 +2340,22 @@ export const programs: ProgramTranslations = {
     description:
       'The California Earned Income Tax Credit (CalEITC) provides cash back to low-income working Californians. Combined with the federal EITC, families can receive thousands of dollars in tax refunds even if they owe no taxes.',
     what_they_offer:
-      '- Cash back tax credit up to $3,756 for tax year 2025 (varies by income and number of children)\n- Refundable credit – get money even if you owe no taxes\n- Young Child Tax Credit adds up to $1,189 for children under 6\n- Foster Youth Tax Credit up to $1,189 for eligible former foster youth\n- Can be combined with federal EITC for larger refund\n- Available to ITIN filers\n- Must be at least 18 or have a qualifying child',
+      '- Cash back tax credit up to $3,878 for tax year 2026 (varies by income and number of children)\n- Refundable credit – get money even if you owe no taxes\n- Young Child Tax Credit adds up to $1,229 for children under 6\n- Foster Youth Tax Credit up to $1,229 for eligible former foster youth\n- Can be combined with federal EITC for larger refund\n- Available to ITIN filers\n- Must be at least 18 or have a qualifying child',
     how_to_get_it:
-      '1. Earned income must be between $1 and $32,900 (tax year 2025)\n2. File California state tax return (Form 540)\n3. Complete form FTB 3514 (California Earned Income Tax Credit)\n4. Claim Young Child Tax Credit if you have children under 6\n5. Use free tax prep services (VITA) or CalFile for help filing\n6. File by April 15; you can generally claim CalEITC for up to four prior years by filing or amending',
+      '1. Earned income must be between $1 and $34,050 (tax year 2026)\n2. File California state tax return (Form 540)\n3. Complete form FTB 3514 (California Earned Income Tax Credit)\n4. Claim Young Child Tax Credit if you have children under 6\n5. Use free tax prep services (VITA) or CalFile for help filing\n6. File by April 15; you can generally claim CalEITC for up to four prior years by filing or amending',
     timeframe: 'File by April 15 annually (prior-year claims allowed for up to four years)',
     link_text: 'Check Eligibility',
+  },
+  calworks: {
+    name: 'CalWORKs (cash aid for families)',
+    description:
+      'CalWORKs gives monthly cash aid and job services to families with children who have little or no income. It also helps pay for child care and transportation while parents work or train.',
+    what_they_offer:
+      '- Monthly cash payments\n- Job training and employment help\n- Child care while you work or go to school\n- Help with transportation costs',
+    how_to_get_it:
+      'Apply online at BenefitsCal.com or at your county social services office. Families with a child under 18, or a pregnant person, can apply. Since October 1, 2026, the most a Bay Area family of three can get is $1,196 a month. Some families where every adult is exempt from work rules, for example because of a disability, can get up to $1,338. The family can own up to $12,552 in property, or $18,829 if someone in the family is 60 or older or disabled.',
+    timeframe: 'Ongoing',
+    link_text: 'Learn How to Apply',
   },
   'alameda-food-bank': {
     name: 'Alameda County Community Food Bank',
@@ -2453,9 +2494,9 @@ export const programs: ProgramTranslations = {
     description:
       'Project Open Hand provides medically tailored meals and groceries to people living with serious illnesses in San Francisco and Alameda County, plus community lunches for older adults and adults with disabilities in San Francisco.',
     what_they_offer:
-      '- Wellness Program - medically tailored meals and groceries for pick-up, with home delivery for homebound clients\n- Nutrition counseling from registered dietitians\n- Community Nutrition Program - breakfast and lunch at sites across San Francisco for adults 60+ and adults 18-59 with disabilities\n- Home-delivered meals for adults with disabilities in San Francisco\n- CalAIM Community Supports meals for eligible Medi-Cal members (SF Health Plan, Anthem Blue Cross, Alameda Alliance for Health, Contra Costa Health Plan)\n- Two grocery centers',
+      '- Wellness Program - medically tailored meals and groceries (new referrals are accepted only after recent major surgery because the program is at capacity)\n- Nutrition counseling from registered dietitians\n- Community Nutrition Program - breakfast and lunch at sites across San Francisco for adults 60+ and adults 18-59 with disabilities\n- Home-delivered meals for adults with disabilities in San Francisco\n- CalAIM Community Supports meals for eligible Medi-Cal members (SF Health Plan, Anthem Blue Cross, Alameda Alliance for Health, Contra Costa Health Plan)\n- Two grocery centers',
     how_to_get_it:
-      'For the Wellness Program, a licensed medical provider (RN, NP, MD, DO, RD, LCSW, or PA) must complete and sign an application. Eligible diagnoses in San Francisco include HIV/AIDS, COPD, congestive heart failure, coronary artery disease, type 2 diabetes (HbA1c 7%+), end stage renal disease, and recent major surgery; in Alameda County, HIV/AIDS and recent major surgery. CalAIM referrals go through your Medi-Cal health plan. Any San Francisco resident 60+ or 18-59 with a disability can join community meal sites. Call 415-447-2300 (SF) or 510-622-0221 (Oakland).',
+      'The Wellness Program is at capacity and is accepting new referrals only for patients who have had major surgery within the last 30 days. A licensed medical provider (RN, NP, MD, DO, RD, LCSW, or PA) must complete and sign an application. CalAIM referrals go through your Medi-Cal health plan. Any San Francisco resident 60+ or 18-59 with a disability can join community meal sites. Call 415-447-2300 (SF) or 510-622-0221 (Oakland).',
     timeframe: 'Ongoing',
     link_text: 'Get Meals',
   },
@@ -2464,7 +2505,7 @@ export const programs: ProgramTranslations = {
     description:
       "Rainbow Grocery is a worker-owned cooperative grocery store in San Francisco's Mission District offering natural, organic, and vegetarian foods, with a 10% discount for seniors and volume discounts.",
     what_they_offer:
-      '- 10% off everything for seniors 60+ with ID\n- Volume discounts (10% off $100+, 15% off $200+, 20% off $400+ per department) and case discounts\n- 5 cents off for each reused container in Bulk, Bakery, or Produce\n- Natural, organic, local, and vegetarian foods\n- Bulk foods to save money\n- Planned 10% Community Discount pilot for CalFresh/EBT, WIC, SSI, CalWORKs, and other program participants (not yet launched; ask the store)',
+      '- 10% off everything for seniors 60+ with ID\n- Volume discounts (10% off $100+, 15% off $200+, 20% off $400+ per department) and case discounts\n- 5 cents off for each reused container in Bulk, Bakery, or Produce\n- Natural, organic, local, and vegetarian foods\n- Bulk foods to save money\n- 10% off everything for CalFresh EBT users',
     how_to_get_it:
       'Tell the cashier at the start of your transaction that you plan to use a discount and show ID for the senior discount. Discounts are in-store only and not available through delivery services. Open 9 a.m. to 9 p.m. daily except holidays.',
     timeframe: 'Ongoing',
@@ -2620,9 +2661,72 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       "- Hundreds of certified farmers' markets in California\n- Markets listed by county, with location, days, hours, season, and manager contact\n- Direct-from-farm produce and products\n- Certification ensures products are California-grown\n- Ask your market whether it accepts CalFresh EBT and Market Match",
     how_to_get_it:
-      "View the CDFA directory (updated regularly; current list as of July 1, 2026) to find certified farmers' markets in your county, then check the market's days and hours.",
+      "View the CDFA directory (updated regularly; current list as of October 1, 2026) to find certified farmers' markets in your county, then check the market's days and hours.",
     timeframe: 'Year-round (varies by market)',
     link_text: 'View Directory (PDF)',
+  },
+  calfresh: {
+    name: 'CalFresh (food stamps)',
+    description:
+      "CalFresh is California's version of SNAP, often called food stamps. It puts money for groceries on an EBT card every month for people with low incomes, including working families, seniors, students, and people without housing.",
+    what_they_offer:
+      '- Monthly grocery money on an EBT card, up to $306 for one person or $1,023 for four (October 2026 to September 2027)\n- Use at most grocery stores, farmers markets, and some online retailers\n- Emergency benefits within three days for people with very little money\n- Free help applying from county offices and food banks',
+    how_to_get_it:
+      'Apply online at BenefitsCal.com, by phone at 1-877-847-3663, or at your county social services office. You can apply on your own behalf even if you are not sure you qualify. The county will schedule a short interview and decide within 30 days. Gross monthly income must be at or below $2,660 for one person, $3,608 for two, $4,554 for three, or $5,500 for four, plus $948 for each additional person (October 2026 to September 2027). Since June 1, 2026, adults 18 to 64 without a child under 14 may have to work, volunteer, or train 20 hours a week to keep CalFresh for more than 3 months in 3 years. Veterans, people experiencing homelessness, and former foster youth no longer have an automatic exemption from this rule, and no Bay Area county has a waiver. Since April 1, 2026, refugees, asylees, and most parolees can no longer get CalFresh, but other eligible members of the household can still get it. Since November 1, 2025, a household with no member 60 or older or disabled needs its own heating or cooling bill to claim the full utility deduction.',
+    timeframe: 'Ongoing',
+    link_text: 'Apply for CalFresh',
+  },
+  'margaret-todd-senior-lunch': {
+    name: 'Senior Lunch at Margaret Todd Senior Center (Novato)',
+    description:
+      "Adults 60 and older can eat lunch at the Margaret Todd Senior Center in Novato on Tuesdays and Thursdays through Marin County's nutrition program for older adults. There is no income requirement, and the $3 contribution is voluntary.",
+    what_they_offer: '- Hot lunch on Tuesdays and Thursdays',
+    how_to_get_it:
+      '1. Reserve ahead by calling 415-473-4636\n2. Go to 1560 Hill Road, Novato, at 12pm',
+    timeframe: 'Ongoing',
+    link_text: 'Margaret Todd Senior Center',
+  },
+  'marin-home-delivered-meals': {
+    name: 'Marin County Home-Delivered Meals for Older Adults',
+    description:
+      'Marin County delivers meals to adults 60 and older who are homebound or frail. There is no income requirement, and the $3.50 contribution per meal is voluntary. There may be a waitlist.',
+    what_they_offer: '- Meals delivered at home',
+    how_to_get_it:
+      '1. Call 415-473-4636 and leave a message\n2. A social worker calls back within one or two business days',
+    timeframe: 'Ongoing',
+    link_text: 'Nutrition programs for older adults',
+  },
+  'svdp-marin-free-dining-room': {
+    name: 'St. Vincent de Paul Free Dining Room (San Rafael)',
+    description:
+      'The St. Vincent de Paul Free Dining Room in San Rafael serves free breakfast and lunch every day of the year to anyone who is hungry. No money, ID, or proof of immigration status is needed.',
+    what_they_offer:
+      '- Free breakfast and lunch, every day\n- Takeout or dining in\n- A housing help desk at the same address',
+    how_to_get_it:
+      '1. Go to 820 B Street, San Rafael\n2. Breakfast is 7am to 8am, and lunch is 11am to 1pm',
+    timeframe: 'Ongoing',
+    link_text: 'Free Dining Room',
+  },
+  'ritter-center-full-basket': {
+    name: 'Ritter Center Full Basket Community Market',
+    description:
+      "Ritter Center's Full Basket Community Market lets Marin County residents who are homeless or living in poverty choose free groceries.",
+    what_they_offer: '- Free groceries, chosen by you',
+    how_to_get_it:
+      '1. Call Client Services at 415-457-8182 to check eligibility and the current market address',
+    timeframe: 'Ongoing',
+    link_text: 'Full Basket Community Market',
+  },
+  'santa-clara-county-wic': {
+    name: 'Santa Clara County WIC',
+    description:
+      'The County of Santa Clara WIC program gives healthy food, nutrition help, and breastfeeding support to income-eligible pregnant people, new parents, infants, and children under 5. Immigration status does not affect eligibility.',
+    what_they_offer:
+      '- Monthly benefits for healthy food\n- Nutrition education and breastfeeding support',
+    how_to_get_it:
+      '1. Call 408-792-5101 or text 888-413-2698, Mon to Fri 8am to 5pm\n2. Bring ID for you and each child, proof of address, proof of income (a Medi-Cal card counts), and proof of pregnancy if you are pregnant\n3. Offices include 500 Tully Rd and 1993 McKee Rd in San Jose, Sunnyvale, Milpitas, and Gilroy; the county is merging offices, so confirm the address when you call',
+    timeframe: 'Ongoing',
+    link_text: 'Apply for WIC',
   },
   'calvet-veterans-homes': {
     name: 'Veterans Homes of California',
@@ -2631,20 +2735,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       "- Long-term residential care (domiciliary and skilled nursing)\n- On-site medical and dental care\n- Physical therapy and rehabilitation\n- Memory care for Alzheimer's/dementia\n- Social and recreational activities\n- Three meals daily\n- Transportation to VA medical appointments",
     how_to_get_it:
-      '1. Must be California veteran with 90+ days active duty\n2. Must have honorable discharge\n3. Apply online or by mail through CalVet\n4. Submit DD214, medical records, and financial info\n5. Complete health assessment\n6. Select preferred home location',
+      '1. Must be a California resident who served on active duty and was discharged under conditions other than dishonorable\n2. Must be 55 or older, disabled, or homeless, and covered by a medical insurance policy\n3. Apply to one of the Veterans Homes (the application can be transferred to another Home later)\n4. Submit a DD214 or equivalent proof of service\n5. Have a physician complete the medical certificate in the application\n6. Spouses and domestic partners apply jointly with the veteran',
     timeframe: 'Ongoing',
     link_text: 'Apply Now',
-  },
-  '988-suicide-crisis-lifeline': {
-    name: '988 Suicide & Crisis Lifeline',
-    description:
-      'The 988 Suicide & Crisis Lifeline is a national network of local crisis centers providing free, confidential emotional support 24/7 to people in suicidal crisis or emotional distress.',
-    what_they_offer:
-      '- 24/7 phone, text, and chat support\n- Trained crisis counselors available in English and Spanish\n- Specialized support for veterans (press 1)\n- LGBTQ+ specific support available\n- Deaf/hard of hearing support via TTY',
-    how_to_get_it:
-      'Call or text 988 from any phone, anytime. You can also chat online at 988lifeline.org. No appointment or insurance needed.',
-    timeframe: '24/7',
-    link_text: 'Call or Text 988',
   },
   'crisis-text-line': {
     name: 'Crisis Text Line',
@@ -2708,7 +2801,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- 24/7 crisis and suicide hotline\n- Crisis text line (text HOPE to 20121)\n- 24-hour grief phone counseling and bereavement support groups in Walnut Creek\n- 211 information and referral to local resources\n- Free and confidential support',
     how_to_get_it:
-      'Call 988 or 800-273-8255 anytime for crisis support, or text HOPE to 20121. For grief counseling, call 211 or 800-830-5380.',
+      'Call 988 or 800-833-2900 anytime for crisis support, or text HOPE to 20121. For grief counseling, call 211 or 800-830-5380.',
     timeframe: '24/7',
     link_text: 'Call 988',
   },
@@ -2719,7 +2812,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- 24/7 suicide and crisis support\n- Mental health and substance use crisis intervention\n- Referrals to county behavioral health services\n- Interpretation in more than 200 languages\n- Connection to mobile crisis response teams when needed',
     how_to_get_it:
-      "Call or text 988 anytime. If your phone doesn't have a 408, 650, or 669 area code, call 1-800-704-0900 and press 1 to reach Santa Clara County's local counselors. The same 800 number is for non-emergency behavioral health questions. Free, anonymous, and confidential.",
+      "Call or text 988 anytime. If your phone doesn't have a 408, 650, or 669 area code, call 1-800-704-0900 to reach Santa Clara County's local counselors. The same 800 number is for non-emergency behavioral health questions. Free, anonymous, and confidential.",
     timeframe: '24/7',
     link_text: 'Call 988',
   },
@@ -2807,7 +2900,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Doctor and hospital visits\n- Prescription medications\n- Preventive care and screenings\n- Mental health services\n- Dental care (Medi-Cal Dental)\n- Vision care\n- Substance use treatment\n- Long-term care services',
     how_to_get_it:
-      'Apply online at CoveredCA.com or BenefitsCal.com, through your county social services office, or by phone with Covered California at 1-800-300-1506 (Mon-Fri 8am-6pm). Adults generally qualify with income up to 138% of the poverty level (266% for children), or if they get CalFresh, SSI/SSP, or CalWORKs. You can apply any time of year and must renew once a year. Some benefits for certain adults are changing based on immigration status, so check with your county office.',
+      'Apply online at CoveredCA.com or BenefitsCal.com, through your county social services office, or by phone with Covered California at 1-800-300-1506 (Mon-Fri 8am-6pm). Adults generally qualify with income up to 138% of the poverty level, about $1,835 a month for one person. Children qualify up to 266%, and pregnant people up to 213%. You can also qualify if you get CalFresh, SSI/SSP, or CalWORKs. You can apply any time of year and must renew at least once a year. Since January 1, 2026, adults 65 and older, people with disabilities, and Medicare Savings Program applicants can have no more than $130,000 in assets for one person, plus $65,000 for each additional person. A lower limit of $21,000 for one person or $31,000 for a couple will start no sooner than July 1, 2027. Since January 1, 2026, adults 19 and older without satisfactory immigration status cannot newly enroll in full-scope Medi-Cal. Pregnant people, former foster youth under 26, children, and current members are not affected. Full dental coverage for this group ends July 1, 2027. Starting January 1, 2027, many adults 19 to 64 who do not care for a child age 13 or younger must show 80 hours a month of work, school, or volunteering, or earn $580 a month, to keep coverage. Ask your county office about exemptions.',
     timeframe: 'Ongoing',
     link_text: 'Apply Now',
   },
@@ -2915,7 +3008,7 @@ export const programs: ProgramTranslations = {
     description:
       "CalRx is California's initiative to make naloxone, a life-saving medication that reverses opioid overdoses, affordable and accessible to all residents without a prescription.",
     what_they_offer:
-      '- 4mg naloxone nasal spray (Narcan-equivalent)\n- Twin pack for $19 plus shipping and handling\n- No prescription required\n- Well below typical retail price\n- Simple nasal spray administration\n- Organizations may qualify for free naloxone through the state Naloxone Distribution Project',
+      '- 4mg naloxone nasal spray (Narcan-equivalent)\n- Twin pack for $17.50 plus shipping and handling\n- No prescription required\n- Well below typical retail price\n- Simple nasal spray administration\n- Organizations may qualify for free naloxone through the state Naloxone Distribution Project',
     how_to_get_it:
       'Anyone living in California can order online at calrxnaloxone.com (linked from the CalRx page). Orders must ship to a California address, and the minimum order is one twin pack. Naloxone cannot be resold.',
     timeframe: 'Ongoing',
@@ -3078,11 +3171,11 @@ export const programs: ProgramTranslations = {
   'alameda-behavioral-health-directory': {
     name: 'Alameda County Behavioral Health Provider Directory',
     description:
-      "Alameda County Behavioral Health's ACCESS line and online provider directory help Medi-Cal members and uninsured residents find mental health clinics, substance use treatment, and community resources throughout the county.",
+      "Alameda County Behavioral Health's First Step line and online provider directory help Medi-Cal members and uninsured residents find mental health clinics, substance use treatment, and community resources throughout the county.",
     what_they_offer:
-      '- 24/7 ACCESS line for mental health screening and referrals\n- Substance Use Access & Referral Helpline (screening, assessment, referral, care coordination)\n- Online provider directory (acbh.my.site.com/ProviderDirectory)\n- Crisis services information\n- For Medi-Cal members and uninsured Alameda County residents',
+      '- First Step: Behavioral Health Connection, Screening, and Referral (formerly ACCESS), for mental health and substance use services in one call\n- Online provider directory (acbh.my.site.com/ProviderDirectory)\n- Crisis services information\n- For Medi-Cal members and uninsured Alameda County residents',
     how_to_get_it:
-      'Call the 24/7 Mental Health ACCESS line at 1-800-491-9099. For substance use services, call the Substance Use Access & Referral Helpline at 1-844-682-7215. For crisis services, call 510-891-5600.',
+      'Call First Step at 1-800-491-9099 (TTY 1-800-533-5018) for mental health and substance use services. For crisis services, call 510-891-5600.',
     timeframe: 'Ongoing',
     link_text: 'Get Referrals',
   },
@@ -3140,6 +3233,83 @@ export const programs: ProgramTranslations = {
       'View the directory online or call the Behavioral Health Access Line at 1-800-547-0495 (Monday-Friday, 8am-5pm) for mental health and co-occurring substance use services, or email BHAccess@SolanoCounty.gov.',
     timeframe: 'Mon-Fri 8am-5pm',
     link_text: 'View Directory',
+  },
+  'covered-california': {
+    name: 'Covered California',
+    description:
+      'Covered California is the state health insurance marketplace. Most people who buy a plan here get financial help that lowers the monthly cost, and the same application also checks whether you qualify for free Medi-Cal.',
+    what_they_offer:
+      '- Compare and buy health and dental plans\n- Financial help to lower monthly premiums\n- Screening for Medi-Cal on the same application\n- Free in-person help from certified enrollers',
+    how_to_get_it:
+      'Apply at CoveredCA.com or call 1-800-300-1506. Open enrollment for 2027 coverage runs from November 1, 2026, to January 31, 2027. Choose a plan by December 31 for coverage that starts January 1. You can enroll at other times after a life change such as losing a job or moving. For 2027, federal help with premiums is only for household incomes up to 400% of the poverty level, which is $63,840 a year for one person or $132,000 for four. California adds its own help for incomes up to 200% of the poverty level, which is $31,920 for one person. From 2027, immigrants must be lawful permanent residents, Cuban or Haitian entrants, or COFA migrants to get federal help with premiums.',
+    timeframe: 'Ongoing',
+    link_text: 'Shop for Coverage',
+  },
+  '988-lifeline': {
+    name: '988 Suicide & Crisis Lifeline',
+    description:
+      'The 988 Lifeline connects you with a trained counselor at any hour, free and confidential, by call, text, or chat. It is for anyone in emotional distress or a suicidal crisis, or anyone worried about someone else.',
+    what_they_offer:
+      '- Call or text 988 at any hour\n- Online chat at 988lifeline.org\n- Spanish-language support and interpretation in over 200 languages\n- Veterans can press 1 for the Veterans Crisis Line',
+    how_to_get_it:
+      'Call or text 988, or chat at 988lifeline.org. If someone is in immediate danger, call 911.',
+    timeframe: 'Ongoing',
+    link_text: 'Get Help Now',
+  },
+  'alameda-substance-use-helpline': {
+    name: 'Alameda County Substance Use Access and Referral Helpline',
+    description:
+      'The Alameda County Substance Use Access and Referral Helpline screens adults who live in Alameda County by phone and refers them to treatment, residential programs, withdrawal management, or recovery housing.',
+    what_they_offer:
+      '- A 15-minute phone screening with clinical staff\n- Referrals to outpatient, residential, and withdrawal management programs\n- Referrals to recovery residences',
+    how_to_get_it:
+      '1. Call 1-844-682-7215 (TTY 711)\n2. Mental health needs go to the county ACCESS line, 1-800-491-9099',
+    timeframe: 'Ongoing',
+    link_text: 'Substance use helpline',
+  },
+  'cherry-hill-detox': {
+    name: 'Cherry Hill Detox and Sobering Center',
+    description:
+      'Cherry Hill, run by Horizon Services for Alameda County, has a 24-hour detox program and a 24-hour sobering center in San Leandro. Detox usually lasts four to six days and includes medication for addiction treatment on site.',
+    what_they_offer:
+      '- Clinically managed withdrawal (detox), usually four to six days\n- Medication for addiction treatment on site\n- Sobering center stays of up to 23 hours',
+    how_to_get_it:
+      '1. Call 866-866-7496, any time\n2. Detox: 2035 Fairmont Drive, San Leandro; walk-ins accepted, and some clients need a referral\n3. Sobering: 15480 Foothill Boulevard, San Leandro',
+    timeframe: 'Ongoing',
+    link_text: 'Cherry Hill',
+  },
+  'tiburcio-vasquez-health-center': {
+    name: 'Tiburcio Vasquez Health Center',
+    description:
+      'Tiburcio Vasquez Health Center is a community health center in Hayward that sees all patients regardless of ability to pay. Staff screen uninsured patients for HealthPAC, Medi-Cal, and Family PACT, and offer a sliding scale to people who do not qualify.',
+    what_they_offer:
+      '- Primary care and dental care\n- Pediatrics at the Silva Pediatric Clinic\n- Screening for HealthPAC, Medi-Cal, and Family PACT\n- Sliding-scale fees for uninsured patients\n- Spanish-speaking staff',
+    how_to_get_it:
+      '1. Call 510-471-5880 for an appointment\n2. Mission Health Center: 22331 Mission Blvd, Hayward (510-293-2310)\n3. Firehouse Clinic: 28300 Huntwood Ave, Hayward (510-293-2314)\n4. Silva Pediatric Clinic: 680 W. Tennyson Rd, Hayward (510-782-4470)',
+    timeframe: 'Ongoing',
+    link_text: 'Locations',
+  },
+  'valley-health-center-tully-dental': {
+    name: 'Valley Health Center Tully Dental Clinic',
+    description:
+      "Valley Health Center Tully is the largest county dental clinic in Santa Clara County. It offers adult, pregnancy, and children's dentistry, including emergency care, and has a financial counselor on site.",
+    what_they_offer:
+      "- General, emergency, and specialty dentistry\n- Dental care during pregnancy\n- Children's dentistry\n- A financial counselor on site",
+    how_to_get_it:
+      '1. Call 408-885-5000 (TTY 408-971-4068)\n2. Ask the financial counselor about coverage and costs if you are uninsured',
+    timeframe: 'Ongoing',
+    link_text: 'Valley Health Center Tully',
+  },
+  'gardner-alum-rock-dental': {
+    name: 'Gardner Alum Rock Health Center Dental',
+    description:
+      'Gardner Alum Rock Health Center is a community health center in East San Jose with dental, family medicine, and behavioral health care. Patients who pay for themselves can get a sliding fee.',
+    what_they_offer:
+      '- Dental care\n- Family medicine and behavioral health\n- Sliding fees for self-pay patients',
+    how_to_get_it:
+      '1. Call dental at 408-457-7101\n2. Go to 1783 Alum Rock Avenue, Suite 50, San Jose',
+    timeframe: 'Ongoing',
+    link_text: 'Gardner Alum Rock',
   },
   'court-fee-waivers': {
     name: 'Court Fee Waivers',
@@ -3214,7 +3384,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       "- Immigration legal services (family petitions, DACA, citizenship)\n- Housing and tenant rights assistance\n- Workers' rights and wage theft claims\n- Criminal record clearance (expungement)\n- Consumer protection\n- Community education workshops",
     how_to_get_it:
-      '1. Call CLSEPA at 650-326-6440 (phones answered until 1 PM; leave a message after hours)\n2. Or walk in to 1861 Bay Road, East Palo Alto, Monday–Friday, 9 AM–1 PM\n3. Complete intake and financial eligibility screening (must meet income guidelines)\n4. Attend an initial consultation with staff\n5. Receive ongoing representation if your case is accepted',
+      '1. Call CLSEPA at 650-326-6440 (phones answered until 1 PM; leave a message after hours)\n2. Or walk in to 1861 Bay Road, East Palo Alto, Monday–Thursday, 9 AM–1 PM\n3. Complete intake and financial eligibility screening (must meet income guidelines)\n4. Attend an initial consultation with staff\n5. Receive ongoing representation if your case is accepted',
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
@@ -3324,7 +3494,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free help with court forms and procedures\n- Assistance with family law matters (divorce, custody, support)\n- Help with restraining orders\n- Small claims court assistance\n- Eviction/unlawful detainer guidance\n- Referrals to legal aid organizations',
     how_to_get_it:
-      '1. Visit the Self-Help Center at SF Civic Center Courthouse\n2. Or call for information\n3. No appointment needed for many services\n4. Bring your court papers and case information\n5. Staff cannot give legal advice but can help with forms and procedures',
+      '1. Visit the Self-Help Center at SF Civic Center Courthouse\n2. Or call the ACCESS Center helpline at 415-551-0605 (Mon, Tue, Thu, 8-11 AM)\n3. No appointment needed for many services\n4. Bring your court papers and case information\n5. Staff cannot give legal advice but can help with forms and procedures',
     timeframe: 'Ongoing',
     link_text: 'Visit Center',
   },
@@ -3346,7 +3516,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free help with court processes and review of completed forms\n- Online workshops (starting a divorce, parentage, financial disclosures, guardianship, limited conservatorship, eviction answers)\n- Family law help (custody, visitation, child and spousal support)\n- Restraining order and emergency custody help\n- Landlord/tenant (eviction) help\n- Guardianship, conservatorship, name and gender changes\n- Referrals to local nonprofit legal services',
     how_to_get_it:
-      '1. Watch an online workshop or email the Self-Help Center from the court website\n2. Call 408-882-2926 or use LiveChat (Mon, Tue, Thu, 8:30 AM-1:30 PM)\n3. For emergencies (restraining orders, emergency custody or guardianship, evictions), go in person to the Restraining Order Help Center at 201 N. First Street, San Jose (Mon-Thu 8:30 AM-1:30 PM, Fri 8:30 AM-12 PM)\n4. Staff cannot give legal advice and only help people without an attorney',
+      '1. Watch an online workshop or email the Self-Help Center from the court website\n2. Call 408-882-2926 (Mon, Tue, Thu, 8:30 AM-1:30 PM; no voicemail)\n3. For emergencies (restraining orders, emergency custody or guardianship, evictions), go in person to the Restraining Order Help Center at 201 N. First Street, San Jose (Mon-Thu 8:30 AM-1:30 PM, Fri 8:30 AM-12 PM)\n4. Staff cannot give legal advice and only help people without an attorney',
     timeframe: 'Ongoing',
     link_text: 'Visit Center',
   },
@@ -3379,7 +3549,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Immigration legal consultations with an attorney or accredited representative\n- Citizenship and naturalization help (N-400, N-600, fee waivers)\n- Family petitions and green cards (I-130, adjustment of status)\n- DACA renewals and Advance Parole\n- Humanitarian relief and deportation defense\n- Immigration clinics, free citizenship classes, and Know Your Rights',
     how_to_get_it:
-      '1. Call the IIBA office nearest you: San Francisco (415-538-8100), Redwood City (650-587-1558), Oakland (510-451-2846), Fremont, Brentwood (925-237-8581), Napa (707-266-1568), or Petaluma (707-932-7000)\n2. Consultations are by appointment only (some offices also offer online booking)\n3. Speak with an IIBA attorney or qualified legal representative about your options\n4. No one is denied service due to inability to pay',
+      '1. Call the IIBA office nearest you: San Francisco (415-538-8100), Redwood City (650-587-1558), Oakland (510-451-2846), Fremont (510-894-3639), Brentwood (925-237-8581), Napa (707-266-1568), or Petaluma (707-932-7000)\n2. Consultations are by appointment only (some offices also offer online booking)\n3. Speak with an IIBA attorney or qualified legal representative about your options\n4. No one is denied service due to inability to pay',
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
@@ -3410,7 +3580,7 @@ export const programs: ProgramTranslations = {
     description:
       'Project Rebound helps formerly incarcerated individuals earn college degrees at California State University campuses, providing support services and a community of peers.',
     what_they_offer:
-      '- CSU admission support\n- Financial aid navigation\n- Academic advising and tutoring\n- Peer mentorship from formerly incarcerated students\n- Career development\n- Community and belonging\n- Available at 20 CSU campuses, including San Francisco State and Cal State East Bay',
+      '- CSU admission support\n- Financial aid navigation\n- Academic advising and tutoring\n- Peer mentorship from formerly incarcerated students\n- Career development\n- Community and belonging\n- Available at all 22 CSU campuses, including San Francisco State and Cal State East Bay',
     how_to_get_it:
       '1. Contact Project Rebound at your desired CSU\n2. Complete intake and assessment\n3. Receive application support\n4. Enroll at CSU campus\n5. Access ongoing support services\n6. Join peer community',
     timeframe: 'Ongoing',
@@ -3438,14 +3608,67 @@ export const programs: ProgramTranslations = {
     timeframe: 'Ongoing',
     link_text: 'Get Help',
   },
+  'alameda-public-defender-clean-slate': {
+    name: 'Alameda County Public Defender Clean Slate Program',
+    description:
+      "The Alameda County Public Defender's Clean Slate Program helps people with Alameda County convictions clear or reduce their records. Most dismissals require that you have no pending cases and are not on probation or parole.",
+    what_they_offer:
+      '- Conviction dismissals (expungement)\n- Felony reductions and Prop 47 and Prop 64 relief\n- Early termination of probation\n- Certificates of rehabilitation\n- Relief for survivors of trafficking',
+    how_to_get_it:
+      '1. Come to a monthly walk-in clinic at 545 4th Street, Oakland; clinics start at 9am, and intake stops at 11am\n2. Check the program page for the next clinic date\n3. Or call 510-268-7400 and choose the Clean Slate option\n4. Bring a letter to the court about the positive changes in your life',
+    timeframe: 'Monthly clinics',
+    link_text: 'Clean Slate',
+  },
+  'alas-half-moon-bay': {
+    name: 'ALAS (Ayudando Latinos a Soñar)',
+    description:
+      "ALAS serves the Latino and farmworker community on the San Mateo County coast. The county's immigrant resource guide lists free immigration legal consultations at ALAS.",
+    what_they_offer:
+      '- Free immigration legal consultations\n- Community support for Latino and farmworker families',
+    how_to_get_it:
+      '1. Call 650-560-8947 or email alas@alasdreams.com\n2. The office is at 507 Purissima Street, Half Moon Bay',
+    timeframe: 'Ongoing',
+    link_text: 'ALAS',
+  },
+  'siren-immigration-legal': {
+    name: 'SIREN Immigration Legal Services (San Jose)',
+    description:
+      'SIREN gives low-income immigrants and refugees free immigration legal consultations at its South Bay office in San Jose. Services are by appointment only.',
+    what_they_offer: '- Free immigration legal consultations\n- Help with immigration applications',
+    how_to_get_it:
+      '1. Call 408-453-3003 to book a consultation; there are no walk-ins\n2. Phone intake is Mon to Thu 9am to 5pm and Fri 9am to 12pm',
+    timeframe: 'Ongoing',
+    link_text: 'Legal services',
+  },
+  'catholic-charities-scc-immigration': {
+    name: 'Catholic Charities of Santa Clara County Immigration Legal Services',
+    description:
+      'Catholic Charities of Santa Clara County is a DOJ-recognized agency that helps low- and moderate-income residents with green cards, citizenship, family petitions, DACA, VAWA, and U visas. A consultation costs $50.',
+    what_they_offer:
+      '- Help with green cards, citizenship, and family petitions\n- DACA, VAWA, and U visa applications',
+    how_to_get_it:
+      "1. Call 408-468-0100 and ask to join the consultation list\n2. Gilroy, San Martin, and Morgan Hill residents can call 408-842-4808\n3. You may be asked for last year's tax return and proof of income",
+    timeframe: 'Ongoing',
+    link_text: 'Immigration Legal Services',
+  },
+  'santa-clara-oir-legal-directory': {
+    name: 'Santa Clara County Immigration Legal Services Directory',
+    description:
+      'The County of Santa Clara Office of Immigrant Relations keeps a list of vetted free and low-cost immigration legal providers, sorted by need, such as asylum, DACA, removal defense, and green cards. The office does not give legal help itself.',
+    what_they_offer: '- A county list of immigration legal providers by type of case',
+    how_to_get_it:
+      '1. Open the directory and choose your type of case\n2. Providers listed for free consultations include Law Foundation of Silicon Valley (408-293-4790), Pars Equality Center (408-261-6405), and Asian Law Alliance (408-287-9710)',
+    timeframe: 'Ongoing',
+    link_text: 'Immigration legal services',
+  },
   'lib-001': {
     name: 'Berkeley Tool Lending Library',
     description:
-      'The Berkeley Public Library operates the only tool lending library in Northern California, allowing library cardholders to borrow tools for free.',
+      'The Berkeley Public Library operates a tool lending library where Berkeley residents and property owners can borrow tools for free.',
     what_they_offer:
-      '- Power tools (drills, saws, sanders)\n- Lawn and garden equipment\n- Hand tools (hammers, wrenches, screwdrivers)\n- Specialty tools (tile cutters, pipe wrenches)\n- Automotive tools\n- Free to borrow with library card',
+      '- Power tools (drills, saws, sanders)\n- Lawn and garden equipment\n- Hand tools (hammers, wrenches, screwdrivers)\n- Specialty tools (tile cutters, pipe wrenches)\n- Automotive tools\n- Free to borrow for eligible Berkeley borrowers (up to 10 items at a time)',
     how_to_get_it:
-      '1. Get a Berkeley Public Library card (free for residents)\n2. Visit the Tool Lending Library at the South Branch\n3. Browse available tools in person\n4. Check out tools with your library card\n5. Return within the borrowing period (typically 3-7 days)',
+      '1. Be at least 18 and a Berkeley resident or property owner\n2. Register with the Tool Lending Library (at the South Branch) with proof of address or property ownership\n3. Browse available tools in person\n4. Sign the waiver and check out your tools\n5. Return tools within the 7-day loan period',
     timeframe: 'Ongoing',
     link_text: 'Visit Program',
   },
@@ -3467,7 +3690,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Full access to Calm premium features\n- Guided meditations\n- Sleep stories\n- Relaxing music\n- Breathing exercises\n- Stress management courses',
     how_to_get_it:
-      '1. Have a San Mateo County Library card\n2. Visit smcl.org/get-calm\n3. Follow instructions to create or link Calm account\n4. Access Calm via web browser or mobile app\n5. Enjoy unlimited access while program continues',
+      '1. Have a San Mateo County Library card\n2. Visit smcl.org/get-calm\n3. Fill out the request form (subscription details arrive in 3-4 business days)\n4. Access Calm via web browser or mobile app\n5. Enjoy unlimited access while program continues',
     timeframe: 'Ongoing',
     link_text: 'Visit Program',
   },
@@ -3509,9 +3732,9 @@ export const programs: ProgramTranslations = {
     description:
       'California State Library provides free digital access to The New York Times for Californians through participating public libraries.',
     what_they_offer:
-      '- Access to NYTimes.com news articles, video, and multimedia\n- Archives back to 1851\n- Spanish and Chinese editions of NYTimes.com\n- 72-hour passes that you can redeem again when they expire\n- Does not include NYT Games, NYT Cooking, Wirecutter, or The Athletic',
+      '- Access to NYTimes.com news articles, video, and multimedia\n- Archives back to 1851\n- Spanish and Chinese editions of NYTimes.com\n- Passes that you can redeem again when they expire\n- Pass length and included features (such as Games, Cooking, Wirecutter, and The Athletic) vary by library',
     how_to_get_it:
-      "1. Get a library card from a participating California public library\n2. Go to your library's New York Times page to get an access code\n3. Create a free NYT account or log in, and redeem the code\n4. Enjoy 72 hours of access\n5. Return to your library's page to redeem a new code when the pass expires",
+      "1. Get a library card from a participating California public library\n2. Go to your library's New York Times page to get an access code\n3. Create a free NYT account or log in, and redeem the code\n4. Use the pass for the period your library offers (for example, 3 days at Alameda County Library)\n5. Return to your library's page to redeem a new code when the pass expires",
     timeframe: '72-hour passes, renewable',
     link_text: 'Visit Program',
   },
@@ -3760,11 +3983,11 @@ export const programs: ProgramTranslations = {
   'joybound-vet-care': {
     name: 'Joybound People & Pets - Community Veterinary Care',
     description:
-      "Joybound People & Pets (formerly Tony La Russa's ARF) Community Veterinary Care provides low-cost, non-urgent veterinary care at its Walnut Creek clinic for Contra Costa County residents facing serious financial crisis.",
+      "Joybound People & Pets (formerly Tony La Russa's ARF) Community Veterinary Care provides low-cost, non-urgent veterinary care at its Walnut Creek clinic for Contra Costa County residents who face barriers to getting veterinary care.",
     what_they_offer:
       "- Low-cost, non-urgent medical treatment for pets\n- Care at Joybound's clinic in Walnut Creek\n- Care for dogs and cats\n- Not for routine, preventive, elective, exploratory, or specialty care",
     how_to_get_it:
-      "1. Must be a Contra Costa County resident facing serious financial crisis\n2. Household income must be at or below HUD very low income limits\n3. Contact Joybound's Resource Center at 925-256-1273 ext. 450\n4. Provide photo ID and proof of income for all household members (not including dependents)\n5. If approved, schedule an appointment for your pet",
+      '1. Must be a Contra Costa County resident with proof of legal guardianship of the pet\n2. The pet must be spayed or neutered, or you must be willing to do so once the pet is medically cleared\n3. Submit the online application on the veterinary assistance page\n4. Joybound reviews the application and contacts you within five business days\n5. If approved, pay a $60 deposit when the appointment is scheduled (applied to the cost of care)',
     timeframe: 'Ongoing',
     link_text: 'Contact',
   },
@@ -3775,7 +3998,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free dry dog and cat food\n- Wet/canned food when available (not guaranteed)\n- No special or prescription diets\n- First-come, first-served while supplies last\n- Helps prevent pet surrender due to cost',
     how_to_get_it:
-      "1. Must be a Contra Costa County resident, 18 or older\n2. Check Joybound's website or events calendar for upcoming FoodShare pantry dates\n3. Arrive early at 2890 Mitchell Drive, Walnut Creek (distribution starts at 2 pm and fills up quickly)\n4. Questions? Email cs@joybound.org or call the Resource Center at ext. 450",
+      "1. Must be a Contra Costa County resident, 18 or older\n2. Check Joybound's website or events calendar for upcoming FoodShare pantry dates\n3. Arrive early at the listed location (locations vary, and pickup is first come, first served)\n4. Bring proof of Contra Costa County residency and a bag for the pet food\n5. Questions? Call the Resource Center at ext. 450",
     timeframe: 'Pantry events (check schedule)',
     link_text: 'Contact',
   },
@@ -3806,9 +4029,9 @@ export const programs: ProgramTranslations = {
     description:
       "Joybound's spay and neuter clinic in Walnut Creek, plus its mobile clinic, offers low-cost spay and neuter surgery for community dogs and cats of Contra Costa County residents.",
     what_they_offer:
-      '- Low-cost spay and neuter surgeries for dogs and cats\n- Open to Contra Costa County residents\n- Free microchip, plus age-appropriate vaccines and post-surgery pain medication\n- Mobile spay/neuter clinic visits several times a month\n- Pet Safety Net may help qualifying residents with the cost',
+      '- Low-cost spay and neuter surgeries for dogs and cats\n- Open to Contra Costa County residents\n- Cat neuter $120, cat spay $170, dog neuter $350, dog spay $450\n- Add-on microchip ($10) and vaccines ($10 each)\n- Mobile spay/neuter clinic visits several times a month\n- Pet Safety Net may help qualifying residents with the cost',
     how_to_get_it:
-      '1. Call the Joybound spay/neuter clinic at 925-296-3125 to schedule\n2. Pay the required non-refundable deposit\n3. Follow pre-surgery instructions\n4. Bring pet to scheduled appointment\n5. Pay the remaining fee at time of service',
+      '1. Submit the online application (appointments are required and not guaranteed)\n2. Pay the $60 non-refundable deposit when scheduling (questions: 925-296-3125)\n3. Follow pre-surgery instructions\n4. Bring pet to scheduled appointment\n5. Pay the remaining fee at time of service',
     timeframe: 'Ongoing',
     link_text: 'Schedule',
   },
@@ -3973,7 +4196,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Core and lifestyle vaccinations\n- Microchipping\n- Heartworm, fecal, and tick disease testing\n- Flea, tick, and heartworm prevention\n- No office visit fee (a small medical disposal fee applies per pet)\n- Clinic dates, times, and prices vary by location',
     how_to_get_it:
-      '1. Visit vippetcare.com to find a clinic location and its dates and prices\n2. Pre-register online to join the virtual line, or walk in and register at the clinic\n3. Pets are seen in order of registration and arrival\n4. Pay at time of service',
+      '1. Visit vippetcare.com to find a clinic location and its dates and prices\n2. Pre-register online to speed up check-in (this does not reserve a place in line), or walk in\n3. Pets are seen in order of registration and arrival\n4. Pay at time of service',
     timeframe: 'Ongoing (clinic dates vary by location)',
     link_text: 'Find Clinic',
   },
@@ -3998,7 +4221,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'There is no entrance fee, but you need a ferry ticket from Alcatraz City Cruises to visit. Booking ahead is strongly recommended.',
     link_text: 'Visit Website',
   },
   'imls-alexander-f-morrison-planetarium': {
@@ -4025,14 +4248,14 @@ export const programs: ProgramTranslations = {
   'imls-anderson-art-collection': {
     name: 'Anderson Art Collection',
     description:
-      'Private collection of 20th century American art available through tours and loans to museums worldwide.',
+      'Private collection of 20th century American art that lends works to museums. Only museum professionals and qualified art scholars may request visit appointments.',
   },
   'ca-sp-angel-island-sp': {
     name: 'Angel Island SP',
     description:
       'Angel Island State Park is an island park in San Francisco Bay reached by ferry or private boat, with hiking and biking trails, bay views, camping, and history sites including the U.S. Immigration Station and Civil War-era Camp Reynolds.',
     what_they_offer:
-      '- Hiking and biking trails with views of the bay\n- Tent, group, and remote campsites (reserve up to 6 months ahead at ReserveCalifornia.com)\n- Immigration Station detention barracks (limited hours; $5 adults, $3 youth 5-17, under 5 free) and free Angel Island Immigration Museum\n- Seasonal café, bike rentals, and tram tours\n- Park open 8 am to sunset; phone (415) 435-5390',
+      '- Hiking and biking trails with views of the bay\n- Tent, group, and remote campsites (reserve up to 6 months ahead at ReserveCalifornia.com)\n- Immigration Station detention barracks (limited hours; $5 adults, $3 youth 5-17, under 5 free) and free Angel Island Immigration Museum\n- Seasonal café, bike rentals, and tram tours\n- Park open sunrise to sunset; phone (415) 435-5390',
     how_to_get_it:
       '**Fees:**\n- Park entry: $3 adults, $2 youth, children under 5 free\n- Private boat dock: $15 per day\n- Ferry fares are separate and set by ferry operators\n\n**Save with park passes:** Angel Island accepts the Disabled Discount Pass and Distinguished Veteran Pass for dock slips and mooring, and the California Explorer, Golden Poppy, Golden Bear, and Senior Golden Bear passes for day-use boat slips.',
     link_text: 'Visit Website',
@@ -4047,23 +4270,12 @@ export const programs: ProgramTranslations = {
       '**Fees:**\n- Day use: $10 per vehicle ($9 with a senior 62+)\n- Guided seal walks require a reservation during breeding season\n\n**Save with park passes:** Año Nuevo accepts the California Explorer, Golden Poppy, Disabled Discount, Distinguished Veteran, Golden Bear, and Senior Golden Bear passes, plus the California State Library Parks Pass (free to check out at public libraries).',
     link_text: 'Visit Website',
   },
-  'recgov-antioch-dunes-national-wildlife-refuge': {
-    name: 'Antioch Dunes National Wildlife Refuge',
-    description:
-      "Antioch Dunes National Wildlife Refuge is the only national wildlife refuge in the country established to protect endangered plants and insects – the Antioch Dunes evening primrose, the Contra Costa wallflower, and the Lange's metalmark butterfly. Created in 1980, the 55-acre refuge was once part of a larger sand dune system that stretched two miles along the southern bank of the San Joaquin River east of the City of Antioch. The sand dunes were formed by ancient deposits of glacial sands carrie",
-    what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
-    timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
-  },
   'aquarium-of-bay': {
     name: 'Aquarium of the Bay',
     description:
       'Aquarium of the Bay is a nonprofit aquarium located on Pier 39 in San Francisco, dedicated to protecting, restoring, and inspiring conservation of San Francisco Bay and its watershed. The aquarium features over 20,000 local marine animals including sharks, rays, jellyfish, and river otters.',
     what_they_offer:
-      '- Bay Area residents: $5 off general admission with local ID\n- Military discount: 10% off for active duty, veterans, and families\n- EBT/Museums for All: Reduced admission (check current rates)\n- Children under 3: Free admission\n- Annual passes available with unlimited visits',
+      '- Bay Area residents: 15% off with ID showing a Bay Area address (in person only)\n- Military and first responder discount: 20% off for active duty and retired military personnel and first responders\n- EBT/Museums for All: $5 admission\n- Children under 4: Free admission\n- Annual passes available with unlimited visits',
     how_to_get_it:
       'Purchase tickets at the door or online. Bring valid Bay Area ID for local discount, military ID for military discount, or EBT card for Museums for All pricing. Discounts cannot be combined.',
     timeframe: 'Ongoing',
@@ -4094,9 +4306,9 @@ export const programs: ProgramTranslations = {
     description:
       "The Asian Art Museum of San Francisco houses one of the world's most comprehensive collections of Asian art, spanning 6,000 years of history with over 18,000 artworks from across the Asian continent.",
     what_they_offer:
-      '- Free First Sundays: Free general admission for everyone on the first Sunday of each month (special exhibitions discounted)\n- SF Museums for All: Free general admission for up to 4 family members with an EBT or Medi-Cal card and proof of San Francisco residency\n- Active military (Blue Star Museums): Free admission for active-duty personnel and up to 5 family members\n- Caregivers: One free guest pass for a caregiver accompanying a visitor with special needs (reserve at 415-581-3531)\n- Discover & Go: Free passes for California public library cardholders\n- Children 12 and under: Always free\n- General admission: $20 adults, $17 seniors 65+, $14 ages 13-17 and college students with ID',
+      '- Free First Sundays: Free general admission for everyone on the first Sunday of each month (special exhibitions discounted)\n- SF Museums for All: Free general admission for up to 4 family members with an EBT or Medi-Cal card and proof of San Francisco residency\n- Active military (Blue Star Museums): Free admission for active-duty personnel and up to 5 family members\n- Caregivers: One free guest pass for a caregiver accompanying a visitor with special needs (request it on the day of your visit from a Lobby Attendant)\n- Discover & Go: Free passes for California public library cardholders\n- Children 12 and under: Always free\n- General admission: $20 adults, $17 seniors 65+, $14 ages 13-17 and college students with ID',
     how_to_get_it:
-      "For Museums for All and active military, bring your EBT or Medi-Cal card and proof of SF residency, or your military ID, to the admissions desk (same-day walk-up only). For Free First Sundays, reserving tickets online in advance is recommended. Discover & Go passes are reserved through your local library's website. Open Thursday 1-8 pm and Friday-Monday 10 am-5 pm; closed Tuesday and Wednesday.",
+      "For Museums for All and active military, bring your EBT or Medi-Cal card and proof of SF residency, or your military ID, to the admissions desk (same-day walk-up only). For Free First Sundays, reserving tickets online in advance is recommended. Discover & Go passes are reserved through your local library's website. Open Thursday through Monday, 10 am-5 pm; closed Tuesday and Wednesday.",
     timeframe: 'Ongoing',
     link_text: 'Plan Visit',
   },
@@ -4125,7 +4337,7 @@ export const programs: ProgramTranslations = {
     description:
       "The Bay Area Discovery Museum is a hands-on children's museum nestled at the foot of the Golden Gate Bridge in Sausalito, featuring indoor and outdoor exhibits designed to spark creativity and curiosity in children ages 0-10.",
     what_they_offer:
-      '- EBT/WIC cardholders: $5 admission per person\n- Caregivers of visitors with disabilities: Free admission\n- Pay-What-You-Can days: Admission at any price you choose\n- Members: Unlimited free visits year-round\n- Children under 1: Free admission\n- Regular admission: $18 per person',
+      '- EBT, SNAP, and WIC cardholders: $5 per ticket, up to 4 tickets per card\n- Military and veterans: $5 off admission for up to 4 guests\n- Caregivers of visitors with disabilities: Free admission\n- Pay-What-You-Can days: Admission at any price you choose\n- Members: Unlimited free visits year-round\n- Children under 1: Free admission\n- Regular admission: $25 for adults and children 1-17, $23 for seniors 65+',
     how_to_get_it:
       'For EBT/WIC discount, show your benefits card at the admissions desk. Check the museum website for scheduled Pay-What-You-Can days. Advance reservations recommended for all visits.',
     timeframe: 'Ongoing',
@@ -4134,7 +4346,7 @@ export const programs: ProgramTranslations = {
   'imls-u-s-army-corps-of-engineers-bay-model-visitor-cent': {
     name: 'Bay Model Visitor Center',
     description:
-      'Free federal visitor center featuring a 1.5-acre hydraulic model of San Francisco Bay and Sacramento-San Joaquin Delta.',
+      'Free federal visitor center featuring a 1.5-acre hydraulic model of San Francisco Bay and Sacramento-San Joaquin Delta. Open Tuesday through Friday, 9 a.m. to 3 p.m., and Saturday, 9 a.m. to 4 p.m. It is closed December 21, 2026, through January 4, 2027.',
   },
   'ca-sp-bean-hollow-sb': {
     name: 'Bean Hollow SB',
@@ -4231,9 +4443,9 @@ export const programs: ProgramTranslations = {
     description:
       'The California Academy of Sciences in Golden Gate Park is a world-class scientific and cultural institution featuring a natural history museum, aquarium, planetarium, and rainforest all under one living roof.',
     what_they_offer:
-      '- Museums for All: $3 per person with EBT card\n- SF Resident Free Days: Free admission for SF residents (check schedule)\n- Neighborhood Free Days: Free for specific SF zip codes (rotating)\n- Children under 3: Always free\n- Regular admission: $34-39 for adults',
+      '- Museums for All: $5 daytime admission with EBT card (up to 4 people per group), or NightLife for 1 guest age 21+\n- Discover & Go: Free passes for cardholders 14 and older at participating libraries\n- Children 2 and under: Always free\n- Regular admission: $49 for adults ($55 at peak times)',
     how_to_get_it:
-      'For Museums for All, present your EBT card and photo ID at the admissions desk. For SF Resident Free Days, bring proof of residence. Reservations are required for all visits - book online in advance.',
+      'For Museums for All, buy online by uploading a photo of your EBT card, or buy at the ticket window. Bring the EBT card and a photo ID on the day of your visit.',
     timeframe: 'Ongoing',
     link_text: 'Reserve Tickets',
   },
@@ -4286,17 +4498,16 @@ export const programs: ProgramTranslations = {
       'Overview The Cedar Roughs Wilderness now contains a total of 6,287 acres and is managed by the Bureau of Land Management. All of the Wilderness is in the state of California. In 2006 the Cedar Roughs Wilderness became part of the now over 109 million acre National Wilderness Preservation System. In wilderness, you can enjoy challenging recreational activities and extraordinary opportunities for solitude. In an age of "...increasing population, accompanied by expanding settlement and growing mech',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'chabot-space-center': {
     name: 'Chabot Space & Science Center',
     description:
       'Chabot Space & Science Center in the Oakland hills features interactive space science exhibits, planetarium shows, and three historic telescopes offering free public viewing nights. The center inspires curiosity about the universe and our place in it.',
     what_they_offer:
-      '- EBT cardholders: $5 admission per person\n- Free telescope viewing: Friday and Saturday evenings (weather permitting)\n- Children under 2: Free admission\n- Members: Unlimited visits plus guest discounts\n- Regular admission: $24 for adults, $18 for children',
+      '- EBT cardholders: $1 admission per person, up to 4 people (Museums for All)\n- Free telescope viewing: Friday and Saturday evenings (weather permitting)\n- Children under 2: Free admission\n- Members: Unlimited visits plus guest discounts\n- Regular admission: $24 for ages 12+, $19 for children 2-12 and seniors 65+',
     how_to_get_it:
       'Show your EBT card at the admissions desk for reduced admission. Telescope viewing is free and open to the public on clear Friday and Saturday nights - no reservation needed.',
     timeframe: 'Ongoing',
@@ -4311,7 +4522,7 @@ export const programs: ProgramTranslations = {
     description:
       "The Children's Creativity Museum in San Francisco's Yerba Buena Gardens is an interactive arts and technology museum for children ages 2-12, featuring hands-on exhibits that encourage creativity through music, animation, and digital media.",
     what_they_offer:
-      '- Museums for All: Reduced admission with EBT card (cardholder + guests)\n- Must have at least one child in the group\n- Children under 2: Free admission\n- Regular admission: $16 per person',
+      '- Museums for All: Reduced admission with EBT card (up to 4 people)\n- Must have at least one child in the group\n- Children under 1: Free admission\n- Regular admission: $20 for everyone age 1+',
     how_to_get_it:
       'Present your physical EBT or SNAP benefits card along with a photo ID at the admissions desk. Groups must include at least one child to qualify. Reservations recommended.',
     timeframe: 'Ongoing',
@@ -4335,7 +4546,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Fairyland for All: $5 per person with an EBT, SNAP/CalFresh, BIC, or WIC card (up to 8 people per household)\n- 510 Fridays: Oakland residents pay $5 for kids and $10 for adults on Fridays (walk-up, with ID showing an Oakland address)\n- Military and veterans: $3 off each ticket (up to 6 tickets) with military ID\n- Children under 1: Free\n- Regular admission: $18 children (ages 1-17), $20 adults, $17 seniors (65+)\n- Fairyland for All visitors can also get a discounted membership',
     how_to_get_it:
-      'Show your EBT, SNAP/CalFresh, BIC, or WIC card at admission to get the $5 rate for up to 8 people in your household. Buy tickets online or walk up. Open Wednesday through Sunday, 10 a.m. to 4 p.m., weather permitting.',
+      'Show your EBT, SNAP/CalFresh, BIC, or WIC card at admission to get the $5 rate for up to 8 people in your household. Buy tickets online or walk up. Hours change by season. In winter, the park is open Friday through Sunday, 10 a.m. to 4 p.m., weather permitting.',
     timeframe: 'Ongoing',
     link_text: 'Plan Visit',
   },
@@ -4360,10 +4571,9 @@ export const programs: ProgramTranslations = {
       'Contra Loma Dam and reservoir are part of the Central Valley Project - Delta Division and offers recreational opportunities for the East Bay area near San Francisco. Numerous hiking trails exist as part of the facility and the area provides excellent access to the Contra Costa Canal Regional Trail. The trail system provides for bikes, equestrian and pedestrian use and are available from 5:00 am to 10:00 pm daily. The park also provides picnic and other day use facilities and adjacent to the Anti',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Parking is $5 per vehicle. The swim lagoon is closed.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-cordell-bank-national-marine-sanctuary': {
     name: 'Cordell Bank National Marine Sanctuary',
@@ -4372,9 +4582,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'The sanctuary is entirely offshore and is visited by boat. Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-di-rosa-preserve': {
     name: 'di Rosa Center for Contemporary Art',
@@ -4388,9 +4598,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'The refuge is open from sunrise to sunset. Buildings are closed on federal holidays.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-dutra-museum-foundation': {
     name: 'Dutra Museum Foundation',
@@ -4404,21 +4614,9 @@ export const programs: ProgramTranslations = {
       'Elkhorn Slough is one of the relatively few undisturbed coastal wetlands remaining in California. The main channel of the slough, which winds inland nearly seven miles, is flanked by a broad salt marsh second in size only to San Francisco Bay. More than 400 species of invertebrates, 80 species of fish and 200 species of birds have been identified in Elkhorn Slough. The channels and tidal creeks of the slough are nurseries for many species of fish. Additionally, the slough is on the Pacific flywa',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'The reserve is open Wednesday through Sunday, 9 a.m. to 5 p.m.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
-  },
-  'recgov-ellicott-slough-national-wildlife-refuge': {
-    name: 'Ellicott Slough National Wildlife Refuge',
-    description:
-      'Ellicott Slough National Wildlife Refuge is located in Santa Cruz County within the Monterey Bay area. The refuge, established in 1975 to protect the endangered Santa Cruz long-toed salamander, supports two of the 24 known breeding populations of the salamander. When the California red-legged frog was listed as a threatened species in 1996 and the California tiger salamander in 2004, the purpose of the refuge expanded to include protection of these two species. Over time more properties were add',
-    what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
-    timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-emeryville-center-for-the-arts': {
     name: 'Emeryville Center for the Arts',
@@ -4443,7 +4641,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'Admission is free, and no entrance pass is required. Reservations are required for all days. The site is open Wednesday through Sunday, and a free shuttle takes visitors in from Danville because personal vehicles are not allowed.',
     link_text: 'Visit Website',
   },
   exploratorium: {
@@ -4451,7 +4649,7 @@ export const programs: ProgramTranslations = {
     description:
       "The Exploratorium is San Francisco's world-renowned museum of science, art, and human perception. Located on Pier 15, it features over 650 interactive exhibits that encourage hands-on exploration and discovery.",
     what_they_offer:
-      '- California PreK-12 public school teachers: Free admission\n- Museums for All: $3 admission for up to 4 people\n- Valid with EBT/SNAP, Medi-Cal, WIC, or Lifeline Pass\n- After Dark (18+): $3 admission with qualifying card\n- Discounted memberships: $39 Family, $19 Dual After Dark\n- Must purchase at ticket window (not available online)',
+      '- California PreK-12 public school teachers: Free admission\n- Museums for All: $5 admission for up to 4 people\n- Valid with EBT/SNAP, Medi-Cal, WIC, or Lifeline Pass\n- After Dark (18+): $5 admission with qualifying card\n- Discounted memberships: $39 Family, $19 Dual After Dark\n- Must purchase at ticket window (not available online)',
     how_to_get_it:
       'California PreK-12 public school teachers can apply for free admission online and bring teacher ID. For low-income discounts, visit the ticket window with your EBT, SNAP, Medi-Cal, WIC card, or Lifeline Pass. These discounts are not available for online purchases.',
     timeframe: 'Ongoing',
@@ -4461,17 +4659,6 @@ export const programs: ProgramTranslations = {
     name: 'Falkirk Cultural Center',
     description:
       'Historic 1888 Queen Anne mansion on the National Register of Historical Places, serving as a cultural center since 1974.',
-  },
-  'recgov-farallon-islands-national-wildlife-refuge': {
-    name: 'Farallon Islands National Wildlife Refuge',
-    description:
-      'The Farallon Islands National Wildlife Refuge is located on the pacific coast approximately 28 miles west of San Francisco California. Totaling 211 acres, it is composed of several islands in four groups: the North Farallon, Middle Farallon, South Farallon Islands, and Noonday Rock. The North Farallon, Middle Farallon, and Noonday Rock were designated as the Farallon Refuge by President Theodore Roosevelt in 1909 to protect seabirds and marine mammals. South Farallon Islands is the largest islan',
-    what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
-    timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
   },
   'fine-arts-museums-sf': {
     name: 'Fine Arts Museums of San Francisco',
@@ -4491,7 +4678,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      "Admission is free, and no entrance pass is required. The fort is open Thursday through Monday, 10 a.m. to 5 p.m., and is closed on Thanksgiving, Christmas, and New Year's Day.",
     link_text: 'Visit Website',
   },
   'ca-sp-fort-ross-shp': {
@@ -4532,7 +4719,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       "- Free for San Francisco residents and veterans at all three gardens\n- Museums for All: Free general admission with an EBT card\n- Botanical Garden: Free for everyone daily 7:30-9 a.m., on the second Tuesday of each month, and on Thanksgiving, Christmas, and New Year's Day\n- Japanese Tea Garden: Free hour for everyone 9-10 a.m. on Mondays, Wednesdays, and Fridays\n- Conservatory of Flowers: Free for everyone on the first Tuesday of the month (closed Wednesdays)\n- Special exhibitions and events may cost extra",
     how_to_get_it:
-      'Show proof of San Francisco residency, veteran ID, or your EBT card at the entrance. Anyone can visit free during the free hours and days listed above. Check the Admissions & Hours page for current hours, or call 415-661-1316.',
+      'Show proof of San Francisco residency, veteran ID, or your EBT card at the entrance. Anyone can visit free during the free hours and days listed above. The Conservatory of Flowers will be closed January 20 through February 4, 2027. Check the Admissions & Hours page for current hours, or call 415-661-1316.',
     timeframe: 'Ongoing; scheduled free days/hours',
     link_text: 'Plan Visit',
   },
@@ -4554,7 +4741,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'There is no entrance fee except at Muir Woods National Monument, which costs $15 per person age 16 and older.\n\n**Save with park passes:** The America the Beautiful Pass ($80 per year for U.S. residents) covers entrance fees at federal recreation sites that charge them.',
     link_text: 'Visit Website',
   },
   'imls-golden-state-model-railroad-museum': {
@@ -4565,9 +4752,9 @@ export const programs: ProgramTranslations = {
   'recgov-fac-gray-pine-flat-day-use': {
     name: 'Gray Pine Flat Day Use',
     description: 'Gray Pine Flat Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -4587,10 +4774,9 @@ export const programs: ProgramTranslations = {
       'An area of 3,295 square miles off the northern and central California coast, Greater Farallones National Marine Sanctuary protects the wildlife and habitats of one of the most diverse and bountiful marine environments in the world. This sanctuary shelters a diverse collection of marine habitats and supports an abundance of life, including many threatened or endangered species. Located 30 miles west of the Golden Gate Bridge, the Farallon Islands are a national wildlife refuge that offers resting',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'ca-sp-half-moon-bay-sb': {
     name: 'Half Moon Bay SB',
@@ -4636,12 +4822,6 @@ export const programs: ProgramTranslations = {
       'Art museum featuring paintings and precious art by world-renowned artists from 12 countries. Free admission. Open Wed-Sun 10am-5pm.',
     link_text: 'Visit Website',
   },
-  'imls-international-museum-of-women': {
-    name: 'International Museum of Women',
-    description:
-      "Online museum covering women's issues worldwide. Now part of Global Fund for Women since 2014.",
-    link_text: 'Visit Website',
-  },
   'ca-sp-jack-london-shp': {
     name: 'Jack London SHP',
     description:
@@ -4664,8 +4844,7 @@ export const programs: ProgramTranslations = {
       'John Muir National Historic Site preserves the home of famed naturalist and conservationist John Muir, "Father of the National Parks." Tour his Victorian home and the orchards he tended.',
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
-    how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+    how_to_get_it: 'Admission is free, and no entrance pass is required.',
     link_text: 'Visit Website',
   },
   'imls-kimbookai-children-s-edutainment-museum': {
@@ -4675,13 +4854,12 @@ export const programs: ProgramTranslations = {
   'recgov-knoxville-management-area': {
     name: 'Knoxville Management Area',
     description:
-      "Note: Click here to view our California State Parks OHV grant preliminary applications . The public comment period will be open from March 4, 2025 to May 5, 2025. Instructions on how to provide public comments can be found here . Due to its close proximity to the Sacramento and San Francisco Bay Area regions, and because of its varied terrain, Knoxville's 17,700 acres attract many off-highway vehicle (OHV) enthusiasts each year. The landscape is characterized by steep and rolling hills with the",
+      "Due to its close proximity to the Sacramento and San Francisco Bay Area regions, and because of its varied terrain, Knoxville's 17,700 acres attract many off-highway vehicle (OHV) enthusiasts each year. The landscape is characterized by steep and rolling hills with the",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-knoxville-recreation-area': {
     name: 'Knoxville Recreation Area',
@@ -4689,10 +4867,9 @@ export const programs: ProgramTranslations = {
       "Due to its close proximity to the Sacramento and San Francisco Bay Area regions, and because of its varied terrain, Knoxville's 17,700 acres attract many off-highway vehicle (OHV) enthusiasts each year. The landscape is characterized by steep and rolling hills with the vegetation varying from scattered hardwoods and grasses to dense chaparral brush. California gray pine and Macnab cypress are also dispersed throughout the area. Of particular note, are unusual plant communities unique to the area",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'ca-sp-kruse-rhododendron-snr': {
     name: 'Kruse Rhododendron SNR',
@@ -4710,18 +4887,16 @@ export const programs: ProgramTranslations = {
       "Nestled between Blue Ridge and Cedar Roughs, east of the Napa Valley, Lake Berryessa offers year-round recreation opportunities. Lake Berryessa's water reaches temperatures of up to 75 degrees in the summer, making it an ideal place for water sports. Anglers enjoy fishing for both cold and warm water species, such as rainbow trout, bass, catfish, crappie, and bluegill. The Bureau of Reclamation provides two large day use areas (Oak Shores and Smittle Creek), Capell Cove launch ramp, and many sma",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-fac-lake-berryessa-day-use': {
     name: 'Lake Berryessa - Day Use',
     description: 'Lake Berryessa - Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer:
-      'Activity Pass at Lake Berryessa. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Berryessa.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Sites are first-come, first-served. Pay on site by scanning the QR code with the Recreation.gov mobile app.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -4742,9 +4917,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'Day use areas are closed on December 25. Pets are not allowed in the day use areas. Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-lake-sonoma': {
     name: 'Lake Sonoma',
@@ -4752,10 +4927,9 @@ export const programs: ProgramTranslations = {
       'Lake Sonoma is located in the wine-growing region of Sonoma County, CA. A picturesque lake with secluded vehicle and boat-in camping available for the fishing and boating enthusiast.',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-lamorinda-arts-alliance': {
     name: 'Lamorinda Arts Alliance',
@@ -4768,9 +4942,9 @@ export const programs: ProgramTranslations = {
     description:
       "The Lawrence Hall of Science is UC Berkeley's public science center, perched in the hills above campus with stunning bay views. It offers hands-on exhibits, planetarium shows, and outdoor science activities for all ages.",
     what_they_offer:
-      '- EBT cardholders: $1 admission per person\n- Cal Day: Free admission (one day per year in April)\n- Children under 3: Free admission\n- UC Berkeley students/staff: Free with ID\n- Regular admission: $16 adults, $13 children',
+      '- EBT cardholders (Museums for All): Free for the cardholder and up to 5 more people\n- WIC participants and active-duty military: Free admission\n- Cal Day: Free admission (one day per year in April)\n- Children 2 and under: Free admission\n- UC Berkeley students/staff: Free with ID\n- Regular admission: $27 for ages 3+',
     how_to_get_it:
-      'Present your EBT card at the admissions desk. No limit on number of people in your party. Advance reservations recommended on weekends and during school breaks.',
+      'Present your EBT card and a photo ID at the Visitor Services desk. These tickets are not sold online, and no advance registration is needed.',
     timeframe: 'Ongoing',
     link_text: 'Plan Visit',
   },
@@ -4791,9 +4965,9 @@ export const programs: ProgramTranslations = {
   'recgov-fac-little-flat-day-use': {
     name: 'Little Flat Day Use',
     description: 'Little Flat Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -4805,9 +4979,9 @@ export const programs: ProgramTranslations = {
   'recgov-fac-lone-rock-day-use': {
     name: 'Lone Rock Day Use',
     description: 'Lone Rock Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -4820,16 +4994,6 @@ export const programs: ProgramTranslations = {
     how_to_get_it:
       'The park is open to the public from sunrise to sunset. No day-use fee is listed. For lodging or events at the Lodge at Marconi, call 415-663-9020.',
     link_text: 'Visit Website',
-  },
-  'recgov-marin-islands-national-wildlife-refuge': {
-    name: 'Marin Islands National Wildlife Refuge',
-    description: 'More info to come.',
-    what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
-    timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
   },
   'imls-mountain-bike-hall-of-fame': {
     name: 'Marin Museum of Bicycling & Mountain Bike Hall of Fame',
@@ -4930,7 +5094,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'Entry is $15 per person age 16 and older. A parking or shuttle reservation is required for all visitors who drive or ride the shuttle, and its fee is separate. Book at GoMuirWoods.com.\n\n**Save with park passes:** The America the Beautiful Pass ($80 per year for U.S. residents) covers entrance fees at federal recreation sites that charge them.',
     link_text: 'Visit Website',
   },
   'imls-musee-mecanique': {
@@ -4957,7 +5121,7 @@ export const programs: ProgramTranslations = {
   'imls-museum-of-performance-design': {
     name: 'Museum of Performance & Design',
     description:
-      'Founded 1947, preserves Bay Area performing arts history with 3.5 million items including photos, costumes, and archives from SF Ballet, Opera, and more.',
+      'Founded 1947, preserves Bay Area performing arts history with 3.5 million items including photos, costumes, and archives from SF Ballet, Opera, and more. The museum is currently closed while it moves to 988 Market Street.',
     link_text: 'Visit Website',
   },
   'imls-museum-of-russian-culture': {
@@ -4971,9 +5135,9 @@ export const programs: ProgramTranslations = {
     description:
       'The Museum of the African Diaspora (MoAD) in San Francisco celebrates the history, art, and cultural contributions of people of African descent. Located in the Yerba Buena arts district, it features rotating contemporary art exhibitions and cultural programs.',
     what_they_offer:
-      '- Museums for All: $3 admission with EBT card\n- Active Military: Free admission with valid ID\n- Students with ID: $8 admission\n- Seniors (65+): $8 admission\n- Children under 5: Free admission\n- Community/Free days: Check website for schedule\n- Regular admission: $12 adults',
+      '- Museums for All: Free for up to 4 people per EBT card\n- Active Military: Free admission with valid ID\n- Seniors, students, and educators: $7 admission\n- Children 12 and under: Free admission\n- Free admission on the second Saturday of every month\n- Regular admission: $15 adults',
     how_to_get_it:
-      'Present your EBT card, military ID, student ID, or proof of age at the admissions desk. Check website for community free day schedules.',
+      'Present your EBT card, military ID, student ID, or proof of age at the admissions desk. The museum is closed Mondays.',
     timeframe: 'Ongoing',
     link_text: 'Get Tickets',
   },
@@ -5007,11 +5171,11 @@ export const programs: ProgramTranslations = {
     description:
       "NARA's Pacific Region (San Francisco) has more than 48,000 cubic feet of archival holdings dating from 1850 to the 1980s, including textual documents, photographs, maps, and architectural drawings. These archival holdings were created or received by the Federal courts and more than 100 Federal agencies in northern California, Guam, Hawaii, Nevada (except Clark County), American Samoa, and the Trust Territory of the Pacific Islands. Federal law requires that agencies transfer permanently valuable",
     what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
+      'Research access to federal court and agency records, including documents, photographs, maps, and drawings.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'Check the official website for research room hours and appointment rules before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-natalie-and-james-thompson-art-gallery': {
     name: 'Natalie and James Thompson Art Gallery',
@@ -5033,9 +5197,9 @@ export const programs: ProgramTranslations = {
   'recgov-fac-no-name-flat-day-use': {
     name: 'No Name Flat Day Use',
     description: 'No Name Flat Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5045,18 +5209,17 @@ export const programs: ProgramTranslations = {
       "O'Neill Dam and Forebay are joint Federal-State facilities located on San Luis Creek 2.5 miles downstream from San Luis Dam. O'Neill Forebay Dam is a feature of the Central Valley Project - San Joaquin Division - San Luis Unit . The reservoir has a surface area of 2,250 acres and 14 miles of shoreline. The Park includes boating, camping, picnic facilities, fishing, hiking, and serves as a major family destination for many in the west central valley. Currently an expansion of the Maderos boat ram",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Vehicle day use is $10, or $12 on weekends, holidays, and in season.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-fac-oak-shores-day-use-area-ca': {
     name: 'OAK SHORES DAY USE AREA (CA)',
     description:
       'Overview Nestled between Blue Ridge and Cedar Roughs east of Napa Valley, Lake Berryessa provides ample public recreation opportunities. Popular activities on and around the large, yet uncrowded lake include fishing, boating, water skiing, wake boarding, jet skiing, sailing, swimming, kayaking, canoeing, wildlife viewing, hiking, biking and picnicking. The Dufer Point Visitor Center offers year-round interpretive events and exhibits highlighting natural and cultural resources. Lake Berryessa is',
-    what_they_offer: 'Campground at Lake Berryessa. Reservations available through Recreation.gov.',
-    how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+    what_they_offer:
+      'Day use area at Lake Berryessa with picnic sites, swimming, shoreline fishing, and wildlife viewing.',
+    how_to_get_it: 'Day use is free.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5065,7 +5228,7 @@ export const programs: ProgramTranslations = {
     description:
       "The Oakland Museum of California (OMCA) is a multidisciplinary museum celebrating California's art, history, and natural sciences. Located near Lake Merritt, it features gardens, exhibitions, and the popular Friday Nights @ OMCA events.",
     what_they_offer:
-      '- EBT cardholders: $1 admission per person\n- Free First Sundays: Free admission for everyone\n- Children under 9: Free admission\n- Friday Nights @ OMCA: Half-price admission with food trucks and live music\n- Regular admission: $16 adults',
+      '- EBT cardholders: $1 admission for up to 4 people (Museums for All)\n- Free First Sundays: Free admission for everyone\n- Children 12 and under: Free admission\n- Friday Nights @ OMCA: April through October, with food trucks and live music\n- Regular admission: $25 adults, $22 seniors 65+, $18 ages 13-17, students, and educators',
     how_to_get_it:
       'Present your EBT card at the admissions desk for $1 admission any day. Visit on the first Sunday of each month for free entry. No reservations required for most visits.',
     timeframe: 'Ongoing',
@@ -5111,11 +5274,6 @@ export const programs: ProgramTranslations = {
       'Operated by the City of Pacifica. Vehicle day use is $9. The beach is day use only and closes at sundown. State Parks annual day-use passes are not accepted here. The parking lot is just south of Crespi Drive on Highway 1.',
     link_text: 'Visit Website',
   },
-  'imls-peninsula-museum-of-art': {
-    name: 'Peninsula Museum of Art',
-    description:
-      'Nonprofit art museum (physical locations closed; virtual exhibitions available online).',
-  },
   'ca-sp-pescadero-sb': {
     name: 'Pescadero SB',
     description:
@@ -5155,18 +5313,14 @@ export const programs: ProgramTranslations = {
     description:
       'Science and technology museum with interactive exhibits and educational programs.',
   },
-  'imls-playland-not-at-the-beach': {
-    name: 'Playland-Not-At-The-Beach',
-    description:
-      "Nonprofit museum celebrating bygone amusements, featuring artifacts from San Francisco's historic Playland at the Beach and Sutro Baths.",
-  },
   'ca-sp-point-montara-light-station': {
     name: 'Point Montara Light Station',
     description:
       'Point Montara Light Station is a historic lighthouse on a bluff above the Pacific in Montara, about 25 miles south of San Francisco. It is home to HI Point Montara Lighthouse Hostel, which offers affordable dorm beds and private rooms.',
     what_they_offer:
       '- Dorm beds, private rooms, and family and group accommodations (fees apply)\n- Shared kitchen, native plant garden, and outdoor picnic area\n- Access to tide pools and a small cove beach\n- Close to Montara State Beach and McNee Ranch trails',
-    how_to_get_it: 'Book online through Hostelling International USA or call 650-728-7177.',
+    how_to_get_it:
+      'Book online through Hostelling International USA or call 650-728-7177. The hostel is closed to individual travelers on Mondays and Tuesdays through the end of February 2027. Group bookings are still available on those days.',
     link_text: 'Visit Website',
   },
   'nps-pore': {
@@ -5176,7 +5330,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'There is no entrance fee, and there is no charge for parking or day use. Camping requires a paid reservation through Recreation.gov.',
     link_text: 'Visit Website',
   },
   'ca-sp-pomponio-sb': {
@@ -5196,7 +5350,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'The visit is free. The memorial can be seen only on a guided tour, which requires a reservation.',
     link_text: 'Visit Website',
   },
   'ca-sp-portola-redwoods-sp': {
@@ -5221,17 +5375,16 @@ export const programs: ProgramTranslations = {
       'Presidio of San Francisco, a former military post turned national park, offers trails, historic architecture, art installations, and stunning views of the Golden Gate Bridge and bay.',
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
-    how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+    how_to_get_it: 'Park entry and all National Park Service programs at the Presidio are free.',
     link_text: 'Visit Website',
   },
   'recgov-fac-public-boat-ramp-lake-sonoma': {
     name: 'Public Boat Ramp (Lake Sonoma)',
     description:
       'Public Boat Ramp (Lake Sonoma) is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Public boat ramp at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5249,10 +5402,9 @@ export const programs: ProgramTranslations = {
     name: 'Putah Canyon Day Use and Boat Launch',
     description:
       'Putah Canyon Day Use and Boat Launch is a activity pass available through Recreation.gov.',
-    what_they_offer:
-      'Activity Pass at Lake Berryessa. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Berryessa.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Sites are first-come, first-served. Pay on site by scanning the QR code with the Recreation.gov mobile app.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5279,7 +5431,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Sandy bay beach for swimming, windsurfing, kiteboarding, and kayaking\n- Picnic areas, lawns, and a paved bike trail\n- Crab Cove Visitor Center with free naturalist programs\n- Open 5am to 10pm; dogs allowed on lawns and paved paths only, not on the beach',
     how_to_get_it:
-      'Parking: $5 per vehicle (card only at the pay station). Walking or biking in is free.\n\nContact the East Bay Regional Park District at 510-562-PARK (7275) for programs and current conditions.',
+      'Parking: $5 per vehicle (card only at the pay station). Walking or biking in is free. The McKay parking lot is closed for construction until further notice.\n\nContact the East Bay Regional Park District at 510-562-PARK (7275) for programs and current conditions.',
     link_text: 'Visit Website',
   },
   'imls-rosicrucian-egyptian-museum': {
@@ -5299,7 +5451,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'The visitor center and the Rosie the Riveter Memorial are free to visit, and no entrance pass is required.',
     link_text: 'Visit Website',
   },
   'recgov-s-f-bay-model-regional-visitor-center': {
@@ -5307,11 +5459,11 @@ export const programs: ProgramTranslations = {
     description:
       'The Bay Model was built in 1957 as a research tool to test the impact of proposed changes to San Francisco Bay and its related waterways. The model has been used to study the effects of chemical/oil spills, altering of shipping channels, levee failures, and bay in-filling. The hydraulic model was used to simulate currents, tidal action, sediment movement and the mixing of fresh and salt water. In 1980 the visitor center portion was added, and the Model adopted the function of an Educational Cent',
     what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
+      'A hydraulic model of San Francisco Bay and the Sacramento-San Joaquin Delta, with exhibits in a free visitor center.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'Admission is free. The center is open Tuesday through Friday, 9 a.m. to 3 p.m., and Saturday, 9 a.m. to 4 p.m. It is closed December 21, 2026, through January 4, 2027.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'ca-sp-salt-point-sp': {
     name: 'Salt Point SP',
@@ -5350,9 +5502,9 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
     how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+      'The reserve is made up of Rush Ranch and China Camp State Park. Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-san-francisco-jewelry-museum': {
     name: 'San Francisco Jewelry Museum',
@@ -5361,11 +5513,11 @@ export const programs: ProgramTranslations = {
   'nps-safr': {
     name: 'San Francisco Maritime National Historical Park',
     description:
-      'San Francisco Maritime National Historical Park preserves a fleet of historic vessels and the maritime heritage of the Pacific Coast. Visit Hyde Street Pier to board historic ships.',
+      'San Francisco Maritime National Historical Park preserves a fleet of historic vessels and the maritime heritage of the Pacific Coast. Visit the Maritime Museum and the Visitor Center near Aquatic Park.',
     what_they_offer:
       '- Free or low-cost access to trails, beaches, and historic sites\n- Ranger-led walks, talks, and educational programs\n- Visitor centers with exhibits and park information\n- Junior Ranger programs for children',
     how_to_get_it:
-      'Most National Park Service sites in the Bay Area offer free admission. Some sites have entrance fees:\n- Standard entrance fee: $15-$35 per vehicle (where applicable)\n- Alcatraz ferry tickets sold separately\n\n**Save with park passes:**\n- **America the Beautiful Pass**: $80/year for unlimited access to 2,000+ federal recreation areas\n- **Every Kid Outdoors Pass**: Free for 4th graders and their families\n- **Access Pass**: Free lifetime pass for visitors with permanent disabilities\n- **Senior Pass**: $80 lifetime or $20/year for ages 62+',
+      'There is no entrance fee. Hyde Street Pier is closed for renovations, and the historic ships are temporarily at Mare Island in Vallejo.',
     link_text: 'Visit Website',
   },
   sfmoma: {
@@ -5405,27 +5557,15 @@ export const programs: ProgramTranslations = {
     timeframe: 'Ongoing',
     link_text: 'Plan Visit',
   },
-  'recgov-san-justo-reservoir': {
-    name: 'San Justo Reservoir',
-    description:
-      'San Justo Dam and Reservoir are features of the San Felipe Project. The reservoir is approximately 3 miles southwest of Hollister, California . Facilities open for use Wednesday through Sunday. Operation hours: sunrise to sunset. Good access roads. The park offers recreation to anglers, boaters, windsurfers, picnickers, and mountain bikers. Boat size restricted to 16 feet. Gas engines prohibited. Ideal for small sailboats and windsurfers in the beginning to intermediate range. Experienced surfer',
-    what_they_offer:
-      'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
-    timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
-  },
   'recgov-san-luis-reservoir': {
     name: 'San Luis Reservoir',
     description:
       "Recreation area lakes include O'Neill Forebay, San Luis Reservoir, and Los Banos Creek Reservoir. All are part of the California Water Project and operated jointly by the California Department of Parks and Recreation, the California Department of Water Resources, and the Bureau of Reclamation. Office hours; 8:00a.m. - 4:30p.m., Monday through Friday. Closed holidays. Facilities open 7 days a week. Good access roads. Camping, boating, picnicking, and swimming. Regular strong winds make O'Neill Fo",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Vehicle day use is $10, or $12 on weekends, holidays, and in season.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'recgov-san-pablo-bay-national-wildlife-refuge': {
     name: 'San Pablo Bay National Wildlife Refuge',
@@ -5433,10 +5573,9 @@ export const programs: ProgramTranslations = {
       "In response to rapidly disappearing wetlands and its prime location within the Pacific Flyway, the refuge was created in 1974 to protect migratory birds, wetland habitat, and endangered species. The refuge and San Pablo Bay supports the largest wintering population of canvasbacks on the west coast of the United States and protects the endangered salt marsh harvest mouse and California Ridgway's rail. The San Pablo Bay National Wildlife Refuge lies along the north shore of San Pablo Bay in Sonoma",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'The refuge is free to visit and is open from sunrise to sunset.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'imls-sanchez-art-center': {
     name: 'Sanchez Art Center',
@@ -5490,9 +5629,9 @@ export const programs: ProgramTranslations = {
   'recgov-fac-south-lake-trailhead': {
     name: 'South Lake Trailhead',
     description: 'South Lake Trailhead is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Trailhead with day use parking at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5507,10 +5646,9 @@ export const programs: ProgramTranslations = {
       'Established in 1992, Stone Lakes National Wildlife Refuge is an urban refuge located 10 miles from downtown Sacramento sandwiched between the city of Elk Grove and agricultural lands. Conserving and enhancing Central Valley habitat and wildlife, the refuge hosts a variety of Central Valley habitats including grassland savannah, riparian forest, wetlands, and native freshwater lakes. Year-round and seasonal public use activities include the free environmental education site Blue Heron Trails , do',
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'ca-sp-sugarloaf-ridge-sp': {
     name: 'Sugarloaf Ridge SP',
@@ -5533,17 +5671,16 @@ export const programs: ProgramTranslations = {
       "The Geysers encompasses about 7,100 acres of public lands and straddles the Lake County/Sonoma County line. The Geysers is administered by BLM's Ukiah Field Office.",
     what_they_offer:
       'Outdoor recreation including hiking, wildlife viewing, and nature experiences. Some sites offer camping, picnicking, and water activities.',
-    how_to_get_it:
-      'Visit Recreation.gov to check availability, make reservations, and plan your visit. Some areas are free to visit while others may require permits or fees.',
+    how_to_get_it: 'Check the official website for access, hours, and fees before you visit.',
     timeframe: 'Varies by location and activity',
-    link_text: 'Visit Recreation.gov',
+    link_text: 'Visit Website',
   },
   'the-tech-interactive': {
     name: 'The Tech Interactive',
     description:
       'The Tech Interactive (formerly The Tech Museum) is a hands-on science and technology center in downtown San Jose. Featuring innovative exhibits on robotics, virtual reality, renewable energy, and more, it inspires the next generation of innovators.',
     what_they_offer:
-      '- Museums for All: $5 per person general admission for up to six people with a SNAP/EBT, BIC, or WIC card\n- Add an educational IMAX film for $5 more per person with Museums for All\n- Military and veterans: Free general admission (galleries only) year-round; up to five family members also free May through September (Blue Star Museums)\n- Regular admission: $38 adults; $28 children 3-17, students, and seniors 65+ (includes one educational IMAX film)',
+      '- Museums for All: $5 per person general admission for up to six people with a SNAP/EBT, BIC, or WIC card\n- Add an educational IMAX film for $5 more per person with Museums for All\n- Military and veterans: Free general admission plus IMAX year-round; up to five family members also get free general admission through Blue Star Museums\n- Regular admission: $38 adults; $28 children 3-17, students, and seniors 65+ (includes one educational IMAX film)',
     how_to_get_it:
       'Show a valid SNAP/EBT, BIC, or WIC card with ID at the box office; this discount is redeemed in person, not online. The Tech is closed most Mondays, so check hours before you go.',
     timeframe: 'Ongoing',
@@ -5612,9 +5749,9 @@ export const programs: ProgramTranslations = {
     name: 'WARM SPRINGS REC AREA',
     description:
       "Overview Warm Springs Recreation Area is a day-use park located at Lake Sonoma, which is just a 45 minute drive north of Santa Rosa and a 2 hour trip from San Francisco. There is no overnight camping available at this facility World famous vineyards and a land rich in history surround the lake, where visitors enjoy boating, fishing and exploring the area's extensive trail network. Recreation The Woodland Ridge Nature Trail begins at the park and winds up the ridge, rewarding hikers with great vi",
-    what_they_offer: 'Campground at Lake Sonoma. Reservations available through Recreation.gov.',
-    how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+    what_they_offer:
+      'Day use park at Lake Sonoma with group picnic sites. There is no overnight camping.',
+    how_to_get_it: 'Reserve group picnic sites through Recreation.gov.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
   },
@@ -5622,11 +5759,471 @@ export const programs: ProgramTranslations = {
     name: 'Yorty Creek Recreation Area Day Use',
     description:
       'Yorty Creek Recreation Area Day Use is a activity pass available through Recreation.gov.',
-    what_they_offer: 'Activity Pass at Lake Sonoma. Reservations available through Recreation.gov.',
+    what_they_offer: 'Day use area at Lake Sonoma.',
     how_to_get_it:
-      'Make a reservation through Recreation.gov. Book early as popular sites fill up quickly.',
+      'Day use costs $7. Buy the pass on site with a credit card through the Recreation.gov mobile app. Army Corps of Engineers annual passes and America the Beautiful passes are accepted.',
     timeframe: 'Varies by season',
     link_text: 'Make Reservation',
+  },
+  'sf-giants-student-tickets': {
+    name: 'SF Giants Student Tickets',
+    description:
+      'The San Francisco Giants sell discounted tickets to Bay Area students who verify their status online, with seats from $10 at most Friday night games.',
+    what_they_offer:
+      '- Tickets from $10, plus taxes and fees, at most Friday night games\n- Up to 40% off tickets to all other home games\n- Student status is verified online through XNow',
+    how_to_get_it:
+      '1. Open the Giants student tickets page and select the student offer\n2. Verify your student status online through XNow\n3. Choose a game and buy your tickets',
+    timeframe: 'Baseball season',
+    link_text: 'Get Student Tickets',
+  },
+  'sf-giants-educator-tickets': {
+    name: 'SF Giants Educator Tickets',
+    description:
+      'The San Francisco Giants sell discounted tickets to teachers, professors, administrators, and staff at U.S. schools and colleges for select home games.',
+    what_they_offer:
+      '- Up to 40% off tickets to select home games, with seats from $10 plus taxes and fees\n- Open to full-time and part-time teachers, professors, administrators, and staff at preschools, K-12 schools, colleges, and community colleges\n- Status is verified online through XNow',
+    how_to_get_it:
+      '1. Open the Giants educator tickets page and select the educator offer\n2. Verify your employment online through XNow\n3. Choose a game and buy your tickets',
+    timeframe: 'Baseball season',
+    link_text: 'Get Educator Tickets',
+  },
+  'sf-giants-healthcare-worker-tickets': {
+    name: 'SF Giants Healthcare Worker Tickets',
+    description:
+      'The San Francisco Giants sell discounted tickets to doctors, nurses, EMTs, paramedics, therapists, and other employees of U.S. healthcare organizations for select home games.',
+    what_they_offer:
+      '- Up to 40% off tickets to select home games, with seats from $10 plus taxes and fees\n- Open to doctors, nurses, physician assistants, EMTs, paramedics, therapists, veterinarians, and employees of U.S. healthcare organizations\n- Status is verified online through XNow',
+    how_to_get_it:
+      '1. Open the Giants healthcare worker tickets page and select the offer\n2. Verify your employment online through XNow\n3. Choose a game and buy your tickets',
+    timeframe: 'Baseball season',
+    link_text: 'Get Healthcare Worker Tickets',
+  },
+  'sf-giants-senior-tickets': {
+    name: 'SF Giants Senior Tickets',
+    description:
+      'The San Francisco Giants sell discounted tickets to afternoon home games for fans 60 and older.',
+    what_they_offer:
+      '- Up to 40% off tickets to afternoon home games, with seats from $10 plus taxes and fees\n- Open to fans 60 and older\n- Age is verified online through XNow',
+    how_to_get_it:
+      '1. Open the Giants senior tickets page and select the senior offer\n2. Verify your age online through XNow\n3. Choose an afternoon game and buy your tickets',
+    timeframe: 'Baseball season',
+    link_text: 'Get Senior Tickets',
+  },
+  'warriors-dub-nation-deals': {
+    name: 'Warriors Dub Nation Deals',
+    description:
+      'The Golden State Warriors text $30 upper-level tickets, with fees included, for select home games to anyone who signs up for Dub Nation Deals.',
+    what_they_offer:
+      '- $30 upper-level tickets, fees included, for select home games\n- Offers arrive by text message before each eligible game\n- Up to four tickets per game, first come, first served',
+    how_to_get_it:
+      '1. Text DUBNATIONDEALS to 415-300-2313 and complete the sign-up\n2. Watch for a text with a purchase link before select games\n3. Buy up to four tickets from the link before they sell out',
+    timeframe: 'Basketball season',
+    link_text: 'Sign Up for Deals',
+  },
+  'sj-sharks-military-discount': {
+    name: 'San Jose Sharks Military and Service Discount',
+    description:
+      'The San Jose Sharks offer discounted tickets to almost all home games for current and former military, first responders, healthcare workers, educators, and government employees.',
+    what_they_offer:
+      '- Discounted tickets to almost all Sharks home games\n- Open to current and former military, first responders, healthcare workers, educators, and government employees\n- Status is verified online through GovX',
+    how_to_get_it:
+      '1. Open the Sharks military discounts page and select Buy Now\n2. Verify your status through GovX\n3. Choose a game and buy your tickets',
+    timeframe: 'Hockey season',
+    link_text: 'Get Discount',
+  },
+  'sj-sharks-college-rush': {
+    name: 'San Jose Sharks College Rush',
+    description:
+      'The San Jose Sharks text discounted College Rush tickets before home games to college students who sign up with a .edu email address.',
+    what_they_offer:
+      '- Discounted College Rush tickets released before each home game\n- Up to two tickets per .edu email address',
+    how_to_get_it:
+      '1. Sign up for College Rush text alerts on the Sharks page\n2. Buy with your .edu email address when an offer arrives\n3. Arrive at SAP Center with your guest, since tickets cannot be transferred',
+    timeframe: 'Hockey season',
+    link_text: 'Sign Up',
+  },
+  'cal-free-admission-sports': {
+    name: 'Cal Athletics Free Admission Sports',
+    description:
+      "Cal Athletics lets anyone attend home events in many of its sports for free, including tennis, track and field, rowing, swimming and diving, and women's water polo.",
+    what_they_offer:
+      "- Free admission to home events in beach volleyball, cross country, field hockey, golf, men's gymnastics, lacrosse, rowing, swimming and diving, tennis, track and field, and women's water polo\n- Soccer also appears on the free list, but some soccer matches are ticketed, so check the event listing first",
+    how_to_get_it:
+      '1. Find a home event on the Cal Athletics schedule\n2. Check that the sport is on the free admission list\n3. Attend the event; no ticket is needed for free admission sports',
+    timeframe: 'Ongoing',
+    link_text: 'See Free Sports',
+  },
+  'cal-rugby-tickets': {
+    name: 'Cal Rugby Ticket Discounts',
+    description:
+      'Cal Rugby lets current military members and veterans into home matches at Witter Rugby Field for free and sells $8 tickets to seniors and youth.',
+    what_they_offer:
+      '- Free admission for current military members and veterans\n- $8 tickets for seniors 65 and older and youth from 24 months through 12th grade\n- Adult tickets are $18',
+    how_to_get_it:
+      '1. Open the Cal Rugby tickets page\n2. Select Buy Tickets and choose a home match\n3. Choose the military, senior, or youth ticket type',
+    timeframe: 'Rugby season',
+    link_text: 'Learn More',
+  },
+  'cal-baseball-senior-youth-tickets': {
+    name: 'Cal Baseball Senior and Youth Tickets',
+    description:
+      'Cal Baseball sells $13 general admission tickets to seniors and youth, compared with $18 for adults.',
+    what_they_offer:
+      '- $13 general admission for seniors 65 and older and youth from 24 months through 12th grade\n- A 20-ticket Flexbook costs $109 for seniors or youth\n- Adult general admission is $18',
+    how_to_get_it:
+      '1. Buy single-game tickets online through the Cal Baseball tickets page\n2. Or buy at the box office, which opens 90 minutes before the first pitch\n3. Cash, Visa, MasterCard, and American Express are accepted; Apple Pay is not',
+    timeframe: 'Baseball season',
+    link_text: 'Get Tickets',
+  },
+  'cal-bearscare-tickets': {
+    name: 'Cal BearsCare Community Tickets',
+    description:
+      'Cal Athletics gives free football and basketball tickets to Bay Area 501(c)(3) nonprofits to share with the people they serve.',
+    what_they_offer:
+      "- Free football and basketball tickets for Bay Area 501(c)(3) nonprofits\n- Tickets are for the nonprofit's own community and cannot be resold or used for fundraising",
+    how_to_get_it:
+      '1. Fill out the request form for the sport and game on the BearsCare page\n2. Submit one request per organization per game\n3. Watch for an email saying whether the request was selected',
+    timeframe: 'Ongoing',
+    link_text: 'Request Tickets',
+  },
+  'stanford-cardinal-kids-club': {
+    name: 'Stanford Cardinal Kids Club',
+    description:
+      'The Cardinal Kids Club gives children in 8th grade and under free general admission to ticketed regular-season Stanford Athletics events for a $49 yearly membership.',
+    what_they_offer:
+      '- Free general admission to ticketed regular-season Stanford Athletics events for members in 8th grade and under\n- Membership costs $49 for the school year\n- An optional $100 Adult Companion Pass adds free or reduced tickets for up to two adults',
+    how_to_get_it:
+      '1. Buy the membership through the Cardinal Kids Club page\n2. Sign in to the buying account when claiming opens for a game\n3. Select the Cardinal Kids Club offer and choose seats',
+    timeframe: 'School year',
+    link_text: 'Join the Club',
+  },
+  'santa-clara-buckys-kids-club': {
+    name: "Santa Clara Broncos Bucky's Kids Club",
+    description:
+      "Bucky's Kids Club gets children in 8th grade or younger into all ticketed Santa Clara Broncos home games for a $50 membership.",
+    what_they_offer:
+      "- Admission to all ticketed Santa Clara home games\n- Membership costs $50 and includes a credential, a bag, a rally towel, and a monthly newsletter\n- Excludes NCAA postseason games and men's basketball games against Saint Mary's",
+    how_to_get_it:
+      "1. Register through the Bucky's Kids Club page\n2. Bring the membership credential to the ticket booth at each game",
+    timeframe: 'August through May',
+    link_text: 'Join the Club',
+  },
+  'usf-dons-kids-club': {
+    name: 'USF Dons Kids Club',
+    description:
+      'The USF Dons Kids Club gives children 14 and under free general admission to all University of San Francisco sporting events for $25 a year.',
+    what_they_offer:
+      '- Free general admission seating to all USF sporting events\n- Membership costs $25 a year and includes a card and a t-shirt\n- Seating for members may be limited when a game sells out',
+    how_to_get_it: '1. Join through the Dons Kids Club page\n2. Or contact the USF Ticket Office',
+    timeframe: 'Ongoing',
+    link_text: 'Join the Club',
+  },
+  'sf-state-gators-tickets': {
+    name: 'SF State Gators Free Baseball and Discount Tickets',
+    description:
+      'SF State Athletics charges no admission for regular-season baseball and sells half-price tickets to seniors and children at its ticketed events.',
+    what_they_offer:
+      '- Free admission to regular-season baseball at Maloney Field\n- $7.50 tickets for seniors 65 and older and children 5 to 11 at ticketed events, compared with $15 general admission\n- Children under 5 do not need a ticket',
+    how_to_get_it:
+      '1. For baseball, attend a regular-season home game\n2. For ticketed events, buy tickets through the SF State Gators ticket page\n3. Arrange group rates at least 72 hours before the event',
+    timeframe: 'Ongoing',
+    link_text: 'Learn More',
+  },
+  'sf-symphony-student-rush': {
+    name: 'SF Symphony Student Rush',
+    description:
+      'The San Francisco Symphony sells $25 tickets to select concerts at Davies Symphony Hall to full-time college students who register for Student Rush.',
+    what_they_offer:
+      '- $25 tickets to select concerts\n- Registered students receive emails listing the concerts that have Student Rush seats\n- Seats depend on availability and are not offered at every concert',
+    how_to_get_it:
+      '1. Create an account on the SF Symphony website with your .edu email address\n2. Complete the Student Rush registration form with a photo of your student ID and proof of full-time enrollment\n3. After approval, watch for emails listing eligible concerts and buy your tickets',
+    timeframe: 'Ongoing',
+    link_text: 'Register for Student Rush',
+  },
+  'sf-symphony-teacher-rush': {
+    name: 'SF Symphony Teacher Rush',
+    description:
+      'The San Francisco Symphony sells $25 tickets to select concerts at Davies Symphony Hall to teachers who register for Teacher Rush.',
+    what_they_offer:
+      '- $25 tickets to select concerts at Davies Symphony Hall\n- Registered teachers receive emails listing eligible concerts\n- Registration lasts two school years, then you can register again',
+    how_to_get_it:
+      '1. Create an account on the SF Symphony website with your school email address\n2. Complete the Teacher Rush registration form with a photo of your teacher ID\n3. After the confirmation email, watch for emails listing eligible concerts and buy your tickets',
+    timeframe: 'Ongoing',
+    link_text: 'Register for Teacher Rush',
+  },
+  'sf-symphony-community-tickets': {
+    name: 'SF Symphony Community Ticket Program',
+    description:
+      'The San Francisco Symphony gives free concert tickets to Bay Area nonprofits to share with the people they serve.',
+    what_they_offer:
+      '- Free Symphony tickets for Bay Area nonprofits and the people they serve\n- Veterans can also get discounted tickets through Vet Tix, which the same page links to',
+    how_to_get_it:
+      '1. A nonprofit fills out the Organization Request Form on the Community Tickets page\n2. The nonprofit shares the tickets it receives with its clients',
+    timeframe: 'Ongoing',
+    link_text: 'Request Tickets',
+  },
+  'sf-opera-student-teacher-series': {
+    name: 'SF Opera Student and Teacher Series',
+    description:
+      'San Francisco Opera sells season subscriptions at half price to full-time students and to instructors at accredited schools.',
+    what_they_offer:
+      "- 50% off individual ticket prices on a Full, Half, or Design Your Own series\n- Open to full-time students taking 9 or more credits, instructors at accredited institutions, and Music Teachers' Association members\n- Subscriptions only; San Francisco Opera does not discount single tickets for students\n- Facility fees of $2 to $3 per ticket are not discounted",
+    how_to_get_it:
+      '1. Call the Box Office at 415-864-3330, visit in person, or mail an order\n2. Students show a dated class schedule and a student ID or registration card\n3. Teachers show a current school ID or MTA ID and a recent paystub\n4. Phone orders must send proof within seven days',
+    timeframe: 'Opera season',
+    link_text: 'Learn More',
+  },
+  'sf-opera-rush-tickets': {
+    name: 'SF Opera Rush Tickets',
+    description:
+      'San Francisco Opera sells rush tickets for select performances the day before each show to anyone who registers for rush alerts.',
+    what_they_offer:
+      '- Orchestra seats for $65, Dress Circle for $50, and Balcony for $35\n- Rush sales run from 11 a.m. to midnight the day before the performance\n- Select performances only, while the rush allotment lasts',
+    how_to_get_it:
+      '1. Sign in or create an account on the Rush Tickets page and register for alerts\n2. Watch for the email that says rush tickets are open\n3. Buy before midnight the day before the performance',
+    timeframe: 'Opera season',
+    link_text: 'Register for Rush',
+  },
+  'sf-ballet-standing-room': {
+    name: 'SF Ballet Standing Room Tickets',
+    description:
+      'San Francisco Ballet sells $10 standing-room tickets at the back of the main floor and balcony on the day of each performance.',
+    what_they_offer:
+      '- $10 standing-room tickets on the day of the performance\n- Standing places are at the rear of the main floor and the balcony\n- Cash is preferred',
+    how_to_get_it: '1. Go to the Box Office on the day of the performance\n2. Or call 415-865-2000',
+    timeframe: 'Ballet season',
+    link_text: 'Learn More',
+  },
+  'act-student-rush': {
+    name: 'A.C.T. Student Rush',
+    description:
+      'American Conservatory Theater sells $15 rush tickets to students at the box office before each performance.',
+    what_they_offer:
+      '- $15 student rush tickets, up to 20 per performance at the Toni Rembe Theater and up to 10 at the Strand Theater\n- After those sell out, rush tickets are 50% off full price\n- One ticket per person',
+    how_to_get_it:
+      '1. Go to the box office starting two hours before the performance\n2. Show your student ID\n3. Buy one ticket in person',
+    timeframe: 'Theater season',
+    link_text: 'Learn More',
+  },
+  'act-student-educator-subscriptions': {
+    name: 'A.C.T. Student and Educator Subscriptions',
+    description:
+      'American Conservatory Theater sells full-season subscriptions at half price to students and educators.',
+    what_they_offer:
+      '- Half-price full-season subscriptions, from $12.50 per play\n- Up to two subscriptions per student or educator ID\n- Saturday evening performances are excluded',
+    how_to_get_it:
+      '1. Order online through the A.C.T. subscriber benefits page\n2. Or call 415-749-2228\n3. Have your student or educator ID ready',
+    timeframe: 'Theater season',
+    link_text: 'Learn More',
+  },
+  'act-bold-access': {
+    name: 'A.C.T. Bold Access $25 Tickets and Community Partners',
+    description:
+      'American Conservatory Theater sells $25 tickets for every show, and its Community Partners Program gives free tickets to members of partner organizations.',
+    what_they_offer:
+      '- $25 tickets for all shows, first come, first served\n- Free tickets for members of organizations in the Community Partners Program',
+    how_to_get_it:
+      '1. When buying online, look for $25 seats in the seating map legend\n2. Organizations can email education@act-sf.org to become a community partner',
+    timeframe: 'Theater season',
+    link_text: 'Learn More',
+  },
+  'cal-performances-ucb-students': {
+    name: 'Cal Performances UC Berkeley Student Tickets',
+    description:
+      'Cal Performances gives current UC Berkeley students 50% off any seat at every event, plus $10 Golden Bear Circle seats and a $15-per-ticket Flex Pass.',
+    what_they_offer:
+      '- 50% off one single ticket per event, any seat, with no order fee\n- $10 Golden Bear Circle premium seats for more than 40 performances each season, up to two per performance\n- Student Flex Pass: 4, 6, or 8 performances at $15 per ticket',
+    how_to_get_it:
+      '1. Buy online after signing in through CalNet, or at the Zellerbach Hall Ticket Office with your student ID\n2. For Golden Bear Circle, join the Email Club and mark yourself as a UC Berkeley student to get on-sale alerts\n3. Bring your UC Berkeley ID to the door',
+    timeframe: 'Performance season',
+    link_text: 'Learn More',
+  },
+  'cal-performances-discounts': {
+    name: 'Cal Performances Senior, Student, and Rush Discounts',
+    description:
+      'Cal Performances takes $5 off single tickets for seniors 65 and older, high school and college students, and children, and sells rush tickets from $15 at select performances.',
+    what_they_offer:
+      '- $5 off single tickets for seniors 65 and older\n- $5 off single tickets for high school and college students and children\n- Rush tickets at select performances, as low as $15 for UC Berkeley students, $20 for seniors, and $25 for everyone else, cash only',
+    how_to_get_it:
+      '1. Ask for the senior or student discount when buying online or at the Ticket Office, and bring ID to the door\n2. For rush, call 510-642-9988 and use the rush hotline, which announces rush three hours before the show\n3. Buy rush tickets with cash at the venue box office starting one hour before the performance',
+    timeframe: 'Performance season',
+    link_text: 'See Discounts',
+  },
+  'oakland-symphony-student-child-tickets': {
+    name: "Oakland Symphony Student and Children's Tickets",
+    description:
+      'Oakland Symphony sells $15 tickets to students 15 and older and gives children 5 to 14 a free ticket with each adult ticket.',
+    what_they_offer:
+      '- $15 tickets for students 15 and older and college students with a valid ID\n- A free ticket for a child 5 to 14 with each adult ticket of any price\n- Both offers are sold by phone only',
+    how_to_get_it:
+      "1. Call the Box Office at 510-444-0802, Monday through Friday, 10 a.m. to 4 p.m.\n2. Ask for student or children's tickets",
+    timeframe: 'Concert season',
+    link_text: 'Learn More',
+  },
+  'oakland-symphony-hall-pass': {
+    name: 'Oakland Symphony Hall Pass',
+    description:
+      "Oakland Symphony's Hall Pass program gives free concert tickets to community organizations that serve low-income residents and historically marginalized groups.",
+    what_they_offer:
+      '- Free concert tickets, sent to organizations as access codes\n- Organizations can also plan a group concert night',
+    how_to_get_it:
+      '1. An organization requests access codes through the Hall Pass page\n2. The organization shares the codes with the people it serves',
+    timeframe: 'Concert season',
+    link_text: 'Request Tickets',
+  },
+  'theatreworks-military-discount': {
+    name: 'TheatreWorks Silicon Valley Military Discount',
+    description:
+      'TheatreWorks Silicon Valley takes 25% off regular single ticket prices for military personnel and their immediate families.',
+    what_they_offer:
+      '- 25% off regular single ticket prices\n- Open to military personnel and their immediate families\n- Tickets are held at the Will Call window',
+    how_to_get_it:
+      '1. Call 1-877-662-8978\n2. Tell the box office you are military personnel or family',
+    timeframe: 'Theater season',
+    link_text: 'Learn More',
+  },
+  'symphony-san-jose-soundcheck': {
+    name: 'Symphony San Jose SoundCheck Pass',
+    description:
+      'Symphony San Jose sells a $25 SoundCheck Pass to people 5 to 25 that covers eight Saturday night concerts.',
+    what_they_offer:
+      '- A $25 pass for eight Saturday night concerts for anyone 5 to 25\n- Each pass holder can bring one companion of any age for $25 per concert\n- Excludes Nutcracker, Star Wars, Sleeping Beauty, and My Very First Ballet performances',
+    how_to_get_it:
+      '1. Buy online, by phone at 408-286-2600 option 1, or in person at 325 S. 1st Street, San Jose\n2. Bring ID and your receipt to the California Theatre ticket window to collect each concert ticket',
+    timeframe: 'Concert season',
+    link_text: 'Get a Pass',
+  },
+  'symphony-san-jose-family-offer': {
+    name: 'Symphony San Jose Half-Price Youth Tickets',
+    description:
+      'Symphony San Jose sells half-price single tickets for guests 17 and under who come with an adult.',
+    what_they_offer:
+      '- Half-price single tickets for guests 17 and under who attend with an adult\n- Not available in Price Zone 1 or at Nutcracker performances',
+    how_to_get_it:
+      '1. Call the Ticket Office at 408-286-2600\n2. Ask for the Family-Friendly Offer',
+    timeframe: 'Concert season',
+    link_text: 'Learn More',
+  },
+  'opera-san-jose-student-tickets': {
+    name: 'Opera San José Student Tickets',
+    description:
+      'Opera San José sells $10 student tickets 90 minutes before each performance when seats are available.',
+    what_they_offer:
+      '- $10 student tickets\n- Sold 90 minutes before the performance, depending on available seats',
+    how_to_get_it:
+      '1. Go to the box office 90 minutes before the performance\n2. Ask for a student ticket',
+    timeframe: 'Opera season',
+    link_text: 'Learn More',
+  },
+  'aurora-theatre-pay-what-you-can-rush': {
+    name: 'Aurora Theatre Pay-What-You-Can and Rush Tickets',
+    description:
+      'Aurora Theatre Company in Berkeley sells pay-what-you-can tickets for previews and the first weekend after opening, and $20 rush tickets for other performances.',
+    what_they_offer:
+      '- Pay what you can at all previews and the Friday and Saturday after opening night\n- $20 rush tickets\n- Both are subject to availability',
+    how_to_get_it:
+      '1. Go to the box office starting one hour before curtain\n2. Ask for a pay-what-you-can or rush ticket',
+    timeframe: 'Theater season',
+    link_text: 'See Discounts',
+  },
+  'aurora-theatre-student-under-35': {
+    name: 'Aurora Theatre Student and 35 and Under Tickets',
+    description:
+      'Aurora Theatre Company sells $15 tickets to college students, $10 tickets to high school students, and half-price tickets to anyone 35 and under.',
+    what_they_offer:
+      '- $15 tickets for full-time college students with code STUDENT\n- $10 tickets for high school students with code HSSTUDENT\n- Half-price single tickets or subscriptions for anyone 35 and under with code 35UNDER\n- Discounts cannot be combined',
+    how_to_get_it:
+      '1. Enter the code when buying online\n2. Show your ID at the door\n3. For a subscription, send a copy of your ID with the order form or to boxoffice@auroratheatre.org',
+    timeframe: 'Theater season',
+    link_text: 'See Discounts',
+  },
+  'aurora-theatre-military-teacher': {
+    name: 'Aurora Theatre Military and Teacher Discounts',
+    description:
+      'Aurora Theatre Company takes 20% off regular tickets for active and retired U.S. military and 20% off subscriptions for full-time teachers.',
+    what_they_offer:
+      '- 20% off regular-price tickets for active and retired U.S. military personnel, two tickets per military ID, with code BLUESTAR\n- 20% off subscriptions for current full-time teachers at accredited institutions',
+    how_to_get_it:
+      '1. Military: use code BLUESTAR online, by phone, or in person\n2. Teachers: send a copy of your teacher ID with the subscription order form or to boxoffice@auroratheatre.org',
+    timeframe: 'Theater season',
+    link_text: 'See Discounts',
+  },
+  'shotgun-players-discounts': {
+    name: 'Shotgun Players Pay-What-You-Can and Community Tickets',
+    description:
+      'Shotgun Players at the Ashby Stage in Berkeley offers pay-what-you-can previews, $25 community tickets, $15 tickets for anyone 25 and under, and free tickets for trans people of color and volunteer ushers.',
+    what_they_offer:
+      "- Pay what you can at every preview\n- $25 Community Ticket for anyone who finds the regular price a barrier, two per order\n- $15 tickets for anyone 25 and under with code MADTIX, 10 per performance\n- A free ticket for anyone who identifies as a trans person of color, with code TPOC4FREE\n- A free ticket for volunteers who usher that night's show",
+    how_to_get_it:
+      '1. Buy online and enter the code or select the Community Ticket\n2. Bring ID for the 25 and under ticket\n3. To usher, email the box office to sign up',
+    timeframe: 'Theater season',
+    link_text: 'See Ticket Options',
+  },
+  'stern-grove-festival': {
+    name: 'Stern Grove Festival Free Concerts',
+    description:
+      'The Stern Grove Festival holds free summer concerts in Sigmund Stern Grove, with tickets given out by online lottery.',
+    what_they_offer:
+      '- Free admission to summer concerts\n- Each concert has its own online ticket lottery\n- Tickets can be transferred by forwarding the PDF with its QR code',
+    how_to_get_it:
+      '1. Enter the online lottery for each concert you want to attend\n2. Bring your ticket; everyone 3 and older needs one\n3. If you do not win, try the Community Box Offices the week before the concert',
+    timeframe: 'Summer',
+    link_text: 'Learn More',
+  },
+  'stern-grove-community-box-offices': {
+    name: 'Stern Grove Festival Community Box Offices',
+    description:
+      'The Stern Grove Festival gives out 1,500 free tickets per concert in person at Community Box Offices around San Francisco for people who did not win the online lottery.',
+    what_they_offer:
+      '- 1,500 free tickets per concert, given out in person\n- Up to two tickets per person per concert, first come, first served',
+    how_to_get_it:
+      '1. Check the Community Box Offices page for locations and dates\n2. Go to a location on its distribution day, the week before the concert',
+    timeframe: 'Summer',
+    link_text: 'Find a Box Office',
+  },
+  'ybca-free-reduced-admission': {
+    name: 'YBCA Free and Reduced Gallery Admission',
+    description:
+      'Yerba Buena Center for the Arts opens its galleries free to everyone on Wednesdays and free every day to Medi-Cal and EBT card holders, youth, military, and caregivers.',
+    what_they_offer:
+      '- Free gallery admission for everyone every Wednesday, 11 a.m. to 8 p.m.\n- Free admission for Medi-Cal and EBT card holders\n- Free admission for youth 17 and under, military personnel, and one caregiver with a visitor who has accessibility needs\n- $5 admission for students and seniors; general admission is $10\n- Films, performances, and events are ticketed separately',
+    how_to_get_it:
+      '1. Visit the galleries on a Wednesday for free admission\n2. On other days, show your benefits card or ID at the ticketing desk',
+    timeframe: 'Ongoing',
+    link_text: 'Plan Visit',
+  },
+  'sf-playhouse-rush': {
+    name: 'SF Playhouse Rush Tickets',
+    description:
+      'San Francisco Playhouse sells $20 cash rush tickets at the box office before every performance.',
+    what_they_offer:
+      '- $20 rush tickets for all performances\n- Cash only, subject to availability\n- The box office chooses the seats',
+    how_to_get_it:
+      '1. Go to the box office starting 30 minutes before the performance\n2. Say RUSH and pay in cash',
+    timeframe: 'Theater season',
+    link_text: 'Learn More',
+  },
+  'sf-playhouse-rising-star': {
+    name: 'SF Playhouse Rising Star Program',
+    description:
+      'San Francisco Playhouse gives free tickets to four shows each season to high school groups from participating Bay Area schools, with lesson plans and a cast talkback.',
+    what_they_offer:
+      '- Free tickets to four current-season shows for high school students\n- Lesson plans and a talkback with the cast\n- Schools send groups of 10 to 50 students; space is limited',
+    how_to_get_it:
+      '1. A teacher or school applies through the form on the Rising Star page\n2. Or email risingstars@sfplayhouse.org',
+    timeframe: 'School year',
+    link_text: 'Apply',
+  },
+  'philharmonia-baroque-under-30': {
+    name: 'Philharmonia Baroque $20 Tickets for Under 30',
+    description:
+      'Philharmonia Baroque Orchestra and Chorale sells $20 tickets to its main concert series to students and anyone under 30 at its San Francisco and Berkeley performances.',
+    what_they_offer:
+      '- $20 tickets to the main concert series for students and anyone under 30\n- San Francisco and Berkeley performances only\n- Cannot be combined with other discounts',
+    how_to_get_it:
+      "1. Choose a San Francisco or Berkeley concert\n2. Select Young Person's Pricing on the seat map when buying",
+    timeframe: 'Concert season',
+    link_text: 'Learn More',
   },
   '7-eleven-gold-pass': {
     name: '7-Eleven Gold Pass',
@@ -5668,7 +6265,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Discounts on home phone service\n- Discounts on cell phone service\n- Choice of approved participating phone companies\n- One discount per household (exceptions for teletypewriter users and Deaf and Disabled Telecommunications Program participants)',
     how_to_get_it:
-      "1. Check eligibility (participate in a qualifying program such as Medi-Cal, CalFresh, or SSI, or meet income guidelines)\n2. Use 'Provider Search' at californialifeline.com to find an approved phone company\n3. Call the phone company and ask for the California LifeLine discount to start your application\n4. Complete the application and renewal forms sent by the California LifeLine Administrator\n5. For general program questions, call 866-272-0349 (Mon-Fri 7am-7pm)",
+      "1. Check eligibility (participate in a qualifying program such as Medi-Cal, CalFresh, or SSI, or have household income at or below $24,600 a year for one person, $33,300 for two, $42,100 for three, or $50,800 for four from June 2026 to May 2027)\n2. Use 'Provider Search' at californialifeline.com to find an approved phone company\n3. Call the phone company and ask for the California LifeLine discount to start your application\n4. Complete the application and renewal forms sent by the California LifeLine Administrator\n5. For general program questions, call 866-272-0349 (Mon-Fri 7am-7pm)",
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -5710,9 +6307,9 @@ export const programs: ProgramTranslations = {
     description:
       "Internet Essentials is Comcast/Xfinity's low-cost internet program designed to help connect low-income families to affordable high-speed internet at home.",
     what_they_offer:
-      '- Affordable high-speed internet (up to 50 Mbps)\n- WiFi modem included at no extra cost\n- No credit check or term contract\n- Option to purchase low-cost computer\n- Free internet training resources',
+      '- Internet Essentials at $14.95/month for up to 75 Mbps\n- Internet Essentials Plus at $29.95/month for up to 100 Mbps\n- WiFi modem included at no extra cost\n- No credit check or term contract\n- Option to buy a Dell laptop or Chromebook for $149.99 plus tax\n- Free internet training resources',
     how_to_get_it:
-      '1. Check if Xfinity service is available in your area\n2. Verify eligibility through SNAP, Medicaid, SSI, public housing, or other programs\n3. Apply online at internetessentials.com or by phone\n4. Receive equipment and self-install or schedule technician',
+      '1. Check if Xfinity service is available in your area\n2. Qualify through SNAP, Medicaid, the National School Lunch Program, housing assistance, or other programs, or with household income at or below 200% of the federal poverty level (no Xfinity Internet service in the last 90 days and no Comcast debt less than one year old)\n3. Apply online at internetessentials.com or by phone\n4. Receive equipment and self-install or schedule technician',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -5732,7 +6329,7 @@ export const programs: ProgramTranslations = {
     description:
       'Tech Exchange is a Bay Area nonprofit that provides affordable refurbished computers to individuals, schools, nonprofits, and community organizations, along with free digital literacy classes and tech support.',
     what_they_offer:
-      '- Low-cost refurbished MacBooks, PC laptops, and desktops at the Oakland TecHub store\n- Extra discount for households receiving qualifying public benefits (bring proof)\n- 1 year of free tech support on computers purchased\n- Free computer after completing an 8-hour digital literacy class\n- Online store with 15-50% off devices, delivered to your door\n- Bulk device orders (10-500) for organizations and businesses\n- Device donation drop-off and e-waste solutions',
+      '- Low-cost refurbished MacBooks, PC laptops, and desktops at the Oakland TecHub store\n- Extra discount for households receiving qualifying public benefits (bring proof)\n- 1-year warranty on laptops unless otherwise stated (1 year for software and 3 months for hardware)\n- Free computer after completing an 8-hour digital literacy class\n- Online store with 15-50% off devices, delivered to your door\n- Bulk device orders (10-500) for organizations and businesses\n- Device donation drop-off and e-waste solutions',
     how_to_get_it:
       '1. Visit the TecHub at 1716 Telegraph Ave, Oakland (Mon-Fri 10am-5pm)\n2. Bring proof of qualifying benefits for the low-income discount\n3. Or shop the online store at techexchange.org\n4. Sign up for a free digital literacy class to earn a free computer\n5. Organizations: email Tech Exchange for bulk orders',
     timeframe: 'Mon-Fri 10am-5pm',
@@ -5787,7 +6384,7 @@ export const programs: ProgramTranslations = {
     description:
       "Spectrum Internet Assist is Charter Communications' affordable internet program for qualifying low-income households, including seniors receiving SSI and families with students in free lunch programs.",
     what_they_offer:
-      '- 50 Mbps internet for $25/month for qualifying households\n- $15/month for households in the National School Lunch Program (NSLP), its Community Eligibility Provision (CEP), or receiving SSI\n- No data caps or contracts\n- Modem included\n- One Unlimited Mobile line included for 1 year\n- Advanced WiFi available for $10/month; upgrade to 100 Mbps (Internet Advantage) for $5 more',
+      '- 50 Mbps internet for $25/month for qualifying households\n- $15/month for households in the National School Lunch Program (NSLP), its Community Eligibility Provision (CEP), or receiving SSI\n- No data caps or contracts\n- Modem included\n- One Unlimited Mobile line included for 1 year\n- Advanced WiFi available for $10/month; upgrade to 100 Mbps (Spectrum Internet 100) for $5 more',
     how_to_get_it:
       "1. Check if Spectrum service is available in your area\n2. Check qualifications on Spectrum's site (participation in a government program may qualify you)\n3. For the $15/month rate, have a household member in NSLP or CEP, or be 65+ and receiving Supplemental Security Income (SSI)\n4. Gather your documentation and apply using the online form",
     timeframe: 'Ongoing',
@@ -5796,22 +6393,22 @@ export const programs: ProgramTranslations = {
   'menlo-park-library-hotspots': {
     name: 'Menlo Park Library Wi-Fi Hotspots',
     description:
-      'The Menlo Park Library offers portable WiFi hotspot devices that library cardholders can borrow, providing free internet access at home or on the go.',
+      'The Menlo Park Library offers portable WiFi hotspot devices that adult Menlo Park residents can borrow from the Menlo Park and Belle Haven libraries, providing free internet access at home or on the go.',
     what_they_offer:
       '- Free 7-day checkout of a portable WiFi hotspot\n- Internet access at home or on the go\n- Hotspots are equipment loans and cannot be renewed',
     how_to_get_it:
-      '1. Get a Menlo Park Library card\n2. Contact or visit the library to check hotspot availability\n3. Check out a hotspot at the library\n4. Return it within 7 days (hotspots cannot be renewed)',
+      '1. Be an adult Menlo Park resident with a library card\n2. Contact or visit the library to check hotspot availability\n3. Check out a hotspot at the library\n4. Return it within 7 days (hotspots cannot be renewed)',
     timeframe: 'Ongoing',
     link_text: 'Check Availability',
   },
   'calvet-troops-to-trucks': {
     name: 'Troops to Trucks (CDL Waiver Program)',
     description:
-      "The California Troops to Trucks program allows qualifying service members and veterans with military driving experience to obtain a commercial driver's license (CDL) without taking the driving skills test. This fast-tracks veterans into high-demand trucking careers.",
+      "The California Troops to Trucks program allows qualifying service members and veterans with military driving experience to obtain a commercial driver's license (CDL) without taking the knowledge and driving skills tests. This fast-tracks veterans into high-demand trucking careers.",
     what_they_offer:
-      '- CDL driving (skills) test waiver for qualified service members and recent veterans\n- Exempt from Entry-Level Driver Training (ELDT) requirements\n- Faster path to a Class A or B commercial license\n- Does not apply to passenger or school bus endorsements\n- Leverages existing military driving experience',
+      '- CDL knowledge and driving (skills) test waiver for qualified service members and recent veterans\n- Exempt from Entry-Level Driver Training (ELDT) requirements\n- Faster path to a Class A or B commercial license\n- Does not apply to the school bus endorsement\n- Leverages existing military driving experience',
     how_to_get_it:
-      '1. Be active duty, reserve, or National Guard, or within 12 months of discharge\n2. Have operated a military vehicle equivalent to a commercial motor vehicle, including at least 2 years immediately before discharge (or currently in that role)\n3. Have a qualifying driving record (no disqualifying offenses in the past 2 years)\n4. Complete the Commercial Military Waiver form (DL 965)\n5. Bring the DL 965, identity document, Social Security or Armed Forces ID, and DD 214 (veterans) to a DMV office\n6. Meet all other CA CDL requirements; the driving test is waived',
+      '1. Be active duty, reserve, or National Guard, or within 12 months of discharge\n2. Have operated a military vehicle equivalent to a commercial motor vehicle, including at least 2 years immediately before discharge (or currently in that role)\n3. Have a qualifying driving record (no disqualifying offenses in the past 2 years)\n4. Complete the Commercial Military Waiver form (DL 965)\n5. Bring the DL 965, identity document, Social Security or Armed Forces ID, and DD 214 (veterans) to a DMV office\n6. Meet all other CA CDL requirements; the knowledge and driving tests are waived',
     timeframe: 'Ongoing; veterans must apply within 12 months of discharge',
     link_text: 'Learn More',
   },
@@ -5842,7 +6439,7 @@ export const programs: ProgramTranslations = {
     description:
       'A joint program between BART and SFMTA offering unlimited transit within San Francisco on both systems with a single monthly pass.',
     what_they_offer:
-      '- "A" Fast Pass ($104/month): Unlimited Muni rides plus unlimited BART rides within San Francisco\n- Valid on all Muni buses, light rail, cable cars, and historic streetcars\n- Valid on BART between Embarcadero and Balboa Park stations only',
+      '- "A" Fast Pass ($104/month, $108/month starting January 4, 2027): Unlimited Muni rides plus unlimited BART rides within San Francisco\n- Valid on all Muni buses, light rail, cable cars, and historic streetcars\n- Valid on BART between Embarcadero and Balboa Park stations only',
     how_to_get_it:
       '1. Purchase through your Clipper account, the Clipper app, or retail locations\n2. Load the monthly "A" pass onto your Clipper card\n3. Pass is valid for one calendar month\n4. Tap Clipper card when boarding Muni or entering BART',
     timeframe: 'Monthly',
@@ -5855,7 +6452,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Reduced-rate membership: $5 for the first year, then $5/month (no annual commitment)\n- Unlimited free 60-minute rides on classic bikes ($0.13/min after that)\n- Free unlocks and e-bike rides at $0.05/min (max $1 per ride)\n- Pay with a prepaid, debit, or credit card; bikes can also be unlocked with a Clipper card',
     how_to_get_it:
-      '1. Must be 18 or older\n2. Household must qualify for CalFresh, SFMTA Lifeline Pass, or PG&E CARE\n3. Start an application online and submit proof of eligibility\n4. For in-person help, visit Oakland Public Library (Main, 125 14th St) or Berkeley Public Library (Main, 2090 Kittredge St)\n5. Once approved, start riding with the Lyft app or a Clipper card',
+      '1. Must be 18 or older\n2. Household must qualify for CalFresh, SFMTA Lifeline Pass, Medi-Cal, or PG&E CARE\n3. Start an application online and submit proof of eligibility\n4. For in-person help, visit Oakland Public Library (Main, 125 14th St) or Berkeley Public Library (Main, 2090 Kittredge St)\n5. Once approved, start riding with the Lyft app or a Clipper card',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -5899,7 +6496,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- 50% off single-ride bus, BART, rail, and ferry fares on Bay Area transit agencies that accept Clipper\n- Valid on AC Transit, BART, Caltrain, Golden Gate Transit/Ferry, Muni, SamTrans, and more\n- Discounts automatically applied when using your Clipper START card (can also be added to a mobile wallet)\n- Now a permanent program (no longer a pilot)',
     how_to_get_it:
-      '1. Must be a Bay Area resident age 19-64 with household income at or below 200% of the Federal Poverty Level\n2. Apply online at clipperstartcard.com or by mail\n3. Provide proof of income or participation in qualifying benefit programs\n4. Receive your Clipper START card by mail (processing may take up to 30 days)\n5. Load cash value and ride with automatic discounts',
+      '1. Must be a Bay Area resident age 19-64 with household income at or below 200% of the Federal Poverty Level, which is $31,920 a year for one person or $66,000 for four\n2. Apply online at clipperstartcard.com or by mail\n3. Provide proof of income or participation in qualifying benefit programs\n4. Receive your Clipper START card by mail (processing may take up to 30 days)\n5. Load cash value and ride with automatic discounts',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -5950,11 +6547,11 @@ export const programs: ProgramTranslations = {
   '511-transit-incentives-contra-costa': {
     name: '511 Transit Incentives',
     description:
-      "511 CCTA's Try Transit program encourages commuters and college students in Contra Costa County to try public transit instead of driving alone, providing a Clipper card preloaded with $25.",
+      "511 CCTA's Try Transit program encourages commuters and college students in Contra Costa County to try public transit instead of driving alone, providing a Clipper card preloaded with $35.",
     what_they_offer:
-      '- Free Clipper card preloaded with $25 when you pledge to try transit\n- Separate offers for commuters and college students\n- Some West Contra Costa commuters with a 19-digit Clipper account can get $25 added to their existing account\n- Can be used on any transit agency that accepts Clipper',
+      '- Free Clipper card preloaded with $35 when you pledge to try transit\n- Separate offers for commuters and college students\n- Some West Contra Costa commuters with a 19-digit Clipper account can get $35 added to their existing account\n- Can be used on any transit agency that accepts Clipper',
     how_to_get_it:
-      "1. Commuters: live or work in Contra Costa County, be 18+, and otherwise drive alone to work\n2. Students: attend an eligible Contra Costa college or adult school (such as DVC, Contra Costa College, Los Medanos, Saint Mary's, or CSU East Bay Concord) with at least 9 units, and otherwise drive alone\n3. Apply online and agree to complete a brief survey\n4. Receive your $25 Clipper card by mail\n5. Limit one 511 CCTA incentive per household per July-June funding year",
+      "1. Commuters: live or work in Contra Costa County, be 18+, and otherwise drive alone to work\n2. Students: attend an eligible Contra Costa college or adult school (such as DVC, Contra Costa College, Los Medanos, Saint Mary's, or CSU East Bay Concord) with at least 9 units, and otherwise drive alone\n3. Apply online and agree to complete a brief survey\n4. Receive your $35 Clipper card by mail\n5. Limit one 511 CCTA incentive per household per July-June funding year",
     timeframe: 'Ongoing; one incentive per household each July-June funding year',
     link_text: 'Claim offer',
   },
@@ -5963,9 +6560,9 @@ export const programs: ProgramTranslations = {
     description:
       'Lime is a micromobility company offering electric scooters and bikes for short trips. Lime Access makes these transportation options affordable for low-income riders.',
     what_they_offer:
-      '- Discounted or free Lime scooter and bike rides\n- Up to 30 minutes free per ride (varies by market)\n- 50% off all rides after free minutes\n- Available in Bay Area cities where Lime operates',
+      '- Discounted Lime scooter and e-bike rides\n- The discount varies by city\n- Cash payment through PayNearMe for riders without a credit card\n- Unlock by text message for riders without a smartphone\n- Available in Bay Area cities where Lime operates',
     how_to_get_it:
-      '1. Download the Lime app on your smartphone\n2. Create an account\n3. Apply for Lime Access in the app settings\n4. Provide proof of income eligibility (SNAP, Medicaid, LIHEAP, or similar)\n5. Approval usually within a few days',
+      '1. Download the Lime app on your smartphone\n2. Create an account\n3. Apply for Lime Access online at li.me\n4. State your reason for eligibility (such as SNAP, Medicaid, WIC, SSI, PG&E CARE, a reduced transit fare program, or subsidized housing)\n5. For questions, email support@li.me',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -5997,7 +6594,7 @@ export const programs: ProgramTranslations = {
     description:
       "San Francisco Municipal Transportation Agency (SFMTA) operates Muni, the city's public transit system including buses, light rail (Metro), cable cars, and historic streetcars. Multiple free and discounted fare programs are available.",
     what_they_offer:
-      '- Free Muni for All Youth (18 and under): Free on all Muni except cable cars, regardless of income or residency\n- Free Muni for Seniors (65+) and People with Disabilities: For San Francisco residents with income at or below 100% of Bay Area Median Income (includes cable cars)\n- Access Pass: Free Muni for people experiencing homelessness\n- Lifeline Pass: $43 monthly pass for low-income adults (moving to Clipper START on January 1, 2027)\n- Clipper START: 50% off single rides ($1.40) for income-eligible adults 19-64\n- Free Muni (except cable cars) on the day of a Chase Center event with your event ticket',
+      '- Free Muni for All Youth (18 and under): Free on all Muni except cable cars, regardless of income or residency\n- Free Muni for Seniors (65+) and People with Disabilities: For San Francisco residents with income at or below 100% of Bay Area Median Income (includes cable cars)\n- Access Pass: Free Muni for people experiencing homelessness\n- Lifeline Pass: $43 monthly pass for low-income adults (moves to Clipper START on January 1, 2027, and costs $45 starting January 4, 2027)\n- Clipper START: 50% off single rides ($1.40, $1.50 starting January 4, 2027) for income-eligible adults 19-64\n- Free Muni (except cable cars) on the day of a Chase Center event with your event ticket',
     how_to_get_it:
       '1. Youth: No application or Clipper card needed; just board (youth 16+ should carry ID)\n2. Seniors/People with Disabilities: Apply online (preferred) or by mail with proof of age or disability and income; requires a Clipper card\n3. Lifeline Pass: Apply for a Clipper START card now; Lifeline passes will be sold through Clipper START starting January 2027\n4. Chase Center: Show your event ticket on the day of the event',
     timeframe: 'Ongoing',
@@ -6017,11 +6614,11 @@ export const programs: ProgramTranslations = {
   'clipper-access': {
     name: 'Clipper Access (RTC)',
     description:
-      'Clipper Access (formerly RTC Clipper Card) provides discounted fares for people with disabilities on participating Bay Area transit systems. The Regional Transit Connection program offers reduced fares across the entire Bay Area transit network.',
+      'Clipper Access provides discounted fares for riders under 65 with a qualifying disability on participating Bay Area transit systems. It was called the Regional Transit Connection (RTC) card until December 10, 2025, and existing RTC cards stay valid.',
     what_they_offer:
-      '- Reduced fares on most Bay Area transit agencies\n- Typically 50% or more off regular adult fares\n- Valid on BART, Muni, AC Transit, Caltrain, VTA, SamTrans, and more\n- Discounts automatically applied when using Clipper Access card\n- Works on all Clipper-accepting transit agencies',
+      '- Reduced fares on most Bay Area transit agencies\n- 62.5% off BART and 50% off other participating agencies\n- New and renewal cards are free\n- Valid on BART, Muni, AC Transit, Caltrain, VTA, SamTrans, and more\n- Discounts automatically applied when using Clipper Access card\n- Works on all Clipper-accepting transit agencies',
     how_to_get_it:
-      '1. Complete the RTC/Clipper Access application at clippercard.com\n2. Provide proof of disability (Medicare card, SSI/SSDI documentation, or medical certification)\n3. Submit application online or by mail\n4. Once approved, receive Clipper Access card by mail\n5. Load cash value and ride with automatic discounts',
+      '1. Get the Clipper Access application at clippercard.com\n2. Provide proof of disability, such as a Medicare card for disability, a DMV disabled placard printout, proof of a qualifying VA disability rating, ADA paratransit eligibility, or a medical certification from a California-licensed professional\n3. Apply in person at a participating transit agency location\n4. Once approved, receive Clipper Access card by mail\n5. Load cash value and ride with automatic discounts',
     timeframe: 'Ongoing',
     link_text: 'Apply for Clipper Access',
   },
@@ -6084,9 +6681,9 @@ export const programs: ProgramTranslations = {
   'express-lanes-start': {
     name: 'I-880/I-80 Express Lanes START Program',
     description:
-      'Express Lanes START is an MTC/Bay Area Infrastructure Financing Authority trial program that gives income-eligible Bay Area drivers at least 50% off tolls on the I-880 and I-80 Express Lanes.',
+      'Express Lanes START is an MTC/Bay Area Infrastructure Financing Authority trial program that gives income-eligible Bay Area drivers 50% to 75% off tolls on the I-880 Express Lanes in Alameda County and the I-80 Express Lanes in Solano County.',
     what_they_offer:
-      '- At least 50% off all tolled trips\n- Available on I-880 Express Lanes\n- Available on I-80 Express Lanes (not valid on other Bay Area express lanes)\n- Helps lower-income commuters access faster travel times\n- Works with FasTrak Flex toll tag',
+      '- 50% off when driving alone, 75% off with two people, and free with three or more people\n- Available on I-880 Express Lanes between Oakland and Milpitas\n- Available on I-80 Express Lanes between I-505 and Fairfield (not valid on other Bay Area express lanes)\n- Helps lower-income commuters access faster travel times\n- Works with FasTrak Flex toll tag',
     how_to_get_it:
       '1. Must live in the nine-county Bay Area with gross household income at or below 200% of federal poverty level\n2. Apply online at expresslanesstart.org (mail or fax applications also accepted)\n3. Provide proof of income and residency\n4. Use a FasTrak Flex toll tag if approved\n5. Discount automatically applied when using the covered express lanes',
     timeframe: 'Ongoing (trial program)',
@@ -6207,7 +6804,7 @@ export const programs: ProgramTranslations = {
     description:
       'Caltrain is a commuter rail line serving the San Francisco Peninsula and Santa Clara Valley, running from San Francisco to Gilroy. Stations offer bike parking, car parking, and transit connections.',
     what_they_offer:
-      '- Commuter rail service from SF to Gilroy\n- BikeLink e-lockers at 24 of 31 stations (5¢/hour; 2¢/hour nights and weekends)\n- Parking at most stations ($5.50/day; $82.50/month permit for Monthly Pass or GoPass holders)\n- Free parking at stations south of San Jose Diridon; fee waived for disabled placards/plates\n- Accessible stations with elevators at select locations\n- Restrooms at SF and San Jose Diridon, plus pilot restrooms at Redwood City, Palo Alto, and Sunnyvale',
+      '- Commuter rail service from SF to Gilroy\n- BikeLink e-lockers at 22 stations (5¢/hour; 2¢/hour nights and weekends)\n- Parking at most stations ($5.50/day; $82.50/month permit for Monthly Pass or GoPass holders)\n- Free parking at stations south of San Jose Diridon; fee waived for disabled placards/plates\n- Accessible stations with elevators at select locations\n- Restrooms at SF and San Jose Diridon, plus pilot restrooms at Redwood City, Palo Alto, and Sunnyvale',
     how_to_get_it:
       "1. Plan your trip at caltrain.com\n2. Buy tickets at station vending machines or use Clipper card\n3. BikeLink e-lockers: Download the BikeLink app; first-time users get 100 free hours at Caltrain eLockers\n4. Parking: Pay at ticket machine or via ParkMobile app\n5. Bikes are allowed on board; check Caltrain's Bikes on the Train rules",
     timeframe: 'Ongoing',
@@ -6418,7 +7015,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Priority Dial-A-Ride service for ADA-certified riders\n- Service within Rio Vista (Delta Breeze buses also connect to Isleton, Fairfield, and Suisun City)\n- Advance reservations required\n- Weekdays only, about 5 am-7:30 pm\n- Wheelchair lift-equipped vehicles',
     how_to_get_it:
-      '1. Get ADA paratransit certification (riders certified anywhere in the Bay Area qualify)\n2. Contact Delta Breeze at 707-374-2878 to ask how to apply\n3. Assessment may be required\n4. Once certified, call 707-374-2878 to reserve or cancel a trip',
+      '1. Get ADA paratransit certification (riders certified anywhere in the Bay Area qualify)\n2. Call the Solano County Paratransit Eligibility Call Center at 707-541-7184 (weekdays 8 am-5 pm) to schedule an assessment\n3. Complete the in-person eligibility assessment\n4. Once certified, call 707-374-2878 to reserve or cancel a trip',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -6438,7 +7035,7 @@ export const programs: ProgramTranslations = {
     description:
       "CleanPowerSF is San Francisco's community choice energy program, run by the SF Public Utilities Commission, providing renewable electricity to residents and businesses, with bill discounts and payment help for qualifying customers.",
     what_they_offer:
-      '- Green service (at least 70% California-certified renewable) with automatic enrollment\n- SuperGreen option for 100% California-certified renewable energy\n- CARE/FERA monthly discounts (up to 35% off) apply to both the PG&E and CleanPowerSF parts of your bill\n- SuperGreen Saver: 100% renewable energy plus a 20% discount for CARE/FERA customers in disadvantaged communities (currently full; waitlist open)\n- Help with overdue bills: Arrearage Management Plan (forgives up to $8,000) and REACH (up to $800; funds subject to availability)\n- Medical Baseline, LIHEAP, budget billing, and payment plans',
+      '- Green service (at least 70% California-certified renewable) with automatic enrollment\n- SuperGreen option for 100% California-certified renewable energy\n- CARE/FERA monthly discounts (up to 35% off) apply to both the PG&E and CleanPowerSF parts of your bill\n- SuperGreen Saver: 100% renewable energy plus a 20% discount for CARE/FERA customers in disadvantaged communities (currently full; waitlist open)\n- Help with overdue bills: Arrearage Management Plan (forgives up to $8,000) and REACH (up to $800; closed for 2026)\n- Medical Baseline, LIHEAP, budget billing, and payment plans',
     how_to_get_it:
       '1. CleanPowerSF enrollment is automatic for SF residents\n2. For a monthly discount, enroll in CARE or FERA at pge.com/carefera or call PG&E at 866-743-2273\n3. If you have CARE/FERA and live in a qualifying area, apply for SuperGreen Saver to join the waitlist\n4. For overdue bills, ask PG&E about AMP (800-743-5000) or Dollar Energy Fund about REACH (800-933-9677)\n5. For LIHEAP, call Peninsula Energy Services at 415-416-6660',
     timeframe: 'Ongoing',
@@ -6462,7 +7059,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- One-time payment toward your heating or cooling bill\n- Emergency help if your utility is about to be shut off\n- Energy efficiency improvements (weatherization)\n- Energy-related home repairs\n- Assistance with heating and cooling costs',
     how_to_get_it:
-      '1. Find your local LIHEAP provider with the search tool on the CSD website\n2. Check income eligibility (2026 limit is about $3,332/month for 1 person, higher for larger households)\n3. Gather documents: ID, utility bills, income verification\n4. Apply through your local LIHEAP agency\n5. If approved, payment goes directly to your utility company',
+      '1. Find your local LIHEAP provider with the search tool on the CSD website\n2. Check income eligibility (the 2026 limit is about $3,332 a month for one person or $6,407 for four; CSD has not yet published the 2027 table)\n3. Gather documents: ID, utility bills, income verification\n4. Apply through your local LIHEAP agency\n5. If approved, payment goes directly to your utility company',
     timeframe: 'Year-round while local funding lasts',
     link_text: 'Apply',
   },
@@ -6484,8 +7081,8 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Up to $1,000 (or the price of the e-bike, whichever is less) toward a new e-bike\n- Available to CARE or FERA program participants\n- Can combine with other e-bike rebates (apply the other rebate first)\n- One rebate per address\n- Free application help from Senior Coastsiders (650-726-9056) or El Concilio (650-703-3604)',
     how_to_get_it:
-      '1. Must be a WestLight Energy customer living in San Mateo County or Los Banos\n2. CARE or FERA must already show on page 1 of your PG&E bill when you apply\n3. The program is temporarily paused while it moves to a new system; fill out the interest form to be emailed when it relaunches\n4. Once approved, buy your e-bike within 60 days\n5. Have a government-issued photo ID (and proof of address if different)',
-    timeframe: 'Temporarily paused; relaunch expected later in 2026 (sign up for notification)',
+      '1. Must be a WestLight Energy customer living in San Mateo County or Los Banos\n2. CARE or FERA must already show on page 1 of your PG&E bill when you apply\n3. The program is temporarily paused while it moves to a new system; fill out the interest form to be emailed when it relaunches, which is expected around March 2027\n4. Once approved, buy your e-bike within 60 days\n5. Have a government-issued photo ID (and proof of address if different)',
+    timeframe: 'Temporarily paused; relaunch expected around March 2027',
     link_text: 'Get Notified',
   },
   'pce-heat-pump-rebate': {
@@ -6493,7 +7090,7 @@ export const programs: ProgramTranslations = {
     description:
       'WestLight Energy (formerly Peninsula Clean Energy) offers rebates for San Mateo County and Los Banos homeowners to replace gas furnaces with efficient electric heat pumps that provide both heating and cooling.',
     what_they_offer:
-      '- $1,500 rebate for a heat pump replacing a gas heater/furnace\n- Additional $1,000 for CARE/FERA customers ($2,500 total)\n- Additional $1,000 for an electrical panel upgrade\n- Extra $1,500 for City of Menlo Park residents while funding lasts\n- Provides both heating and air conditioning\n- Can combine with other federal, state, and local incentives and the 0% loan',
+      '- $1,500 rebate for a heat pump replacing a gas heater/furnace\n- Additional $1,000 for CARE/FERA customers ($2,500 total)\n- Additional $1,000 for an electrical panel upgrade\n- Provides both heating and air conditioning\n- Can combine with other federal, state, and local incentives and the 0% loan',
     how_to_get_it:
       '1. Must be a WestLight Energy customer and the legal owner of the property\n2. Hire any contractor (self-installs also qualify) and get the required city permit\n3. Take photos of your old equipment before it is replaced\n4. Complete installation\n5. Submit rebate application with itemized invoice, photos, and permit within 90 days\n6. Receive rebate check after approval',
     timeframe: 'Ongoing',
@@ -6526,10 +7123,10 @@ export const programs: ProgramTranslations = {
     description:
       'WestLight Energy (formerly Peninsula Clean Energy) offers substantial rebates for San Mateo County and Los Banos homeowners to replace gas or electric water heaters with efficient heat pump water heaters.',
     what_they_offer:
-      '- Up to $4,000 for a heat pump water heater replacing a gas water heater (limited-time offer for installs Sept. 1 to Oct. 31, 2026)\n- $500 rebate for replacing electric resistance water heater\n- Additional $1,000 for CARE/FERA customers\n- Additional $1,000 for electrical panel upgrade\n- Up to $500 each for smart load management devices\n- Can combine with zero-interest loan program and other incentives',
+      '- $3,500 rebate for a heat pump water heater replacing a gas water heater\n- $500 rebate for replacing electric resistance water heater\n- Additional $1,000 for CARE/FERA customers\n- Additional $1,000 for electrical panel upgrade\n- Up to $500 each for smart load management devices\n- Maximum of $4,000 per electric account\n- Can combine with zero-interest loan program and other incentives',
     how_to_get_it:
       '1. Must be a WestLight Energy customer and the legal owner of the property\n2. Hire any contractor (self-installs also qualify) and get the required city permit\n3. Take photos of your old water heater before it is replaced\n4. Complete installation\n5. Submit rebate application with itemized invoice, photos, and permit within 90 days\n6. Optional: Apply for zero-interest loan (before installation, with an approved contractor)',
-    timeframe: 'Ongoing; boosted gas-replacement rebate through October 31, 2026',
+    timeframe: 'Ongoing',
     link_text: 'Apply',
   },
   'pce-zero-interest-loan': {
@@ -6570,9 +7167,9 @@ export const programs: ProgramTranslations = {
     description:
       "PG&E's CARE (California Alternate Rates for Energy) and FERA (Family Electric Rate Assistance) programs provide significant utility bill discounts for income-qualified households.",
     what_they_offer:
-      '- CARE: 35% or more off electricity, 20% or more off natural gas\n- FERA: 18% discount on electricity for larger households\n- Gateway to many other programs and rebates\n- Can be combined with Medical Baseline if medically necessary\n- Recertify every 2 years (every 4 years on fixed income); PG&E mails a renewal notice',
+      '- CARE: 30% to 35% off electricity and 20% off natural gas\n- FERA: 18% discount on electricity for households with incomes slightly above the CARE limits\n- Gateway to many other programs and rebates\n- Can be combined with Medical Baseline if medically necessary\n- Recertify every 2 years (every 4 years on fixed income); PG&E mails a renewal notice',
     how_to_get_it:
-      '1. Check income eligibility (guidelines change each June; current limits valid through May 31, 2027)\n2. CARE: Income at or below 200% federal poverty level\n3. FERA: 3+ person household, slightly higher income limits\n4. Apply online at pge.com/care (English, Spanish, Chinese)\n5. Or mail or email (CAREandFERA@pge.com) a printed application\n6. No documents needed to apply; provide income verification if requested',
+      '1. Check income eligibility (guidelines change each June; current limits valid through May 31, 2027)\n2. CARE: Income at or below 200% federal poverty level, which is $43,280 a year for one or two people, $54,640 for three, or $66,000 for four (June 2026 to May 2027)\n3. FERA: For households of any size with income above the CARE limit, up to $54,100 a year for one or two people, $68,300 for three, or $82,500 for four\n4. Apply online at pge.com/care (English, Spanish, Chinese)\n5. Or mail or email (CAREandFERA@pge.com) a printed application\n6. No documents needed to apply; provide income verification if requested',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -6623,12 +7220,12 @@ export const programs: ProgramTranslations = {
   'pge-match-payment': {
     name: 'PG&E Match My Payment Program',
     description:
-      "PG&E's Match My Payment Program helps customers reduce past-due balances by matching every dollar they pay, up to $1,000. The program is on hold for 2026 and not accepting new applications.",
+      "PG&E's Match My Payment Program helps customers reduce past-due balances by matching every dollar they pay, up to $1,000. The program is closed for 2026 and is not accepting new applications.",
     what_they_offer:
-      '- PG&E matches your payments dollar-for-dollar toward past-due bills\n- Up to $1,000 in matching funds\n- Helps clear past-due balances faster\n- Subject to funding availability\n- On hold for 2026; REACH and payment arrangements are available in the meantime',
+      '- PG&E matches your payments dollar-for-dollar toward past-due bills\n- Up to $1,000 in matching funds\n- Helps clear past-due balances faster\n- Subject to funding availability\n- Closed for 2026; payment arrangements are available in the meantime',
     how_to_get_it:
       "1. Check PG&E's program page for when applications reopen\n2. Household income must be below 400% of the federal poverty level\n3. Applications are processed by Dollar Energy Fund\n4. Make payments toward your balance\n5. PG&E matches each payment up to $1,000 total",
-    timeframe: 'On hold for 2026; not accepting new applications',
+    timeframe: 'Closed for 2026; not accepting new applications',
     link_text: 'Check Status',
   },
   'pge-permanent-battery-rebate': {
@@ -6646,23 +7243,23 @@ export const programs: ProgramTranslations = {
   'pge-portable-battery': {
     name: 'Portable Battery Program',
     description:
-      'PG&E provides free portable backup batteries to customers who depend on electricity for medical equipment and have experienced power shutoffs, ensuring they can maintain critical care during outages.',
+      'PG&E provides free portable backup batteries to customers who depend on electricity for medical equipment and have experienced power shutoffs, ensuring they can maintain critical care during outages. The program has reached capacity for 2026.',
     what_they_offer:
       '- Free portable backup battery sized to your equipment\n- For Medical Baseline customers\n- For Self-Identified Vulnerable customers\n- Powers medical devices and assistive technology during outages\n- For those who experienced a PSPS outage or 3+ EPSS outages since 2024\n- Referral to the Disability Disaster Access & Resources Program if your needs exceed a portable battery',
     how_to_get_it:
       "1. Must be enrolled in Medical Baseline program\n2. Or registered as Self-Identified Vulnerable customer\n3. Must rely on a medical device, assistive technology, or durable medical equipment\n4. Must have experienced a PSPS outage or 3+ EPSS outages since 2024\n5. No application needed; PG&E's program partners contact eligible customers directly for an assessment\n6. Battery delivered at no cost",
-    timeframe: 'Ongoing',
+    timeframe: 'At capacity for 2026',
     link_text: 'Learn More',
   },
   'pge-reach': {
     name: 'Relief for Energy Assistance through Community Help (REACH)',
     description:
-      'The REACH program provides emergency bill assistance for PG&E customers facing disconnection, offering up to $800 to help income-eligible households avoid losing power or gas service.',
+      'The REACH program provides emergency bill assistance for PG&E customers facing disconnection, offering up to $800 to help income-eligible households avoid losing power or gas service. REACH is closed for 2026, and PG&E says to check back in 2027.',
     what_they_offer:
       '- Up to $800 energy bill credit toward past-due charges\n- Helps prevent service disconnection\n- For customers who received a shutoff notice\n- Available once per calendar year\n- Credit goes directly to your PG&E bill\n- First-come, first-served while funding lasts',
     how_to_get_it:
       '1. Must be income-eligible (up to 200% federal poverty level)\n2. Must be the customer of record and have received a 15-day or 48-hour disconnection notice\n3. Apply online through Dollar Energy Fund (myappconnect.com/pge) or call for help with the form\n4. Customers enrolled in the Arrearage Management Plan (AMP) are not eligible\n5. Credit applied directly to your PG&E account',
-    timeframe: 'Ongoing while funding lasts',
+    timeframe: 'Closed for 2026; check back in 2027',
     link_text: 'Apply',
   },
   'pge-residential-charging': {
@@ -6672,20 +7269,19 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- Standard rebate: up to 50% of the purchase price of approved charging equipment\n- Rebate Plus (income-qualified): up to $2,000 for charger installation\n- Rebate Plus: up to $5,000 for a panel upgrade plus charger installation\n- Covers approved chargers, energy management systems, and smart splitters\n- One rebate per household, first-come, first-served',
     how_to_get_it:
-      "1. Must be an active PG&E residential customer who owns or leases a BEV or PHEV registered in California\n2. For Rebate Plus: household income under 80% of area median income, enrollment in programs like CalFresh, Medi-Cal, or SSI, or a recent PG&E Pre-Owned EV Rebate\n3. Choose PG&E-approved charging equipment\n4. Have it installed by a licensed electrician (Rebate Plus uses PG&E's Trade Ally Network)\n5. Apply within 180 days of equipment purchase",
+      "1. Must be an active PG&E residential customer who owns or leases a BEV or PHEV registered in California\n2. For Rebate Plus: household income under 80% of area median income, enrollment in programs like CalFresh, Medi-Cal, or SSI, or a recent PG&E Pre-Owned EV Rebate\n3. Choose PG&E-approved charging equipment\n4. Have it installed by a licensed electrician (Rebate Plus uses PG&E's Trade Ally Network)\n5. For Rebate Plus, apply before a Trade Ally Network contractor purchases the equipment\n6. Apply within 180 days of equipment purchase",
     timeframe: 'While funds last',
     link_text: 'Apply',
   },
   'pge-used-ev-rebate': {
     name: 'Used Electric Vehicle Rebate',
     description:
-      'PG&E offers a $4,000 Rebate Plus for income-qualified customers purchasing or leasing pre-owned electric vehicles. The $1,000 Standard Rebate for all customers ends September 30, 2026.',
+      'PG&E offers a Rebate Plus of up to $4,000 for income-qualified customers purchasing or leasing pre-owned electric vehicles. The $1,000 Standard Rebate ended on September 30, 2026.',
     what_they_offer:
-      "- Rebate Plus: $4,000 for income-qualified customers\n- Standard Rebate: $1,000 for any residential customer (applications through September 30, 2026 only)\n- Covers pre-owned Battery Electric Vehicles (BEV) and Plug-in Hybrids (PHEV) with at least an 8 kWh battery\n- Purchase or lease qualifies\n- Can combine with other state/local rebates (not the same vehicle's rebate from another utility)",
+      "- Rebate Plus: $4,000 for a Battery Electric Vehicle (BEV) and $2,000 for a Plug-in Hybrid (PHEV), for income-qualified customers\n- Covers pre-owned Battery Electric Vehicles (BEV) and Plug-in Hybrids (PHEV) with at least an 8 kWh battery\n- Purchase or lease qualifies\n- Can combine with other state/local rebates (not the same vehicle's rebate from another utility)",
     how_to_get_it:
       '1. Must be an active PG&E residential electric customer\n2. Check income limits for your county with the ZIP code lookup on the program site\n3. Purchase or lease a qualifying pre-owned EV\n4. Apply within 90 days of purchase or lease\n5. Keep the vehicle registered at your PG&E address for at least 20 months',
-    timeframe:
-      'Ongoing; Standard Rebate ends September 30, 2026 (income-qualified only starting October 1, 2026)',
+    timeframe: 'Ongoing; income-qualified customers only',
     link_text: 'Apply',
   },
   'pge-v2x-pilot': {
@@ -6693,7 +7289,7 @@ export const programs: ProgramTranslations = {
     description:
       "PG&E's V2X program provides incentives to help offset the extra cost of bidirectional EV chargers that can power your home using your electric vehicle's battery during outages or send power back to the grid.",
     what_they_offer:
-      '- Upfront incentive toward a bidirectional charger (about $2,500 for homes, $3,000 in disadvantaged communities)\n- Early adopter bonus and additional state grant funding may be available for eligible customers\n- Powers home from EV battery during outages\n- Additional earnings through performance-based incentives and the Emergency Load Reduction Program\n- Growing list of eligible vehicles and chargers (Ford, GM, Tesla, Kia, Volvo, Nissan and more added in 2026)',
+      '- Upfront incentive toward a bidirectional charger (up to $4,500 for residential customers)\n- Up to $4,300 toward interconnection costs\n- Early adopter bonus and additional state grant funding may be available for eligible customers\n- Powers home from EV battery during outages\n- Additional earnings through performance-based incentives and the Emergency Load Reduction Program\n- Growing list of eligible vehicles and chargers (Ford, GM, Tesla, Kia, Volvo, Nissan and more added in 2026)',
     how_to_get_it:
       "1. Must be a PG&E residential or commercial customer (some CCA customers also qualify)\n2. Own an EV and bidirectional charger combination on PG&E's Eligible Product Lists\n3. Hire an EVITP-certified electrician for installation\n4. Get a Rule 21 interconnection agreement for grid-connected systems; be on a time-of-use rate for Hourly Flex Pricing\n5. Enroll through PG&E's V2X program page before June 30, 2027",
     timeframe: 'Enrollment open through June 30, 2027',
@@ -6713,34 +7309,34 @@ export const programs: ProgramTranslations = {
   'baaqmd-clean-cars-ev': {
     name: 'Clean Cars for All - EV',
     description:
-      "The Bay Area Air Quality Management District's Clean Cars for All program provides substantial incentives for income-qualified residents to replace older polluting vehicles with new or used electric vehicles.",
+      "The Bay Area Air Quality Management District's Clean Cars for All program provides substantial incentives for income-qualified residents to replace older polluting vehicles with new or used electric vehicles. The program is oversubscribed, so new applications go on a backup list.",
     what_they_offer:
       '- $10,000-$12,000 grant for a battery electric vehicle (higher amount for disadvantaged community residents)\n- $9,500-$11,500 for a plug-in hybrid\n- Up to $2,000 for EV charging\n- Up to $5,000 more for adaptive equipment\n- Trade in a 2007 or older gas or diesel vehicle',
     how_to_get_it:
       "1. Must live in the Air District's Bay Area jurisdiction (9-county region)\n2. Household income at or below 300% federal poverty level (e.g., $47,880 for 1 person, $99,000 for 4)\n3. Own an operational 2007 or older gas/diesel vehicle continuously registered in California for the past 2 years\n4. Register and apply online; GRID Alternatives (855-256-3656) helps with applications\n5. Wait for your Award Letter BEFORE buying; cars bought earlier or from non-authorized dealers are ineligible\n6. Trade in old vehicle and buy/lease qualifying EV at a participating dealer",
-    timeframe: 'Open; while funding lasts',
+    timeframe: 'Accepting applications for a backup list',
     link_text: 'Apply',
   },
   'baaqmd-clean-cars-fuel-cell': {
     name: 'Clean Cars for All - Fuel Cell Vehicle',
     description:
-      'The Clean Cars for All program also offers rebates for hydrogen fuel cell vehicles, providing another zero-emission option for Bay Area residents replacing older polluting vehicles.',
+      'The Clean Cars for All program also offers rebates for hydrogen fuel cell vehicles, providing another zero-emission option for Bay Area residents replacing older polluting vehicles. The program is oversubscribed, so new applications go on a backup list.',
     what_they_offer:
       '- $10,000-$12,000 grant for a hydrogen fuel cell vehicle (higher amount for disadvantaged community residents)\n- Trade in a 2007 or older gas or diesel vehicle\n- Covers purchase or lease\n- Zero emissions, hydrogen-powered',
     how_to_get_it:
       "1. Must live in the Air District's Bay Area jurisdiction (9-county region)\n2. Household income at or below 300% federal poverty level (e.g., $47,880 for 1 person, $99,000 for 4)\n3. Own an operational 2007 or older gas/diesel vehicle continuously registered in California for the past 2 years\n4. Register and apply online; GRID Alternatives (855-256-3656) helps with applications\n5. Wait for your Award Letter BEFORE buying; cars bought earlier or from non-authorized dealers are ineligible\n6. Trade in old vehicle and buy/lease fuel cell vehicle",
-    timeframe: 'Open; while funding lasts',
+    timeframe: 'Accepting applications for a backup list',
     link_text: 'Apply',
   },
   'baaqmd-clean-cars-ebike-transit': {
     name: 'Clean Cars for All - E-Bike & Transit Credit',
     description:
-      "For those who don't need a car, Clean Cars for All offers a mobility option with a pre-paid card for public transit and e-bike purchases, providing sustainable transportation alternatives when trading in an older vehicle.",
+      "For those who don't need a car, Clean Cars for All offers a mobility option with a pre-paid card for public transit and e-bike purchases, providing sustainable transportation alternatives when trading in an older vehicle. The program is oversubscribed, so new applications go on a backup list.",
     what_they_offer:
       '- $7,500 mobility option\n- Pre-paid card to use for public transit and to buy an e-bike\n- Trade in a 2007 or older gas or diesel vehicle\n- Supports car-free lifestyle',
     how_to_get_it:
       "1. Must live in the Air District's Bay Area jurisdiction (9-county region)\n2. Household income at or below 300% federal poverty level (e.g., $47,880 for 1 person, $99,000 for 4)\n3. Own an operational 2007 or older gas/diesel vehicle continuously registered in California for the past 2 years\n4. Register and apply online; GRID Alternatives (855-256-3656) helps with applications\n5. Get approved before retiring your vehicle\n6. Trade in old vehicle and receive the pre-paid mobility card",
-    timeframe: 'Open; while funding lasts',
+    timeframe: 'Accepting applications for a backup list',
     link_text: 'Apply',
   },
   'baaqmd-vehicle-buyback': {
@@ -6757,13 +7353,13 @@ export const programs: ProgramTranslations = {
   'baaqmd-wood-stove': {
     name: 'Wood Stove Replacement Program',
     description:
-      "BAAQMD's Clean HEET Program helps Bay Area homeowners replace wood-burning stoves, inserts, and fireplaces with clean electric heat pumps, improving air quality and reducing home heating costs. The 2026 application period has closed.",
+      "BAAQMD's Clean HEET Program helps Bay Area homeowners replace wood-burning stoves, inserts, and fireplaces with clean electric heat pumps, improving air quality and reducing home heating costs. Applications are open until March 10, 2027.",
     what_they_offer:
-      '- Up to $6,500 for a heat pump replacing a 2014 or older wood stove/insert ($6,000 for an open-hearth fireplace; less for newer or pellet devices)\n- Additional $4,000 for income-qualified participants\n- $3,000 more for a second device\n- $1,000 for removal only (no replacement)\n- No reimbursement for work already done before approval',
+      '- Up to $15,000 for a heat pump replacing a 2014 or older wood stove, insert, or pellet device ($10,000 for a 2015 to 2019 wood stove or insert)\n- Up to $12,000 for a heat pump replacing an open-hearth or free-standing fireplace\n- Additional $10,000 for qualifying low-income participants\n- $3,000 more for a second device\n- $1,500 for removal only (wood stoves and inserts from 1988 or earlier, or any open-hearth fireplace)\n- No reimbursement for work already performed',
     how_to_get_it:
-      '1. Sign up for Clean HEET updates and future woodsmoke funding opportunities on the BAAQMD website\n2. Must be a Bay Area homeowner with a wood-burning stove, insert, or fireplace\n3. Apply when a new application period opens\n4. Submit income documentation if claiming additional incentive\n5. Get approved (or waitlisted) before starting work\n6. Receive incentive after project completion',
-    timeframe: '2026 application period closed July 14, 2026; sign up for future rounds',
-    link_text: 'Sign Up for Notifications',
+      '1. Must be a Bay Area homeowner with a wood-burning device\n2. Apply through the Clean HEET web portal by March 10, 2027 at 5:00 p.m.\n3. Submit income documentation if claiming the low-income amount\n4. Wait for approval (or a waitlist notice) before starting work\n5. Receive the incentive after project completion',
+    timeframe: 'Applications due March 10, 2027',
+    link_text: 'Apply',
   },
   'ca-old-vehicle-retirement': {
     name: 'Old Vehicle Retirement',
@@ -6991,7 +7587,7 @@ export const programs: ProgramTranslations = {
     description:
       'Silicon Valley Power provides rebates for Santa Clara residents switching from gas to high-efficiency heat pump dryers, which use less energy than standard electric dryers.',
     what_they_offer:
-      '- Up to $250 rebate for heat pump dryer\n- Up to $350 for income-qualified customers\n- Must replace gas dryer\n- Heat pump dryers use 50% less energy\n- More efficient than standard electric dryers\n- Gentler on clothes',
+      '- Up to $250 rebate for heat pump dryer\n- Up to $350 for income-qualified customers\n- Must replace gas dryer\n- Heat pump dryers save 20% to 60% more energy than conventional dryers\n- More efficient than standard electric dryers\n- Gentler on clothes',
     how_to_get_it:
       '1. Must be a Silicon Valley Power customer\n2. Replace gas dryer with heat pump dryer\n3. Purchase qualifying heat pump clothes dryer\n4. Apply online through SVP rebate platform\n5. Apply within 60 days of purchase or permit issuance\n6. Income-qualified submit additional documentation',
     timeframe: 'Ongoing',
@@ -7013,7 +7609,7 @@ export const programs: ProgramTranslations = {
     description:
       'Silicon Valley Power offers one of the highest heat pump water heater rebates in California for Santa Clara residents replacing gas water heaters.',
     what_they_offer:
-      '- Up to $5,500 rebate for heat pump water heater\n- Up to $6,500 for income-qualified customers\n- Must replace gas water heater\n- ENERGY STAR certified models required\n- Significant energy savings\n- Can combine with federal tax credits',
+      '- Up to $5,500 rebate for heat pump water heater\n- Up to $6,500 for income-qualified customers\n- Must replace gas water heater\n- ENERGY STAR certified models required\n- Significant energy savings\n- The $5,500 maximum changes to $4,500 starting March 1, 2027',
     how_to_get_it:
       '1. Must be a Silicon Valley Power customer\n2. Replace existing gas water heater\n3. Purchase ENERGY STAR heat pump water heater\n4. Apply online through SVP rebate platform\n5. Apply within 60 days with receipt and building permit\n6. Income-qualified submit additional documentation',
     timeframe: 'Ongoing',
@@ -7035,7 +7631,7 @@ export const programs: ProgramTranslations = {
     description:
       'Silicon Valley Power offers one of the most generous heat pump HVAC rebates in California for Santa Clara residents replacing gas furnaces.',
     what_they_offer:
-      '- Up to $10,000 rebate ($3,000 per ton) when replacing a gas furnace\n- $1,000 per system when replacing electric resistance heating\n- Income-qualified bonus up to $1,000 per system\n- Add-on rebates for insulation (up to $5,000) and blower door test improvements\n- Minimum 16 SEER2 and 8.0 HSPF2; dual-fuel systems do not qualify\n- Existing air conditioning not required',
+      '- Up to $10,000 rebate ($3,000 per ton) when replacing a gas furnace\n- Starting March 1, 2027, the rate changes to $2,500 per ton, and the $10,000 maximum does not change\n- $1,000 per system when replacing electric resistance heating\n- Income-qualified bonus up to $1,000 per system\n- Add-on rebates for insulation (up to $5,000) and blower door test improvements\n- Minimum 16 SEER2 and 8.0 HSPF2; dual-fuel systems do not qualify\n- Existing air conditioning not required',
     how_to_get_it:
       '1. Must be a Silicon Valley Power customer\n2. Replace gas, propane, oil, or wood furnace/heater with heat pump\n3. Use licensed HVAC contractor\n4. Apply online through SVP rebate platform\n5. Apply within 60 days of final permit with before/after photos\n6. Income-qualified submit additional documentation',
     timeframe: 'Ongoing',
@@ -7068,9 +7664,9 @@ export const programs: ProgramTranslations = {
     description:
       'Silicon Valley Power offers significant rebates for smart electric panels that enable home electrification without costly main service upgrades.',
     what_they_offer:
-      '- $4,000 rebate for smart electric panel\n- Additional $1,000-$2,000 for income-qualified\n- Supports KOBEN, Lumin, SPAN panels\n- Avoids expensive main service upgrade\n- Smart load management and monitoring\n- Enables full home electrification',
+      '- $4,000 rebate for smart electric panel\n- Additional $1,000-$2,000 for income-qualified\n- Supports SPAN panels\n- Avoids expensive main service upgrade\n- Smart load management and monitoring\n- Enables full home electrification',
     how_to_get_it:
-      '1. Must be a Silicon Valley Power customer\n2. For projects starting July 1, 2025 or later\n3. Purchase qualifying smart panel (KOBEN, Lumin, SPAN)\n4. Have installed by licensed electrician\n5. Apply online through SVP rebate platform\n6. Submit within 60 days of final permit approval',
+      '1. Must be a Silicon Valley Power customer\n2. For projects starting July 1, 2025 or later\n3. Purchase qualifying smart panel (SPAN)\n4. Have installed by licensed electrician\n5. Apply online through SVP rebate platform\n6. Submit within 60 days of final permit approval',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -7179,10 +7775,10 @@ export const programs: ProgramTranslations = {
     description:
       'San Jose Clean Energy offers substantial rebates for replacing gas water heaters with energy-efficient heat pump water heaters, with enhanced rebates for income-qualified residents and Environmental Justice Communities.',
     what_they_offer:
-      '- $2,500 rebate for heat pump water heater\n- $3,500 for Environmental Justice Community qualified residents (including CARE, FERA, or SJ Cares customers)\n- Extra $500 bonus through October 31, 2026 ($3,000 standard / $4,000 EJ)\n- Must replace a gas water heater; 40 gallons or larger\n- Self-installed projects allowed\n- Interest-free EcoHome Payment Plan available',
+      '- $2,500 rebate for heat pump water heater\n- $3,500 for Environmental Justice Community qualified residents (including CARE, FERA, or SJ Cares customers)\n- Must replace a gas water heater; 40 gallons or larger\n- Self-installed projects allowed\n- Interest-free EcoHome Payment Plan available',
     how_to_get_it:
       '1. Must be the primary account holder with San Jose Clean Energy service\n2. Submit a Rebate Application with photos of existing equipment and get approval before installation\n3. Funds are reserved for 120 days after approval\n4. Install new equipment and pass final permit inspection\n5. Submit Rebate Claim with itemized invoice, proof of final permit, and photos\n6. Choose payment by PayPal, Venmo, or check',
-    timeframe: 'Ongoing; $500 bonus September 1 to October 31, 2026',
+    timeframe: 'Ongoing',
     link_text: 'Apply',
   },
   'sjce-ecohome-hvac': {
@@ -7236,7 +7832,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- $3,000 instant rebate on a new EV (starting September 15, 2026; was $4,000)\n- Maximum vehicle price $50,000 (starting September 15, 2026)\n- Works for buying or leasing\n- For battery electric vehicles only (no plug-in hybrids)\n- Applied at point of sale at participating dealerships\n- One rebate per service address per year; can combine with other incentives',
     how_to_get_it:
-      '1. Must be a San Jose Clean Energy customer; vehicle registered at your SJCE home address\n2. Qualify by being on CARE or FERA, or with household income at or below 100% Area Median Income\n3. Apply online (CARE/FERA customers get a rebate code instantly; income applicants in 1-3 business days)\n4. Or, if approved for Clean Cars for All or DCAP, bring your award letter and ID to the dealer\n5. Share your rebate code with a participating dealership\n6. Codes valid through June 30, 2027 unless funds run out',
+      '1. Must be a San Jose Clean Energy customer; vehicle registered at your SJCE home address\n2. Qualify by being enrolled in CARE, FERA, or SJ Cares, or by being approved for Clean Cars for All or DCAP\n3. CARE, FERA, and SJ Cares customers apply online and receive a rebate code\n4. Or, if approved for Clean Cars for All or DCAP, bring your award letter and ID to the dealer\n5. Share your rebate code with a participating dealership\n6. Codes valid through June 30, 2027 unless funds run out',
     timeframe: 'Program year through June 30, 2027 or until funds run out',
     link_text: 'Apply',
   },
@@ -7247,7 +7843,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- $1,750 instant rebate on a used EV (starting September 15, 2026; was $2,000)\n- Maximum vehicle price $50,000 (starting September 15, 2026)\n- Works for buying or leasing\n- For battery electric vehicles only (no plug-in hybrids)\n- Applied at point of sale at participating dealerships\n- One rebate per service address per year; can combine with other incentives',
     how_to_get_it:
-      '1. Must be a San Jose Clean Energy customer; vehicle registered at your SJCE home address\n2. Qualify by being on CARE or FERA, or with household income at or below 100% Area Median Income\n3. Apply online (CARE/FERA customers get a rebate code instantly; income applicants in 1-3 business days)\n4. Or, if approved for Clean Cars for All or DCAP, bring your award letter and ID to the dealer\n5. Share your rebate code with a participating dealership\n6. Codes valid through June 30, 2027 unless funds run out',
+      '1. Must be a San Jose Clean Energy customer; vehicle registered at your SJCE home address\n2. Qualify by being enrolled in CARE, FERA, or SJ Cares, or by being approved for Clean Cars for All or DCAP\n3. CARE, FERA, and SJ Cares customers apply online and receive a rebate code\n4. Or, if approved for Clean Cars for All or DCAP, bring your award letter and ID to the dealer\n5. Share your rebate code with a participating dealership\n6. Codes valid through June 30, 2027 unless funds run out',
     timeframe: 'Program year through June 30, 2027 or until funds run out',
     link_text: 'Apply',
   },
@@ -7333,10 +7929,10 @@ export const programs: ProgramTranslations = {
     description:
       'City of Palo Alto Utilities offers one of the most generous heat pump water heater rebates in the region, plus a full-service Electrify My Home option with fixed pricing and fast emergency replacement.',
     what_they_offer:
-      '- $3,500 rebate for replacing a gas water heater\n- $500 rebate for replacing an electric resistance water heater\n- Extra $500 discount for projects signed or reserved July 1 to October 31, 2026\n- Full-service Electrify My Home install (65-gallon) for a fixed $3,350 after rebate\n- Emergency/fast replacement within 48 hours starting at $2,100 (with the $500 discount)\n- Permit fee rebate up to $638 for stand-alone permits',
+      '- $3,500 rebate for replacing a gas water heater\n- $500 rebate for replacing an electric resistance water heater\n- Full-service Electrify My Home install (65-gallon) for a fixed $3,350 after rebate\n- Emergency or fast replacement within two business days\n- Permit fee rebate up to $638 for stand-alone permits',
     how_to_get_it:
       '1. Must be a City of Palo Alto Utilities customer\n2. For full service, call (650) 713-3411 or sign up for Electrify My Home\n3. To use your own contractor, reserve your rebate in the Rebate Hub before installing\n4. Funds are reserved for up to 120 days\n5. Install and pass final inspection\n6. Submit the final rebate application within 90 days of final inspection',
-    timeframe: 'Ongoing; extra $500 discount through October 31, 2026',
+    timeframe: 'Ongoing',
     link_text: 'Apply',
   },
   'cpau-hp-hvac-rebate': {
@@ -7346,7 +7942,7 @@ export const programs: ProgramTranslations = {
     what_they_offer:
       '- $2,500 rebate for heat pump HVAC\n- $5,000 for income-eligible residents\n- Must replace a gas or other fossil fuel heater\n- Add-on rebates for panel upgrades, attic insulation, and new circuits\n- Permit fee rebate up to $638\n- Full-service option through Electrify My Home with fixed pricing',
     how_to_get_it:
-      '1. Must be a City of Palo Alto Utilities customer\n2. Reserve your rebate in the Rebate Hub before installing (or use a CPAU Instant Rebate Partner contractor)\n3. Funds are reserved for up to 120 days\n4. Install and pass final inspection\n5. Submit the final rebate application within 90 days of final inspection\n6. Rebate check arrives in about five weeks',
+      '1. Must be a City of Palo Alto Utilities customer\n2. Reserve your rebate in the Rebate Hub before installing (or use a CPAU Instant Rebate Partner contractor)\n3. Funds are reserved for up to 120 days\n4. Install and pass final inspection\n5. Submit the final rebate application within 90 days of final inspection\n6. Rebate check arrives within about six weeks',
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
@@ -7410,9 +8006,9 @@ export const programs: ProgramTranslations = {
     description:
       'City of Palo Alto, in partnership with Valley Water, offers rebates for stormwater features that capture and filter rainwater, reducing runoff and protecting local creeks and the Bay.',
     what_they_offer:
-      '- Rain barrels: $70 per barrel (40-199 gallons; can be self-installed)\n- Cisterns: $1.00 per gallon (200 gallons or larger; licensed contractor)\n- Pervious pavement: $1.50 per sq. ft. (100 sq. ft. minimum; lifetime cap $1,000 for homes)\n- Rain gardens: $2 per sq. ft. of roof diverted, up to $600 (licensed contractor)\n- Renters can apply with written consent from the property owner\n- Reduces stormwater runoff and protects water quality',
+      '- Rain barrels: $70 per barrel (40-199 gallons; can be self-installed)\n- Cisterns: $1.00 per gallon (200 gallons or larger; licensed contractor)\n- Rain gardens: $2 per sq. ft. of roof diverted, up to $600 (licensed contractor)\n- Renters can apply with written consent from the property owner\n- Reduces stormwater runoff and protects water quality',
     how_to_get_it:
-      "1. Must own the property in Palo Alto, or rent with the owner's written consent\n2. Apply before buying equipment or starting work\n3. Apply for rain barrels, cisterns, and rain gardens through Valley Water's Landscape Rebate Program\n4. Apply for pervious pavement through Palo Alto's Pervious Pavement Rebate Program\n5. Get a building permit if required\n6. Install the feature and submit documentation for rebate",
+      "1. Must own the property in Palo Alto, or rent with the owner's written consent\n2. Apply before buying equipment or starting work\n3. Apply for rain barrels, cisterns, and rain gardens through Valley Water's Landscape Rebate Program\n4. Get a building permit if required\n5. Install the feature and submit documentation for rebate",
     timeframe: 'Ongoing',
     link_text: 'Apply',
   },
