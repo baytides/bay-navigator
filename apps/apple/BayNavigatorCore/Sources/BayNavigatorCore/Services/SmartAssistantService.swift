@@ -62,10 +62,6 @@ public actor SmartAssistantService {
     // below were already wrong before retirement: the deployed model was
     // qwen2.5:3b-instruct, not Llama 3.1 8B.
 
-    /// Typesense search (direct — uses search-only API key, same as website)
-    private static let typesenseBaseUrl = "https://search.baytides.org"
-    private static let typesenseSearchKey = "fOjrMAfZl4tb9Dux7ZZEdSOGXWjFzu5N"
-
     /// Primary Ollama endpoint - for simple queries (location parsing, routing)
     /// Model: Llama 3.1 8B Instruct, always-on Azure VM
     private static let ollamaEndpoint = "https://ollama.baytides.org/api/chat"
@@ -338,71 +334,6 @@ public actor SmartAssistantService {
         )
     }
 
-    // MARK: - Typesense Search
-
-    /// Search via Typesense directly (same approach as website)
-    private func searchViaTypesense(query: String, category: String? = nil, limit: Int = 8) async -> [AIProgram] {
-        let searchPath = "\(Self.typesenseBaseUrl)/collections/programs/documents/search"
-        guard var components = URLComponents(string: searchPath) else { return [] }
-
-        var queryItems = [
-            URLQueryItem(name: "q", value: query),
-            URLQueryItem(name: "query_by", value: "name,keywords,description"),
-            URLQueryItem(name: "per_page", value: String(limit)),
-            URLQueryItem(name: "num_typos", value: "2"),
-            URLQueryItem(name: "typo_tokens_threshold", value: "1"),
-        ]
-
-        if let category = category, category != "general" {
-            let categoryMap = [
-                "food": "Food", "health": "Health", "housing": "Housing",
-                "legal": "Legal", "employment": "Employment", "education": "Education",
-                "pets": "Pet Resources", "seniors": "Community Services",
-                "veterans": "Community Services", "disability": "Health",
-                "transit": "Transportation",
-            ]
-            if let facetValue = categoryMap[category] {
-                queryItems.append(URLQueryItem(name: "filter_by", value: "category:=\(facetValue)"))
-            }
-        }
-
-        components.queryItems = queryItems
-
-        guard let url = components.url else { return [] }
-
-        do {
-            var request = URLRequest(url: url)
-            request.timeoutInterval = 5
-            request.setValue(Self.typesenseSearchKey, forHTTPHeaderField: "X-TYPESENSE-API-KEY")
-            let (data, response) = try await standardSession.data(for: request)
-
-            guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-                return []
-            }
-
-            let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
-            let hits = json?["hits"] as? [[String: Any]] ?? []
-
-            return hits.compactMap { hit in
-                guard let doc = hit["document"] as? [String: Any],
-                      let id = doc["id"] as? String,
-                      let name = doc["name"] as? String else { return nil }
-                return AIProgram(
-                    id: id,
-                    name: name,
-                    category: doc["category"] as? String ?? "",
-                    description: doc["description"] as? String,
-                    phone: doc["phone"] as? String,
-                    website: doc["link"] as? String,
-                    areas: doc["area"] != nil ? [doc["area"] as! String] : nil
-                )
-            }
-        } catch {
-            print("[SmartAssistant] Typesense search failed: \(error.localizedDescription)")
-            return []
-        }
-    }
-
     // MARK: - Intent Parsing (Call 1)
 
     /// Parse user intent into structured JSON via LLM
@@ -525,7 +456,6 @@ public actor SmartAssistantService {
         let isGreeting = intent["is_greeting"] as? Bool ?? false
         let isCrisis = intent["is_crisis"] as? Bool ?? false
         let searchQuery = intent["query"] as? String ?? sanitizedQuery
-        let category = intent["category"] as? String ?? "general"
 
         // Handle greetings without search
         if isGreeting {
@@ -539,9 +469,10 @@ public actor SmartAssistantService {
             )
         }
 
-        // Search via Typesense
-        let programs = searchQuery.trimmingCharacters(in: .whitespaces).isEmpty
-            ? [] : await searchViaTypesense(query: searchQuery, category: category)
+        // The Typesense server that this search used was retired with the rest
+        // of the hosted backend. Restoring this path needs a new search source,
+        // such as LocalRetrievalService.
+        let programs: [AIProgram] = []
 
         // Build context for Call 2
         let programContext = programs.isEmpty

@@ -535,7 +535,7 @@ class ApiService {
   }
 
   // ============================================
-  // AI SEARCH (Two-Call Pattern: Intent → Typesense → Response)
+  // AI SEARCH (Two-Call Pattern: Intent → directory search → Response)
   // ============================================
 
   /// Whether the hosted AI + search backend is reachable.
@@ -550,10 +550,6 @@ class ApiService {
   /// the MCP server in carl-mcp/. Set true only if a backend is restored.
   static const bool remoteAIEnabled = false;
 
-  /// Typesense search (direct — uses search-only API key, same as website)
-  static const String _typesenseBaseUrl = 'https://search.baytides.org';
-  static const String _typesenseSearchKey = 'fOjrMAfZl4tb9Dux7ZZEdSOGXWjFzu5N';
-
   /// vLLM endpoint (GPU-accelerated, OpenAI-compatible)
   static const String _vllmEndpoint = 'https://ai.baytides.org/v1/chat/completions';
 
@@ -566,13 +562,6 @@ class ApiService {
     'fastly': 'https://arguably-unique-hippo.global.ssl.fastly.net/api/chat',
     'azure': 'https://baynavigator-bacwcda5f8csa3as.z02.azurefd.net/api/chat',
   };
-
-  // API key from build-time environment or fallback (reserved for domain fronting feature)
-  // ignore: unused_field
-  static const String _aiApiKey = String.fromEnvironment(
-    'OLLAMA_API_KEY',
-    defaultValue: 'bnav_a76a835781d394a03aaf1662d76fd1f05e78da85bf8edf27c8f26fbb9d2b79f0',
-  );
 
   /// Whether to use domain fronting for AI requests (for censorship circumvention)
   static bool _useDomainFronting = false;
@@ -643,77 +632,6 @@ ELIGIBILITY CHEAT SHEET:
         .replaceAll(RegExp(r'\b\d{8,17}\b'), '[REDACTED]');
   }
 
-  /// Search via Typesense directly (same approach as website)
-  /// Returns programs matching the query with typo tolerance and faceting
-  Future<List<Program>> searchViaTypesense(String query, {String? category, int limit = 8}) async {
-    // Server retired — fall straight through to the bundled programs so callers
-    // get results instead of waiting out a connection failure.
-    if (!remoteAIEnabled) return searchPrograms(query);
-
-    try {
-      final params = <String, String>{
-        'q': query,
-        'query_by': 'name,keywords,description',
-        'per_page': limit.toString(),
-        'num_typos': '2',
-        'typo_tokens_threshold': '1',
-      };
-
-      if (category != null && category != 'general') {
-        const categoryMap = {
-          'food': 'Food',
-          'health': 'Health',
-          'housing': 'Housing',
-          'legal': 'Legal',
-          'employment': 'Employment',
-          'education': 'Education',
-          'pets': 'Pet Resources',
-          'seniors': 'Community Services',
-          'veterans': 'Community Services',
-          'disability': 'Health',
-          'transit': 'Transportation',
-        };
-        final facetValue = categoryMap[category];
-        if (facetValue != null) {
-          params['filter_by'] = 'category:=$facetValue';
-        }
-      }
-
-      final uri = Uri.parse(
-        '$_typesenseBaseUrl/collections/programs/documents/search',
-      ).replace(queryParameters: params);
-
-      final response = await _client.get(
-        uri,
-        headers: {'X-TYPESENSE-API-KEY': _typesenseSearchKey},
-      ).timeout(const Duration(seconds: 5));
-
-      if (response.statusCode != 200) throw Exception('Typesense ${response.statusCode}');
-
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      final hits = data['hits'] as List? ?? [];
-
-      return hits.map((hit) {
-        final doc = (hit as Map<String, dynamic>)['document'] as Map<String, dynamic>;
-        return Program(
-          id: doc['id'] as String? ?? '',
-          name: doc['name'] as String? ?? '',
-          description: doc['description'] as String? ?? '',
-          category: doc['category'] as String? ?? '',
-          areas: doc['area'] != null ? [doc['area'] as String] : [],
-          city: doc['city'] as String?,
-          groups: (doc['groups'] as List?)?.cast<String>() ?? [],
-          phone: doc['phone'] as String?,
-          website: doc['link'] as String? ?? '',
-          lastUpdated: '',
-        );
-      }).toList();
-    } catch (e) {
-      // Fallback to local search if Typesense fails
-      return searchPrograms(query);
-    }
-  }
-
   /// Call 1: Parse user intent into structured JSON via LLM
   Future<Map<String, dynamic>> _parseIntent(
     String message,
@@ -766,7 +684,7 @@ ELIGIBILITY CHEAT SHEET:
   }
 
   /// Perform an AI-powered search using two-call pattern:
-  /// Call 1: Intent parse → Typesense search → Call 2: Response format
+  /// Call 1: Intent parse → directory search → Call 2: Response format
   /// Build an answer from the programs bundled with the app.
   ///
   /// Used whenever the hosted AI is unavailable. Deliberately never invents a
@@ -818,7 +736,6 @@ ELIGIBILITY CHEAT SHEET:
       final isGreeting = intent['is_greeting'] == true;
       final isCrisis = intent['is_crisis'] == true;
       final searchQuery = (intent['query'] as String?) ?? sanitizedQuery;
-      final category = (intent['category'] as String?) ?? 'general';
 
       // Handle greetings without search
       if (isGreeting) {
@@ -830,9 +747,9 @@ ELIGIBILITY CHEAT SHEET:
         return AISearchResult(message: greeting, programs: [], quickAnswer: null, tier: 'greeting');
       }
 
-      // Search via Typesense
+      // Search the bundled directory
       final programs = searchQuery.trim().isNotEmpty
-          ? await searchViaTypesense(searchQuery, category: category)
+          ? await searchPrograms(searchQuery)
           : <Program>[];
 
       // Build context for Call 2
