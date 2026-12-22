@@ -2,29 +2,52 @@
 # Store and retail discounts for seniors, military, first responders, teachers, and more
 
 - id: kohls-community-discounts
-  name: Kohl's Senior & Military Discounts
+  name: Kohl's Senior Discount
   area: Nationwide
   counties: [all]
   impact: medium
   groups:
     - seniors
-    - veterans
-  keywords: Kohl's, senior discount, military discount, veteran, 60+, Wednesday, Monday, retail, department store, 15% off
+  keywords: Kohl's, senior discount, age-specific coupon, 60+, Wednesday, retail, department store, 15% off
   description: >-
-    Kohl's offers 15% off in-store purchases for seniors (60+) every Wednesday and for military/veterans every Monday with valid verification.
+    Kohl's gives customers 60 and older 15% off qualifying purchases in its stores every Wednesday.
   what_they_offer: |
-    - 15% off qualifying in-store purchases for seniors 60+ every Wednesday
-    - 15% off qualifying in-store purchases for military every Monday
-    - Military discount covers active duty, veterans, retirees, and their immediate family
-    - In store only (not valid online); some items excluded
-    - Cannot be combined with other percent-off coupons, including the other age or military discount
+    - 15% off qualifying in-store purchases every Wednesday for customers 60 and older
+    - Limit one per customer
+    - In store only
+    - Cannot be combined with other percent-off coupons; gift cards, Sephora at Kohl's, and other coupon-ineligible brands are excluded
   how_to_get_it: |
-    1. Seniors: Visit a Kohl's store on Wednesday and bring ID showing you are 60 or older
-    2. Military: Visit a Kohl's store on Monday with a military ID, a state ID showing veteran status, or a DD 214
-    3. Tell the cashier you qualify before checking out
-  benefit: 15% off in-store purchases (Wednesdays for 60+, Mondays for military)
-  timeframe: Wednesdays (seniors), Mondays (military)
+    1. Visit a Kohl's store on a Wednesday
+    2. Bring identification that shows your age
+    3. Ask the cashier for the senior discount before you pay
+  benefit: 15% off in-store purchases every Wednesday for customers 60 and older
+  timeframe: Wednesdays
   link: https://www.kohls.com/faq/article/101
+  link_text: Learn More
+  verified_date: '2026-12-21'
+- id: kohls-military-discount
+  name: Kohl's Military Discount
+  area: Nationwide
+  counties: [all]
+  impact: medium
+  groups:
+    - veterans
+    - families
+  keywords: Kohl's, military discount, servicemember discount, veteran, active duty, retiree, military family, Monday, retail, department store, 15% off
+  description: >-
+    Kohl's gives active military members, veterans, retirees, and their immediate families 15% off qualifying purchases in its stores every Monday.
+  what_they_offer: |
+    - 15% off qualifying in-store purchases every Monday
+    - Open to active military members, veterans, retirees, and their immediate families
+    - In store only
+    - Cannot be combined with other percent-off coupons, including the senior discount; gift cards, Sephora at Kohl's, and other coupon-ineligible brands are excluded
+  how_to_get_it: |
+    1. Visit a Kohl's store on a Monday
+    2. Bring a military ID card, a state ID that shows veteran status, or a DD 214
+    3. Ask the cashier for the military discount before you pay
+  benefit: 15% off in-store purchases every Monday for military members, veterans, and their families
+  timeframe: Mondays
+  link: https://www.kohls.com/faq/article/2926
   link_text: Learn More
   verified_date: '2026-12-21'
 - id: ross-senior-discount
