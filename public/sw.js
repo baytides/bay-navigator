@@ -109,6 +109,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network only. /geo is the visitor's approximate location, which must not be
+  // stored or served stale after they change networks, and /mcp is Carl's
+  // live endpoint. Both are served by the Cloudflare Worker with no-store.
+  if (url.pathname === '/geo' || url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) {
+    return;
+  }
+
   // Handle map tiles and resources (PMTiles, vector tiles, map libraries)
   if (
     url.pathname.includes('.pmtiles') ||
