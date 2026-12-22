@@ -220,6 +220,19 @@ function stripHtmlTags(str) {
   return str.trim();
 }
 
+/** JSON.stringify with object keys sorted, for order-independent comparison. */
+function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value)
+      .sort()
+      .filter((k) => value[k] !== undefined)
+      .map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
+}
+
 /** Decode the few entities NCMEC's poster uses in text. `&amp;` goes last. */
 function decodeHtmlEntities(str) {
   return String(str || '')
@@ -436,9 +449,14 @@ async function fetchChildDetail(ncmecId) {
 /**
  * md5 of each photoMap file, so poster images can be matched against them.
  * A file that does not load maps to null and is left out of the gallery.
+ *
+ * `complete` is false when any file failed for a reason that may pass (a
+ * timeout, a 5xx, a non-image body). A 404 or 410 means NCMEC has no such
+ * file, which is a final answer, so it does not make the result incomplete.
  */
 async function fetchPhotoHashes(org, caseNum, photoMap) {
   const hashes = {};
+  let complete = true;
   for (const { code } of parsePhotoMap(photoMap)) {
     try {
       const resp = await fetch(photographUrl(org, caseNum, code), {
@@ -448,6 +466,7 @@ async function fetchPhotoHashes(org, caseNum, photoMap) {
       const type = resp.headers.get('content-type') || '';
       if (!resp.ok || !type.startsWith('image/')) {
         hashes[code] = null;
+        if (resp.status !== 404 && resp.status !== 410) complete = false;
         continue;
       }
       const buf = Buffer.from(await resp.arrayBuffer());
@@ -455,23 +474,30 @@ async function fetchPhotoHashes(org, caseNum, photoMap) {
     } catch (e) {
       log(`photo ${code} error for ${caseNum}: ${e.message}`);
       hashes[code] = null;
+      complete = false;
     }
   }
-  return hashes;
+  return { hashes, complete };
 }
 
 /**
- * The ordered image list for a case. Returns null when neither NCMEC source
- * answered, so the caller can leave `images` unset and try again next sync.
+ * The ordered image list for a case, as `{ images, complete }`.
+ *
+ * `complete` is true only when the childDetail JSON, the poster, and every
+ * photoMap file all answered. Anything less is still worth showing, but the
+ * caller marks the case so the next sync fetches it again. Returns null when
+ * neither NCMEC source answered at all.
  */
 async function fetchCaseImages(item, details) {
   const match = String(item.ncmecId || '').match(/^(\w+)\/(\d+)\/\d+$/);
-  if (!match) return [];
+  if (!match) return { images: [], complete: true };
   const [, org, caseNum] = match;
   const childBean = await fetchChildDetail(item.ncmecId);
   if (!childBean && !details?.posterImages?.length) return null;
-  const photoHashes = childBean ? await fetchPhotoHashes(org, caseNum, childBean.photoMap) : {};
-  return buildCaseImages({
+  const { hashes: photoHashes, complete: hashesComplete } = childBean
+    ? await fetchPhotoHashes(org, caseNum, childBean.photoMap)
+    : { hashes: {}, complete: false };
+  const images = buildCaseImages({
     name: item.name,
     orgPrefix: org,
     caseNumber: caseNum,
@@ -480,6 +506,7 @@ async function fetchCaseImages(item, details) {
     posterImages: details?.posterImages || [],
     circumstances: details?.circumstances || childBean?.circumstance || '',
   });
+  return { images, complete: Boolean(childBean && details && hashesComplete) };
 }
 
 // ─── Push Notifications ──────────────────────────────────────────────────────
@@ -643,12 +670,12 @@ async function main() {
     const existing = existingData.cases?.find((c) => c.sourceId === item.ncmecId);
     // Cases scraped while the poster parser was out of date have no sex and no
     // circumstances. Re-fetch those once so the backfill happens on its own.
-    // Cases synced before the image list existed have no `images`; fetch those
-    // once too.
+    // Cases whose image list is missing or incomplete (a source failed last
+    // time, or the case predates `imagesComplete`) are fetched again too.
     const needsBackfill =
       !isNew &&
       existing &&
-      ((!existing.physical?.sex && !existing.circumstances) || !Array.isArray(existing.images));
+      ((!existing.physical?.sex && !existing.circumstances) || existing.imagesComplete !== true);
 
     // Fetch detailed info from NCMEC poster page (new cases and backfills only)
     if (isNew || needsBackfill) {
@@ -674,10 +701,20 @@ async function main() {
 
       // Every image NCMEC publishes for the case, primary first. `photoUrl`
       // stays as it was for readers that only know the single image.
-      const images = await fetchCaseImages(item, details);
-      if (images) {
-        caseObj.images = images;
-        if (!caseObj.photoUrl && images[0]) caseObj.photoUrl = images[0].url;
+      const result = await fetchCaseImages(item, details);
+      if (result) {
+        // An incomplete retry must not replace a fuller list from an earlier sync.
+        // When a photoMap file fails, its poster copy matches nothing and would
+        // be shown under the wrong label, so a partial result is used only for
+        // a case that has no list yet.
+        const keepExisting =
+          !result.complete && Array.isArray(existing?.images) && existing.images.length > 0;
+        caseObj.images = keepExisting ? existing.images : result.images;
+        caseObj.imagesComplete = result.complete;
+        if (!caseObj.photoUrl && caseObj.images[0]) caseObj.photoUrl = caseObj.images[0].url;
+      } else if (Array.isArray(existing?.images)) {
+        caseObj.images = existing.images;
+        caseObj.imagesComplete = false;
       }
 
       // A backfill whose poster fetch failed keeps what it already had.
@@ -728,6 +765,7 @@ async function main() {
         caseObj.lastSeenWearing = existing.lastSeenWearing;
         caseObj.enrichedByLlm = existing.enrichedByLlm;
         if (Array.isArray(existing.images)) caseObj.images = existing.images;
+        caseObj.imagesComplete = existing.imagesComplete;
         if (existing.contact?.agency) {
           caseObj.contact.agency = existing.contact.agency;
         }
@@ -748,8 +786,10 @@ async function main() {
   });
 
   // 4. Check if case data actually changed before writing/uploading
-  const caseFingerprint = JSON.stringify(cases);
-  const existingFingerprint = JSON.stringify(existingData.cases || []);
+  // Key order differs between a refetched case and a reused one, so compare
+  // with sorted keys; plain JSON.stringify saw a change on every run.
+  const caseFingerprint = stableStringify(cases);
+  const existingFingerprint = stableStringify(existingData.cases || []);
 
   if (caseFingerprint === existingFingerprint && newCases.length === 0) {
     console.log(
