@@ -28,9 +28,39 @@ const CORS = {
   'Access-Control-Max-Age': '86400',
 };
 
+/**
+ * baynavigator.org/geo: the approximate place Cloudflare already holds for
+ * this connection, for "Use my location" when the device gives no fix. A Mac
+ * with Location Services off for the browser grants the permission and then
+ * times out, which left the button useless on desktop.
+ *
+ * Nothing is stored or logged, and no third party is asked: request.cf is
+ * filled in by Cloudflare on every request whether or not we read it. The
+ * answer is per-person, so it is never cached.
+ */
+function geo(request) {
+  const cf = request.cf || {};
+  const body = {
+    latitude: cf.latitude ? Number(cf.latitude) : null,
+    longitude: cf.longitude ? Number(cf.longitude) : null,
+    city: cf.city || null,
+    region: cf.regionCode || null,
+    postalCode: cf.postalCode || null,
+    country: cf.country || null,
+  };
+  return new Response(JSON.stringify(body), {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'private, no-store',
+    },
+  });
+}
+
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/geo') return geo(request);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS });

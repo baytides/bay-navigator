@@ -1,4 +1,5 @@
 ---
+import FinderForm from '../components/FinderForm.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import yaml from 'js-yaml';
 import fs from 'node:fs';
@@ -77,31 +78,6 @@ let groups: any[] = [];
 try {
   const groupsData = yaml.load(fs.readFileSync(groupsFile, 'utf8')) as any;
   groups = groupsData?.groups || [];
-} catch {}
-
-// --- Load search config ---
-let searchConfig = { synonyms: {}, best_bets: {}, suggestions: [], query_rewrites: {} };
-try {
-  const searchConfigPath = path.join(process.cwd(), 'src/data/search-config.yml');
-  searchConfig = yaml.load(fs.readFileSync(searchConfigPath, 'utf8')) as typeof searchConfig;
-} catch {}
-
-// --- Load location data ---
-let homeZipToCity: Record<string, string> = {};
-let homeCityToCounty: Record<string, string> = {};
-try {
-  const citiesData = yaml.load(fs.readFileSync(path.join(dataDir, 'cities.yml'), 'utf8')) as Array<{
-    name: string;
-    county: string;
-  }>;
-  for (const city of citiesData) homeCityToCounty[city.name.toLowerCase()] = city.county;
-  const zipData = yaml.load(fs.readFileSync(path.join(dataDir, 'zipcodes.yml'), 'utf8')) as Record<
-    string,
-    string
-  >;
-  homeZipToCity = Object.fromEntries(
-    Object.entries(zipData).map(([zip, city]) => [String(zip), city])
-  );
 } catch {}
 
 // --- Category counts ---
@@ -277,33 +253,7 @@ const pillColorMap: Record<string, string> = {
         more, across all nine counties. Nothing to sign up for.
       </p>
 
-      <div class="finder" role="search">
-        <div class="finder__field">
-          <label for="search-input">What do you need?</label>
-          <input id="search-input" type="search" autocomplete="off" enterkeyhint="search" />
-          <p class="finder__hint">For example: food bank, help paying rent, free clinic</p>
-        </div>
-
-        <div class="finder__field">
-          <label for="location-input">Where are you?</label>
-          <div class="finder__row">
-            <input
-              id="location-input"
-              type="text"
-              autocomplete="postal-code"
-              enterkeyhint="search"
-            />
-            <button id="detect-location-btn" type="button" class="finder__detect">
-              Use my location
-            </button>
-          </div>
-          <p class="finder__hint">A city or ZIP code. Leave blank to search everywhere.</p>
-        </div>
-
-        <button id="search-submit-btn" type="button" class="finder__go">
-          Search
-        </button>
-      </div>
+      <FinderForm variant="hero" />
     </div>
   </section>
 
@@ -410,50 +360,6 @@ const pillColorMap: Record<string, string> = {
     </section>
   )}
 
-  <div
-    id="home-search-config"
-    hidden
-    data-synonyms={JSON.stringify(searchConfig.synonyms || {})}
-    data-best-bets={JSON.stringify(searchConfig.best_bets || {})}
-    data-query-rewrites={JSON.stringify(searchConfig.query_rewrites || {})}
-    data-zip-to-city={JSON.stringify(homeZipToCity)}
-    data-city-to-county={JSON.stringify(homeCityToCounty)}
-    data-total-programs={String(totalPrograms)}
-  ></div>
-
-  <script is:inline src="/assets/js/home-search.js"></script>
-
-  <script>
-    import { makeSearchFn } from '@/lib/search-client';
-    import { resolveLocationInput, buildCountiesFilter } from '@/lib/location';
-    import { detectCounty } from '@/lib/geo-county';
-
-    const cfg = document.getElementById('home-search-config');
-    if (cfg && window.HomeSearch) {
-      const searchConfig = {
-        synonyms: JSON.parse(cfg.dataset.synonyms || '{}'),
-        best_bets: JSON.parse(cfg.dataset.bestBets || '{}'),
-        query_rewrites: JSON.parse(cfg.dataset.queryRewrites || '{}'),
-      };
-      const cityToCounty = JSON.parse(cfg.dataset.cityToCounty || '{}');
-      window.HomeSearch.init({
-        synonyms: searchConfig.synonyms,
-        bestBets: searchConfig.best_bets,
-        queryRewrites: searchConfig.query_rewrites,
-        zipToCity: JSON.parse(cfg.dataset.zipToCity || '{}'),
-        cityToCounty,
-        totalPrograms: cfg.dataset.totalPrograms || '0',
-        searchFn: makeSearchFn('/data/search-index.json', searchConfig, cityToCounty),
-        resolveLocationFn: resolveLocationInput,
-        buildCountiesFilterFn: buildCountiesFilter,
-        // GPS -> county (point-in-polygon), not GPS -> distance: only ~30% of
-        // programs carry coordinates, so distance ranking would bury the
-        // statewide help that is half the directory.
-        detectCountyFn: detectCounty,
-      });
-    }
-  </script>
-
   <style>
     /* Composition only. Colour, type and spacing come from the design tokens. */
     .lead {
@@ -483,82 +389,6 @@ const pillColorMap: Record<string, string> = {
        start. It is the primary action on the page, so it gets a surface of its
        own instead: raised, bordered, and carrying the shadow ramp the rest of
        the system now uses. */
-    .finder {
-      background: var(--ds-surface-raised);
-      border: 1px solid var(--ds-border-soft);
-      border-left: 3px solid var(--ds-brand);
-      border-radius: var(--ds-radius);
-      box-shadow: var(--ds-shadow);
-      padding: var(--ds-gap-md);
-      max-width: 40rem;
-    }
-    .finder__field {
-      margin-bottom: var(--ds-gap-md);
-      max-width: 34rem;
-    }
-    .finder__field label {
-      display: block;
-      font-size: var(--ds-text-base);
-      font-weight: 700;
-      margin-bottom: var(--ds-gap-2xs);
-    }
-    .finder input {
-      width: 100%;
-      min-height: 52px;
-      padding: 0.625rem 0.75rem;
-      font: inherit;
-      color: var(--ds-text);
-      background: var(--ds-bg);
-      /* Matches .ds-input rather than re-declaring a squared-off variant, so
-         the homepage fields and every other field on the site agree. */
-      border: 2px solid var(--ds-text);
-      border-radius: var(--ds-radius-sm);
-      box-shadow: inset 0 1px 2px rgb(11 12 12 / 0.06);
-      transition: border-color var(--ds-dur) var(--ds-ease);
-    }
-    .finder input:hover {
-      border-color: var(--ds-brand);
-    }
-    .finder__row {
-      display: flex;
-      gap: var(--ds-gap-xs);
-      flex-wrap: wrap;
-    }
-    .finder__row input {
-      flex: 1 1 14rem;
-      min-width: 0;
-    }
-    .finder__detect {
-      min-height: 52px;
-      padding-inline: 1rem;
-      font: 600 var(--ds-text-sm) / 1 inherit;
-      color: var(--ds-text);
-      background: var(--ds-bg);
-      border: 2px solid var(--ds-text);
-      cursor: pointer;
-    }
-    .finder__detect:hover {
-      background: var(--ds-surface-2);
-    }
-    .finder__hint {
-      margin: var(--ds-gap-2xs) 0 0;
-      font-size: var(--ds-text-sm);
-      color: var(--ds-text-muted);
-    }
-    .finder__go {
-      min-height: 52px;
-      padding: 0.75rem 1.75rem;
-      font: 700 var(--ds-text-base) / 1 inherit;
-      color: var(--ds-text-on-brand);
-      background: var(--ds-brand);
-      border: 0;
-      box-shadow: 0 3px 0 #0b1f57;
-      cursor: pointer;
-    }
-    .finder__go:hover {
-      background: #0f2f85;
-    }
-
     .block {
       padding-block: var(--ds-gap-lg);
     }

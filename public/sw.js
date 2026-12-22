@@ -181,6 +181,12 @@ async function networkFirstWithOfflineFallback(request) {
     const cachedResponse = await caches.match(request);
     if (cachedResponse) return cachedResponse;
 
+    // Pages read their state (?q=, ?county=, ?category=) in the browser, so
+    // the cached /directory serves /directory?q=food. Without this, a search
+    // that was in the address bar showed the offline page instead.
+    const samePage = await caches.match(request, { ignoreSearch: true });
+    if (samePage) return samePage;
+
     const offlineResponse = await caches.match('/offline.html');
     if (offlineResponse) return offlineResponse;
 

@@ -1,0 +1,328 @@
+---
+/**
+ * The one search form. The homepage and the directory both render it, and it
+ * is a plain GET form to /directory, so a search works before JavaScript
+ * loads, can be bookmarked, and lands on the same results wherever it starts.
+ * The directory intercepts the submit to update results in place.
+ */
+interface Props {
+  /** "hero" stacks the fields; "bar" sets them in one row on wide screens. */
+  variant?: 'hero' | 'bar';
+}
+
+const { variant = 'hero' } = Astro.props;
+---
+
+<form
+  class:list={['finder', `finder--${variant}`]}
+  role="search"
+  action="/directory"
+  method="get"
+  data-finder
+>
+  <div class="finder__fields">
+    <div class="finder__field finder__field--q">
+      <label for="search-input">What do you need?</label>
+      <div class="finder__input">
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          autocomplete="off"
+          enterkeyhint="search"
+          spellcheck="false"
+          aria-describedby="search-hint"
+        />
+        <button type="button" class="finder__clear" data-finder-clear hidden>
+          <span class="sr-only">Clear search</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="finder__hint" id="search-hint">
+        For example: food bank, help paying rent, dentist
+      </p>
+    </div>
+
+    <div class="finder__field finder__field--near">
+      <label for="location-input">Where are you?</label>
+      <div class="finder__row">
+        <input
+          id="location-input"
+          name="near"
+          type="text"
+          autocomplete="postal-code"
+          enterkeyhint="search"
+          aria-describedby="location-hint"
+        />
+        <button type="button" class="finder__detect" data-finder-detect>
+          Use my location
+        </button>
+      </div>
+      <p class="finder__hint" id="location-hint" data-finder-near-hint aria-live="polite">
+        A city or ZIP code. Leave blank to search all nine counties.
+      </p>
+    </div>
+  </div>
+
+  <button id="search-submit-btn" type="submit" class="finder__go">
+    Search
+  </button>
+</form>
+
+<script>
+  import { detectCounty } from '@/lib/geo-county';
+
+  const DEFAULT_HINT = 'A city or ZIP code. Leave blank to search all nine counties.';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-finder]')) {
+    const q = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+    const near = form.querySelector<HTMLInputElement>('input[name="near"]')!;
+    const clear = form.querySelector<HTMLButtonElement>('[data-finder-clear]')!;
+    const detect = form.querySelector<HTMLButtonElement>('[data-finder-detect]')!;
+    const hint = form.querySelector<HTMLElement>('[data-finder-near-hint]')!;
+
+    // Fill the fields from the address bar so a results page shows what was
+    // searched. The directory controller keeps them in step after that.
+    const params = new URLSearchParams(location.search);
+    if (location.pathname.startsWith('/directory')) {
+      q.value = params.get('q') || '';
+      near.value = params.get('near') || '';
+    }
+
+    const syncClear = () => {
+      clear.hidden = !q.value;
+    };
+    syncClear();
+    q.addEventListener('input', syncClear);
+    clear.addEventListener('click', () => {
+      q.value = '';
+      syncClear();
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      q.focus();
+    });
+
+    // Drop empty fields so a blank location does not leave "near=" in the URL.
+    form.addEventListener('formdata', (e) => {
+      for (const [k, v] of [...e.formData.entries()]) {
+        if (!String(v).trim()) e.formData.delete(k);
+      }
+    });
+
+    detect.addEventListener('click', async () => {
+      detect.disabled = true;
+      hint.textContent = 'Finding your county.';
+      try {
+        const result = await detectCounty({
+          onPrompt: () => {
+            hint.textContent =
+              'Your browser is asking to share your location. Look for the prompt near the address bar.';
+          },
+        });
+        if (result && result.ok) {
+          near.value = `${result.county.name} County`;
+          hint.textContent = DEFAULT_HINT;
+          form.requestSubmit();
+          return;
+        }
+        const why = (result && result.reason) || 'denied';
+        const MESSAGES: Record<string, string> = {
+          'outside-bay-area':
+            'Your location is outside the nine Bay Area counties. Type a city or ZIP code instead.',
+          unsupported: 'This browser cannot share your location. Type a city or ZIP code instead.',
+          denied:
+            'Location access is turned off for this site. Allow it in your browser settings, or type a city or ZIP code.',
+          unavailable:
+            'Your device could not find your location. Check that location services are on for this browser, or type a city or ZIP code.',
+          timeout:
+            'Your location did not arrive. Check that location services are on for this browser in your device settings, or type a city or ZIP code.',
+          'lookup-unavailable':
+            'The county lookup did not load. Check your connection, or type a city or ZIP code.',
+        };
+        hint.textContent = MESSAGES[why] || MESSAGES.denied;
+      } catch {
+        hint.textContent = 'Your location could not be found. Type a city or ZIP code instead.';
+      } finally {
+        detect.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .finder {
+    background: var(--ds-surface-raised);
+    border: 1px solid var(--ds-border-soft);
+    border-left: 3px solid var(--ds-brand);
+    border-radius: var(--ds-radius);
+    box-shadow: var(--ds-shadow);
+    padding: var(--ds-gap-md);
+    max-width: 40rem;
+  }
+  .finder__field {
+    margin-bottom: var(--ds-gap-md);
+    max-width: 34rem;
+  }
+  .finder__field label {
+    display: block;
+    font-size: var(--ds-text-base);
+    font-weight: 700;
+    margin-bottom: var(--ds-gap-2xs);
+    color: var(--ds-text);
+  }
+  .finder input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.625rem 0.75rem;
+    font: inherit;
+    color: var(--ds-text);
+    background: var(--ds-bg);
+    border: 2px solid var(--ds-text);
+    border-radius: var(--ds-radius-sm);
+    box-shadow: inset 0 1px 2px rgb(11 12 12 / 0.06);
+    transition: border-color var(--ds-dur) var(--ds-ease);
+  }
+  .finder input:hover {
+    border-color: var(--ds-brand);
+  }
+  /* The browser's own clear control duplicated ours and could not be styled
+     or labelled, so the field showed two different x buttons. */
+  .finder input[type='search']::-webkit-search-cancel-button,
+  .finder input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .finder__input {
+    position: relative;
+  }
+  .finder__input input {
+    padding-right: 3.25rem;
+  }
+  .finder__clear {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-tap);
+    height: var(--ds-tap);
+    padding: 0;
+    color: var(--ds-text-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    cursor: pointer;
+  }
+  .finder__clear[hidden] {
+    display: none;
+  }
+  .finder__clear:hover {
+    color: var(--ds-text);
+  }
+  .finder__clear svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+  .finder__row {
+    display: flex;
+    gap: var(--ds-gap-xs);
+    flex-wrap: wrap;
+  }
+  .finder__row input {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .finder__detect {
+    min-height: 52px;
+    padding-inline: 1rem;
+    font: 600 var(--ds-text-sm) / 1 inherit;
+    color: var(--ds-text);
+    background: var(--ds-bg);
+    border: 2px solid var(--ds-text);
+    border-radius: var(--ds-radius-sm);
+    cursor: pointer;
+  }
+  .finder__detect:hover {
+    background: var(--ds-surface-2);
+  }
+  .finder__detect:disabled {
+    cursor: progress;
+  }
+  .finder__hint {
+    margin: var(--ds-gap-2xs) 0 0;
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
+  }
+  .finder__go {
+    min-height: 52px;
+    padding: 0.75rem 1.75rem;
+    font: 700 var(--ds-text-base) / 1 inherit;
+    color: var(--ds-text-on-brand);
+    background: var(--ds-brand);
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    box-shadow: 0 3px 0 #0b1f57;
+    cursor: pointer;
+  }
+  .finder__go:hover {
+    background: #0f2f85;
+  }
+
+  /* The directory sets the fields in one row so results start higher. The
+     examples are for a first visit; on a results page they only push the
+     results down, so they go, and the location hint stays. */
+  .finder--bar {
+    max-width: none;
+    padding: var(--ds-gap-sm) var(--ds-gap-md);
+  }
+  .finder--bar .finder__field--q .finder__hint {
+    display: none;
+  }
+  .finder--bar .finder__field {
+    margin-bottom: var(--ds-gap-sm);
+  }
+  .finder--bar input,
+  .finder--bar .finder__detect,
+  .finder--bar .finder__go {
+    min-height: 48px;
+  }
+  .finder--bar .finder__go {
+    width: 100%;
+  }
+  @media (min-width: 56rem) {
+    .finder--bar .finder__row {
+      flex-wrap: nowrap;
+    }
+    .finder--bar .finder__go {
+      width: auto;
+    }
+  }
+  @media (min-width: 56rem) {
+    .finder--bar {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--ds-gap-md);
+    }
+    .finder--bar .finder__fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--ds-gap-md);
+      flex: 1;
+    }
+    .finder--bar .finder__field {
+      margin-bottom: 0;
+      max-width: none;
+    }
+    /* Line the button up with the inputs, under the labels. */
+    .finder--bar .finder__go {
+      margin-top: calc(var(--ds-text-base) * 1.5 + var(--ds-gap-2xs));
+    }
+  }
+</style>

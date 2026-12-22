@@ -62,17 +62,17 @@ async function runSearch(page, query) {
   await input.scrollIntoViewIfNeeded();
   await input.fill(query);
   await input.press('Enter');
-  const results = page.locator('#search-results-section');
-  await results.waitFor({ state: 'visible', timeout: 15000 });
-  await expect(results.locator('h3').first()).toBeVisible({ timeout: 15000 });
-  return results;
+  // The homepage form submits to the directory, which renders the results.
+  await page.waitForURL(/\/directory\?/, { timeout: 15000 });
+  await expect(page.locator('#results-count')).not.toHaveText('Searching', { timeout: 15000 });
+  return page.locator('#programs-grid');
 }
 
 test.describe('homepage search relevance', () => {
   for (const c of CASES) {
     test(`"${c.query}" — ${c.why}`, async ({ page }) => {
       const results = await runSearch(page, c.query);
-      const names = await results.locator('h3').allTextContents();
+      const names = await results.locator('article.pc:visible h3').allTextContents();
 
       expect(names.length, `"${c.query}" returned no results`).toBeGreaterThan(0);
 
@@ -86,14 +86,9 @@ test.describe('homepage search relevance', () => {
   }
 
   test('a nonsense query returns no results rather than noise', async ({ page }) => {
-    await page.goto('/');
-    const input = page.locator('#search-input');
-    await input.scrollIntoViewIfNeeded();
-    await input.fill('xyzabc123qqq');
-    await input.press('Enter');
-    const results = page.locator('#search-results-section');
-    await results.waitFor({ state: 'visible', timeout: 15000 });
-    await expect(results.getByText(/0 programs found/)).toBeVisible({ timeout: 15000 });
+    await runSearch(page, 'xyzabc123qqq');
+    await expect(page.locator('#results-count')).toContainText('0 programs', { timeout: 15000 });
+    await expect(page.locator('article.pc:visible')).toHaveCount(0);
   });
 
   test('search does not contact the Meilisearch host', async ({ page }) => {
