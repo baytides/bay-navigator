@@ -274,6 +274,29 @@
    * @param {string} query
    * @returns {'emergency' | 'mental-health' | null}
    */
+  // Whole-word emergency terms. These are matched on word boundaries rather
+  // than as substrings, because "rapist" is inside "therapist" and "rape" is
+  // inside "grape", "drape", and "scrape".
+  var emergencyWords = [
+    'rape',
+    'raped',
+    'raping',
+    'rapist',
+    'date rape',
+    'molest',
+    'molested',
+    'molesting',
+    'molestation',
+    'molester',
+    'sexually assaulted',
+    'sexual abuse',
+    'sexually abused',
+    'sexual violence',
+    'groped',
+    'incest',
+  ];
+  var emergencyWordPattern = new RegExp('\\b(?:' + emergencyWords.join('|') + ')\\b');
+
   function checkForCrisis(query) {
     var lowerQuery = query.toLowerCase();
 
@@ -283,6 +306,8 @@
         return null;
       }
     }
+
+    if (emergencyWordPattern.test(lowerQuery)) return 'emergency';
 
     for (var j = 0; j < emergencyKeywords.length; j++) {
       if (lowerQuery.includes(emergencyKeywords[j])) {
