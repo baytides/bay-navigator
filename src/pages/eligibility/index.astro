@@ -117,9 +117,16 @@ const guides = [
     </button>
 
     <form id="elig-form" class="elig-form" novalidate>
-      <div id="elig-error" class="elig-error" role="alert" tabindex="-1" hidden>
-        <h2>There is a problem</h2>
-        <p id="elig-error-text"></p>
+      <div
+        id="elig-error"
+        class="elig-error"
+        role="alert"
+        tabindex="-1"
+        aria-labelledby="elig-error-title"
+        hidden
+      >
+        <h2 id="elig-error-title">There is a problem</h2>
+        <ul id="elig-error-list" class="elig-error-list"></ul>
       </div>
 
       <section class="elig-step" data-step="start">
@@ -130,7 +137,7 @@ const guides = [
         </p>
         <p>You will need:</p>
         <ul class="elig-list">
-          <li>the number of people in your household</li>
+          <li>the age of each person in your household</li>
           <li>your household's total income each month, before taxes</li>
         </ul>
         <div class="elig-note">
@@ -189,28 +196,6 @@ const guides = [
         </button>
       </section>
 
-      <section class="elig-step" data-step="age">
-        <h1 tabindex="-1">
-          <label for="q-age" data-who-text="How old are they?">
-            How old are you?
-          </label>
-        </h1>
-        <p class="elig-hint" id="q-age-hint">
-          Age decides programs for children, adults 60 and older, and Medicare.
-        </p>
-        <input
-          id="q-age"
-          name="age"
-          class="ds-input elig-input elig-input--4"
-          inputmode="numeric"
-          pattern="[0-9]*"
-          aria-describedby="q-age-hint"
-        />
-        <button type="button" class="ds-btn ds-btn--primary" data-next>
-          Continue
-        </button>
-      </section>
-
       <section class="elig-step" data-step="household">
         <h1 tabindex="-1">
           <label for="q-household">How many people live in the household?</label>
@@ -228,6 +213,18 @@ const guides = [
           value="1"
           aria-describedby="q-household-hint"
         />
+        <button type="button" class="ds-btn ds-btn--primary" data-next>
+          Continue
+        </button>
+      </section>
+
+      <section class="elig-step" data-step="members">
+        <h1 tabindex="-1">Tell us about each person</h1>
+        <p class="elig-hint" id="q-members-hint">
+          Ages decide programs for children, adults 60 and older, and Medicare. The boxes under each
+          person are optional.
+        </p>
+        <div id="q-members" class="elig-people"></div>
         <button type="button" class="ds-btn ds-btn--primary" data-next>
           Continue
         </button>
@@ -267,22 +264,6 @@ const guides = [
           </legend>
           <p class="elig-hint">Select all that apply.</p>
           <div class="elig-checks">
-            <label class="elig-choice">
-              <input type="checkbox" name="situations" value="children" />{' '}
-              <span>Children under 18 live here</span>
-            </label>
-            <label class="elig-choice">
-              <input type="checkbox" name="situations" value="pregnant" />{' '}
-              <span>Someone is pregnant</span>
-            </label>
-            <label class="elig-choice">
-              <input type="checkbox" name="situations" value="disability" />{' '}
-              <span>Someone has a disability or a long-term health condition</span>
-            </label>
-            <label class="elig-choice">
-              <input type="checkbox" name="situations" value="veteran" />{' '}
-              <span>Someone is a veteran or served in the military</span>
-            </label>
             <label class="elig-choice">
               <input type="checkbox" name="situations" value="student" />{' '}
               <span>Someone is in college or trade school, or plans to start</span>
@@ -403,9 +384,13 @@ const guides = [
   import {
     screen,
     programById,
+    describeHousehold,
+    describeFlags,
     INTEREST_LABELS,
     type Answers,
     type Interest,
+    type Member,
+    type Relation,
     type Situation,
   } from '../../lib/eligibility';
   import { resolveLocationInput, COUNTY_SLUG_TO_NAME } from '../../lib/location';
@@ -415,8 +400,9 @@ const guides = [
   const steps = Array.from(form.querySelectorAll<HTMLElement>('.elig-step'));
   const back = document.getElementById('elig-back') as HTMLButtonElement;
   const errBox = document.getElementById('elig-error')!;
-  const errText = document.getElementById('elig-error-text')!;
+  const errList = document.getElementById('elig-error-list')!;
   const results = document.getElementById('elig-results')!;
+  const people = document.getElementById('q-members')!;
   const zipToCity = JSON.parse(root.dataset.zipToCity || '{}');
   const cityToCounty = JSON.parse(root.dataset.cityToCounty || '{}');
   const offices = JSON.parse(root.dataset.offices || '{}');
@@ -429,12 +415,20 @@ const guides = [
 
   root.classList.add('elig--js');
 
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
   function show(name: string, push = true) {
     if (push && current !== name) history.push(current);
     current = name;
-    hideError();
+    hideErrors();
     results.hidden = true;
     form.hidden = false;
+    if (name === 'members') syncMembers();
     for (const s of steps) s.hidden = s.dataset.step !== name;
     back.hidden = history.length === 0;
     if (name === 'check') renderSummary();
@@ -443,21 +437,59 @@ const guides = [
     window.scrollTo({ top: 0 });
   }
 
-  function showError(message: string, input?: HTMLElement) {
-    errText.textContent = message;
-    errBox.hidden = false;
-    if (input) {
+  // ------------------------------------------------------------ errors
+
+  type FieldError = { input: HTMLElement; message: string };
+
+  /**
+   * GOV.UK pattern: a summary at the top that links to each field, and the
+   * same message next to the field, tied to it with aria-describedby.
+   */
+  function showErrors(errors: FieldError[]) {
+    hideErrors();
+    errList.replaceChildren(
+      ...errors.map(({ input, message }) => {
+        const li = el('li');
+        const a = el('a', '', message) as HTMLAnchorElement;
+        a.href = '#' + input.id;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          input.focus();
+        });
+        li.append(a);
+        return li;
+      })
+    );
+    for (const { input, message } of errors) {
+      const id = input.id + '-error';
+      const msg = el('p', 'elig-field-error');
+      msg.id = id;
+      msg.append(el('span', 'ds-visually-hidden', 'Error: '), message);
+      const anchor = input.closest('.elig-prefix') || input;
+      anchor.parentElement!.insertBefore(msg, anchor);
       input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-errormessage', 'elig-error-text');
+      const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+      input.setAttribute('aria-describedby', [...ids, id].join(' '));
+      input.closest('.elig-field')?.classList.add('elig-field--error');
     }
+    errBox.hidden = false;
     errBox.focus();
   }
 
-  function hideError() {
+  function hideErrors() {
     errBox.hidden = true;
-    form.querySelectorAll('[aria-invalid]').forEach((el) => {
-      el.removeAttribute('aria-invalid');
-      el.removeAttribute('aria-errormessage');
+    errList.replaceChildren();
+    form.querySelectorAll('.elig-field-error').forEach((e) => e.remove());
+    form
+      .querySelectorAll('.elig-field--error')
+      .forEach((e) => e.classList.remove('elig-field--error'));
+    form.querySelectorAll('[aria-invalid]').forEach((input) => {
+      input.removeAttribute('aria-invalid');
+      const ids = (input.getAttribute('aria-describedby') || '')
+        .split(' ')
+        .filter((x) => x && !x.endsWith('-error'));
+      if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+      else input.removeAttribute('aria-describedby');
     });
   }
 
@@ -472,61 +504,188 @@ const guides = [
       : {};
   }
 
-  /** Validate the current step. Returns false and shows an error if invalid. */
+  // ------------------------------------------------------------ household members
+
+  const RELATIONS: Array<[Exclude<Relation, 'self'>, string]> = [
+    ['spouse', 'Spouse or partner'],
+    ['child', 'Child'],
+    ['stepchild', 'Stepchild or foster child'],
+    ['parent', 'Parent'],
+    ['grandchild', 'Grandchild'],
+    ['relative', 'Other relative'],
+    ['unrelated', 'Not related'],
+  ];
+  const FLAGS: Array<['pregnant' | 'disability' | 'veteran', string]> = [
+    ['pregnant', 'Pregnant'],
+    ['disability', 'Has a disability or a long-term health condition'],
+    ['veteran', 'Is a veteran or served in the military'],
+  ];
+
+  const householdCount = () => {
+    const n = Number(field('q-household').value.trim());
+    return Number.isInteger(n) && n >= 1 && n <= 20 ? n : 1;
+  };
+
+  /** One fieldset per person. Row 1 is the person answering: age only. */
+  function personRow(i: number): HTMLFieldSetElement {
+    const n = i + 1;
+    const set = el('fieldset', 'elig-person');
+    set.dataset.index = String(i);
+    const legend = el('legend', 'elig-person-title');
+    set.append(legend);
+
+    const fields = el('div', 'elig-person-fields');
+    const age = el('div', 'elig-field');
+    const ageLabel = el('label', '', 'Age') as HTMLLabelElement;
+    ageLabel.htmlFor = `m${n}-age`;
+    const ageInput = el('input', 'ds-input elig-input elig-input--4') as HTMLInputElement;
+    ageInput.id = `m${n}-age`;
+    ageInput.name = `m${n}-age`;
+    ageInput.inputMode = 'numeric';
+    ageInput.pattern = '[0-9]*';
+    ageInput.dataset.role = 'age';
+    age.append(ageLabel, ageInput);
+    fields.append(age);
+
+    if (i > 0) {
+      const rel = el('div', 'elig-field');
+      const relLabel = el('label', 'elig-rel-label') as HTMLLabelElement;
+      relLabel.htmlFor = `m${n}-rel`;
+      const select = el('select', 'ds-input elig-select') as HTMLSelectElement;
+      select.id = `m${n}-rel`;
+      select.name = `m${n}-rel`;
+      select.dataset.role = 'relation';
+      select.append(new Option('Choose one', ''));
+      for (const [value, label] of RELATIONS) select.append(new Option(label, value));
+      rel.append(relLabel, select);
+      fields.append(rel);
+    }
+    set.append(fields);
+
+    const flags = el('fieldset', 'elig-flags');
+    flags.append(el('legend', 'elig-flags-title', 'Optional: select any that apply'));
+    for (const [value, label] of FLAGS) {
+      const choice = el('label', 'elig-choice');
+      const cb = el('input') as HTMLInputElement;
+      cb.type = 'checkbox';
+      cb.id = `m${n}-${value}`;
+      cb.name = `m${n}-${value}`;
+      cb.dataset.flag = value;
+      choice.append(cb, el('span', '', label));
+      flags.append(choice);
+    }
+    set.append(flags);
+    return set;
+  }
+
+  /** Add or remove rows to match the count. Rows that stay keep their answers. */
+  function syncMembers() {
+    const want = householdCount();
+    const rows = () => people.querySelectorAll<HTMLFieldSetElement>('.elig-person');
+    while (rows().length < want) people.append(personRow(rows().length));
+    while (rows().length > want) rows()[rows().length - 1].remove();
+    const other = isOther();
+    rows().forEach((row, i) => {
+      row.querySelector('legend')!.textContent =
+        i === 0 ? (other ? 'The person you are checking for' : 'You') : `Person ${i + 1}`;
+      const rel = row.querySelector('.elig-rel-label');
+      if (rel)
+        rel.textContent = other
+          ? 'Relationship to the person you are checking for'
+          : 'Relationship to you';
+    });
+  }
+
+  function readMembers(): Member[] {
+    return Array.from(people.querySelectorAll<HTMLFieldSetElement>('.elig-person')).map(
+      (row, i) => {
+        const m: Member = {
+          age: Number(row.querySelector<HTMLInputElement>('[data-role="age"]')!.value.trim()),
+          relation:
+            i === 0
+              ? 'self'
+              : (row.querySelector<HTMLSelectElement>('[data-role="relation"]')!.value as Relation),
+        };
+        row.querySelectorAll<HTMLInputElement>('[data-flag]').forEach((cb) => {
+          if (cb.checked) m[cb.dataset.flag as 'pregnant'] = true;
+        });
+        return m;
+      }
+    );
+  }
+
+  function validateMembers(): FieldError[] {
+    const errors: FieldError[] = [];
+    const other = isOther();
+    people.querySelectorAll<HTMLFieldSetElement>('.elig-person').forEach((row, i) => {
+      const who = i === 0 ? (other ? 'their' : 'your') : `person ${i + 1}'s`;
+      const ageInput = row.querySelector<HTMLInputElement>('[data-role="age"]')!;
+      const v = ageInput.value.trim();
+      const n = Number(v);
+      if (v === '') {
+        errors.push({ input: ageInput, message: `Enter ${who} age.` });
+      } else if (!/^\d+$/.test(v) || !Number.isInteger(n) || n < 0 || n > 120) {
+        errors.push({
+          input: ageInput,
+          message: `Enter ${who} age as a whole number from 0 to 120, like 34.`,
+        });
+      }
+      const rel = row.querySelector<HTMLSelectElement>('[data-role="relation"]');
+      if (rel && !rel.value) {
+        errors.push({
+          input: rel,
+          message: `Select how person ${i + 1} is related to ${other ? 'the person you are checking for' : 'you'}.`,
+        });
+      }
+    });
+    return errors;
+  }
+
+  // ------------------------------------------------------------ steps
+
+  /** Validate the current step. Returns false and shows errors if invalid. */
   function validate(name: string): boolean {
+    const errors: FieldError[] = [];
     if (name === 'where') {
       const v = field('q-where').value.trim();
       if (v && !resolveCounty().slug) {
-        showError(
-          'Enter a city or ZIP code in the nine Bay Area counties, or leave it blank.',
-          field('q-where')
-        );
-        return false;
-      }
-    }
-    if (name === 'age') {
-      const v = field('q-age').value.trim();
-      const n = Number(v);
-      if (v === '' || !Number.isInteger(n) || n < 0 || n > 120) {
-        showError(
-          isOther()
-            ? 'Enter their age as a whole number, like 34.'
-            : 'Enter your age as a whole number, like 34.',
-          field('q-age')
-        );
-        return false;
+        errors.push({
+          input: field('q-where'),
+          message: 'Enter a city or ZIP code in the nine Bay Area counties, or leave it blank.',
+        });
       }
     }
     if (name === 'household') {
       const n = Number(field('q-household').value.trim());
       if (!Number.isInteger(n) || n < 1 || n > 20) {
-        showError(
-          'Enter the number of people in the household, from 1 to 20.',
-          field('q-household')
-        );
-        return false;
+        errors.push({
+          input: field('q-household'),
+          message: 'Enter the number of people in the household, from 1 to 20.',
+        });
       }
     }
+    if (name === 'members') errors.push(...validateMembers());
     if (name === 'income' && !field('q-income-skip').checked) {
       const raw = field('q-income').value.replace(/[$,\s]/g, '');
       const n = Number(raw);
       if (raw === '' || !Number.isFinite(n) || n < 0) {
-        showError(
-          'Enter the monthly income in dollars, like 2400, or select "I would rather not say".',
-          field('q-income')
-        );
-        return false;
+        errors.push({
+          input: field('q-income'),
+          message:
+            'Enter the monthly income in dollars, like 2400, or select "I would rather not say".',
+        });
       }
     }
-    return true;
+    if (errors.length) showErrors(errors);
+    return errors.length === 0;
   }
 
   const ORDER = [
     'start',
     'where',
     'who',
-    'age',
     'household',
+    'members',
     'income',
     'situations',
     'interests',
@@ -535,6 +694,11 @@ const guides = [
 
   function nextStep() {
     if (!validate(current)) return;
+    // A new count needs the people step before the answers can be checked.
+    if (returnToCheck && current === 'household') {
+      show('members');
+      return;
+    }
     if (returnToCheck) {
       returnToCheck = false;
       show('check');
@@ -560,21 +724,29 @@ const guides = [
       show('check', false);
       return;
     }
-    const prev = history.pop();
+    // Going back to the check screen skips nextStep, so it skipped
+    // validation too: a relationship reset to "Choose one" reached the
+    // summary and threw. Check the step first, and send a changed count
+    // through the people step, as Continue does.
+    const prev = history[history.length - 1];
+    if (prev === 'check' && current !== 'check') {
+      if (!validate(current)) return;
+      if (current === 'household') {
+        returnToCheck = true;
+        show('members');
+        return;
+      }
+      returnToCheck = false;
+    }
+    history.pop();
     if (prev) show(prev, false);
   });
 
-  // Live confirmation of the county, and question wording for "someone else".
+  // Live confirmation of the county.
   field('q-where').addEventListener('input', () => {
     const r = resolveCounty();
     document.getElementById('q-where-found')!.textContent = r.label ? `We found ${r.label}.` : '';
   });
-  form.querySelectorAll<HTMLInputElement>('input[name="who"]').forEach((r) =>
-    r.addEventListener('change', () => {
-      const label = form.querySelector<HTMLElement>('[data-who-text]')!;
-      label.textContent = isOther() ? label.dataset.whoText! : 'How old are you?';
-    })
-  );
   field('q-income-skip').addEventListener('change', () => {
     field('q-income').disabled = field('q-income-skip').checked;
   });
@@ -597,9 +769,11 @@ const guides = [
     const income = field('q-income-skip').checked
       ? undefined
       : Number(field('q-income').value.replace(/[$,\s]/g, ''));
+    const members = readMembers();
     return {
-      age: Number(field('q-age').value),
-      household: Number(field('q-household').value),
+      age: members[0]?.age,
+      household: members.length || householdCount(),
+      members,
       income: Number.isFinite(income) ? income : undefined,
       situations: checked('situations').filter((s) => s !== 'none') as Situation[],
       interests: checked('interests') as Interest[],
@@ -619,19 +793,28 @@ const guides = [
 
   function renderSummary() {
     const a = collect();
+    const other = isOther();
+    const members = a.members || [];
     const where = resolveCounty().label || 'Not given';
+    const flags = describeFlags(members, other);
     const rows: Array<[string, string, string]> = [
       ['Where you live', where, 'where'],
-      ['Checking for', isOther() ? 'Someone else' : 'Myself', 'who'],
-      ['Age', String(a.age), 'age'],
+      ['Checking for', other ? 'Someone else' : 'Myself', 'who'],
       ['People in the household', String(a.household), 'household'],
+      ['Who lives there', describeHousehold(members, other), 'members'],
+      [other ? 'Their age' : 'Your age', String(a.age), 'members'],
+      [
+        'Pregnancy, disability, or military service',
+        flags.length ? flags.join(' ') : 'None',
+        'members',
+      ],
       [
         'Monthly income',
         a.income === undefined ? 'Not given' : '$' + a.income.toLocaleString('en-US'),
         'income',
       ],
       [
-        'Applies to the household',
+        'Also applies',
         a.situations.length ? a.situations.map((s) => LABELS[s]).join(', ') : 'None of these',
         'situations',
       ],
@@ -645,19 +828,12 @@ const guides = [
     dl.replaceChildren(
       ...rows.map(([k, v, step]) => {
         const row = document.createElement('div');
-        const dt = document.createElement('dt');
-        dt.textContent = k;
-        const dd = document.createElement('dd');
-        dd.textContent = v;
+        const dt = el('dt', '', k);
+        const dd = el('dd', '', v);
         const act = document.createElement('dd');
-        const b = document.createElement('button');
+        const b = el('button', 'elig-change', 'Change') as HTMLButtonElement;
         b.type = 'button';
-        b.className = 'elig-change';
-        b.textContent = 'Change';
-        const hidden = document.createElement('span');
-        hidden.className = 'ds-visually-hidden';
-        hidden.textContent = ` ${k.toLowerCase()}`;
-        b.append(hidden);
+        b.append(el('span', 'ds-visually-hidden', ` ${k.toLowerCase()}`));
         b.addEventListener('click', () => {
           returnToCheck = true;
           show(step);
@@ -667,13 +843,6 @@ const guides = [
         return row;
       })
     );
-  }
-
-  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
   }
 
   function renderResults() {
@@ -788,6 +957,7 @@ const guides = [
   document.getElementById('results-change')!.addEventListener('click', () => show('check', false));
   document.getElementById('results-restart')!.addEventListener('click', () => {
     form.reset();
+    people.replaceChildren();
     field('q-income').disabled = false;
     history.length = 0;
     returnToCheck = false;
@@ -907,8 +1077,83 @@ const guides = [
   .elig-input--4 {
     max-width: 6rem;
   }
-  .elig-input[aria-invalid='true'] {
+  .elig :global([aria-invalid='true']) {
     border: 3px solid var(--ds-danger);
+  }
+  .elig :global(.elig-field-error) {
+    margin: 0 0 var(--ds-gap-xs);
+    color: var(--ds-danger);
+    font-weight: 700;
+  }
+  .elig :global(.elig-field--error) {
+    padding-left: var(--ds-gap-sm);
+    border-left: 4px solid var(--ds-danger);
+  }
+  .elig-people {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-gap-md);
+    margin-bottom: var(--ds-gap-md);
+  }
+  .elig-people :global(.elig-person) {
+    padding: var(--ds-gap) 0 0;
+    border-top: 1px solid var(--ds-border-soft);
+  }
+  .elig-people :global(.elig-person-title) {
+    margin-bottom: var(--ds-gap-sm);
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-lg);
+    font-weight: 700;
+  }
+  .elig-people :global(.elig-person-fields) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-gap-sm) var(--ds-gap-md);
+    margin-bottom: var(--ds-gap-sm);
+  }
+  .elig-people :global(.elig-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-gap-2xs);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .elig-people :global(.elig-field label) {
+    font-weight: 700;
+  }
+  .elig-people :global(.elig-field .elig-input) {
+    margin: 0;
+  }
+  .elig-people :global(.elig-select) {
+    width: 20rem;
+    max-width: 100%;
+  }
+  .elig-people :global(.elig-flags) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  /* Rows are built in the browser, so they need unscoped copies of these. */
+  .elig-people :global(.elig-input--4) {
+    max-width: 6rem;
+  }
+  .elig-people :global(.elig-choice) {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-gap-sm);
+    min-height: var(--ds-tap);
+    cursor: pointer;
+  }
+  .elig-people :global(.elig-choice input) {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--ds-brand);
+  }
+  .elig-people :global(.elig-flags-title) {
+    margin-bottom: var(--ds-gap-2xs);
+    color: var(--ds-text-muted);
+    font-size: var(--ds-text-sm);
   }
   .elig-prefix {
     display: flex;
@@ -965,8 +1210,14 @@ const guides = [
     margin: 0 0 var(--ds-gap-xs);
     font-size: var(--ds-text-lg);
   }
-  .elig-error p {
+  .elig-error-list {
     margin: 0;
+    padding-left: 1.25rem;
+  }
+  .elig-error-list :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-tap);
     color: var(--ds-danger);
     font-weight: 700;
   }

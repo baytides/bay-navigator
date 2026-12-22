@@ -9,6 +9,11 @@
  * The figures live in ./eligibility-thresholds.ts, each with its source and
  * the period it covers. Update that file, not this one, when limits change.
  *
+ * The household is a list of members, one per person, each with an age, a
+ * relationship to the person answering, and optional flags. Older callers
+ * that pass only `household` and `age` still work: every rule falls back to
+ * those fields and to `situations` when `members` is missing.
+ *
  * Results are a screen, not a decision. "likely" means the answers meet every
  * test we can check; "maybe" means a test we cannot check (assets, work
  * history, immigration status) or an answer the person chose not to give.
@@ -32,11 +37,25 @@ export type Situation =
 export type Interest =
   'food' | 'health' | 'housing' | 'cash' | 'utilities' | 'transit' | 'education';
 
+/** How a household member is related to the person answering. */
+export type Relation =
+  'self' | 'spouse' | 'child' | 'stepchild' | 'parent' | 'grandchild' | 'relative' | 'unrelated';
+
+export interface Member {
+  age: number;
+  relation: Relation;
+  pregnant?: boolean;
+  disability?: boolean;
+  veteran?: boolean;
+}
+
 export interface Answers {
   /** Age of the person the results are for. */
   age?: number;
-  /** People in the household, including the person. */
+  /** People in the household, including the person. Ignored when `members` is given. */
   household: number;
+  /** Everyone in the household. The first member is the person answering. */
+  members?: Member[];
   /** Total household income per month before taxes. Undefined: not given. */
   income?: number;
   situations: Situation[];
@@ -93,9 +112,36 @@ export function tableMonthly(
   return table.byHousehold[String(max)] + table.perAdditional * (size - max);
 }
 
-const has = (a: Answers, s: Situation) => a.situations.includes(s);
+type Flag = 'pregnant' | 'disability' | 'veteran';
+
+const known = (a: Answers): a is Answers & { members: Member[] } =>
+  Array.isArray(a.members) && a.members.length > 0;
+const someMember = (a: Answers, fn: (m: Member) => boolean) => known(a) && a.members.some(fn);
+
+/** A situation the person checked, or a flag on any household member. */
+const has = (a: Answers, s: Situation) =>
+  a.situations.includes(s) ||
+  ((s === 'pregnant' || s === 'disability' || s === 'veteran') &&
+    someMember(a, (m) => !!m[s as Flag]));
+
+/** The person answering. */
 const ageAtLeast = (a: Answers, n: number) => a.age !== undefined && a.age >= n;
 const ageUnder = (a: Answers, n: number) => a.age !== undefined && a.age < n;
+
+/** Anyone in the household. Without members, falls back to the person answering. */
+const anyAtLeast = (a: Answers, n: number) =>
+  known(a) ? a.members.some((m) => m.age >= n) : ageAtLeast(a, n);
+
+/** A child under `n` lives here. Without members, falls back to the "children" answer. */
+const kidsUnder = (a: Answers, n: number) =>
+  known(a) ? a.members.some((m) => m.age < n) : has(a, 'children');
+
+/** Reason text when someone other than the person answering meets an age rule. */
+function olderMember(a: Answers, n: number): string[] {
+  if (ageAtLeast(a, n) || !known(a)) return [];
+  const m = a.members.find((x) => x.age >= n);
+  return m ? [`Someone in your household is ${m.age}.`] : [];
+}
 const people = (n: number) => (n === 1 ? '1 person' : `${n} people`);
 
 /**
@@ -168,20 +214,15 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.myfamily.wic.ca.gov', label: 'Apply for WIC' },
     guide: '/eligibility/food-assistance',
     test: (a) => {
-      if (!(has(a, 'pregnant') || has(a, 'children') || ageUnder(a, 5))) return null;
+      if (!(has(a, 'pregnant') || kidsUnder(a, 5) || ageUnder(a, 5))) return null;
       const why = has(a, 'pregnant')
         ? 'WIC serves pregnant people, new parents, and children under 5.'
         : 'WIC serves children under 5 and their parents.';
-      return withIncome(
-        a,
-        fplMonthly(a.household, 185),
-        'The WIC income limit',
-        [why],
-        [
-          'Your household is likely eligible if anyone already gets CalFresh, Medi-Cal, or CalWORKs.',
-          'Children must be under 5.',
-        ]
-      );
+      const caveats = [
+        'Your household is likely eligible if anyone already gets CalFresh, Medi-Cal, or CalWORKs.',
+      ];
+      if (!known(a)) caveats.push('Children must be under 5.');
+      return withIncome(a, fplMonthly(a.household, 185), 'The WIC income limit', [why], caveats);
     },
   },
   {
@@ -201,7 +242,11 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.cde.ca.gov/ls/nu/sn/', label: 'About free school meals' },
     guide: '/eligibility/food-assistance',
     test: (a) =>
-      has(a, 'children') || ageUnder(a, 18)
+      (
+        known(a)
+          ? a.members.some((m) => m.age >= 5 && m.age <= 18)
+          : kidsUnder(a, 18) || ageUnder(a, 18)
+      )
         ? result('likely', [
             'California public schools serve every student breakfast and lunch at no cost.',
           ])
@@ -216,7 +261,9 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: '/directory?category=food&q=senior%20meals', label: 'Find senior meals' },
     guide: '/eligibility/seniors',
     test: (a) =>
-      ageAtLeast(a, 60) ? result('likely', ['Meals programs serve adults 60 and older.']) : null,
+      anyAtLeast(a, 60)
+        ? result('likely', ['Meals programs serve adults 60 and older.', ...olderMember(a, 60)])
+        : null,
   },
 
   // Health
@@ -247,7 +294,7 @@ export const PROGRAMS: ProgramDef[] = [
         );
       }
       const caveats =
-        ageAtLeast(a, 65) || has(a, 'disability')
+        anyAtLeast(a, 65) || has(a, 'disability')
           ? [...PROGRAM_FACTS['medi-cal'].caveats, PROGRAM_FACTS['medi-cal'].agedDisabledNote]
           : PROGRAM_FACTS['medi-cal'].caveats;
       const adult = withIncome(
@@ -257,7 +304,7 @@ export const PROGRAMS: ProgramDef[] = [
         [],
         caveats
       );
-      if (adult || !has(a, 'children')) return adult;
+      if (adult || !kidsUnder(a, 19)) return adult;
       // Over the adult limit, but children have a much higher one.
       return withIncome(
         a,
@@ -311,7 +358,8 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.ssa.gov/medicare', label: 'Sign up through Social Security' },
     guide: '/eligibility/seniors',
     test: (a) => {
-      if (ageAtLeast(a, 65)) return result('likely', ['Medicare covers people 65 and older.']);
+      if (anyAtLeast(a, 65))
+        return result('likely', ['Medicare covers people 65 and older.', ...olderMember(a, 65)]);
       if (has(a, 'disability'))
         return result('maybe', [
           'Medicare also covers people who have received Social Security disability benefits for 24 months.',
@@ -415,7 +463,7 @@ export const PROGRAMS: ProgramDef[] = [
     guide: '/eligibility/cash-assistance',
     directoryId: 'calworks',
     test: (a) => {
-      if (!(has(a, 'children') || has(a, 'pregnant'))) return null;
+      if (!(kidsUnder(a, 18) || has(a, 'pregnant'))) return null;
       return withIncome(
         a,
         tableMonthly(CALWORKS_MBSAC, a.household),
@@ -433,16 +481,14 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.ssa.gov/ssi', label: 'Apply with Social Security' },
     guide: '/eligibility/cash-assistance',
     test: (a) => {
-      if (!(ageAtLeast(a, 65) || has(a, 'disability'))) return null;
+      if (!(anyAtLeast(a, 65) || has(a, 'disability'))) return null;
       return withIncome(
         a,
         PROGRAM_FACTS.ssi.roughIncomeCeiling,
         'A rough income ceiling for SSI',
-        [
-          ageAtLeast(a, 65)
-            ? 'SSI covers people 65 and older with low income.'
-            : 'SSI covers people with disabilities and low income.',
-        ],
+        anyAtLeast(a, 65)
+          ? ['SSI covers people 65 and older with low income.', ...olderMember(a, 65)]
+          : ['SSI covers people with disabilities and low income.'],
         PROGRAM_FACTS.ssi.caveats,
         true
       );
@@ -456,7 +502,8 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.ssa.gov/disability', label: 'Apply with Social Security' },
     guide: '/eligibility/disability',
     test: (a) =>
-      has(a, 'disability') && !ageUnder(a, 18)
+      (a.situations.includes('disability') && !ageUnder(a, 18)) ||
+      someMember(a, (m) => !!m.disability && m.age >= 18)
         ? result(
             'maybe',
             ['SSDI is for people who worked and paid Social Security taxes before a disability.'],
@@ -473,7 +520,7 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: '/directory?category=benefits-offices', label: 'Contact your county' },
     guide: '/eligibility/cash-assistance',
     test: (a) => {
-      if (ageUnder(a, 18) || has(a, 'children')) return null;
+      if (ageUnder(a, 18) || kidsUnder(a, 18)) return null;
       return withIncome(
         a,
         fplMonthly(a.household, 50),
@@ -492,10 +539,10 @@ export const PROGRAMS: ProgramDef[] = [
     apply: { href: 'https://www.ssa.gov/retirement', label: 'Apply with Social Security' },
     guide: '/eligibility/seniors',
     test: (a) =>
-      ageAtLeast(a, 62)
+      anyAtLeast(a, 62)
         ? result(
             'maybe',
-            ['You can start retirement benefits as early as 62.'],
+            ['Retirement benefits can start as early as 62.', ...olderMember(a, 62)],
             ['You need about 10 years of work where you paid Social Security taxes.']
           )
         : null,
@@ -610,7 +657,10 @@ export const PROGRAMS: ProgramDef[] = [
       label: 'Get a Senior Clipper card',
     },
     guide: '/eligibility/seniors',
-    test: (a) => (ageAtLeast(a, 65) ? result('likely', ['Senior fares start at 65.']) : null),
+    test: (a) =>
+      anyAtLeast(a, 65)
+        ? result('likely', ['Senior fares start at 65.', ...olderMember(a, 65)])
+        : null,
   },
   {
     id: 'clipper-access',
@@ -642,7 +692,7 @@ export const PROGRAMS: ProgramDef[] = [
     },
     guide: '/eligibility/students',
     test: (a) =>
-      ageUnder(a, 19) || has(a, 'children')
+      ageUnder(a, 19) || kidsUnder(a, 19)
         ? result('likely', ['Youth fares cover riders 18 and younger.'])
         : null,
   },
@@ -747,7 +797,8 @@ export const INTEREST_LABELS: Record<Interest, string> = {
 };
 
 /** Screen the answers against every program. Likely matches come first. */
-export function screen(a: Answers): Match[] {
+export function screen(input: Answers): Match[] {
+  const a = normalize(input);
   const out: Match[] = [];
   for (const p of PROGRAMS) {
     if (a.interests.length && !a.interests.includes(p.interest)) continue;
@@ -758,3 +809,129 @@ export function screen(a: Answers): Match[] {
 }
 
 export const programById = new Map(PROGRAMS.map((p) => [p.id, p]));
+
+/**
+ * Make the members and the older fields agree. With members, household size is
+ * the member count and the person answering is the first member.
+ */
+export function normalize(a: Answers): Answers {
+  if (!known(a)) return a;
+  const self = a.members.find((m) => m.relation === 'self') ?? a.members[0];
+  return { ...a, household: a.members.length, age: a.age ?? self.age };
+}
+
+// ---------------------------------------------------------------- summary
+
+const NOUNS: Record<Exclude<Relation, 'self'>, [string, string]> = {
+  spouse: ['spouse or partner', 'spouses or partners'],
+  child: ['child', 'children'],
+  stepchild: ['stepchild or foster child', 'stepchildren or foster children'],
+  parent: ['parent', 'parents'],
+  grandchild: ['grandchild', 'grandchildren'],
+  relative: ['relative', 'other relatives'],
+  unrelated: ['person not related to you', 'people not related to you'],
+};
+
+/** "a", "a and b", "a, b, and c" */
+export function listJoin(items: string[]): string {
+  if (items.length < 3) return items.join(' and ');
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+}
+
+const ageText = (n: number) => (n < 1 ? 'under 1' : String(n));
+const agesText = (ages: number[]) =>
+  ages.length === 1
+    ? ages[0] < 1
+      ? 'under 1 year old'
+      : `age ${ages[0]}`
+    : `ages ${listJoin(ages.map(ageText))}`;
+
+/**
+ * One plain sentence about the household, for the check screen. `other` is
+ * true when someone is checking for another person, so "you" becomes "this
+ * person".
+ */
+export function describeHousehold(members: Member[], other = false): string {
+  const you = other ? 'This person' : 'You';
+  const your = other ? 'their' : 'your';
+  const rest = members.filter((m) => m.relation !== 'self');
+  if (rest.length === 0) return other ? 'This person lives alone' : 'You live alone';
+
+  const spouses = rest.filter((m) => m.relation === 'spouse');
+  const kids = rest.filter((m) => m.relation === 'child' || m.relation === 'stepchild');
+  const onlyFamily = spouses.length + kids.length === rest.length;
+
+  if (onlyFamily && spouses.length <= 1 && kids.length > 0) {
+    const young = kids
+      .filter((k) => k.age < 18)
+      .map((k) => k.age)
+      .sort((x, y) => x - y);
+    const grown = kids.length - young.length;
+    const parts: string[] = [];
+    if (young.length) {
+      parts.push(
+        `${young.length} ${young.length === 1 ? 'child' : 'children'} under 18 (${agesText(young)})`
+      );
+    }
+    if (grown) parts.push(`${grown} adult ${grown === 1 ? 'child' : 'children'}`);
+    const lead = spouses.length ? 'A couple' : young.length ? 'A single parent' : 'A parent';
+    return `${lead} with ${listJoin(parts)}`;
+  }
+
+  // Everyone else: name each group, in the order people were entered.
+  const groups = new Map<Exclude<Relation, 'self'>, number[]>();
+  for (const m of rest) {
+    const rel = m.relation as Exclude<Relation, 'self'>;
+    if (!groups.has(rel)) groups.set(rel, []);
+    groups.get(rel)!.push(m.age);
+  }
+  const phrases = [you];
+  for (const [rel, ages] of groups) {
+    if (ages.length === 1) {
+      phrases.push(memberLabel({ relation: rel, age: ages[0] }, other));
+    } else {
+      const many = fixPronoun(nounsFor(rel)[1], other);
+      const owned = rel === 'relative' || rel === 'unrelated' ? '' : your + ' ';
+      phrases.push(`${owned}${ages.length} ${many} (${listJoin(ages.map(ageText))})`);
+    }
+  }
+  return listJoin(phrases);
+}
+
+/**
+ * A row can reach the summary before its relationship is chosen. Read it as
+ * "not related" rather than throwing on NOUNS[''] and leaving a stale check
+ * screen behind.
+ */
+const nounsFor = (rel: Relation): [string, string] =>
+  NOUNS[rel as Exclude<Relation, 'self'>] || NOUNS.unrelated;
+
+const fixPronoun = (s: string, other: boolean) => (other ? s.replace('to you', 'to them') : s);
+
+/** "your parent (72)", "a relative (30)", "a person not related to you (25)" */
+function memberLabel(m: Pick<Member, 'relation' | 'age'>, other: boolean): string {
+  if (m.relation === 'self') return other ? 'this person' : 'you';
+  const known = m.relation in NOUNS;
+  const one = fixPronoun(nounsFor(m.relation)[0], other);
+  const owner =
+    !known || m.relation === 'relative' || m.relation === 'unrelated'
+      ? 'a'
+      : other
+        ? 'their'
+        : 'your';
+  return `${owner} ${one} (${ageText(m.age)})`;
+}
+
+/** Sentences about pregnancy, disability, and military service, for the check screen. */
+export function describeFlags(members: Member[], other = false): string[] {
+  const out: string[] = [];
+  for (const m of members) {
+    const label = memberLabel(m, other);
+    const who = label.charAt(0).toUpperCase() + label.slice(1);
+    const you = m.relation === 'self' && !other;
+    if (m.pregnant) out.push(`${who} ${you ? 'are' : 'is'} pregnant.`);
+    if (m.disability) out.push(`${who} ${you ? 'have' : 'has'} a disability.`);
+    if (m.veteran) out.push(`${who} ${you ? 'are' : 'is'} a veteran.`);
+  }
+  return out;
+}

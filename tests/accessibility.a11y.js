@@ -161,9 +161,16 @@ test.describe('Accessibility - Eligibility and Carl', () => {
     await page.getByLabel('Where do you live?').fill('94601');
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByLabel('How old are you?').fill('34');
-    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByLabel('How many people live in the household?').fill('3');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    // One row per person: ages for everyone, a relationship for everyone but row 1.
+    const ages = page.locator('#q-members [data-role="age"]');
+    const relations = page.locator('#q-members [data-role="relation"]');
+    await ages.nth(0).fill('34');
+    await ages.nth(1).fill('33');
+    await relations.nth(0).selectOption('spouse');
+    await ages.nth(2).fill('6');
+    await relations.nth(1).selectOption('child');
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByLabel("What is the household's total income each month?").fill('2500');
     await page.getByRole('button', { name: 'Continue' }).click();
