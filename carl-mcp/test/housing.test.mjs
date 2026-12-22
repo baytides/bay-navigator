@@ -464,3 +464,25 @@ test('live: new county shelter entries open shelter searches outside San Mateo',
     assert.ok(ids.includes(id), `${q} @ ${area}: ${ids.join(', ')}`);
   }
 });
+
+test('PG&E queries match the indexed words pg and e', () => {
+  for (const q of ['PG&E assistance', 'pg & e bill', 'pge discount']) {
+    const out = rewriteQuery(q);
+    assert.match(out, /\bpg e\b/i, q);
+    assert.doesNotMatch(out, /\bpge\b/i, q);
+  }
+  assert.ok(queryTopics('PG&E assistance').includes('utilities'));
+});
+
+test('boilerplate title check stays fast on long runs of spaces and dots', () => {
+  const law = { type: 'muni_code', title: `1${'.-'.repeat(20000)}${' '.repeat(20000)}x` };
+  const started = Date.now();
+  intentRank(law, 'is it legal to keep chickens');
+  assert.ok(Date.now() - started < 50);
+  assert.equal(
+    intentRank({ type: 'muni_code', title: 'Sec. 3-1. Definitions.' }, 'chickens ordinance', {
+      lawScoped: true,
+    }),
+    -1
+  );
+});

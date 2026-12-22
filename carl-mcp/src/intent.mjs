@@ -44,7 +44,7 @@ export const TOPICS = [
   },
   {
     name: 'utilities',
-    words: /^(pge|utility|utilities|electric|electricity|gas|water|energy|heating|bill|bills)$/,
+    words: /^(pge|pg|utility|utilities|electric|electricity|gas|water|energy|heating|bill|bills)$/,
     categories: ['utilities'],
   },
   {
@@ -137,8 +137,17 @@ const OFF_TOPIC_FOR_BASICS = [
  * its title. They contain every word of the chapter's subject and answer
  * nothing, so they sink unless the person asks what a term means.
  */
+// Each part consumes characters the next cannot, so a long run of spaces or
+// dots cannot make the match backtrack. Titles are also cut to 200 characters.
 const BOILERPLATE_TITLE =
-  /^\s*(sec(tion)?\.?\s*)?[\d.\-a-z]*\s*[-:.]?\s*(purpose|intent|findings|(specific\s+|general\s+)?definitions|technical\s+terminology|(short\s+)?title|scope|applicability|severability|authority)\b/i;
+  /^(?:(?:sec(?:tion)?\.? ?)?\d+(?:[.-][\da-z]+)*[.:]?[ -]*)?(?:purpose|intent|findings|(?:specific |general )?definitions|technical terminology|(?:short )?title|scope|applicability|severability|authority)\b/i;
+const isBoilerplateTitle = (title) =>
+  BOILERPLATE_TITLE.test(
+    String(title || '')
+      .slice(0, 200)
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 const DEFINITION_WORDS = /^(definitions?|defined|define|means?|meaning|purpose|intent)$/;
 
 /**
@@ -176,7 +185,7 @@ const REWRITES = [
   [/\bliving\s+in\s+(my|a)\s+(car|van|rv|vehicle)\b/gi, 'safe parking homeless'],
   [/\bnowhere\s+to\s+(sleep|stay|go)\b/gi, 'shelter homeless'],
   [/\bkicked\s+out\b/gi, 'eviction homeless'],
-  [/\bpg\s*&\s*e\b/gi, 'pge'],
+  [/\b(pg\s*&\s*e|pge)\b/gi, 'pg e'],
 ];
 
 /**
@@ -269,7 +278,7 @@ export function intentRank(row, query, { lawScoped = false } = {}) {
   if (isLaw && !lawScoped && !isLawQuery(query)) return -1;
   if (
     isLaw &&
-    BOILERPLATE_TITLE.test(String(row?.title || '')) &&
+    isBoilerplateTitle(row?.title) &&
     !tokens(query).some((w) => wordIs(DEFINITION_WORDS, w))
   ) {
     return -1;
