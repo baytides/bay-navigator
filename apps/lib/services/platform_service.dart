@@ -1,7 +1,9 @@
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+// window_manager 0.6 moved this API to legacy.dart and marked it deprecated.
+// ignore_for_file: deprecated_member_use
+import 'package:window_manager/legacy.dart';
 import 'window_state_service.dart';
 
 /// Platform abstraction service to handle platform-specific functionality

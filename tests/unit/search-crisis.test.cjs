@@ -81,9 +81,14 @@ before(async () => {
 
 const hasCrisisLine = (list) => list.some((n) => /Crisis|988/.test(n));
 
-test('"sexual assault" leads with the survivor service and still lists crisis lines', () => {
+// A program that serves survivors of sexual or domestic violence. The data has
+// several, one per county, so the tests accept any of them rather than one name.
+const SURVIVOR_SERVICE =
+  /Women Against Rape|Sexual Abuse|Sexual Assault|Domestic Violence|Relationship Abuse/;
+
+test('"sexual assault" leads with a survivor service and still lists crisis lines', () => {
   const out = flaggedSearch('sexual assault');
-  assert.match(out[0], /Women Against Rape/, `results were: ${out.slice(0, 5).join(' | ')}`);
+  assert.match(out[0], SURVIVOR_SERVICE, `results were: ${out.slice(0, 5).join(' | ')}`);
   assert.ok(hasCrisisLine(out), 'no crisis line in the results');
 });
 
@@ -105,9 +110,9 @@ test('"domestic violence" keeps domestic violence services first', () => {
   assert.match(top, /Narika|W\.O\.M\.A\.N\./, `top 3 were: ${top}`);
 });
 
-test('"child abuse" keeps the abuse service first', () => {
+test('"child abuse" keeps an abuse service first', () => {
   const out = flaggedSearch('child abuse');
-  assert.match(out[0], /CORA/, `results were: ${out.slice(0, 5).join(' | ')}`);
+  assert.match(out[0], SURVIVOR_SERVICE, `results were: ${out.slice(0, 5).join(' | ')}`);
 });
 
 test('"i want to kill myself" leads with crisis lines, not a grist mill', () => {
