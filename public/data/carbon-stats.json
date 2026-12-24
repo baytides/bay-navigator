@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T06:13:52.181Z",
+  "generated": "2026-12-24T06:13:56.348Z",
   "period": "last_30_days",
   "dataFreshness": {
     "cloudflare": "live",
@@ -15,38 +15,27 @@
     "carbonNeutral": true
   },
   "usage": {
-    "cdnRequests": 165112,
-    "cdnBytesTransferred": 7529747179,
-    "cdnCacheHitRate": "3.9",
+    "cdnRequests": 170772,
+    "cdnBytesTransferred": 7842415026,
+    "cdnCacheHitRate": "3.8",
     "aiQueries": 0,
     "aiChatQueries": 0,
-    "functionExecutions": 75,
+    "functionExecutions": 74,
     "ciRuns": 100,
     "ciMinutes": 200,
     "ciWorkflows": {
       "Update Carbon Stats": 1,
-      "Sync API Data (Alerts, Weather, Air Quality, Water Levels, Sports)": 39,
+      "Sync API Data (Alerts, Weather, Air Quality, Water Levels, Sports)": 47,
       "Sync Open Data Cache": 1,
-      "Carbon Footprint Tracking": 3,
-      "Sync Missing Persons": 39,
-      "npm_and_yarn in /. for domutils - Update #1815966655": 1,
-      "OSV-Scanner PR": 2,
-      "CI": 2,
-      "CodeQL Security Analysis": 2,
-      "Lighthouse CI": 2,
-      "Dependabot Auto-Merge": 2,
-      "npm_and_yarn in /. for postcss-selector-parser - Update #1815959590": 1,
-      "npm_and_yarn in /. for domutils - Update #1815959578": 1,
-      "Deploy Carl MCP": 1,
-      "npm_and_yarn in /carl-mcp for hono - Update #1815951078": 1,
-      "Regenerate PMTiles": 1,
-      "Deploy Website (Azure)": 1
+      "Sync Missing Persons": 47,
+      "Carbon Footprint Tracking": 2,
+      "Deploy Website (Azure)": 2
     }
   },
   "emissionsBySource": {
     "cdn": {
-      "grams": "16.5",
-      "percent": "17.1"
+      "grams": "17.1",
+      "percent": "17.6"
     },
     "ai": {
       "grams": "0.0",
@@ -60,7 +49,7 @@
     },
     "ci": {
       "grams": "80.0",
-      "percent": "82.9"
+      "percent": "82.4"
     }
   },
   "providers": {
