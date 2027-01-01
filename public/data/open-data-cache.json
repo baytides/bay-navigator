@@ -1,749 +1,22 @@
 {
-  "generated": "2026-12-31T06:10:55.015Z",
+  "generated": "2027-01-01T06:11:30.995Z",
   "sources": [
     {
       "name": "SF City Facilities",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 500,
-      "synced": "2026-12-31T06:10:55.868Z"
-    },
-    {
-      "name": "SF Food Trucks",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "count": 8,
-      "synced": "2026-12-31T06:10:56.105Z"
+      "synced": "2027-01-01T06:11:32.554Z"
     },
     {
       "name": "SF Parks",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 222,
-      "synced": "2026-12-31T06:10:56.851Z"
+      "synced": "2027-01-01T06:11:51.040Z"
     }
   ],
   "facilities": [
-    {
-      "name": "Bay Bridge Pump Station",
-      "address": "480 MAIN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "1601 Quesada Ave",
-      "address": "1601 QUESADA AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "E R Taylor Elementary",
-      "address": "423 BURROWS ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "John Yehall Chin Elementary",
-      "address": "350 BROADWAY",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Bowling Green Maintenance Sheds",
-      "address": "320 BOWLING GREEN DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Camp Mather Stage",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Forest Knolls Pump Station",
-      "address": "10 CHRISTOPHER DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "PUC Water Millbrae",
-      "address": "1000 EL CAMINO REAL",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Japanese Tea Garden (gardener shack)",
-      "address": "75 HAGIWARA TEA GARDEN DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "District Attorney's Office",
-      "address": "732 BRANNAN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "1 Ave of the Palms Building",
-      "address": "1 AVENUE OF THE PALMS",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Lafayette Park Bathrooms",
-      "address": "1925 GOUGH ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "George Peabody Elementary",
-      "address": "251 6TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Alemany Market Food Stand #2",
-      "address": "100 ALEMANY BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Woodside Learning Center",
-      "address": "375 WOODSIDE AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SWL 302 Franks Fisherman Supply",
-      "address": "366 JEFFERSON ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Maintenance-Ways & Structural-Misc Facility",
-      "address": "700 PENNSYLVANIA AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Coit Tower",
-      "address": "1 TELEGRAPH HILL BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "CCSF STORAGE - 624",
-      "address": "624 WEST FIELD RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Central Shops",
-      "address": "1800 JERROLD AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Cabin #001",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Powell St. Railroad Station",
-      "address": "FULTON ST & 7TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "1399 Marin St",
-      "address": "1399 MARIN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "5th - Mission Parking Garage",
-      "address": "833 MISSION ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 70 - Pier 68 - Building #149",
-      "address": "590 20TH ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Public Art Work - Ingleside Presbyterian Church",
-      "address": "1345 OCEAN AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Telecom at 1250 Jones St",
-      "address": "1250 JONES ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Yerba Buena Gardens - Children's Garden",
-      "address": "750 FOLSOM ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SFUSD -- Student Nutrition Services",
-      "address": "841 ELLIS ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Noriega CDC",
-      "address": "1775 44TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "San Antonio Pump Station / Sunol WTP",
-      "address": "CALAVERAS RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Fire Station #28",
-      "address": "1814 STOCKTON ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Mission Station",
-      "address": "630 VALENCIA ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Presidio Branch Library",
-      "address": "3150 SACRAMENTO ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Wholesale Produce Market - Public Dock 1 Middle",
-      "address": "2095 JERROLD AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Fire Station #42",
-      "address": "2430 SAN BRUNO AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Workforce Development Center – Mission Annex",
-      "address": "3119 MISSION ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Cabin #4",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Sutter - Stockton Parking Garage",
-      "address": "444 STOCKTON ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "ZSFGH - Building 25",
-      "address": "1001 POTRERO AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Gilman Clubhouse",
-      "address": "993 GILMAN AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "18th - Collingwood Parking Lot",
-      "address": "4116 18TH ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "PUC SSIP Offices",
-      "address": "544 GOLDEN GATE AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Garfield Square Clubhouse",
-      "address": "3100 26TH ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Lake Merced maintenance facility 1",
-      "address": "991 LAKE MERCED BLVD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "GGP -- McQueen Reclamation Plant",
-      "address": "MIDDLE DR NEAR ELK GLEN",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Cabin #85",
-      "address": "32560 MATHER RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Structural Maintenance Office",
-      "address": "100 MARTIN LUTHER KING JR DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Fire Station #15",
-      "address": "1000 OCEAN AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Log Cabin Ranch Sewage Plant",
-      "address": "500 LOG CABIN RANCH RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 80 Administration Building",
-      "address": "PIER 80",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SWISSPORT - 602",
-      "address": "602 NORTH MCDONNELL RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 28 - Bulkhead/Shed Building",
-      "address": "THE EMBARCADERO",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Longfellow Elementary",
-      "address": "755 MORSE ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "BOARDING AREA F JETWAY BUILDING - 400G",
-      "address": "400 UPPER DOMESTIC LOOP",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Marini Plaza Garden Pond",
-      "address": "600 COLUMBUS AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Sunset Tank & Pump Station",
-      "address": "2275 44TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 40 - Shed Building",
-      "address": "PIER 40",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "280 Beale St Housing",
-      "address": "280 BEALE ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 70 - SWL 349 - Brass Foundry, Bldg. #115",
-      "address": "420 22ND ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SE PRE-TREATMENT BLDG 011",
-      "address": "1700 JERROLD AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Roundhouse Plaza Building 1",
-      "address": "1500 SANSOME ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Park Station",
-      "address": "1899 WALLER ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Paint & Carpentry Shop",
-      "address": "100 MARTIN LUTHER KING JR DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Union Square Office",
-      "address": "360 POWELL ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "AUTOSHOP - LOG CABIN",
-      "address": "500 LOG CABIN RANCH RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Mission CDC",
-      "address": "2950 MISSION ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Pier 50 - Shed B",
-      "address": "PIER 50",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "AIR OPS - 1056",
-      "address": "1056 NORTH ACCESS RD",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "SFPD Pistol Range",
-      "address": "700 JOHN MUIR DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "POLK-BUSH Parking Garage",
-      "address": "1399 BUSH ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Moscone Rec Center",
-      "address": "1800 CHESTNUT ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "3RD ST/HUDSON ST SFMTA Operator Bathroom",
-      "address": "3RD ST & HUDSON AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Waterbar Restaurant",
-      "address": "399 THE EMBARCADERO",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Raoul Wallenberg High",
-      "address": "40 VEGA ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Conservatory Maintenance Building 2",
-      "address": "100 JOHN F KENNEDY DR",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "STATION E SUBSTATION",
-      "address": "205 LEXINGTON ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Lincoln Park Golf Cart Bldg",
-      "address": "300 34TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "370 Linden - Parcel K",
-      "address": "370 LINDEN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
-    {
-      "name": "Hyde St. Harbor – JOS Building",
-      "address": "2905 HYDE ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "facility",
-      "department": "",
-      "category": "other"
-    },
     {
       "name": "Valve House",
       "address": "CALAVERAS  ALAMEDA",
@@ -4523,6 +3796,726 @@
       "type": "facility",
       "department": "",
       "category": "other"
+    },
+    {
+      "name": "SUPERBAY - 1060",
+      "address": "1060 NORTH ACCESS RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Fire Station #13",
+      "address": "530 SANSOME ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Cabin #37",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Murphy Windmill Pump Station",
+      "address": "MARTIN LUTHER KING JR DR & LINCOLN WAY",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Rock River Lime Facility",
+      "address": "9855 ROCK RIVER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Bayview Opera House",
+      "address": "4705 3RD ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Union Square Storage",
+      "address": "360 POWELL ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Redding Elementary",
+      "address": "1421 PINE ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "PHELAN LOOP   SFMTA Operator Bathroom",
+      "address": "7 FRIDA KAHLO WAY",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "125 Bay Shore Blvd Building",
+      "address": "125 BAY SHORE BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Funston Senior Center",
+      "address": "1800 CHESTNUT ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "SFUSD -- Administration - Van Ness",
+      "address": "135 VAN NESS AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Community Justice Center",
+      "address": "555 POLK ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Bowley St/Lincoln Blvd SFMTA Operator Restroom",
+      "address": "BOWLEY ST/LINCOLD BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "The Windsor Hotel",
+      "address": "238 EDDY ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Fac. 278 Agriculture Bldg Substructure",
+      "address": "SAN FRANCISCO FERRY BLDG",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Gleneagles Golf Course Clubhouse",
+      "address": "2100 SUNNYDALE AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "MISSION-BARTLETT Parking Garage",
+      "address": "3255 21ST ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "SWL 302 - Alioto Fish Co.",
+      "address": "440 JEFFERSON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Tule Elk Park CDC",
+      "address": "2110 GREENWICH ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 15/17 Valley - demolition",
+      "address": "THE EMBARCADERO",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Cabin 13",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Hamilton Family Residence",
+      "address": "260 GOLDEN GATE AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 9 Bulkhead/Shed Building",
+      "address": "PIER 9",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 29 1/2 - Bulkhead Building",
+      "address": "1256 THE EMBARCADERO",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Mission Bay Library",
+      "address": "960 4TH ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "GGP -- Reservoir and Pump Station",
+      "address": "20 OVERLOOK DR",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Park View Commons Housing",
+      "address": "701 FREDERICK ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "LGBTQ+ History Museum Site",
+      "address": "2280 MARKET ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Jose Ortega Elementary",
+      "address": "400 SARGENT ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Treat Street Building",
+      "address": "745 TREAT AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Sharon Meadow Bathroom",
+      "address": "320 BOWLING GREEN DR",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "SE SED BLDGS #1 AND #2 040-041",
+      "address": "1800 OAKDALE AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "500 Pine Rooftop Park",
+      "address": "500 PINE ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "333 7th St",
+      "address": "333 7TH ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "CABLE CAR BARN",
+      "address": "1201 MASON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "AIR TRAFFIC CONTROL - 250",
+      "address": "250 UPPER DOMESTIC LOOP",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Camp Mather General Store",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "McKinley Elementary",
+      "address": "1025 14TH ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "47th Ave & Wawona St SFMTA Operator Bathroom",
+      "address": "3559 WAWONA ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Traffic Company Building",
+      "address": "1995 EVANS AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 22 1/2 - Maintenance / Recreation",
+      "address": "THE EMBARCADERO",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "San Francisco LGBT Center",
+      "address": "1800 MARKET ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Moscone Fieldhouse and Bleachers",
+      "address": "1800 CHESTNUT ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Central Pump Station",
+      "address": "2930 23RD AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Cabin #22",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "McLaren maintenance shed",
+      "address": "UNIVERSITY ST & WOOLSEY ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Ortega Branch Library",
+      "address": "3223 ORTEGA ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Midtown Terrace Clubhouse",
+      "address": "210 OLYMPIA WAY",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "St Mary's DPA Maintenance Shed",
+      "address": "95 JUSTIN DR",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Zellerbach Rehearsal Hall",
+      "address": "300 FRANKLIN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Fire Station #4",
+      "address": "449 MISSION ROCK ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "DPW Yard",
+      "address": "2323 CESAR CHAVEZ ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Equestrian Ctr Shed 1",
+      "address": "1451 JOHN F KENNEDY DR",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Harding Park Maintenance Bldg",
+      "address": "99 HARDING RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Crocker Amazon Clubhouse",
+      "address": "799 MOSCOW ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "SE DIGEST GROUP #2 CTRL- 680",
+      "address": "1700 JERROLD AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Palace of Fine Arts -Theater",
+      "address": "3601 LYON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Arboretum Gardeners Compound",
+      "address": "1199 9TH AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Chinatown Public Health Center",
+      "address": "1490 MASON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Lincoln Park Tank",
+      "address": "39TH AVE & CLEMENT ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Water Pollution Control",
+      "address": "PIER 34 1/2",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "McLaren Lodge",
+      "address": "501 STANYAN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Hamilton Rec Center",
+      "address": "1900 GEARY BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "FILING STATION SUPPORT STRUCTURE - 792A",
+      "address": "792 NORTH MCDONNELL RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Potrero Hill Health Center",
+      "address": "1050 WISCONSIN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "WATER TANKS PUMP BUILDING  - 1077",
+      "address": "1077 NORTH ACCESS RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "ZOO - PRIMATE DISC CTR*",
+      "address": "1 ZOO RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Fire Headquarters",
+      "address": "698 2ND ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Sherman Elementary",
+      "address": "1651 UNION ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Randall Museum",
+      "address": "199 MUSEUM WAY",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Central Pump Station",
+      "address": "OVERLOOK DR & TRANSVERSE DR",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Southern District Station",
+      "address": "1251 3RD ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "TERMINAL 2 ELEVATED WALKWAY - 300A",
+      "address": "300 UPPER DOMESTIC LOOP",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Stern Grove - stage deck",
+      "address": "2899 19TH AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "450 Toland St",
+      "address": "450 TOLAND ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Cabin #78",
+      "address": "32560 MATHER RD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "713 Brannan - Parking",
+      "address": "713 BRANNAN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "W Sunset 2 Fieldhouse/Bleachers",
+      "address": "3223 ORTEGA ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
+    },
+    {
+      "name": "Pier 54 - Storage Shed",
+      "address": "569 TERRY A FRANCOIS BLVD",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "facility",
+      "department": "",
+      "category": "other"
     }
   ],
   "parks": [
@@ -6305,812 +6298,11 @@
   ],
   "libraries": [],
   "recreation": [],
-  "food_vendors": [
-    {
-      "name": "El Colocho Hot Dogs",
-      "address": "Assessors Block /Lot",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Hot Dogs and Tacos",
-      "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
-      "schedule": ""
-    },
-    {
-      "name": "Casita Vegana",
-      "address": "Assessors Block 7283/Lot004",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
-      "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
-      "schedule": ""
-    },
-    {
-      "name": "El Alambre",
-      "address": "1800 FOLSOM ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-      "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
-      "schedule": ""
-    },
-    {
-      "name": "El Alambre",
-      "address": "1800 FOLSOM ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-      "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
-      "schedule": ""
-    },
-    {
-      "name": "Antojitos la Patita",
-      "address": "2601 MASON ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Guatemalan and Mexican Food",
-      "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
-      "schedule": ""
-    },
-    {
-      "name": "El Alambre",
-      "address": "1100 FRANKLIN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-      "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
-      "schedule": ""
-    },
-    {
-      "name": "El Alambre",
-      "address": "1188 FRANKLIN ST",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-      "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
-      "schedule": ""
-    },
-    {
-      "name": "ANDRE-BOUDIN BAKERIES,INC.",
-      "address": "399 10TH AVE",
-      "city": "San Francisco",
-      "county": "San Francisco",
-      "type": "food_vendor",
-      "foodItems": "",
-      "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
-      "schedule": ""
-    }
-  ],
+  "food_vendors": [],
   "services": [],
   "other": [],
   "byCity": {
     "San Francisco": [
-      {
-        "name": "Bay Bridge Pump Station",
-        "address": "480 MAIN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1601 Quesada Ave",
-        "address": "1601 QUESADA AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "E R Taylor Elementary",
-        "address": "423 BURROWS ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "John Yehall Chin Elementary",
-        "address": "350 BROADWAY",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Bowling Green Maintenance Sheds",
-        "address": "320 BOWLING GREEN DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Camp Mather Stage",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Forest Knolls Pump Station",
-        "address": "10 CHRISTOPHER DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "PUC Water Millbrae",
-        "address": "1000 EL CAMINO REAL",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Japanese Tea Garden (gardener shack)",
-        "address": "75 HAGIWARA TEA GARDEN DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "District Attorney's Office",
-        "address": "732 BRANNAN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1 Ave of the Palms Building",
-        "address": "1 AVENUE OF THE PALMS",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lafayette Park Bathrooms",
-        "address": "1925 GOUGH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "George Peabody Elementary",
-        "address": "251 6TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Alemany Market Food Stand #2",
-        "address": "100 ALEMANY BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Woodside Learning Center",
-        "address": "375 WOODSIDE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SWL 302 Franks Fisherman Supply",
-        "address": "366 JEFFERSON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Maintenance-Ways & Structural-Misc Facility",
-        "address": "700 PENNSYLVANIA AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Coit Tower",
-        "address": "1 TELEGRAPH HILL BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "CCSF STORAGE - 624",
-        "address": "624 WEST FIELD RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Central Shops",
-        "address": "1800 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #001",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Powell St. Railroad Station",
-        "address": "FULTON ST & 7TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1399 Marin St",
-        "address": "1399 MARIN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "5th - Mission Parking Garage",
-        "address": "833 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 70 - Pier 68 - Building #149",
-        "address": "590 20TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Public Art Work - Ingleside Presbyterian Church",
-        "address": "1345 OCEAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Telecom at 1250 Jones St",
-        "address": "1250 JONES ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Yerba Buena Gardens - Children's Garden",
-        "address": "750 FOLSOM ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SFUSD -- Student Nutrition Services",
-        "address": "841 ELLIS ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Noriega CDC",
-        "address": "1775 44TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "San Antonio Pump Station / Sunol WTP",
-        "address": "CALAVERAS RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #28",
-        "address": "1814 STOCKTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mission Station",
-        "address": "630 VALENCIA ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Presidio Branch Library",
-        "address": "3150 SACRAMENTO ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Wholesale Produce Market - Public Dock 1 Middle",
-        "address": "2095 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #42",
-        "address": "2430 SAN BRUNO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Workforce Development Center – Mission Annex",
-        "address": "3119 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #4",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Sutter - Stockton Parking Garage",
-        "address": "444 STOCKTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "ZSFGH - Building 25",
-        "address": "1001 POTRERO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Gilman Clubhouse",
-        "address": "993 GILMAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "18th - Collingwood Parking Lot",
-        "address": "4116 18TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "PUC SSIP Offices",
-        "address": "544 GOLDEN GATE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Garfield Square Clubhouse",
-        "address": "3100 26TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lake Merced maintenance facility 1",
-        "address": "991 LAKE MERCED BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "GGP -- McQueen Reclamation Plant",
-        "address": "MIDDLE DR NEAR ELK GLEN",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #85",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Structural Maintenance Office",
-        "address": "100 MARTIN LUTHER KING JR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #15",
-        "address": "1000 OCEAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Log Cabin Ranch Sewage Plant",
-        "address": "500 LOG CABIN RANCH RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 80 Administration Building",
-        "address": "PIER 80",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SWISSPORT - 602",
-        "address": "602 NORTH MCDONNELL RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 28 - Bulkhead/Shed Building",
-        "address": "THE EMBARCADERO",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Longfellow Elementary",
-        "address": "755 MORSE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "BOARDING AREA F JETWAY BUILDING - 400G",
-        "address": "400 UPPER DOMESTIC LOOP",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Marini Plaza Garden Pond",
-        "address": "600 COLUMBUS AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Sunset Tank & Pump Station",
-        "address": "2275 44TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 40 - Shed Building",
-        "address": "PIER 40",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "280 Beale St Housing",
-        "address": "280 BEALE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 70 - SWL 349 - Brass Foundry, Bldg. #115",
-        "address": "420 22ND ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SE PRE-TREATMENT BLDG 011",
-        "address": "1700 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Roundhouse Plaza Building 1",
-        "address": "1500 SANSOME ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Park Station",
-        "address": "1899 WALLER ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Paint & Carpentry Shop",
-        "address": "100 MARTIN LUTHER KING JR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Union Square Office",
-        "address": "360 POWELL ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "AUTOSHOP - LOG CABIN",
-        "address": "500 LOG CABIN RANCH RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mission CDC",
-        "address": "2950 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 50 - Shed B",
-        "address": "PIER 50",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "AIR OPS - 1056",
-        "address": "1056 NORTH ACCESS RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SFPD Pistol Range",
-        "address": "700 JOHN MUIR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "POLK-BUSH Parking Garage",
-        "address": "1399 BUSH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Moscone Rec Center",
-        "address": "1800 CHESTNUT ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "3RD ST/HUDSON ST SFMTA Operator Bathroom",
-        "address": "3RD ST & HUDSON AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Waterbar Restaurant",
-        "address": "399 THE EMBARCADERO",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Raoul Wallenberg High",
-        "address": "40 VEGA ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Conservatory Maintenance Building 2",
-        "address": "100 JOHN F KENNEDY DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "STATION E SUBSTATION",
-        "address": "205 LEXINGTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lincoln Park Golf Cart Bldg",
-        "address": "300 34TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "370 Linden - Parcel K",
-        "address": "370 LINDEN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Hyde St. Harbor – JOS Building",
-        "address": "2905 HYDE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
       {
         "name": "Valve House",
         "address": "CALAVERAS  ALAMEDA",
@@ -10892,84 +10084,724 @@
         "category": "other"
       },
       {
-        "name": "El Colocho Hot Dogs",
-        "address": "Assessors Block /Lot",
+        "name": "SUPERBAY - 1060",
+        "address": "1060 NORTH ACCESS RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Hot Dogs and Tacos",
-        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "Casita Vegana",
-        "address": "Assessors Block 7283/Lot004",
+        "name": "Fire Station #13",
+        "address": "530 SANSOME ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
-        "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1800 FOLSOM ST",
+        "name": "Cabin #37",
+        "address": "32560 MATHER RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1800 FOLSOM ST",
+        "name": "Murphy Windmill Pump Station",
+        "address": "MARTIN LUTHER KING JR DR & LINCOLN WAY",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "Antojitos la Patita",
-        "address": "2601 MASON ST",
+        "name": "Rock River Lime Facility",
+        "address": "9855 ROCK RIVER RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Guatemalan and Mexican Food",
-        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1100 FRANKLIN ST",
+        "name": "Bayview Opera House",
+        "address": "4705 3RD ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-        "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1188 FRANKLIN ST",
+        "name": "Union Square Storage",
+        "address": "360 POWELL ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-        "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "ANDRE-BOUDIN BAKERIES,INC.",
-        "address": "399 10TH AVE",
+        "name": "Redding Elementary",
+        "address": "1421 PINE ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "",
-        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "PHELAN LOOP   SFMTA Operator Bathroom",
+        "address": "7 FRIDA KAHLO WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "125 Bay Shore Blvd Building",
+        "address": "125 BAY SHORE BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Funston Senior Center",
+        "address": "1800 CHESTNUT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SFUSD -- Administration - Van Ness",
+        "address": "135 VAN NESS AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Community Justice Center",
+        "address": "555 POLK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Bowley St/Lincoln Blvd SFMTA Operator Restroom",
+        "address": "BOWLEY ST/LINCOLD BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "The Windsor Hotel",
+        "address": "238 EDDY ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fac. 278 Agriculture Bldg Substructure",
+        "address": "SAN FRANCISCO FERRY BLDG",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Gleneagles Golf Course Clubhouse",
+        "address": "2100 SUNNYDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "MISSION-BARTLETT Parking Garage",
+        "address": "3255 21ST ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SWL 302 - Alioto Fish Co.",
+        "address": "440 JEFFERSON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Tule Elk Park CDC",
+        "address": "2110 GREENWICH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 15/17 Valley - demolition",
+        "address": "THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin 13",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Hamilton Family Residence",
+        "address": "260 GOLDEN GATE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 9 Bulkhead/Shed Building",
+        "address": "PIER 9",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 29 1/2 - Bulkhead Building",
+        "address": "1256 THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Mission Bay Library",
+        "address": "960 4TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "GGP -- Reservoir and Pump Station",
+        "address": "20 OVERLOOK DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Park View Commons Housing",
+        "address": "701 FREDERICK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "LGBTQ+ History Museum Site",
+        "address": "2280 MARKET ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Jose Ortega Elementary",
+        "address": "400 SARGENT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Treat Street Building",
+        "address": "745 TREAT AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Sharon Meadow Bathroom",
+        "address": "320 BOWLING GREEN DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SE SED BLDGS #1 AND #2 040-041",
+        "address": "1800 OAKDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "500 Pine Rooftop Park",
+        "address": "500 PINE ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "333 7th St",
+        "address": "333 7TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "CABLE CAR BARN",
+        "address": "1201 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "AIR TRAFFIC CONTROL - 250",
+        "address": "250 UPPER DOMESTIC LOOP",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Camp Mather General Store",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McKinley Elementary",
+        "address": "1025 14TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "47th Ave & Wawona St SFMTA Operator Bathroom",
+        "address": "3559 WAWONA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Traffic Company Building",
+        "address": "1995 EVANS AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 22 1/2 - Maintenance / Recreation",
+        "address": "THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "San Francisco LGBT Center",
+        "address": "1800 MARKET ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Moscone Fieldhouse and Bleachers",
+        "address": "1800 CHESTNUT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Central Pump Station",
+        "address": "2930 23RD AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin #22",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McLaren maintenance shed",
+        "address": "UNIVERSITY ST & WOOLSEY ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Ortega Branch Library",
+        "address": "3223 ORTEGA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Midtown Terrace Clubhouse",
+        "address": "210 OLYMPIA WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "St Mary's DPA Maintenance Shed",
+        "address": "95 JUSTIN DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Zellerbach Rehearsal Hall",
+        "address": "300 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fire Station #4",
+        "address": "449 MISSION ROCK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "DPW Yard",
+        "address": "2323 CESAR CHAVEZ ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Equestrian Ctr Shed 1",
+        "address": "1451 JOHN F KENNEDY DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Harding Park Maintenance Bldg",
+        "address": "99 HARDING RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Crocker Amazon Clubhouse",
+        "address": "799 MOSCOW ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SE DIGEST GROUP #2 CTRL- 680",
+        "address": "1700 JERROLD AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Palace of Fine Arts -Theater",
+        "address": "3601 LYON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Arboretum Gardeners Compound",
+        "address": "1199 9TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Chinatown Public Health Center",
+        "address": "1490 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Lincoln Park Tank",
+        "address": "39TH AVE & CLEMENT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Water Pollution Control",
+        "address": "PIER 34 1/2",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McLaren Lodge",
+        "address": "501 STANYAN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Hamilton Rec Center",
+        "address": "1900 GEARY BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "FILING STATION SUPPORT STRUCTURE - 792A",
+        "address": "792 NORTH MCDONNELL RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Potrero Hill Health Center",
+        "address": "1050 WISCONSIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "WATER TANKS PUMP BUILDING  - 1077",
+        "address": "1077 NORTH ACCESS RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "ZOO - PRIMATE DISC CTR*",
+        "address": "1 ZOO RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fire Headquarters",
+        "address": "698 2ND ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Sherman Elementary",
+        "address": "1651 UNION ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Randall Museum",
+        "address": "199 MUSEUM WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Central Pump Station",
+        "address": "OVERLOOK DR & TRANSVERSE DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Southern District Station",
+        "address": "1251 3RD ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "TERMINAL 2 ELEVATED WALKWAY - 300A",
+        "address": "300 UPPER DOMESTIC LOOP",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Stern Grove - stage deck",
+        "address": "2899 19TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "450 Toland St",
+        "address": "450 TOLAND ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin #78",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "713 Brannan - Parking",
+        "address": "713 BRANNAN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "W Sunset 2 Fieldhouse/Bleachers",
+        "address": "3223 ORTEGA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 54 - Storage Shed",
+        "address": "569 TERRY A FRANCOIS BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
         "name": "Maritime Plaza",
@@ -12752,726 +12584,6 @@
   "byCounty": {
     "San Francisco": [
       {
-        "name": "Bay Bridge Pump Station",
-        "address": "480 MAIN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1601 Quesada Ave",
-        "address": "1601 QUESADA AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "E R Taylor Elementary",
-        "address": "423 BURROWS ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "John Yehall Chin Elementary",
-        "address": "350 BROADWAY",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Bowling Green Maintenance Sheds",
-        "address": "320 BOWLING GREEN DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Camp Mather Stage",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Forest Knolls Pump Station",
-        "address": "10 CHRISTOPHER DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "PUC Water Millbrae",
-        "address": "1000 EL CAMINO REAL",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Japanese Tea Garden (gardener shack)",
-        "address": "75 HAGIWARA TEA GARDEN DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "District Attorney's Office",
-        "address": "732 BRANNAN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1 Ave of the Palms Building",
-        "address": "1 AVENUE OF THE PALMS",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lafayette Park Bathrooms",
-        "address": "1925 GOUGH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "George Peabody Elementary",
-        "address": "251 6TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Alemany Market Food Stand #2",
-        "address": "100 ALEMANY BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Woodside Learning Center",
-        "address": "375 WOODSIDE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SWL 302 Franks Fisherman Supply",
-        "address": "366 JEFFERSON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Maintenance-Ways & Structural-Misc Facility",
-        "address": "700 PENNSYLVANIA AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Coit Tower",
-        "address": "1 TELEGRAPH HILL BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "CCSF STORAGE - 624",
-        "address": "624 WEST FIELD RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Central Shops",
-        "address": "1800 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #001",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Powell St. Railroad Station",
-        "address": "FULTON ST & 7TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "1399 Marin St",
-        "address": "1399 MARIN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "5th - Mission Parking Garage",
-        "address": "833 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 70 - Pier 68 - Building #149",
-        "address": "590 20TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Public Art Work - Ingleside Presbyterian Church",
-        "address": "1345 OCEAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Telecom at 1250 Jones St",
-        "address": "1250 JONES ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Yerba Buena Gardens - Children's Garden",
-        "address": "750 FOLSOM ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SFUSD -- Student Nutrition Services",
-        "address": "841 ELLIS ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Noriega CDC",
-        "address": "1775 44TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "San Antonio Pump Station / Sunol WTP",
-        "address": "CALAVERAS RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #28",
-        "address": "1814 STOCKTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mission Station",
-        "address": "630 VALENCIA ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Presidio Branch Library",
-        "address": "3150 SACRAMENTO ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Wholesale Produce Market - Public Dock 1 Middle",
-        "address": "2095 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #42",
-        "address": "2430 SAN BRUNO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Workforce Development Center – Mission Annex",
-        "address": "3119 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #4",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Sutter - Stockton Parking Garage",
-        "address": "444 STOCKTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "ZSFGH - Building 25",
-        "address": "1001 POTRERO AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Gilman Clubhouse",
-        "address": "993 GILMAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "18th - Collingwood Parking Lot",
-        "address": "4116 18TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "PUC SSIP Offices",
-        "address": "544 GOLDEN GATE AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Garfield Square Clubhouse",
-        "address": "3100 26TH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lake Merced maintenance facility 1",
-        "address": "991 LAKE MERCED BLVD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "GGP -- McQueen Reclamation Plant",
-        "address": "MIDDLE DR NEAR ELK GLEN",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Cabin #85",
-        "address": "32560 MATHER RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Structural Maintenance Office",
-        "address": "100 MARTIN LUTHER KING JR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Fire Station #15",
-        "address": "1000 OCEAN AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Log Cabin Ranch Sewage Plant",
-        "address": "500 LOG CABIN RANCH RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 80 Administration Building",
-        "address": "PIER 80",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SWISSPORT - 602",
-        "address": "602 NORTH MCDONNELL RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 28 - Bulkhead/Shed Building",
-        "address": "THE EMBARCADERO",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Longfellow Elementary",
-        "address": "755 MORSE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "BOARDING AREA F JETWAY BUILDING - 400G",
-        "address": "400 UPPER DOMESTIC LOOP",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Marini Plaza Garden Pond",
-        "address": "600 COLUMBUS AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Sunset Tank & Pump Station",
-        "address": "2275 44TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 40 - Shed Building",
-        "address": "PIER 40",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "280 Beale St Housing",
-        "address": "280 BEALE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 70 - SWL 349 - Brass Foundry, Bldg. #115",
-        "address": "420 22ND ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SE PRE-TREATMENT BLDG 011",
-        "address": "1700 JERROLD AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Roundhouse Plaza Building 1",
-        "address": "1500 SANSOME ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Park Station",
-        "address": "1899 WALLER ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Paint & Carpentry Shop",
-        "address": "100 MARTIN LUTHER KING JR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Union Square Office",
-        "address": "360 POWELL ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "AUTOSHOP - LOG CABIN",
-        "address": "500 LOG CABIN RANCH RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Mission CDC",
-        "address": "2950 MISSION ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Pier 50 - Shed B",
-        "address": "PIER 50",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "AIR OPS - 1056",
-        "address": "1056 NORTH ACCESS RD",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "SFPD Pistol Range",
-        "address": "700 JOHN MUIR DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "POLK-BUSH Parking Garage",
-        "address": "1399 BUSH ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Moscone Rec Center",
-        "address": "1800 CHESTNUT ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "3RD ST/HUDSON ST SFMTA Operator Bathroom",
-        "address": "3RD ST & HUDSON AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Waterbar Restaurant",
-        "address": "399 THE EMBARCADERO",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Raoul Wallenberg High",
-        "address": "40 VEGA ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Conservatory Maintenance Building 2",
-        "address": "100 JOHN F KENNEDY DR",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "STATION E SUBSTATION",
-        "address": "205 LEXINGTON ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Lincoln Park Golf Cart Bldg",
-        "address": "300 34TH AVE",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "370 Linden - Parcel K",
-        "address": "370 LINDEN ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
-        "name": "Hyde St. Harbor – JOS Building",
-        "address": "2905 HYDE ST",
-        "city": "San Francisco",
-        "county": "San Francisco",
-        "type": "facility",
-        "department": "",
-        "category": "other"
-      },
-      {
         "name": "Valve House",
         "address": "CALAVERAS  ALAMEDA",
         "city": "San Francisco",
@@ -17252,84 +16364,724 @@
         "category": "other"
       },
       {
-        "name": "El Colocho Hot Dogs",
-        "address": "Assessors Block /Lot",
+        "name": "SUPERBAY - 1060",
+        "address": "1060 NORTH ACCESS RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Hot Dogs and Tacos",
-        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "Casita Vegana",
-        "address": "Assessors Block 7283/Lot004",
+        "name": "Fire Station #13",
+        "address": "530 SANSOME ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
-        "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1800 FOLSOM ST",
+        "name": "Cabin #37",
+        "address": "32560 MATHER RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1800 FOLSOM ST",
+        "name": "Murphy Windmill Pump Station",
+        "address": "MARTIN LUTHER KING JR DR & LINCOLN WAY",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
-        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "Antojitos la Patita",
-        "address": "2601 MASON ST",
+        "name": "Rock River Lime Facility",
+        "address": "9855 ROCK RIVER RD",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Guatemalan and Mexican Food",
-        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1100 FRANKLIN ST",
+        "name": "Bayview Opera House",
+        "address": "4705 3RD ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-        "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "El Alambre",
-        "address": "1188 FRANKLIN ST",
+        "name": "Union Square Storage",
+        "address": "360 POWELL ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
-        "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
-        "name": "ANDRE-BOUDIN BAKERIES,INC.",
-        "address": "399 10TH AVE",
+        "name": "Redding Elementary",
+        "address": "1421 PINE ST",
         "city": "San Francisco",
         "county": "San Francisco",
-        "type": "food_vendor",
-        "foodItems": "",
-        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
-        "schedule": ""
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "PHELAN LOOP   SFMTA Operator Bathroom",
+        "address": "7 FRIDA KAHLO WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "125 Bay Shore Blvd Building",
+        "address": "125 BAY SHORE BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Funston Senior Center",
+        "address": "1800 CHESTNUT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SFUSD -- Administration - Van Ness",
+        "address": "135 VAN NESS AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Community Justice Center",
+        "address": "555 POLK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Bowley St/Lincoln Blvd SFMTA Operator Restroom",
+        "address": "BOWLEY ST/LINCOLD BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "The Windsor Hotel",
+        "address": "238 EDDY ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fac. 278 Agriculture Bldg Substructure",
+        "address": "SAN FRANCISCO FERRY BLDG",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Gleneagles Golf Course Clubhouse",
+        "address": "2100 SUNNYDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "MISSION-BARTLETT Parking Garage",
+        "address": "3255 21ST ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SWL 302 - Alioto Fish Co.",
+        "address": "440 JEFFERSON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Tule Elk Park CDC",
+        "address": "2110 GREENWICH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 15/17 Valley - demolition",
+        "address": "THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin 13",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Hamilton Family Residence",
+        "address": "260 GOLDEN GATE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 9 Bulkhead/Shed Building",
+        "address": "PIER 9",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 29 1/2 - Bulkhead Building",
+        "address": "1256 THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Mission Bay Library",
+        "address": "960 4TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "GGP -- Reservoir and Pump Station",
+        "address": "20 OVERLOOK DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Park View Commons Housing",
+        "address": "701 FREDERICK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "LGBTQ+ History Museum Site",
+        "address": "2280 MARKET ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Jose Ortega Elementary",
+        "address": "400 SARGENT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Treat Street Building",
+        "address": "745 TREAT AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Sharon Meadow Bathroom",
+        "address": "320 BOWLING GREEN DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SE SED BLDGS #1 AND #2 040-041",
+        "address": "1800 OAKDALE AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "500 Pine Rooftop Park",
+        "address": "500 PINE ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "333 7th St",
+        "address": "333 7TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "CABLE CAR BARN",
+        "address": "1201 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "AIR TRAFFIC CONTROL - 250",
+        "address": "250 UPPER DOMESTIC LOOP",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Camp Mather General Store",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McKinley Elementary",
+        "address": "1025 14TH ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "47th Ave & Wawona St SFMTA Operator Bathroom",
+        "address": "3559 WAWONA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Traffic Company Building",
+        "address": "1995 EVANS AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 22 1/2 - Maintenance / Recreation",
+        "address": "THE EMBARCADERO",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "San Francisco LGBT Center",
+        "address": "1800 MARKET ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Moscone Fieldhouse and Bleachers",
+        "address": "1800 CHESTNUT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Central Pump Station",
+        "address": "2930 23RD AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin #22",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McLaren maintenance shed",
+        "address": "UNIVERSITY ST & WOOLSEY ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Ortega Branch Library",
+        "address": "3223 ORTEGA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Midtown Terrace Clubhouse",
+        "address": "210 OLYMPIA WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "St Mary's DPA Maintenance Shed",
+        "address": "95 JUSTIN DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Zellerbach Rehearsal Hall",
+        "address": "300 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fire Station #4",
+        "address": "449 MISSION ROCK ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "DPW Yard",
+        "address": "2323 CESAR CHAVEZ ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Equestrian Ctr Shed 1",
+        "address": "1451 JOHN F KENNEDY DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Harding Park Maintenance Bldg",
+        "address": "99 HARDING RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Crocker Amazon Clubhouse",
+        "address": "799 MOSCOW ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "SE DIGEST GROUP #2 CTRL- 680",
+        "address": "1700 JERROLD AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Palace of Fine Arts -Theater",
+        "address": "3601 LYON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Arboretum Gardeners Compound",
+        "address": "1199 9TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Chinatown Public Health Center",
+        "address": "1490 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Lincoln Park Tank",
+        "address": "39TH AVE & CLEMENT ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Water Pollution Control",
+        "address": "PIER 34 1/2",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "McLaren Lodge",
+        "address": "501 STANYAN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Hamilton Rec Center",
+        "address": "1900 GEARY BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "FILING STATION SUPPORT STRUCTURE - 792A",
+        "address": "792 NORTH MCDONNELL RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Potrero Hill Health Center",
+        "address": "1050 WISCONSIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "WATER TANKS PUMP BUILDING  - 1077",
+        "address": "1077 NORTH ACCESS RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "ZOO - PRIMATE DISC CTR*",
+        "address": "1 ZOO RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Fire Headquarters",
+        "address": "698 2ND ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Sherman Elementary",
+        "address": "1651 UNION ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Randall Museum",
+        "address": "199 MUSEUM WAY",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Central Pump Station",
+        "address": "OVERLOOK DR & TRANSVERSE DR",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Southern District Station",
+        "address": "1251 3RD ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "TERMINAL 2 ELEVATED WALKWAY - 300A",
+        "address": "300 UPPER DOMESTIC LOOP",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Stern Grove - stage deck",
+        "address": "2899 19TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "450 Toland St",
+        "address": "450 TOLAND ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Cabin #78",
+        "address": "32560 MATHER RD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "713 Brannan - Parking",
+        "address": "713 BRANNAN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "W Sunset 2 Fieldhouse/Bleachers",
+        "address": "3223 ORTEGA ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
+      },
+      {
+        "name": "Pier 54 - Storage Shed",
+        "address": "569 TERRY A FRANCOIS BLVD",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "facility",
+        "department": "",
+        "category": "other"
       },
       {
         "name": "Maritime Plaza",
@@ -19114,10 +18866,10 @@
     "parks": 222,
     "libraries": 0,
     "recreation": 0,
-    "food_vendors": 8,
+    "food_vendors": 0,
     "services": 0,
     "other": 0,
-    "total": 730,
+    "total": 722,
     "cities": 1,
     "counties": 1
   }
