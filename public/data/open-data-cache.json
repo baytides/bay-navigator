@@ -1,19 +1,26 @@
 {
-  "generated": "2027-01-01T06:11:30.995Z",
+  "generated": "2027-01-02T06:09:23.281Z",
   "sources": [
     {
       "name": "SF City Facilities",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 500,
-      "synced": "2027-01-01T06:11:32.554Z"
+      "synced": "2027-01-02T06:09:24.544Z"
+    },
+    {
+      "name": "SF Food Trucks",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "count": 8,
+      "synced": "2027-01-02T06:09:24.792Z"
     },
     {
       "name": "SF Parks",
       "city": "San Francisco",
       "county": "San Francisco",
       "count": 222,
-      "synced": "2027-01-01T06:11:51.040Z"
+      "synced": "2027-01-02T06:09:25.328Z"
     }
   ],
   "facilities": [
@@ -6298,7 +6305,88 @@
   ],
   "libraries": [],
   "recreation": [],
-  "food_vendors": [],
+  "food_vendors": [
+    {
+      "name": "El Colocho Hot Dogs",
+      "address": "Assessors Block /Lot",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Hot Dogs and Tacos",
+      "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+      "schedule": ""
+    },
+    {
+      "name": "Casita Vegana",
+      "address": "Assessors Block 7283/Lot004",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
+      "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
+      "schedule": ""
+    },
+    {
+      "name": "El Alambre",
+      "address": "1800 FOLSOM ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+      "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+      "schedule": ""
+    },
+    {
+      "name": "El Alambre",
+      "address": "1800 FOLSOM ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+      "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+      "schedule": ""
+    },
+    {
+      "name": "Antojitos la Patita",
+      "address": "2601 MASON ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Guatemalan and Mexican Food",
+      "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+      "schedule": ""
+    },
+    {
+      "name": "El Alambre",
+      "address": "1100 FRANKLIN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+      "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
+      "schedule": ""
+    },
+    {
+      "name": "El Alambre",
+      "address": "1188 FRANKLIN ST",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+      "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
+      "schedule": ""
+    },
+    {
+      "name": "ANDRE-BOUDIN BAKERIES,INC.",
+      "address": "399 10TH AVE",
+      "city": "San Francisco",
+      "county": "San Francisco",
+      "type": "food_vendor",
+      "foodItems": "",
+      "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
+      "schedule": ""
+    }
+  ],
   "services": [],
   "other": [],
   "byCity": {
@@ -10802,6 +10890,86 @@
         "type": "facility",
         "department": "",
         "category": "other"
+      },
+      {
+        "name": "El Colocho Hot Dogs",
+        "address": "Assessors Block /Lot",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Hot Dogs and Tacos",
+        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+        "schedule": ""
+      },
+      {
+        "name": "Casita Vegana",
+        "address": "Assessors Block 7283/Lot004",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
+        "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+        "schedule": ""
+      },
+      {
+        "name": "Antojitos la Patita",
+        "address": "2601 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Guatemalan and Mexican Food",
+        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1100 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+        "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1188 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+        "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
+        "schedule": ""
+      },
+      {
+        "name": "ANDRE-BOUDIN BAKERIES,INC.",
+        "address": "399 10TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "",
+        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
+        "schedule": ""
       },
       {
         "name": "Maritime Plaza",
@@ -17084,6 +17252,86 @@
         "category": "other"
       },
       {
+        "name": "El Colocho Hot Dogs",
+        "address": "Assessors Block /Lot",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Hot Dogs and Tacos",
+        "location": "19TH ST: CAPP ST to MISSION ST (3351 - 3399)",
+        "schedule": ""
+      },
+      {
+        "name": "Casita Vegana",
+        "address": "Assessors Block 7283/Lot004",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Coffee: Vegan Pastries: Vegan Hot Dogs: Vegan Tamales: Te: Vegan Shakes",
+        "location": "JOHN MUIR DR: LAKE MERCED BLVD to SKYLINE BLVD (200 - 699)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "14TH ST: FOLSOM ST to SHOTWELL ST (100 - 150)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1800 FOLSOM ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Tortas",
+        "location": "SHOTWELL ST: 14TH ST to 15TH ST (1 - 99)",
+        "schedule": ""
+      },
+      {
+        "name": "Antojitos la Patita",
+        "address": "2601 MASON ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Guatemalan and Mexican Food",
+        "location": "MASON ST: BEACH ST to JEFFERSON ST (2600 - 2699)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1100 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+        "location": "FRANKLIN ST: OFARRELL ST \\ STARR KING WAY to MYRTLE ST (1100 - 1149)",
+        "schedule": ""
+      },
+      {
+        "name": "El Alambre",
+        "address": "1188 FRANKLIN ST",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "Tacos: Burritos: Quesadillas: Nachos Alambres: Choice of Meat: Carne Asada: Carnitas: Pollo: Al Pastor Camarones",
+        "location": "FRANKLIN ST: MYRTLE ST to GEARY BLVD (1150 - 1199)",
+        "schedule": ""
+      },
+      {
+        "name": "ANDRE-BOUDIN BAKERIES,INC.",
+        "address": "399 10TH AVE",
+        "city": "San Francisco",
+        "county": "San Francisco",
+        "type": "food_vendor",
+        "foodItems": "",
+        "location": "10TH AVE: CLEMENT ST to GEARY BLVD (300 - 399)",
+        "schedule": ""
+      },
+      {
         "name": "Maritime Plaza",
         "address": "",
         "city": "San Francisco",
@@ -18866,10 +19114,10 @@
     "parks": 222,
     "libraries": 0,
     "recreation": 0,
-    "food_vendors": 0,
+    "food_vendors": 8,
     "services": 0,
     "other": 0,
-    "total": 722,
+    "total": 730,
     "cities": 1,
     "counties": 1
   }
